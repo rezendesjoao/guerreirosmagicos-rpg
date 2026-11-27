@@ -1,0 +1,136 @@
+{
+  "TYPES": {
+    "Actor": { "character": "Guerreiro Mágico" },
+    "Item": { "arma": "Arma", "magia": "Magia", "objeto": "Objeto", "tecnica": "Técnica" }
+  },
+  "GM": {
+    "Sheet": {
+      "character": "Ficha do Guerreiro Mágico",
+      "item": "Ficha de item",
+      "tabs": "Abas da ficha",
+      "namePlaceholder": "Nome do personagem"
+    },
+    "Tab": {
+      "ficha": "Ficha",
+      "boletim": "Boletim",
+      "arsenal": "Armas e Magias",
+      "inventario": "Inventário",
+      "historia": "História"
+    },
+    "Details": {
+      "alcunha": "Alcunha",
+      "alcunhaHint": "O nome pelo qual o personagem é conhecido; pode mudar ao longo da campanha.",
+      "alcunhaPlaceholder": "como é conhecido",
+      "genero": "Gênero",
+      "idade": "Idade",
+      "altura": "Altura",
+      "peso": "Peso",
+      "legado": "Legado"
+    },
+    "Pool": {
+      "vida": "Vida",
+      "vidaShort": "HP",
+      "energia": "Energia Vital",
+      "energiaShort": "EV",
+      "mana": "Mana",
+      "manaShort": "MP",
+      "max": "Máximo"
+    },
+    "Attr": {
+      "physical": "Atributos Físicos",
+      "magical": "Atributos Mágicos",
+      "physicalShort": "físico",
+      "magicalShort": "mágico",
+      "totalPhysical": "Total Físico",
+      "totalMagical": "Total Mágico",
+      "total": "Total",
+      "forca": "Força",
+      "reacao": "Reação",
+      "precisao": "Precisão",
+      "resiliencia": "Resiliência",
+      "percepcao": "Percepção",
+      "sabedoria": "Sabedoria",
+      "disciplina": "Disciplina",
+      "potencia": "Potência"
+    },
+    "Derived": {
+      "corpo": "Corpo",
+      "mente": "Mente",
+      "defesa": "Defesa",
+      "defesaTip": "Defesa = (Reação + Percepção) / 2"
+    },
+    "Destiny": {
+      "label": "Destinos",
+      "hint": "Sorteie 3, remova 1: fique com 2 à escolha",
+      "name": "Destino",
+      "text": "O que este destino diz…"
+    },
+    "Heritage": {
+      "label": "Herança Sanguínea",
+      "hint": "Escolha livre",
+      "tipo": "Tipo de Herança",
+      "passiva": "Passiva",
+      "passivaHint": "O que a herança concede…"
+    },
+    "Grade": {
+      "tip": "Clique para subir a nota · botão direito para baixar",
+      "hint": "A evolução das notas, da mais baixa à mais alta",
+      "foot": "Clique na nota para subir, botão direito para baixar · cada disciplina guarda as técnicas aprendidas nela"
+    },
+    "Technique": {
+      "name": "Técnica",
+      "add": "técnica",
+      "disciplina": "Disciplina",
+      "loose": "Técnicas sem disciplina"
+    },
+    "Weapon": {
+      "plural": "Armas",
+      "add": "Nova arma",
+      "atributo": "Atributo",
+      "dano": "Dano",
+      "alcance": "Alcance",
+      "empty": "Nenhuma arma. Use o + para criar ou arraste uma para a ficha."
+    },
+    "Magic": {
+      "plural": "Magias",
+      "add": "Nova magia",
+      "custo": "Custo",
+      "efeito": "Dano / Efeito",
+      "alcance": "Alcance",
+      "empty": "Nenhuma magia. Use o + para criar ou arraste uma para a ficha."
+    },
+    "Object": {
+      "add": "Novo item",
+      "quantidade": "Quantidade",
+      "empty": "Inventário vazio. Use o + para criar ou arraste itens para a ficha."
+    },
+    "Item": {
+      "nome": "Nome",
+      "descricao": "Descrição",
+      "edit": "Abrir ficha do item",
+      "delete": "Apagar",
+      "deleteConfirm": "Apagar <strong>{name}</strong> da ficha?",
+      "chat": "Mostrar no chat",
+      "foot": "A imagem mostra no chat · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
+    },
+    "Zodia": {
+      "label": "Zodia",
+      "hint": "O dinheiro do Guerreiro Mágico"
+    },
+    "Slots": {
+      "label": "Espaços",
+      "hint": "Cada item ocupa um espaço. Iniciais: 5 + 1 por ponto de Força.",
+      "extraHint": "Espaços extras (bolsas, magias, recompensas)"
+    },
+    "Bio": {
+      "historia": "História",
+      "anotacoes": "Anotações"
+    },
+    "New": {
+      "arma": "Nova arma",
+      "magia": "Nova magia",
+      "objeto": "Novo item",
+      "tecnica": "Nova técnica"
+    }
+  }
+}

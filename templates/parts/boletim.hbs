@@ -1,0 +1,41 @@
+{{!-- BOLETIM: the twenty disciplines, each with its grade (F to S) and the techniques learned in it. --}}
+<section class="tab gm-tab gm-boletim {{tab.cssClass}}" data-tab="boletim" data-group="primary">
+  <header class="gm-head gm-head--page">
+    <h3>{{localize "GM.Tab.boletim"}}</h3>
+    <span class="gm-scale" data-tooltip="{{localize 'GM.Grade.hint'}}">
+      {{#each grades as |g|}}<b class="gm-grade gm-grade--{{g}}">{{g}}</b>{{#unless @last}}<i class="fa-solid fa-angle-right"></i>{{/unless}}{{/each}}
+    </span>
+  </header>
+
+  <div class="gm-report">
+    {{#each boletim as |row|}}
+    <div class="gm-report__row">
+      {{#each row as |d|}}
+      <div class="gm-disc {{#if d.level}}is-learned{{/if}}">
+        <header class="gm-disc__head">
+          <span class="gm-disc__name">{{d.name}}</span>
+          <a class="gm-grade gm-grade--{{d.grade}}" {{#if @root.editable}}data-action="grade" data-key="{{d.key}}"{{/if}} data-tooltip="{{localize 'GM.Grade.tip'}}">{{d.grade}}</a>
+        </header>
+        <ul class="gm-disc__list">
+          {{#each d.techniques as |t|}}
+          <li class="gm-tech gm-item" data-item-id="{{t.id}}" {{#if t.system.descricao}}data-tooltip="{{t.system.descricao}}"{{/if}}>
+            <input type="text" data-item-field="name" value="{{t.name}}" placeholder="{{localize 'GM.Technique.name'}}">
+            {{#if @root.editable}}<a class="gm-x" data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+          </li>
+          {{/each}}
+        </ul>
+        {{#if @root.editable}}<a class="gm-disc__add" data-action="itemCreate" data-type="tecnica" data-disciplina="{{d.key}}"><i class="fa-solid fa-plus"></i> {{localize "GM.Technique.add"}}</a>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/each}}
+  </div>
+
+  {{#if looseTechniques.length}}
+  <div class="gm-loose">
+    <span class="gm-cap">{{localize "GM.Technique.loose"}}</span>
+    {{#each looseTechniques as |t|}}<a class="gm-chip gm-item" data-item-id="{{t.id}}" data-action="itemEdit">{{t.name}}</a>{{/each}}
+  </div>
+  {{/if}}
+  <p class="gm-foot">{{localize "GM.Grade.foot"}}</p>
+</section>

@@ -1,0 +1,47 @@
+{{!-- The header, on every tab: portrait, name and alcunha, who the warrior is, the three pools and Defesa. --}}
+<header class="gm-hero">
+  <span class="gm-hero__sparkles" aria-hidden="true"></span>
+
+  <div class="gm-hero__art">
+    <img class="gm-hero__img" src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+  </div>
+
+  <div class="gm-hero__id">
+    <input class="gm-hero__name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'GM.Sheet.namePlaceholder'}}" spellcheck="false">
+    <label class="gm-hero__alcunha" data-tooltip="{{localize 'GM.Details.alcunhaHint'}}">
+      <small>{{localize "GM.Details.alcunha"}}</small>
+      <input type="text" name="system.details.alcunha" value="{{source.details.alcunha}}" placeholder="{{localize 'GM.Details.alcunhaPlaceholder'}}">
+    </label>
+    <div class="gm-hero__facts">
+      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.legado"}}</small><input type="text" name="system.details.legado" value="{{source.details.legado}}" placeholder="—"></label>
+      <label class="gm-fact"><small>{{localize "GM.Details.genero"}}</small><input type="text" name="system.details.genero" value="{{source.details.genero}}" placeholder="—"></label>
+      <label class="gm-fact"><small>{{localize "GM.Details.idade"}}</small><input type="text" name="system.details.idade" value="{{source.details.idade}}" placeholder="—"></label>
+      <label class="gm-fact"><small>{{localize "GM.Details.altura"}}</small><input type="text" name="system.details.altura" value="{{source.details.altura}}" placeholder="—"></label>
+      <label class="gm-fact"><small>{{localize "GM.Details.peso"}}</small><input type="text" name="system.details.peso" value="{{source.details.peso}}" placeholder="—"></label>
+    </div>
+  </div>
+
+  <div class="gm-hero__pools">
+    {{#each pools as |p|}}
+    <div class="gm-pool gm-pool--{{p.key}} {{#if (lte p.value 0)}}is-out{{/if}}">
+      <span class="gm-pool__mark" data-tooltip="{{p.label}}">{{p.short}}</span>
+      <input class="gm-pool__value gm-select" type="number" name="system.{{p.key}}.value" value="{{p.value}}" step="1">
+      <span class="gm-pool__max">/ <input class="gm-select" type="number" name="system.{{p.key}}.max" value="{{p.max}}" min="0" step="1" data-tooltip="{{localize 'GM.Pool.max'}}"></span>
+      <span class="gm-pool__label">{{p.label}}</span>
+      <div class="gm-pool__bar"><span style="width: {{p.pct}}%"></span></div>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="gm-hero__guard">
+    <div class="gm-crest" data-tooltip="{{localize 'GM.Derived.defesaTip'}}" data-tooltip-direction="LEFT">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path class="gm-crest__body" d="M50 3 L60 30 L88 22 L72 47 L97 62 L68 68 L68 97 L50 76 L32 97 L32 68 L3 62 L28 47 L12 22 L40 30 Z"/>
+        <circle class="gm-crest__core" cx="50" cy="52" r="27"/>
+        <circle class="gm-crest__ring" cx="50" cy="52" r="22.5"/>
+      </svg>
+      <small>{{localize "GM.Derived.defesa"}}</small>
+      <strong>{{defesa}}</strong>
+    </div>
+  </div>
+</header>

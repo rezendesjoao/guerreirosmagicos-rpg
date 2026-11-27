@@ -1,0 +1,31 @@
+{{!-- The sheet of an item: portrait and name on the sky band, the fields of its type, the description. --}}
+<div class="gm-itemsheet">
+  <header class="gm-itemsheet__head">
+    <img src="{{item.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    <div>
+      <small>{{typeLabel}}</small>
+      <input type="text" name="name" value="{{item.name}}" spellcheck="false">
+    </div>
+  </header>
+  <div class="gm-itemsheet__fields">
+    {{#if is.arma}}
+    <label><small>{{localize "GM.Weapon.atributo"}}</small><input type="text" name="system.atributo" value="{{system.atributo}}"></label>
+    <label><small>{{localize "GM.Weapon.dano"}}</small><input type="text" name="system.dano" value="{{system.dano}}"></label>
+    <label><small>{{localize "GM.Weapon.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}"></label>
+    {{/if}}
+    {{#if is.magia}}
+    <label><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
+    <label><small>{{localize "GM.Magic.efeito"}}</small><input type="text" name="system.efeito" value="{{system.efeito}}"></label>
+    <label><small>{{localize "GM.Magic.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}"></label>
+    {{/if}}
+    {{#if is.objeto}}
+    <label><small>{{localize "GM.Object.quantidade"}}</small><input type="number" name="system.quantidade" value="{{system.quantidade}}" min="0"></label>
+    {{/if}}
+    {{#if is.tecnica}}
+    <label><small>{{localize "GM.Technique.disciplina"}}</small><select name="system.disciplina">{{selectOptions disciplines selected=system.disciplina}}</select></label>
+    {{/if}}
+  </div>
+  <label class="gm-itemsheet__desc"><small>{{localize "GM.Item.descricao"}}</small>
+    <textarea name="system.descricao" rows="8">{{system.descricao}}</textarea>
+  </label>
+</div>

@@ -1,0 +1,11 @@
+{{!-- The rail: the five tabs, each a crystal; the open one shines. --}}
+<nav class="gm-rail tabs" data-group="primary" aria-label="{{localize 'GM.Sheet.tabs'}}">
+  {{#each tabs as |tab|}}
+  <a class="gm-rail__tab {{tab.cssClass}}" data-action="tab" data-group="primary" data-tab="{{tab.id}}">
+    <span class="gm-rail__gem" aria-hidden="true"><i class="{{tab.icon}}"></i></span>
+    <span class="gm-rail__label">{{localize tab.label}}</span>
+  </a>
+  {{/each}}
+  <span class="gm-rail__space"></span>
+  <span class="gm-rail__star" aria-hidden="true">✦</span>
+</nav>

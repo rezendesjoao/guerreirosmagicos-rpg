@@ -1,0 +1,43 @@
+{{!-- INVENTÁRIO: the Zodia, the spaces (5 + 1 per Força) and the list of things carried. --}}
+<section class="tab gm-tab gm-inventario {{tab.cssClass}}" data-tab="inventario" data-group="primary">
+  <div class="gm-purse">
+    <label class="gm-zodia" data-tooltip="{{localize 'GM.Zodia.hint'}}">
+      <span class="gm-zodia__coin" aria-hidden="true">✦</span>
+      <input class="gm-select" type="number" name="system.zodia" value="{{source.zodia}}" step="1">
+      <small>{{localize "GM.Zodia.label"}}</small>
+    </label>
+    <div class="gm-slots {{#if slots.full}}is-full{{/if}}" data-tooltip="{{localize 'GM.Slots.hint'}}">
+      <small>{{localize "GM.Slots.label"}}</small>
+      <strong>{{slots.usados}}</strong><span>/ {{slots.max}}</span>
+      <label class="gm-slots__extra" data-tooltip="{{localize 'GM.Slots.extraHint'}}">+<input class="gm-select" type="number" name="system.espacosExtra" value="{{source.espacosExtra}}" step="1"></label>
+    </div>
+  </div>
+
+  <header class="gm-head"><h3>{{localize "GM.Tab.inventario"}}</h3>
+    {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="objeto" data-tooltip="{{localize 'GM.Object.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+  </header>
+  <div class="gm-table gm-table--objects">
+    <div class="gm-table__head">
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Item.descricao"}}</span><span class="gm-c">{{localize "GM.Object.quantidade"}}</span><span></span>
+    </div>
+    {{#each objects as |o|}}
+    <div class="gm-table__row gm-item" data-item-id="{{o.id}}">
+      <a class="gm-thumb" data-action="itemChat" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{o.img}}" alt=""></a>
+      <input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">
+      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{o.system.descricao}}" placeholder="…">
+      <span class="gm-qty">
+        {{#if @root.editable}}<a data-action="quantity" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+        <input class="gm-select" type="number" min="0" data-item-field="system.quantidade" value="{{o.system.quantidade}}">
+        {{#if @root.editable}}<a data-action="quantity" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+      <span class="gm-row-acts">
+        <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
+        {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </span>
+    </div>
+    {{else}}
+    <p class="gm-empty">{{localize "GM.Object.empty"}}</p>
+    {{/each}}
+  </div>
+  <p class="gm-foot">{{localize "GM.Item.foot"}}</p>
+</section>

@@ -1,0 +1,70 @@
+{{!-- FICHA: the attributes (physical and magical, their totals and the three averages), the destinies and the blood heritage. --}}
+<section class="tab gm-tab gm-ficha {{tab.cssClass}}" data-tab="ficha" data-group="primary">
+
+  <div class="gm-attrs">
+    <div class="gm-attrs__group gm-attrs__group--phys">
+      <header class="gm-head"><h3>{{localize "GM.Attr.physical"}}</h3><span class="gm-head__total" data-tooltip="{{localize 'GM.Attr.totalPhysical'}}">{{totals.fisico}}</span></header>
+      <div class="gm-attrs__row">
+        {{#each physical as |a|}}
+        <label class="gm-attr">
+          <span class="gm-attr__label">{{a.label}}</span>
+          <input class="gm-attr__value gm-select" type="number" name="system.fisicos.{{a.key}}" value="{{a.value}}" step="1">
+        </label>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="gm-attrs__group gm-attrs__group--mag">
+      <header class="gm-head"><h3>{{localize "GM.Attr.magical"}}</h3><span class="gm-head__total" data-tooltip="{{localize 'GM.Attr.totalMagical'}}">{{totals.magico}}</span></header>
+      <div class="gm-attrs__row">
+        {{#each magical as |a|}}
+        <label class="gm-attr">
+          <span class="gm-attr__label">{{a.label}}</span>
+          <input class="gm-attr__value gm-select" type="number" name="system.magicos.{{a.key}}" value="{{a.value}}" step="1">
+        </label>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+
+  <div class="gm-derived">
+    <div class="gm-derived__total">
+      <small>{{localize "GM.Attr.total"}}</small>
+      <strong>{{totals.geral}}</strong>
+      <span>{{totals.fisico}} {{localize "GM.Attr.physicalShort"}} + {{totals.magico}} {{localize "GM.Attr.magicalShort"}}</span>
+    </div>
+    {{#each derived as |d|}}
+    <div class="gm-derived__item gm-derived__item--{{d.key}}">
+      <small>{{d.label}}</small>
+      <strong>{{d.value}}</strong>
+      <span>{{d.formula}}</span>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="gm-lore">
+    <div class="gm-lore__col">
+      <header class="gm-head"><h3>{{localize "GM.Destiny.label"}}</h3><span class="gm-head__hint">{{localize "GM.Destiny.hint"}}</span></header>
+      {{#each destinies as |d|}}
+      <div class="gm-entry">
+        <span class="gm-entry__num">{{d.num}}</span>
+        <input class="gm-entry__name" type="text" name="system.destinos.{{d.key}}.nome" value="{{d.nome}}" placeholder="{{localize 'GM.Destiny.name'}}">
+        <textarea class="gm-entry__text" name="system.destinos.{{d.key}}.descricao" rows="2" placeholder="{{localize 'GM.Destiny.text'}}">{{d.descricao}}</textarea>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="gm-lore__col">
+      <header class="gm-head"><h3>{{localize "GM.Heritage.label"}}</h3><span class="gm-head__hint">{{localize "GM.Heritage.hint"}}</span></header>
+      <div class="gm-entry gm-entry--blood">
+        <span class="gm-entry__num"><i class="fa-solid fa-droplet"></i></span>
+        <label class="gm-entry__field"><small>{{localize "GM.Heritage.tipo"}}</small>
+          <input class="gm-entry__name" type="text" name="system.heranca.tipo" value="{{source.heranca.tipo}}" placeholder="—">
+        </label>
+        <label class="gm-entry__field gm-entry__field--grow"><small>{{localize "GM.Heritage.passiva"}}</small>
+          <textarea class="gm-entry__text" name="system.heranca.passiva" rows="3" placeholder="{{localize 'GM.Heritage.passivaHint'}}">{{source.heranca.passiva}}</textarea>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>

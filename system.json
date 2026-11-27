@@ -1,0 +1,64 @@
+{
+  "id": "guerreirosmagicos",
+  "title": "Guerreiros Mágicos RPG",
+  "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico com atributos físicos e mágicos, destinos, herança sanguínea, boletim das disciplinas, armas, magias e inventário.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.367"
+  },
+  "authors": [
+    {
+      "name": "rezendesjoao",
+      "url": "https://github.com/rezendesjoao"
+    }
+  ],
+  "esmodules": [
+    "module/guerreiros.mjs"
+  ],
+  "styles": [
+    "styles/fonts.css",
+    "styles/guerreiros.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biografia.historia",
+          "biografia.anotacoes"
+        ]
+      }
+    },
+    "Item": {
+      "arma": {},
+      "magia": {},
+      "objeto": {},
+      "tecnica": {}
+    }
+  },
+  "grid": {
+    "distance": 1.5,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "vida",
+  "secondaryTokenAttribute": "mana",
+  "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
+  "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.1.0/guerreirosmagicos.zip",
+  "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
+  "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
+  "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",
+  "license": "LICENSE"
+}

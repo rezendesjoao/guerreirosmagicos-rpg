@@ -1,0 +1,36 @@
+/*
+ * Fontes.
+ * - Cormorant Garamond (nomes e títulos) e Cinzel (rótulos em versalete), carregadas do Google Fonts pelo navegador
+ *   de cada jogador; sem internet, caem para a Gelasio.
+ * - Gelasio (texto e números), embutida no sistema, sob a SIL Open Font License 1.1 (assets/fonts/gelasio/OFL.txt).
+ */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+
+@font-face {
+  font-family: "Gelasio";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/gelasio/Gelasio-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Gelasio";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/gelasio/Gelasio-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Gelasio";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/gelasio/Gelasio-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Gelasio";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/gelasio/Gelasio-Bold.woff2") format("woff2");
+}
