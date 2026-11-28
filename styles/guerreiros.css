@@ -905,3 +905,18 @@
 .gm-card .gm-cast-test { margin: 4px 0; padding: 4px 6px; border-radius: 6px; background: #eef5fe; }
 .gm-card .gm-cast-test.is-fail { background: #fdecef; }
 .gm-card .gm-accident { margin-top: 3px; font-size: 12px; color: #8e1f35; }
+
+/* Habilidades da Herança: one row per ability, its kind, its state and the button that uses it */
+.gm-character .gm-abilities { margin: 0 0 18px; }
+.gm-character .gm-abilities ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.gm-character .gm-ability { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "kind name use" "text text text"; align-items: center; gap: 2px 8px; padding: 6px 9px; border-radius: 8px; background: #ffffffc8; box-shadow: inset 0 0 0 1px var(--gm-hair-2); }
+.gm-character .gm-ability.is-spent { opacity: .6; }
+.gm-character .gm-ability__kind { grid-area: kind; padding: 1px 6px; border-radius: 8px; font-family: var(--gm-caps); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--gm-sky-deep); }
+.gm-character .gm-ability--acao .gm-ability__kind { background: var(--gm-violet); }
+.gm-character .gm-ability--reacao .gm-ability__kind { background: var(--gm-magenta); }
+.gm-character .gm-ability--manutencao .gm-ability__kind { background: #2c8a6a; }
+.gm-character .gm-ability__name { grid-area: name; font-family: var(--gm-title); font-size: 15px; color: var(--gm-sky-deep); }
+.gm-character .gm-ability__state { grid-column: 2; grid-row: 1; justify-self: end; font-size: 10.5px; font-style: italic; color: var(--gm-violet); }
+.gm-character .gm-ability__text { grid-area: text; font-size: 11.5px; line-height: 1.35; color: var(--gm-ink-2); }
+.gm-character .gm-ability__use { grid-area: use; padding: 2px 9px; border-radius: 10px; font-size: 11px; color: #fff; background: linear-gradient(115deg, var(--gm-sky-deep), var(--gm-violet)); }
+.gm-character .gm-ability__use:hover { filter: brightness(1.15); }

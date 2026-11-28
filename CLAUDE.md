@@ -22,6 +22,24 @@ ortografia corrigida.
   dados saem de `src/data/efeitos.json` para `module/efeitos-data.mjs` no build). Os `mods` por acúmulo entram em
   `prepareDerivedData`; a manutenção (`maintenance`, no `updateCombat` de nova rodada, pelo mestre ativo) queima,
   regenera, dá barreira e tira 1 acúmulo dos que não são `state`.
+- Automação dos efeitos (pedido do usuário em 2026-11-28: TODOS 100% automáticos, inclusive stacks): tudo passa
+  pelos pipelines de `effects.mjs` — `applyEffect` (o HUD é desviado para ele no `preCreateActiveEffect`),
+  `applyDamage` (com `ctx.type`/`ctx.source`; `source: "dot"` ignora RD), `applyHealing`, `applyBarrier`,
+  `beginAction` (chamado em ataque, conjuração e manobra) e `maintenance`. Grade em `grid.mjs`: distância em
+  quadrados com diagonal = 2 (regra da mesa), `preMoveToken` bloqueia Fedorento na cruz e Enraizado/Congelado/pedra;
+  empurrões do sistema passam `{ gmForced: true }`. Escrita em documento de outro dono vai pelo socket
+  (`system.json` tem `socket: true`) para o mestre ativo. Chaves de flag com uuid usam `flagKey` (ponto vira `_`).
+- Habilidades das heranças em `module/abilities.mjs` (pedido de 2026-11-28: todas automáticas ao clique ou reação).
+  Quem tem o quê sai dos nomes dos itens `heranca` e `linhagem` (`bloodOf`, `ABILITIES`). Elas se penduram nos gatilhos
+  de `effects.mjs` (`onTrigger`/`fire`/`filter`: effectIn, effectLanded, damageIn, damaged, healIn, healed,
+  barrierGiven, castMods, accident, castButtons, rollButtons, cast, maintenance, combatStart, combatEnd, mindFail,
+  manaPartner) e os botões de chat delas ficam em `CHAT_ACTIONS`. Estado em `flags.guerreirosmagicos.hab.<id>`
+  (`recarga`, `usado`); fio em `flags.fio`. Mana gasta sempre por `spendMana` (Shanti). Interpretações: nível no arcano
+  = nota da Maestria da disciplina (F = 1 … S = 7); Anti-Cura impede toda cura; Restauração dá 2 Álgido; o painel
+  oculto do navegador trava animações de token (teste com `animate: false`).
+- Escolhas minhas onde o texto não fecha (confirmar com o usuário): Congelado aos 9 de Geladura (o texto do Congelado
+  diz 5); Molhado −2 de Calor por acúmulo; Choque testa Mente contra 12; resistência padrão = 10 + Disciplina do
+  usuário; Retaliar só quando o ataque acerta; Coral cura o tanto de dano que causou.
 - Dificuldades: 8, 10, 12, 14, 16, 18, 20 (`DIFFICULTIES`; a de 8 chamei de "Muito Fácil").
 
 ## Onde está cada coisa

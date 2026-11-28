@@ -37,13 +37,57 @@ export function effectMods(actor) {
   const add = (k, v) => { if (v) mods[k] = (mods[k] ?? 0) + v; };
   const table = CONFIG.GM?.EFFECTS ?? {};
   for (const [id, n] of Object.entries(effectStacks(actor))) {
+    const capped = table[id]?.cap ? Math.min(n, table[id].cap) : n;
     for (const [key, per] of Object.entries(table[id]?.mods ?? {})) {
-      if (key.endsWith("Por2")) add(key.slice(0, -4), per * Math.floor(n / 2));
+      if (key.endsWith("Por2")) add(key.slice(0, -4), per * Math.floor(capped / 2));
       else if (key === "defesaFixa") add("defesa", per);
-      else add(key, per * n);
+      else add(key, per * capped);
     }
   }
+  // Emanação Titânica: +2 Resiliência (and the Energia Vital that comes with it)
+  if (actor?.getFlag?.("guerreirosmagicos", "emanacao")) add("resiliencia", 2);
+  // The stone of Petrificação: no action and +20 Redução de Dano
+  const stone = (actor?.effects ?? []).some(e => !e.disabled && e.statuses?.has("petrificacao") && e.getFlag?.("guerreirosmagicos", "pedra"));
+  if (stone) {
+    add("pedra", 1);
+    add("rd", 20);
+  }
   return mods;
+}
+
+/** The effects a weapon, spell or maneuver applies: one per line, "Queimadura 3 Corpo 14" (name, stacks, test, difficulty). */
+const effectLineSchema = () => new ArrayField(new SchemaField({
+  id: text(), n: int(1, { min: 1 }), resist: text(), dc: text(), self: new BooleanField({ initial: false })
+}));
+
+/** Accent-insensitive key of a name. */
+const plain = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+/** "Queimadura 3 Corpo 14", "Bravura 2 Si" (on oneself), "Provocar Mente Precisão" → effect lines. */
+export function parseEffectLines(text) {
+  const table = Object.values(CONFIG.GM?.EFFECTS ?? {}).sort((a, b) => b.name.length - a.name.length);
+  return String(text ?? "").split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+    const key = plain(line);
+    const effect = table.find(e => key.startsWith(plain(e.name)) || key.startsWith(e.id));
+    if (!effect) return null;
+    const rest = key.slice(key.startsWith(plain(effect.name)) ? plain(effect.name).length : effect.id.length).split(/[\s,;×]+/).filter(Boolean);
+    const out = { id: effect.id, n: 1, resist: "", dc: "", self: false };
+    for (const word of rest) {
+      if (/^\d+$/.test(word) && !out.resist) out.n = Math.max(1, Number(word));
+      else if (/^\d+$/.test(word)) out.dc = word;
+      else if (word === "corpo" || word === "mente") out.resist = word;
+      else if (/^(si|self|eu|proprio|usuario)$/.test(word)) out.self = true;
+      else if (out.resist) out.dc = word;
+    }
+    return out;
+  }).filter(Boolean);
+}
+
+/** Effect lines back to text. */
+export function effectLinesText(lines) {
+  const table = CONFIG.GM?.EFFECTS ?? {};
+  const cap = s => (s ? s[0].toUpperCase() + s.slice(1) : "");
+  return (lines ?? []).map(l => [table[l.id]?.name ?? l.id, l.n, cap(l.resist), l.dc, l.self ? "Si" : ""].filter(v => (v !== "") && (v !== null)).join(" ")).join("\n");
 }
 
 /**
@@ -63,7 +107,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         legado: text(),
         divindade: text(),
         tamanho: new StringField({ required: true, blank: false, initial: "medio", choices: SIZES }),
-        casa: text()
+        casa: text(),
+        tipo: text()
       }),
       energia: new SchemaField({ value: int(25), bonus: int(0) }),
       mana: new SchemaField({ value: int(0), bonus: int(0) }),
@@ -159,6 +204,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
 
 const description = () => ({ descricao: text() });
 
+/** Damage types a weapon or spell may deal. */
+const DAMAGE_TYPE_KEYS = { fisico: "Físico", magico: "Mágico", calor: "Calor", frio: "Frio", eletrico: "Elétrico" };
+
 export class WeaponData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
@@ -172,6 +220,8 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
       critico: int(2, { min: 1 }),
       dano: text(),
       alcance: text(),
+      elemento: new StringField({ required: true, blank: false, initial: "fisico", choices: DAMAGE_TYPE_KEYS }),
+      efeitos: effectLineSchema(),
       peso: text(),
       valor: text(),
       ...description()
@@ -205,6 +255,8 @@ export class MagicData extends foundry.abstract.TypeDataModel {
       ranque: text(),
       arcano: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])) } }),
       efeito: text(),
+      elemento: new StringField({ required: true, blank: false, initial: "magico", choices: DAMAGE_TYPE_KEYS }),
+      efeitos: effectLineSchema(),
       rolagens: new ArrayField(new SchemaField({ rotulo: text(), formula: text(), unidade: text() })),
       ...description()
     };
@@ -289,6 +341,7 @@ export class ManeuverData extends foundry.abstract.TypeDataModel {
       grupo: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...MANEUVER_GROUPS } }),
       custo: int(0, { min: 0 }),
       acumulavel: text(),
+      efeitos: effectLineSchema(),
       ...description()
     };
   }

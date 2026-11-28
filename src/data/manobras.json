@@ -88,7 +88,16 @@
   "grupo": "defensiva",
   "custo": 2,
   "acumulavel": "Não",
-  "descricao": "Com uma ação rápida, força um inimigo num alcance de 6 espaços a escolher você como alvo, se ele falhar num teste de Mente contra a sua Precisão. O efeito Provocar dura 2 rodadas."
+  "descricao": "Com uma ação rápida, força um inimigo num alcance de 6 espaços a escolher você como alvo, se ele falhar num teste de Mente contra a sua Precisão. O efeito Provocar dura 2 rodadas.",
+  "efeitos": [
+   {
+    "id": "provocar",
+    "n": 1,
+    "resist": "mente",
+    "dc": "precisao",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Barreira Aprimorada",

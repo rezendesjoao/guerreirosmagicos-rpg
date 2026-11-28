@@ -22,6 +22,9 @@
     <div class="gm-wide gm-bonuses gm-materials"><small>{{localize "GM.Weapon.materiais"}}</small>
       <div>{{#each materials as |m|}}<label class="gm-mat gm-mat--{{m.key}}"><span><i></i>{{m.label}}</span><input type="number" name="system.materiais.{{m.key}}" value="{{m.value}}" min="0"></label>{{/each}}</div>
     </div>
+    <label><small>{{localize "GM.Damage.label"}}</small><select name="system.elemento">{{selectOptions damageTypes selected=system.elemento}}</select></label>
+    <label class="gm-wide" data-tooltip="{{localize 'GM.Auto.linesHint'}}"><small>{{localize "GM.Auto.lines"}}</small>
+      <textarea name="system.efeitosText" rows="2" placeholder="Queimadura 2 Corpo">{{efeitosText}}</textarea></label>
     <label><small>{{localize "GM.Weapon.peso"}}</small><input type="text" name="system.peso" value="{{system.peso}}"></label>
     <label><small>{{localize "GM.Weapon.valor"}}</small><input type="text" name="system.valor" value="{{system.valor}}" placeholder="300 Zodia"></label>
     {{/if}}
@@ -37,11 +40,16 @@
     <label class="gm-wide"><small>{{localize "GM.Magic.efeitoResumo"}}</small><input type="text" name="system.efeito" value="{{system.efeito}}" placeholder="1d6 + Pot"></label>
     <label class="gm-wide" data-tooltip="{{localize 'GM.Magic.rolagensHint'}}"><small>{{localize "GM.Magic.rolagens"}}</small>
       <textarea name="system.rolagensText" rows="3" placeholder="Dano = 1d6 + Pot">{{system.rolagensText}}</textarea></label>
+    <label><small>{{localize "GM.Damage.label"}}</small><select name="system.elemento">{{selectOptions damageTypes selected=system.elemento}}</select></label>
+    <label class="gm-wide" data-tooltip="{{localize 'GM.Auto.linesHint'}}"><small>{{localize "GM.Auto.lines"}}</small>
+      <textarea name="system.efeitosText" rows="2" placeholder="Queimadura 2 Corpo">{{efeitosText}}</textarea></label>
     {{/if}}
     {{#if is.manobra}}
     <label><small>{{localize "GM.Maneuver.grupo"}}</small><select name="system.grupo">{{selectOptions maneuverGroups selected=system.grupo}}</select></label>
     <label><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
     <label><small>{{localize "GM.Maneuver.acumulavel"}}</small><input type="text" name="system.acumulavel" value="{{system.acumulavel}}"></label>
+    <label class="gm-wide" data-tooltip="{{localize 'GM.Auto.linesHint'}}"><small>{{localize "GM.Auto.lines"}}</small>
+      <textarea name="system.efeitosText" rows="2" placeholder="Bravura 2 Si">{{efeitosText}}</textarea></label>
     {{/if}}
     {{#if is.fruto}}
     <label><small>{{localize "GM.Fruit.ponto"}}</small><select name="system.ponto">{{selectOptions fruits selected=system.ponto}}</select></label>

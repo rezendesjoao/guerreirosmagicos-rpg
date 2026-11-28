@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.4.0 — efeitos e heranças automáticos
+
+- **Todos os efeitos agem sozinhos.** Ligar um efeito pelo HUD do token, pela ficha ou por um botão do chat passa
+  pelas regras: teste de resistência, Véu, imunidades (Molhado × Queimadura, Voador × Enraizado), Reflexão, os
+  acúmulos (somam; Provocar, Desavisado e Flanqueado não acumulam), 9 Geladura viram Congelado, 5 Veneno viram
+  Peçonha e o Fogo de Bruxa salta para um aliado adjacente com um acúmulo a menos.
+- **Grade:** Fedorento impede aliados de ficarem adjacentes na cruz (a diagonal conta 2 espaços e é permitida) e
+  afasta quem já estava; Medo empurra 2 espaços para longe de quem assustou (Leveza dobra); Enraizado, Congelado e a
+  pedra da Petrificação não deixam o token andar; Tocha acende luz de 3 + 3 espaços; Ímpeto cria o segundo turno com
+  metade da iniciativa; Desalmado cria o token da alma.
+- **Dano com tipo** (Físico, Mágico, Calor, Frio, Elétrico) em armas e magias: Molhado (+2 elétrico, −2 calor por
+  acúmulo, Frio soma Geladura), Veneno, Congelado e Peçonha dobram, Bolha Mágica, Desorientar em ataques de
+  oportunidade, Fortificar / Frágil / pedra (+20) e Penetração na Redução de Dano; dano contínuo ignora a RD. Gaia e
+  Graça seguram ou trazem de volta; o dano acorda o Sono e revela o Invisível; Choque testa Mente (12) e puxa a
+  eletricidade para quem estiver a até 4 espaços.
+- **Ataques:** Provocar (−3), Oculto, Desavisado e flanco **automático** (+2; +5 Invisível), Benção (+1 dado e +3 por
+  acúmulo contra Mortos-Vivos, campo Tipo na ficha), +2d de quem ataca de baixo da terra ou da água, Ardor, Retaliar,
+  Visão (mostra os PEV e ignora Oculto/Invisível); Invisível, Subterrâneo, Submergido e Voador ficam inalvejáveis
+  quando cabe.
+- **Ações:** Congelado e pedra não agem; Sono não age fora da vez; Plasma não ataca; Silêncio não conjura magia com
+  palavras e tira os efeitos bons; Voador pergunta se abandona o voo; agir revela o Invisível, conta o Sangramento,
+  desconta a Petrificação e faz o Coral petrificar (ou curar quem causou dano).
+- **Manutenção:** Sangramento (esforços × acúmulos), Karma (dano, cura ou neutro), Escravo (o mestre escolhe uma
+  magia já vista; o escravo obedece ou resiste pagando o custo), Gelo Negro segura Geladura e Congelado.
+- Armas, magias e manobras ganharam **Efeitos aplicados** ("Queimadura 2 Corpo", "Provocar 1 Mente Precisão",
+  "Bravura 1 Si"): um botão no cartão aplica nos alvos com o teste de resistência; crítico dobra os acúmulos e não
+  deixa resistir. As magias do compêndio já vêm com elemento e efeitos, e a manobra Provocar também.
+- Um jogador que aplica algo num personagem que não controla é atendido pelo mestre conectado (socket do sistema).
+
+### Habilidades das Heranças Sanguíneas
+
+- A aba Ficha ganhou **Habilidades da Herança**: as habilidades da herança e do tipo do personagem, com o tipo
+  (Passiva, Ação, Reação, Manutenção), o estado (recarga, usada, fio atual, ligação) e o botão **Usar**; o mestre tem
+  **Renovar usos** (novo capítulo).
+- **Morleniano:** Vislumbre Estratégico nos cartões de teste, ataque e conjuração (2 de Mana por ponto no dado; crítico
+  assim acerta e ignora Defesa e RD sem dobrar); Improvisação cria o item no inventário; Dinheiro fala!! gasta Capital
+  e Recuperar Capital.
+- **Dracun Squama:** Armadura de Escamas imune ao dano e efeitos do arcano; Baforada Elemental (2d8 + Resiliência,
+  efeito do elemento com teste, empurrão do Plenilúnio, cura do Imperial) com recarga d6 somando; Lascas Translúcidas;
+  Escamas Inflexíveis (−3 físico); Vorme voa. Novo efeito **Anti-Cura** (impede cura) para o Neomênio.
+- **Folkas:** voo; Tecelão Prismático puxa o fio na manutenção (d6, e o Alabastro de cada tipo no d4) e a próxima magia
+  gasta: custo, dificuldade, +1d, Íris, Sépia (repete pela metade), Turquesa, Verdejante, Lilás, Opalino, Violeta,
+  Jade, Cereja, Girassol, Jasmim, Orquídea.
+- **Deva:** Shanti (efeitos, curas e barreiras pela metade e Mana compartilhados; acaba sozinho); Nirvana (voo e limpa
+  1 efeito negativo a até 2 espaços, uma vez por cena); Moksha (sempre Voador).
+- **Titã:** Emanação Titânica (+1 tamanho no token, +2 Resiliência e PEV, duas Marcas, acaba sozinha); Artesão Nato
+  com as cinco Marcas; Preferência Clara (+1d6, mínimo 10 do Kourós) nos cartões de teste.
+- **Marebito:** Telestesia (teste de Mente e as quatro leituras, Prever Movimentos dá +1 de Defesa contra o alvo);
+  Dádiva, Adversidade, Sedimentação e Devorar automáticas.
+- **Eranko:** Sentidos Especiais (Faro vê o Invisível; +1 acúmulo de Ofuscado/Fedorento); Senhor da Espécie (quem
+  falha passa para o seu lado); A Fera Interior (5 Fúria, uma vez por capítulo); Armas Ferais (2d4 + Força).
+- **Vathal:** Coração Verde; as auras dão o botão **Amplificar** nas magias do arcano a até 3 espaços (+ nível na
+  Maestria) e baixam um nível do acidente; Thal Yks voa; Thal Gid entra e sai do Subterrâneo.
+- **Ta-Ur:** Armas Naturais (1d6 + Força); Encantamento de Atração (botão no ataque que acertou, até 3 quadrados,
+  recarga no 6); Carga Sangrenta (conta os espaços corridos no turno); Lógica Labiríntica e Afinidade com a Natureza
+  (+2d nos testes); Galopalma ocupa 2×2 e está sempre Montado.
+
 ## 0.3.3
 
 - Cartões do chat com a cara da ficha: faixa de céu no topo (violeta nas magias e manobras), página de cristal,

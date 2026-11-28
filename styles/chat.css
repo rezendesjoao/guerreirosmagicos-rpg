@@ -176,3 +176,17 @@
 
 /* A manutenção (só o mestre vê) */
 .chat-message.gm-message.whisper { border-style: dashed; }
+
+/* Automatic effects: the card that tells what the effects did, the notes on an attack, the damage type */
+.chat-message.gm-message .gm-card--auto header {
+  background: var(--gm-sparkles), linear-gradient(115deg, #3a1d5c 0%, #6b3a9a 55%, var(--gm-magenta) 100%);
+}
+.chat-message.gm-message .gm-card--auto ul, .chat-message.gm-message .gm-auto { margin: 4px 2px 6px; padding: 5px 8px 5px 22px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 12px; }
+.chat-message.gm-message .gm-auto { border-left: 3px solid var(--gm-violet); }
+.chat-message.gm-message .gm-mods { display: block; color: var(--gm-violet); font-style: italic; }
+.chat-message.gm-message .gm-dtype { margin-left: 4px; padding: 0 6px; border-radius: 8px; font-family: var(--gm-caps); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--gm-ink-3); }
+.chat-message.gm-message .gm-dtype--fisico { background: #6b5a48; }
+.chat-message.gm-message .gm-dtype--magico { background: var(--gm-violet); }
+.chat-message.gm-message .gm-dtype--calor { background: #d0532c; }
+.chat-message.gm-message .gm-dtype--frio { background: #3a9ad0; }
+.chat-message.gm-message .gm-dtype--eletrico { background: #c9a21a; }

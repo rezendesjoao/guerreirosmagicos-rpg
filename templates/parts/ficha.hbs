@@ -53,6 +53,25 @@
     {{/if}}
   </div>
 
+  {{#if abilities.length}}
+  <div class="gm-abilities">
+    <header class="gm-head"><h3>{{localize "GM.Ability.title"}}</h3>
+      {{#if isGM}}<a class="gm-head__link" data-action="abilityRenew" data-tooltip="{{localize 'GM.Ability.renewTip'}}"><i class="fa-solid fa-rotate"></i> {{localize "GM.Ability.renew"}}</a>{{/if}}
+    </header>
+    <ul>
+      {{#each abilities as |a|}}
+      <li class="gm-ability gm-ability--{{a.kind}} {{#unless a.ready}}is-spent{{/unless}}" data-ability="{{a.id}}">
+        <span class="gm-ability__kind">{{a.kindLabel}}</span>
+        <strong class="gm-ability__name" data-tooltip="{{a.text}}">{{a.name}}</strong>
+        {{#if a.state}}<span class="gm-ability__state">{{a.state}}</span>{{/if}}
+        <span class="gm-ability__text">{{a.text}}</span>
+        {{#if (and a.usable @root.editable)}}<a class="gm-ability__use" data-action="abilityUse"><i class="fa-solid fa-bolt"></i> {{localize "GM.Ability.use"}}</a>{{/if}}
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
+
   <div class="gm-lore">
     <div class="gm-lore__col">
       <header class="gm-head"><h3>{{localize "GM.Heritage.label"}}</h3>

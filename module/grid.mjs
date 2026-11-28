@@ -1,0 +1,179 @@
+/**
+ * The grid side of the effects: distances in squares (a diagonal counts as 2, the rule of the table), adjacency, the
+ * pushes of Medo / Fedorento (doubled by Leveza), the movement that Fedorento, Enraizado, Congelado and the stone of
+ * Petrificação forbid, the light of Tocha and the second turn of Ímpeto.
+ */
+import { SYSTEM_ID } from "./config.mjs";
+import { effectStacks } from "./data.mjs";
+
+const L = key => game.i18n.localize(key);
+const F = (key, data) => game.i18n.format(key, data);
+
+/** The cells a token covers at a position (x, y in pixels; defaults to where it is). */
+export function cellsOf(doc, x = doc.x, y = doc.y) {
+  const size = canvas.grid.size;
+  const c0 = Math.round(x / size);
+  const r0 = Math.round(y / size);
+  return { c0, r0, c1: c0 + Math.max(1, Math.round(doc.width)) - 1, r1: r0 + Math.max(1, Math.round(doc.height)) - 1 };
+}
+
+/** The gap between two ranges of cells (0 = touching or overlapping). */
+const gap = (a0, a1, b0, b1) => Math.max(0, b0 - a1 - 1, a0 - b1 - 1);
+
+/**
+ * Distance in squares between two tokens, counting a diagonal as 2 (orthogonal steps): next to each other on a side
+ * is 1, on a corner is 2.
+ */
+export function squares(a, b, posA = null, posB = null) {
+  const A = cellsOf(a, posA?.x ?? a.x, posA?.y ?? a.y);
+  const B = cellsOf(b, posB?.x ?? b.x, posB?.y ?? b.y);
+  const overlapC = !(A.c1 < B.c0 || B.c1 < A.c0);
+  const overlapR = !(A.r1 < B.r0 || B.r1 < A.r0);
+  const dc = overlapC ? 0 : gap(A.c0, A.c1, B.c0, B.c1) + 1;
+  const dr = overlapR ? 0 : gap(A.r0, A.r1, B.r0, B.r1) + 1;
+  return dc + dr;
+}
+
+/** Touching on a side or a corner (the usual "adjacent"). */
+export function adjacent(a, b) {
+  const A = cellsOf(a);
+  const B = cellsOf(b);
+  return (a !== b) && (gap(A.c0, A.c1, B.c0, B.c1) === 0) && (gap(A.r0, A.r1, B.r0, B.r1) === 0);
+}
+
+/** The tokens of the scene (documents) of an actor. */
+export const tokensOf = actor => ((canvas?.scene && actor?.getActiveTokens) ? actor.getActiveTokens(false, true) : []);
+
+/** Two tokens on the same side (both friendly, both hostile…). */
+export const allies = (a, b) => (a !== b) && (a.disposition === b.disposition);
+
+/** Every token of the scene. */
+const sceneTokens = () => canvas?.scene?.tokens?.contents ?? [];
+
+/**
+ * Would a token standing at (x, y) be orthogonally next to a Fedorento ally (or, being Fedorento itself, next to an
+ * ally)? Diagonals count as 2 squares, so they are allowed.
+ */
+export function stinkBlock(doc, x, y) {
+  const meStinks = !!effectStacks(doc.actor).fedorento;
+  for (const other of sceneTokens()) {
+    if ((other === doc) || !allies(doc, other) || !other.actor) continue;
+    if (!meStinks && !effectStacks(other.actor).fedorento) continue;
+    if (squares(doc, other, { x, y }) === 1) return other;
+  }
+  return null;
+}
+
+/** What stops this actor's token from moving on its own (Enraizado, Congelado, the stone of Petrificação). */
+export function moveBlock(actor) {
+  const stacks = effectStacks(actor);
+  if (stacks.enraizado) return "enraizado";
+  if (stacks.congelado) return "congelado";
+  if (actor.system?.efeitos?.pedra) return "petrificacao";
+  return null;
+}
+
+/** A cell is free when no other token stands on it. */
+function cellFree(doc, x, y) {
+  const me = cellsOf(doc, x, y);
+  return !sceneTokens().some(o => (o !== doc) && (() => {
+    const B = cellsOf(o);
+    return !(me.c1 < B.c0 || B.c1 < me.c0 || me.r1 < B.r0 || B.r1 < me.r0);
+  })());
+}
+
+/**
+ * Push a token `n` squares away from a point (Medo: 2 from the one who scared; Fedorento: 1 from the smelly one).
+ * Leveza doubles it. It goes square by square and stops at walls and at other tokens.
+ */
+export async function pushAway(doc, from, n) {
+  if (!doc?.object || !n) return 0;
+  if (effectStacks(doc.actor).leveza) n *= 2;
+  const size = canvas.grid.size;
+  const me = doc.object.center;
+  const dx = Math.sign(Math.round((me.x - from.x) / size));
+  const dy = Math.sign(Math.round((me.y - from.y) / size));
+  if (!dx && !dy) return 0;
+  let { x, y } = doc;
+  let moved = 0;
+  for (let i = 0; i < n; i++) {
+    const nx = x + (dx * size);
+    const ny = y + (dy * size);
+    const origin = doc.object.getCenterPoint({ x, y });
+    const dest = doc.object.getCenterPoint({ x: nx, y: ny });
+    let hit = false;
+    try { hit = doc.object.checkCollision(dest, { origin, type: "move", mode: "any" }); } catch(err) { hit = false; }
+    if (hit || !cellFree(doc, nx, ny)) break;
+    x = nx;
+    y = ny;
+    moved++;
+  }
+  if (moved) await doc.update({ x, y }, { gmForced: true, animate: true });
+  return moved;
+}
+
+/** Push a token away so that it is not orthogonally next to `from` (Fedorento: allies step 1 away). */
+export async function stepAwayFrom(doc, fromDoc) {
+  return pushAway(doc, fromDoc.object.center, 1);
+}
+
+/** Tocha: light of 3 squares (bright) and 3 more (dim) on the actor's tokens, the old light kept to give back. */
+export async function setTorch(actor, on) {
+  const distance = canvas?.scene?.grid?.distance ?? 1.5;
+  for (const doc of tokensOf(actor)) {
+    const saved = doc.getFlag(SYSTEM_ID, "torchSaved");
+    if (on && !saved) {
+      await doc.update({
+        [`flags.${SYSTEM_ID}.torchSaved`]: { bright: doc.light.bright, dim: doc.light.dim, color: doc.light.color, alpha: doc.light.alpha },
+        "light.bright": 3 * distance, "light.dim": 6 * distance, "light.color": "#ffb45a", "light.alpha": 0.35
+      });
+    } else if (!on && saved) {
+      await doc.update({
+        "light.bright": saved.bright, "light.dim": saved.dim, "light.color": saved.color, "light.alpha": saved.alpha,
+        [`flags.${SYSTEM_ID}.-=torchSaved`]: null
+      });
+    }
+  }
+}
+
+/** Ímpeto: the actor acts twice in the round, the second time at half its initiative. */
+export async function setImpeto(actor, on) {
+  for (const combat of game.combats.contents) {
+    const mine = combat.combatants.filter(c => c.actor === actor);
+    const extra = mine.filter(c => c.getFlag(SYSTEM_ID, "impeto"));
+    const main = mine.find(c => !c.getFlag(SYSTEM_ID, "impeto"));
+    if (on && main && !extra.length) {
+      await combat.createEmbeddedDocuments("Combatant", [{
+        actorId: main.actorId, tokenId: main.tokenId, sceneId: main.sceneId, name: `${main.name} (${L("GM.Auto.impetoTurn")})`,
+        initiative: (main.initiative === null) ? null : Math.floor(main.initiative / 2), [`flags.${SYSTEM_ID}.impeto`]: true
+      }]);
+    } else if (!on && extra.length) await combat.deleteEmbeddedDocuments("Combatant", extra.map(c => c.id));
+  }
+}
+
+/** Movement rules: on the client that moves, before the move happens. */
+export function registerGridHooks() {
+  Hooks.on("preMoveToken", (doc, movement, operation) => {
+    if (operation?.gmForced || !doc.actor) return;
+    const block = moveBlock(doc.actor);
+    if (block) {
+      ui.notifications.warn(F("GM.Auto.cantMove", { name: doc.name, effect: CONFIG.GM.EFFECTS[block]?.name ?? block }));
+      return false;
+    }
+    const dest = movement.destination ?? {};
+    const x = dest.x ?? doc.x;
+    const y = dest.y ?? doc.y;
+    const stink = stinkBlock(doc, x, y);
+    if (stink) {
+      ui.notifications.warn(F("GM.Auto.stinkBlock", { name: doc.name, other: stink.name }));
+      return false;
+    }
+  });
+
+  // Ímpeto's second turn follows the initiative of the first
+  Hooks.on("updateCombatant", (combatant, changed) => {
+    if ((game.users.activeGM?.isSelf !== true) || !("initiative" in changed) || combatant.getFlag(SYSTEM_ID, "impeto")) return;
+    const extra = combatant.combat?.combatants.find(c => c.getFlag(SYSTEM_ID, "impeto") && (c.actor === combatant.actor));
+    if (extra && (combatant.initiative !== null)) extra.update({ initiative: Math.floor(combatant.initiative / 2) });
+  });
+}

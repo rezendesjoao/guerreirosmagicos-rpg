@@ -1,6 +1,7 @@
 import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
-import { applyBarrier, applyDamage, applyHealing, canGainMana, gainMana } from "./effects.mjs";
+import { CHAT_ACTIONS, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
+import { adjacent, allies, tokensOf } from "./grid.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -36,7 +37,7 @@ export function resolveFormula(actor, formula) {
 const manaTerm = actor => (actor?.system.manaBonus ? ` + ${actor.system.manaBonus}` : "");
 
 /** Trevo raises the lowest die, Azarado lowers the highest one (one per stack). */
-async function applyLuck(actor, roll) {
+export async function applyLuck(actor, roll) {
   const stacks = effectStacks(actor);
   const luck = stacks.trevo ?? 0;
   const bad = stacks.azarado ?? 0;
@@ -73,7 +74,7 @@ export function critOf(roll, needed) {
   if (!hits.length) return { crit: null, faces };
   return { crit: "hit", face: Math.max(...hits), faces };
 }
-const isCritHit = crit => (crit === "hit") || (crit === "supreme");
+export const isCritHit = crit => (crit === "hit") || (crit === "supreme");
 
 /** The highest difficulty the total reaches. */
 export function difficultyReached(total) {
@@ -81,7 +82,7 @@ export function difficultyReached(total) {
 }
 
 /** The card of a roll: what was rolled, the dice, the total, the critical and what it beats. */
-function cardHTML({ title, subtitle, roll, crit, buttons = "", extra = "", reach = true }) {
+export function cardHTML({ title, subtitle, roll, crit, buttons = "", extra = "", reach = true }) {
   const faces = crit.faces.map(f => `<span class="gm-die ${(crit.crit && f === crit.face) ? "is-match" : ""}">${f}</span>`).join("");
   const reached = difficultyReached(roll.total);
   const critLabel = crit.crit ? `<div class="gm-crit gm-crit--${crit.crit}">${L(`GM.Crit.${crit.crit}`)}</div>` : "";
@@ -108,21 +109,122 @@ export async function rollTest(actor, key, label) {
   const dice = testDice();
   const roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}`, { valor: attributeValue(actor, key) }).evaluate());
   const crit = critOf(roll, dice);
+  const extra = await filter("rollButtons", "", actor, "test");
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
-    content: cardHTML({ title: F("GM.Roll.flavor", { label }), subtitle: L("GM.Roll.test"), roll, crit, buttons: canGainMana(actor) ? manaButton() : "" }),
-    flags: { [SYSTEM_ID]: { kind: "test", actorUuid: actor.uuid, crit: crit.crit } }
+    content: cardHTML({ title: F("GM.Roll.flavor", { label }), subtitle: L("GM.Roll.test"), roll, crit, buttons: (canGainMana(actor) ? manaButton() : "") + extra }),
+    flags: { [SYSTEM_ID]: { kind: "test", actorUuid: actor.uuid, crit: crit.crit, label } }
+  });
+}
+
+/** A uuid as a key of a flag (a dot would split it into nested objects). */
+export const flagKey = uuid => String(uuid).replaceAll(".", "_");
+
+/** The longest reach of a weapon or spell ("1-2-3" → 3; nothing → 1). */
+export const reachOf = item => Math.max(1, ...(String(item?.system?.alcance ?? "").match(/\d+/g) ?? ["1"]).map(Number));
+
+/** Does a spell reach an area (it then hits the invisible and needs no aim)? */
+const isArea = item => /área|area|cone|linha|raio|explos|todos/i.test(`${item?.system?.alcance ?? ""} ${item?.system?.descricao ?? ""}`);
+
+/** The token of an actor on the canvas (the controlled one first). */
+export const tokenOfActor = actor => (actor ? (canvas?.tokens?.controlled.find(t => t.actor === actor)?.document ?? tokensOf(actor)[0] ?? null) : null);
+
+/** The actor a token stands for (the soul of a Desalmado stands for its body). */
+export const actorOfToken = token => {
+  const soul = token?.getFlag?.(SYSTEM_ID, "soulOf");
+  return soul ? fromUuidSync(soul) : token?.actor;
+};
+
+/**
+ * Can this target be aimed at? Invisível (unless the attacker has Visão, or it is an area), Subterrâneo and
+ * Submergido (unless the attacker is in the same state), Voador (only reaches longer than 1).
+ */
+export function targetBlock(attacker, target, { reach = 1, area = false, weapon = false } = {}) {
+  const a = effectStacks(attacker);
+  const t = effectStacks(target);
+  const senses = attacker.getFlag?.(SYSTEM_ID, "sentidos") ?? [];
+  if (t.invisivel && !a.visao && !senses.includes("faro") && !area) return "invisivel";
+  if (t.subterraneo && !a.subterraneo) return "subterraneo";
+  if (t.submergido && !a.submergido) return "submergido";
+  if (weapon && t.voador && (reach <= 1)) return "voador";
+  return null;
+}
+
+/** Two allies of the attacker on opposite sides of the target (the flank). */
+function flanked(aTok, tTok) {
+  if (!aTok || !tTok || !adjacent(aTok, tTok)) return false;
+  const t = tTok.object?.center;
+  const a = aTok.object?.center;
+  if (!t || !a) return false;
+  return (canvas.scene?.tokens.contents ?? []).some(b => {
+    if ((b === aTok) || (b === tTok) || !allies(aTok, b) || !adjacent(b, tTok) || !b.actor) return false;
+    const c = b.object?.center;
+    if (!c) return false;
+    const v1 = { x: a.x - t.x, y: a.y - t.y };
+    const v2 = { x: c.x - t.x, y: c.y - t.y };
+    const cos = ((v1.x * v2.x) + (v1.y * v2.y)) / (Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y));
+    return cos <= -0.7;
   });
 }
 
 /**
+ * What the effects change in one attack against one target: Provocar (−3 against anyone but the one who provoked),
+ * Oculto on the target (−1 per stack, unless Visão), Desavisado / Flanqueado (+2 to hit and damage; +5 when the
+ * attacker is Invisível), Invisível attacker (+2), Benção against the undead (+3 per stack), and the +2d of an attack
+ * from under the ground or the water.
+ */
+export function attackMods(attacker, target, aTok, tTok, item) {
+  const a = effectStacks(attacker);
+  const t = effectStacks(target);
+  const out = { hit: 0, dmg: 0, dice: 0, notes: [], reveal: null };
+  if (a.provocar) {
+    const origin = effectOf(attacker, "provocar")?.getFlag(SYSTEM_ID, "origin");
+    if (origin && (origin !== target.uuid)) {
+      out.hit -= 3;
+      out.notes.push(`${EFFECTS.provocar.name} −3`);
+    }
+  }
+  const foresee = target.getFlag?.(SYSTEM_ID, "prever");
+  if (foresee && (foresee === attacker.uuid)) {
+    out.hit -= 1;
+    out.notes.push(`${game.i18n.localize("GM.Ability.foresee")} −1`);
+  }
+  if (t.oculto && !a.visao) {
+    out.hit -= t.oculto;
+    out.notes.push(`${EFFECTS.oculto.name} −${t.oculto}`);
+  }
+  const ambush = !!(t.desavisado || t.flanqueado || flanked(aTok, tTok));
+  const bonus = ambush ? (a.invisivel ? 5 : 2) : (a.invisivel ? 2 : 0);
+  if (bonus) {
+    out.hit += bonus;
+    out.dmg += bonus;
+    out.notes.push(`${ambush ? (t.desavisado ? EFFECTS.desavisado.name : EFFECTS.flanqueado.name) : EFFECTS.invisivel.name} +${bonus}`);
+  }
+  if (a.bencao && /morto/i.test(target.system.details?.tipo ?? "")) {
+    out.dmg += 3 * a.bencao;
+    out.notes.push(`${EFFECTS.bencao.name} +${3 * a.bencao}`);
+  }
+  const under = a.subterraneo ? "subterraneo" : (a.submergido ? "submergido" : null);
+  if (under && (reachOf(item) <= 2) && !t[under]) {
+    out.dice += 2;
+    out.reveal = under;
+    out.notes.push(`${EFFECTS[under].name} +2d`);
+  }
+  return out;
+}
+
+/**
  * A weapon's attack: its hit formula (+ acerto from effects, +1 per 5 Mana), with its own rule for the critical,
- * against the Defesa of the targets. A hit gives 1 Mana.
+ * against the Defesa of each target, with what the effects change for that target. A hit gives 1 Mana; Ardor burns
+ * 1 Mana of the target, Retaliar strikes back.
  */
 export async function rollAttack(item) {
   const actor = item.actor;
   const sys = item.system;
+  const reach = reachOf(item);
+  if (actor && !(await beginAction(actor, "attack", { reach, damaging: !!sys.dano, item }))) return null;
+  const opportunity = actor ? !ownTurn(actor) : false;
   const acerto = actor?.system.acerto ? ` + ${actor.system.acerto}` : "";
   const formula = resolveFormula(actor, sys.acerto || `${testDice()}d6 + Precisão`) + acerto + manaTerm(actor);
   let roll;
@@ -133,31 +235,84 @@ export async function rollAttack(item) {
     return null;
   }
   const crit = critOf(roll, sys.critico);
-  const targets = [...game.user.targets].map(t => t.actor).filter(Boolean);
-  const results = targets.map(t => {
+  const aTok = tokenOfActor(actor);
+  const sees = actor ? !!effectStacks(actor).visao : false;
+  const results = [];
+  for (const tTok of [...game.user.targets].map(t => t.document)) {
+    const t = actorOfToken(tTok);
+    if (!t) continue;
+    const block = actor ? targetBlock(actor, t, { reach, weapon: true }) : null;
+    if (block) {
+      results.push({ name: tTok.name, uuid: t.uuid, blocked: block });
+      continue;
+    }
+    const mods = actor ? attackMods(actor, t, aTok, tTok, item) : { hit: 0, dmg: 0, dice: 0, notes: [] };
     const defesa = t.system.derivados?.defesa ?? 10;
-    const hit = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= defesa));
-    return { name: t.name, defesa, hit };
-  });
-  const hitAny = results.some(r => r.hit);
+    const total = roll.total + mods.hit;
+    const hit = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (total >= defesa));
+    results.push({ name: tTok.name, uuid: t.uuid, actor: t, defesa, total, hit, mods, hp: sees ? `${t.system.energia.value}/${t.system.energia.max}` : null });
+  }
+  const hits = results.filter(r => r.hit);
   let gained = false;
-  if (hitAny && actor?.isOwner) gained = await gainMana(actor);
+  if (hits.length && actor?.isOwner) gained = await gainMana(actor);
+
+  // On a hit: Ardor burns 1 Mana (once per attack), Retaliar strikes back; an attack from below reveals the attacker
+  const auto = [];
+  if (actor) {
+    const a = effectStacks(actor);
+    for (const r of hits) {
+      if (a.ardor && (r.actor.system.mana.value > 0)) {
+        await write(r.actor, { "system.mana.value": r.actor.system.mana.value - 1 });
+        auto.push(F("GM.Auto.ardor", { name: escape(r.name) }));
+      }
+      const back = effectStacks(r.actor).retaliar;
+      if (back) {
+        await applyDamage(actor, back, { source: "other", attacker: r.actor, quiet: true });
+        auto.push(F("GM.Auto.retaliate", { name: escape(r.name), n: back, attacker: escape(actor.name) }));
+      }
+    }
+    const reveal = hits.find(r => r.mods.reveal)?.mods.reveal;
+    if (reveal) {
+      await setStacks(actor, reveal, 0);
+      auto.push(F("GM.Auto.revealed", { name: escape(actor.name) }));
+    }
+  }
+
   const facts = [sys.dano && `${L("GM.Weapon.dano")}: ${escape(sys.dano)}`, sys.alcance && `${L("GM.Weapon.alcance")}: ${escape(sys.alcance)}`,
-    `${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}`].filter(Boolean).join(" · ");
-  const targetLines = results.length ? `<ul class="gm-targets">${results.map(r => `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong></li>`).join("")}</ul>` : "";
+    `${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}`, opportunity && L("GM.Auto.opportunity")].filter(Boolean).join(" · ");
+  const targetLines = results.length ? `<ul class="gm-targets">${results.map(r => r.blocked
+    ? `<li class="is-miss">${escape(r.name)}: <strong>${F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`
+    : `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa}${r.mods.hit ? ` · ${r.total}` : ""}${r.hp ? ` · PEV ${r.hp}` : ""})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong>${r.mods.notes.length ? ` <small class="gm-mods">${escape(r.mods.notes.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : "";
+  const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg, dice: r.mods.dice }]));
+  const showEffects = !results.length || hits.length;
   const buttons = (sys.dano ? `<button type="button" data-gm-action="damage"><i class="fa-solid fa-burst"></i> ${L(isCritHit(crit.crit) ? "GM.Roll.damageCrit" : "GM.Roll.damage")}</button>` : "")
-    + ((!results.length && canGainMana(actor)) ? manaButton() : "");
-  const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}`;
+    + ((!results.length && canGainMana(actor)) ? manaButton() : "")
+    + (showEffects ? effectButtons(sys.efeitos) : "")
+    + (actor ? await filter("rollButtons", "", actor, "attack", { hits: hits.length }) : "");
+  const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${auto.length ? `<ul class="gm-auto">${auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}`;
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
     content: cardHTML({ title: item.name, subtitle: L("GM.Roll.attack"), roll, crit, buttons, extra, reach: !results.length }),
-    flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit } }
+    flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid),
+      checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) } }
   });
 }
 
+/** The buttons that apply a weapon's, spell's or maneuver's effects. */
+export function effectButtons(lines) {
+  return (lines ?? []).map((l, i) => EFFECTS[l.id] ? `<button type="button" data-gm-action="applyEffect" data-index="${i}"><i class="fa-solid fa-hand-sparkles"></i> ${escape(EFFECTS[l.id].name)}${l.n > 1 ? ` ×${l.n}` : ""}${l.resist ? ` <small>(${escape(L(l.resist === "corpo" ? "GM.Derived.corpo" : "GM.Derived.mente"))})</small>` : ""}${l.self ? ` <small>(${L("GM.Auto.self")})</small>` : ""}</button>` : "").join("");
+}
+
+/** The difficulty of resisting an effect line: a number, 10 + an attribute of the user, or 10 + Disciplina. */
+export function effectDC(actor, line) {
+  if (/^\d+$/.test(line.dc ?? "")) return Number(line.dc);
+  const key = line.dc ? NAME_TO_KEY[String(line.dc).toLocaleLowerCase("pt-BR")] : "disciplina";
+  return 10 + attributeValue(actor, key ?? "disciplina");
+}
+
 /** A formula rolled to a card with the buttons that apply it to the targets (damage, healing or barrier). */
-async function rollApplied(actor, formula, flavor, kind) {
+export async function rollApplied(actor, formula, flavor, kind, extraFlags = {}) {
   let roll;
   try {
     roll = await new Roll(formula).evaluate();
@@ -165,19 +320,30 @@ async function rollApplied(actor, formula, flavor, kind) {
     ui.notifications.error(F("GM.Roll.badFormula", { formula }));
     return null;
   }
+  const type = extraFlags.ctx?.type;
+  const typeLabel = ((kind === "damage") && type) ? ` <small class="gm-dtype gm-dtype--${type}">${L(`GM.Damage.${type}`)}</small>` : "";
   return roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor }),
-    flavor: `<span class="gm-flavor">${flavor}</span>${kind ? `<div class="gm-card__buttons">${applyButtons(kind)}</div>` : ""}`,
-    flags: { [SYSTEM_ID]: { kind: "applied", apply: kind, actorUuid: actor?.uuid } }
+    flavor: `<span class="gm-flavor">${flavor}${typeLabel}</span>${(kind || extraFlags.buttons) ? `<div class="gm-card__buttons">${kind ? applyButtons(kind) : ""}${extraFlags.buttons ?? ""}</div>` : ""}`,
+    flags: { [SYSTEM_ID]: { kind: "applied", apply: kind, actorUuid: actor?.uuid, ...extraFlags, buttons: null } }
   });
 }
 
-/** Damage of a weapon (doubled, bonuses included, on a critical). */
-export function rollDamage(item, crit) {
+/** Benção: one more die of the weapon's damage ("1d8 + Força" → "2d8 + Força"). */
+const blessed = formula => moreDice(formula);
+
+/** Damage of a weapon (doubled, bonuses included, on a critical), with what each target adds kept for applying. */
+export function rollDamage(item, crit, attack = {}) {
   const actor = item.actor;
-  const base = resolveFormula(actor, item.system.dano) + manaTerm(actor);
+  let dano = item.system.dano;
+  if (actor && effectStacks(actor).bencao) dano = blessed(dano);
+  const base = resolveFormula(actor, dano) + manaTerm(actor);
   const doubled = isCritHit(crit);
-  return rollApplied(actor, doubled ? `(${base}) * 2` : base, F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) }), "damage");
+  const faces = Number(String(item.system.dano).match(/d(\d+)/i)?.[1] ?? 6);
+  return rollApplied(actor, doubled ? `(${base}) * 2` : base, F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) }), "damage", {
+    ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD },
+    perTarget: attack.perTarget ?? {}
+  });
 }
 
 /** What a spell's roll does to its target, from its label. */
@@ -196,11 +362,20 @@ export function accidentOf(missBy, crit) {
  * A spell: its words, the Disciplina test against its difficulty (a success gives 1 Mana, a failure a magical
  * accident), its cost (paid in Mana or in Energia Vital) and a button per roll it makes.
  */
-export async function castMagic(item) {
+export async function castMagic(item, { forced = false } = {}) {
   const actor = item.actor;
   const sys = item.system;
   if (actor && (actor.system.mana.value < 0)) return ui.notifications.warn(L("GM.Magic.negativeMana"));
-  const cost = spellCost(item);
+  const damaging = (sys.rolagens ?? []).some(r => applyKind(r.rotulo) === "damage");
+  if (actor && !forced && !(await beginAction(actor, "spell", { damaging, verbal: !!sys.frase, item }))) return null;
+  if (actor && forced) {
+    const used = new Set(actor.getFlag(SYSTEM_ID, "magiasUsadas") ?? []);
+    if (!used.has(item.id)) await write(actor, { [`flags.${SYSTEM_ID}.magiasUsadas`]: [...used, item.id] });
+  }
+  // What the heritages change in this casting (the threads of the Folkas…)
+  const mods = actor ? await filter("castMods", { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null }, actor, item) : { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null };
+  const cost = Math.max(0, mods.cost);
+  const dificuldade = Math.max(0, mods.dificuldade);
   const arcano = CONFIG.GM.ARCANOS[sys.arcano]?.label ?? "";
 
   // The Disciplina test
@@ -209,17 +384,22 @@ export async function castMagic(item) {
   let accident = null;
   let gained = false;
   let castCrit = null;
-  if (sys.dificuldade > 0) {
+  if (dificuldade > 0) {
     const dice = testDice();
     roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}`, { valor: attributeValue(actor, "disciplina") }).evaluate());
     const crit = critOf(roll, dice);
     castCrit = crit.crit;
-    const success = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= sys.dificuldade));
+    const success = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= dificuldade));
     if (success && actor?.isOwner) gained = await gainMana(actor);
-    if (!success) accident = accidentOf(sys.dificuldade - roll.total, crit.crit);
+    if (!success) accident = accidentOf(dificuldade - roll.total, crit.crit);
+    if (accident && actor) {
+      const softened = await filter("accident", accident, actor, item);
+      if (softened !== accident) mods.notes.push(F("GM.Ability.accidentSoftened", { from: L(`GM.Accident.${accident}`).replace(/:$/, ""), to: softened ? L(`GM.Accident.${softened}`).replace(/:$/, "") : L("GM.Ability.noAccident") }));
+      accident = softened;
+    }
     const faces = crit.faces.map(f => `<span class="gm-die ${(crit.crit && f === crit.face) ? "is-match" : ""}">${f}</span>`).join("");
     test = `<div class="gm-cast-test ${success ? "is-ok" : "is-fail"}">
-      <div class="gm-roll-line"><span class="gm-dice">${faces}</span><span class="gm-formula">${L("GM.Attr.disciplina")} · ${escape(roll.formula)} vs ${sys.dificuldade}</span><strong class="gm-total">${roll.total}</strong></div>
+      <div class="gm-roll-line"><span class="gm-dice">${faces}</span><span class="gm-formula">${L("GM.Attr.disciplina")} · ${escape(roll.formula)} vs ${dificuldade}</span><strong class="gm-total">${roll.total}</strong></div>
       ${crit.crit ? `<div class="gm-crit gm-crit--${crit.crit}">${L(`GM.Crit.${crit.crit}`)}</div>` : ""}
       <p class="gm-reach"><strong>${L(success ? "GM.Magic.success" : "GM.Magic.failure")}</strong>${gained ? ` · ${L("GM.Roll.manaAuto")}` : ""}</p>
       ${accident ? `<div class="gm-accident"><strong>${L(`GM.Accident.${accident}`)}</strong> ${F(`GM.Accident.${accident}Text`, { n: cost * 2 })}</div>` : ""}
@@ -229,9 +409,12 @@ export async function castMagic(item) {
   const facts = [
     [L("GM.Magic.custo"), cost], [L("GM.Magic.arcano"), arcano],
     [L("GM.Magic.conjuracao"), [sys.conjuracao, sys.reacao ? L("GM.Magic.reacaoShort") : ""].filter(Boolean).join(" · ")],
-    [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldade"), sys.dificuldade || L("GM.Magic.noTest")]
+    [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldade"), dificuldade || L("GM.Magic.noTest")]
   ].filter(([, v]) => (v !== "") && (v !== null) && (v !== undefined)).map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join("");
-  const rolls = (sys.rolagens ?? []).map((r, i) => `<button type="button" data-gm-action="spellRoll" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${escape(r.rotulo)}</button>`).join("");
+  const info = { accident, cost, fio: mods.fio, arcano: sys.arcano, crit: castCrit, roll };
+  const extraButtons = actor ? (await filter("castButtons", "", actor, item, info)) + (roll ? await filter("rollButtons", "", actor, "magic") : "") : "";
+  const rolls = (sys.rolagens ?? []).map((r, i) => `<button type="button" data-gm-action="spellRoll" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${escape(r.rotulo)}</button>`).join("")
+    + (accident ? "" : effectButtons(sys.efeitos));
   const pay = cost ? `<button type="button" data-gm-action="payMana"><i class="fa-solid fa-droplet"></i> ${F("GM.Magic.payMana", { n: cost })}</button>`
     + `<button type="button" data-gm-action="payEnergy"><i class="fa-solid fa-heart"></i> ${F("GM.Magic.payEnergy", { n: cost })}</button>` : "";
   const accidentButton = ["dreno", "queima"].includes(accident) ? `<button type="button" data-gm-action="accident"><i class="fa-solid fa-skull"></i> ${F(`GM.Accident.${accident}Apply`, { n: cost * 2 })}</button>` : "";
@@ -240,50 +423,126 @@ export async function castMagic(item) {
     ${sys.frase ? `<p class="gm-frase">“${escape(sys.frase)}”</p>` : ""}
     ${test}
     ${facts ? `<dl>${facts}</dl>` : ""}
+    ${mods.notes.length ? `<ul class="gm-auto">${mods.notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}
     ${sys.descricao ? `<p>${escape(sys.descricao).replace(/\n/g, "<br>")}</p>` : ""}
     ${accidentButton ? `<div class="gm-card__buttons">${accidentButton}</div>` : ""}
     ${pay ? `<div class="gm-card__buttons gm-card__buttons--pay">${pay}</div>` : ""}
     ${rolls ? `<div class="gm-card__buttons">${rolls}</div>` : ""}
+    ${extraButtons ? `<div class="gm-card__buttons gm-card__buttons--ability">${extraButtons}</div>` : ""}
   </div>`;
-  return ChatMessage.create({
+  const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), content, rolls: roll ? [roll] : [],
-    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit } }
+    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0 } }
   });
+  if (actor) await fire("cast", actor, item, message, info);
+  return message;
 }
 
-/** One of a spell's rolls (damage, healing, durability…), with the caster's attributes; damage doubles on a critical. */
-export function rollSpell(item, index, crit = null) {
+/** Benção and the Fio Carmesim: one more die of a formula ("1d8 + Força" → "2d8 + Força"). */
+export const moreDice = (formula, n = 1) => String(formula).replace(/(\d*)d(\d+)/i, (m, k, f) => `${(Number(k) || 1) + n}d${f}`);
+
+/**
+ * One of a spell's rolls (damage, healing, durability…), with the caster's attributes; damage doubles on a critical.
+ * `cast` is the casting card's data: the thread spent on it, the amplification of a Vathal, half (Fio Sépia).
+ */
+export function rollSpell(item, index, crit = null, cast = {}) {
   const r = item.system.rolagens?.[index];
   if (!r) return null;
   const actor = item.actor;
-  const kind = applyKind(r.rotulo);
-  let formula = resolveFormula(actor, r.formula) + (kind ? manaTerm(actor) : "");
+  let kind = applyKind(r.rotulo);
+  if ((cast.fio === "iris") && ((kind === "damage") || (kind === "heal"))) kind = (kind === "damage") ? "heal" : "damage";
+  let base = r.formula;
+  if ((cast.fio === "carmesim") && ((kind === "damage") || (kind === "heal"))) base = moreDice(base);
+  let formula = resolveFormula(actor, base) + (kind ? manaTerm(actor) : "") + ((kind && cast.amp) ? ` + ${cast.amp}` : "");
   const doubled = (kind === "damage") && isCritHit(crit);
   if (doubled) formula = `(${formula}) * 2`;
-  return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${doubled ? ` (${L("GM.Roll.doubled")})` : ""}`, kind);
+  if (cast.half) formula = `floor((${formula}) / 2)`;
+  const tags = [doubled && L("GM.Roll.doubled"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
+    cast.fio && (["iris", "carmesim"].includes(cast.fio)) && L(`GM.Ability.fio.${cast.fio}`)].filter(Boolean);
+  return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${tags.length ? ` (${tags.join(", ")})` : ""}`, kind, {
+    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null }
+  });
 }
 
-/** A Mana maneuver: pays its cost in Mana (it never gives Mana back) and tells the table. */
+/** A Mana maneuver: pays its cost in Mana (it never gives Mana back), tells the table and offers its effects. */
 export async function useManeuver(item) {
   const actor = item.actor;
   const cost = item.system.custo ?? 0;
   if (actor) {
-    if (actor.system.mana.value < cost) return ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
-    if (cost) await actor.update({ "system.mana.value": actor.system.mana.value - cost });
+    if (!(await beginAction(actor, "maneuver", { damaging: false, item }))) return null;
+    if (!(await spendMana(actor, cost))) return ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
   }
+  const effects = effectButtons(item.system.efeitos);
   const content = `<div class="gm-card gm-card--maneuver">
     <header><img src="${escape(item.img)}" alt=""><div><small>${L("TYPES.Item.manobra")}${item.system.grupo ? ` · ${escape(CONFIG.GM.MANEUVER_GROUPS[item.system.grupo] ?? "")}` : ""}</small><h3>${escape(item.name)}</h3></div></header>
     <dl><dt>${L("GM.Magic.custo")}</dt><dd>${cost} ${L("GM.Pool.manaShort")}</dd>${item.system.acumulavel ? `<dt>${L("GM.Maneuver.acumulavel")}</dt><dd>${escape(item.system.acumulavel)}</dd>` : ""}</dl>
     ${item.system.descricao ? `<p>${escape(item.system.descricao).replace(/\n/g, "<br>")}</p>` : ""}
+    ${effects ? `<div class="gm-card__buttons">${effects}</div>` : ""}
   </div>`;
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content });
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [SYSTEM_ID]: { kind: "maneuver", actorUuid: actor?.uuid, itemId: item.id } } });
 }
 
 /** The tokens a card applies to: the user's targets, or else the controlled tokens. */
-function receivers() {
-  const targets = [...game.user.targets];
-  const tokens = targets.length ? targets : (canvas?.tokens?.controlled ?? []);
-  return tokens.map(t => t.actor).filter(a => a?.type === "character");
+export function receivers() {
+  const targets = [...game.user.targets].map(t => t.document);
+  const tokens = targets.length ? targets : (canvas?.tokens?.controlled ?? []).map(t => t.document);
+  return tokens.filter(t => actorOfToken(t)?.type === "character");
+}
+
+/** Apply a damage / healing / barrier card to the receivers, with what each one adds or resists. */
+async function applyCard(message, action) {
+  const data = message.flags[SYSTEM_ID];
+  const total = message.rolls[0]?.total ?? 0;
+  const source = data.actorUuid ? fromUuidSync(data.actorUuid) : null;
+  const ctx = { ...(data.ctx ?? {}), attacker: source, healer: source };
+  const list = receivers();
+  if (!list.length) return ui.notifications.warn(L("GM.Apply.none"));
+  for (const token of list) {
+    const target = actorOfToken(token);
+    const soul = !!token.getFlag(SYSTEM_ID, "soulOf");
+    if ((action === "applyDamage") && source && (ctx.source === "spell")) {
+      const block = targetBlock(source, target, { reach: ctx.reach, area: ctx.area });
+      if (block) {
+        ui.notifications.warn(F("GM.Auto.untargetableName", { name: token.name, effect: EFFECTS[block]?.name ?? block }));
+        continue;
+      }
+    }
+    if (action === "applyDamage") {
+      const extra = data.perTarget?.[flagKey(target.uuid)] ?? {};
+      let amount = total;
+      if (extra.dice) amount += (await new Roll(`${extra.dice}d${ctx.faces ?? 6}`).evaluate()).total;
+      const r = await applyDamage(target, amount, { ...ctx, bonus: extra.bonus ?? 0, token });
+      if (!r.relayed) ui.notifications.info(F("GM.Apply.damaged", { name: token.name, n: r.damage, b: r.fromBarrier }));
+    } else if (action === "applyHeal") await applyHealing(target, total, { ...ctx, soul, token });
+    else await applyBarrier(target, total, { ...ctx, token });
+  }
+}
+
+/** Apply one effect line of a weapon, spell or maneuver to the receivers (or to the user, for a line "Si"). */
+async function applyEffectLine(message, index, half = false) {
+  const data = message.flags[SYSTEM_ID];
+  const actor = fromUuidSync(data.actorUuid);
+  const item = actor?.items.get(data.itemId);
+  const line = item?.system.efeitos?.[index];
+  if (!line) return;
+  const crit = isCritHit(data.crit);
+  let n = crit ? line.n * 2 : line.n;
+  if (half) n = Math.max(1, Math.floor(n / 2));
+  const sourceToken = tokenOfActor(actor);
+  const tokens = line.self ? [sourceToken].filter(Boolean) : receivers();
+  const targets = tokens.length ? tokens.map(t => ({ token: t, actor: actorOfToken(t) })) : (line.self ? [{ token: null, actor }] : []);
+  if (!targets.length) return ui.notifications.warn(L("GM.Apply.none"));
+  const hitOnly = (data.kind === "attack") && data.hitUuids?.length;
+  for (const { token, actor: target } of targets) {
+    if (hitOnly && !line.self && !data.hitUuids.includes(target.uuid)) continue;
+    await applyEffect(target, line.id, n, {
+      source: actor, sourceToken, token,
+      resist: (crit || line.self) ? null : (line.resist || null), dc: effectDC(actor, line),
+      spellLevel: (item.type === "magia") ? item.system.nivel : "",
+      arcano: (item.type === "magia") ? item.system.arcano : "", fio: data.fio ?? null, half: !!half,
+      via: (item.type === "magia") ? "spell" : ((item.type === "arma") ? "weapon" : "maneuver")
+    });
+  }
 }
 
 /** The buttons of the cards. */
@@ -303,10 +562,12 @@ export function registerChatButtons() {
     const data = message.flags?.[SYSTEM_ID];
     if (!data) return;
     const actor = data.actorUuid ? fromUuidSync(data.actorUuid) : null;
+    const master = data.masterUuid ? fromUuidSync(data.masterUuid) : null;
     for (const button of html.querySelectorAll("[data-gm-action]")) {
       const action = button.dataset.gmAction;
-      const applies = action.startsWith("apply");
-      if (!applies && !actor?.isOwner) {
+      const applies = ["applyDamage", "applyHeal", "applyBarrier"].includes(action);
+      const allowed = CHAT_ACTIONS[action] ? CHAT_ACTIONS[action].allowed(message, actor, button) : (applies || actor?.isOwner || ((action === "slaveOrder") && (game.user.isGM || master?.isOwner)));
+      if (!allowed) {
         button.disabled = true;
         continue;
       }
@@ -315,29 +576,15 @@ export function registerChatButtons() {
         ev.preventDefault();
         const item = data.itemId ? actor?.items.get(data.itemId) : null;
         const sys = actor?.system;
-        const total = message.rolls[0]?.total ?? 0;
-        if (applies) {
-          const list = receivers();
-          if (!list.length) return ui.notifications.warn(L("GM.Apply.none"));
-          for (const target of list) {
-            if (!target.isOwner) {
-              ui.notifications.warn(F("GM.Apply.notOwner", { name: target.name }));
-              continue;
-            }
-            if (action === "applyDamage") {
-              const r = await applyDamage(target, total);
-              ui.notifications.info(F("GM.Apply.damaged", { name: target.name, n: r.damage, b: r.fromBarrier }));
-            } else if (action === "applyHeal") await applyHealing(target, total);
-            else await applyBarrier(target, total);
-          }
-          return;
-        }
+        if (applies) return applyCard(message, action);
+        if (action === "applyEffect") return applyEffectLine(message, Number(button.dataset.index), button.dataset.half === "1");
+        if (CHAT_ACTIONS[action]) return CHAT_ACTIONS[action].run(message, button, actor);
         if (action === "gainMana") {
           if (await gainMana(actor)) ui.notifications.info(F("GM.Roll.manaGained", { name: actor.name, value: actor.system.mana.value }));
           else ui.notifications.warn(L("GM.Roll.manaFull"));
         }
-        else if (action === "damage" && item) await rollDamage(item, data.crit);
-        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit);
+        else if (action === "damage" && item) await rollDamage(item, data.crit, data);
+        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, half: button.dataset.half === "1" });
         else if (action === "accident") {
           const n = (data.cost ?? 0) * 2;
           if (data.accident === "dreno") await actor.update({ "system.mana.value": sys.mana.value - n });
@@ -346,13 +593,33 @@ export function registerChatButtons() {
         else if ((action === "payMana" || action === "payEnergy") && item) {
           const cost = data.cost ?? spellCost(item);
           if (action === "payMana") {
-            if (sys.mana.value < cost) return ui.notifications.warn(F("GM.Magic.noMana", { n: sys.mana.value }));
-            await actor.update({ "system.mana.value": sys.mana.value - cost });
+            if (!(await spendMana(actor, cost))) return ui.notifications.warn(F("GM.Magic.noMana", { n: sys.mana.value }));
           } else await actor.update({ "system.energia.value": sys.energia.value - cost });
         }
+        // Escravo: the master picks the spell; the slave obeys (casts it) or resists (pays the cost, loses the action)
+        else if (action === "slaveOrder") {
+          const spell = actor?.items.get(button.dataset.itemId);
+          if (!spell) return;
+          await ChatMessage.create({
+            content: `<div class="gm-card gm-card--auto"><header><div><small>${EFFECTS.escravo.name}</small><h3>${F("GM.Auto.slaveCommand", { name: escape(actor.name), spell: escape(spell.name) })}</h3></div></header>
+              <div class="gm-card__buttons"><button type="button" data-gm-action="slaveObey"><i class="fa-solid fa-hand-sparkles"></i> ${L("GM.Auto.slaveObey")}</button><button type="button" data-gm-action="slaveResist"><i class="fa-solid fa-hand-fist"></i> ${L("GM.Auto.slaveResist")}</button></div></div>`,
+            flags: { [SYSTEM_ID]: { kind: "slave", actorUuid: actor.uuid, itemId: spell.id } }
+          });
+          if (message.canUserModify(game.user, "update")) await message.update({ [`flags.${SYSTEM_ID}.used`]: ["slaveOrder", "slaveResist"] });
+        }
+        else if (action === "slaveObey" && item) {
+          await castMagic(item, { forced: true });
+          await setStacks(actor, "escravo", 0);
+        }
+        else if (action === "slaveResist") {
+          const cost = item ? spellCost(item) : 0;
+          if (cost) await actor.update({ "system.mana.value": sys.mana.value - cost });
+          await setStacks(actor, "escravo", 0);
+          await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="gm-card gm-card--auto"><p>${F("GM.Auto.slaveResisted", { name: escape(actor.name), n: cost })}</p></div>` });
+        }
         // A button that spends or gains is used once per card
-        if (["gainMana", "payMana", "payEnergy", "accident"].includes(action)) {
-          const used = [...(data.used ?? []), action, ...(action.startsWith("pay") ? ["payMana", "payEnergy"] : [])];
+        if (["gainMana", "payMana", "payEnergy", "accident", "slaveObey", "slaveResist"].includes(action)) {
+          const used = [...(data.used ?? []), action, ...(action.startsWith("pay") ? ["payMana", "payEnergy"] : []), ...(action.startsWith("slave") ? ["slaveObey", "slaveResist", "slaveOrder"] : [])];
           if (message.canUserModify(game.user, "update")) await message.update({ [`flags.${SYSTEM_ID}.used`]: used });
           else button.disabled = true;
         }

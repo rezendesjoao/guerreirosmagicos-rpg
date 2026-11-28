@@ -18,7 +18,17 @@
   "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.",
   "efeito": "1d6+Pot",
   "ranque": "E",
-  "arcano": "sol"
+  "arcano": "sol",
+  "elemento": "calor",
+  "efeitos": [
+   {
+    "id": "tocha",
+    "n": 1,
+    "resist": "",
+    "dc": "",
+    "self": true
+   }
+  ]
  },
  {
   "name": "Brilho Focado",
@@ -39,7 +49,17 @@
   "descricao": "O conjurador junta suas mãos próximo ao corpo e começa a carregar um orbe de pura energia e dispara para frente atingindo o primeiro alvo no caminho.\n- Se ele utilizar uma ação de movimento ou rápida para carregar ainda mais, a magia viaja 4 espaços a mais para frente e aplica Ofuscado caso o alvo falhe em um teste de Mente.\n\n- Dano da orbe ignora barreiras",
   "efeito": "1d6+Pot",
   "ranque": "E",
-  "arcano": "sol"
+  "arcano": "sol",
+  "elemento": "magico",
+  "efeitos": [
+   {
+    "id": "ofuscado",
+    "n": 1,
+    "resist": "mente",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Lufada de Ar",
@@ -75,7 +95,17 @@
   "descricao": "Causa uma pequena descarga elétrica pela ponta de seus dedos, a voltagem é forte o suficiente para ligar/desligar alguns aparelhos eletrônicos.\n\n- Confere o efeito Choque a objetos e inimigos abaixo de Elite caso falhem em um teste de Corpo. Construtos abaixo do ranque Elite não conseguem resistir a esse efeito.\n- Com uma ação rápida, o toque pode causar um pequeno dano em adição ao efeito de choque.",
   "efeito": "1d4+Pot",
   "ranque": "E",
-  "arcano": "ceu"
+  "arcano": "ceu",
+  "elemento": "eletrico",
+  "efeitos": [
+   {
+    "id": "choque",
+    "n": 1,
+    "resist": "corpo",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Moldar Terra",
@@ -96,7 +126,9 @@
   "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos.",
   "efeito": "1d6+Pot",
   "ranque": "E",
-  "arcano": "terra"
+  "arcano": "terra",
+  "elemento": "fisico",
+  "efeitos": []
  },
  {
   "name": "Toque Sísmico",
@@ -132,7 +164,17 @@
   "descricao": "Despeja uma quantidade de água sobre um alvo, encharcando-o e infligindo Molhado\n- Se ingerida, essa água traz uma certa sensação de saciedade.\n- Esta água pode ser usada para lavar sujeira e maus odores, como o efeito Fedorento.\n- Inimigos de tamanho enorme ou gigante não são afetados por Molhado.",
   "efeito": "Sab*1 litros",
   "ranque": "E",
-  "arcano": "agua"
+  "arcano": "agua",
+  "elemento": "magico",
+  "efeitos": [
+   {
+    "id": "molhado",
+    "n": 1,
+    "resist": "",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Rajada de Bolhas",
@@ -147,7 +189,17 @@
   "descricao": "Expele uma torrente de bolhas de sabão sobre o alvo que se move mais lentamente após ser alvejado.\nAplica 2xLentidão caso o alvo falhe em um teste de Corpo.",
   "efeito": "",
   "ranque": "E",
-  "arcano": "agua"
+  "arcano": "agua",
+  "elemento": "magico",
+  "efeitos": [
+   {
+    "id": "lentidao",
+    "n": 2,
+    "resist": "corpo",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Comunhão Espiritual",
@@ -177,7 +229,17 @@
   "descricao": "Esta magia não é uma simples perfumaria; ela manipula a percepção olfativa daqueles ao redor do alvo.\nO conjurador toca o alvo, e uma sutil névoa prateada (visível apenas para o conjurador) envolve-o por alguns instantes. Pelas próximas 3 rodadas, todas as criaturas que sentirem o cheiro do alvo perceberão um aroma agradável e encantador, escolhido pelo conjurador. Esse aroma pode ser algo como jasmim noturno, brisa fresca da floresta, ou até mesmo um cheiro que o alvo normalmente associaria a uma sensação de conforto e bem-estar.\n- Usado em combate, ele libera um aroma adocicado até demais e causa 3xLentidão a um alvo que falhe em um teste de Mente.",
   "efeito": "",
   "ranque": "E",
-  "arcano": "lua"
+  "arcano": "lua",
+  "elemento": "magico",
+  "efeitos": [
+   {
+    "id": "lentidao",
+    "n": 3,
+    "resist": "mente",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Sutura Espiã",
@@ -248,7 +310,17 @@
   "descricao": "O mago conjura da ponta de seus dedos uma lâmina de fogo negro que corta ao toque. Com um gesto como o cortar de uma espada com a ponta de seu dedo, causa dano e aplica Queimadura caso o alvo falhe em um teste de Corpo.\nEste feitiço causa mais dano a criaturas sagradas e herdeiros Deva dobrando também os acúmulos de Queimadura.",
   "efeito": "1d4+Pot*2",
   "ranque": "E",
-  "arcano": "proibida"
+  "arcano": "proibida",
+  "elemento": "calor",
+  "efeitos": [
+   {
+    "id": "queimadura",
+    "n": 1,
+    "resist": "corpo",
+    "dc": "",
+    "self": false
+   }
+  ]
  },
  {
   "name": "Primeiros Socorros",

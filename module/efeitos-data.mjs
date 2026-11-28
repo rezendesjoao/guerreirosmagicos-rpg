@@ -83,7 +83,8 @@ export default {
     "defesaPor2": -1,
     "deslocamentoPor2": -1
    },
-   "html": "<p>O alvo recebe uma penalidade de -1 de Defesa e -1 de Movimento a cada 2 acúmulos. Esses valores podem ser acumulados até 8 vezes.</p><p>Quando afetado por 9 acúmulos de Geladura o alvo é afetado por Congelado removendo os acúmulos de Geladura.</p><p>Comumente associado a magias que usam Frio.</p>"
+   "html": "<p>O alvo recebe uma penalidade de -1 de Defesa e -1 de Movimento a cada 2 acúmulos. Esses valores podem ser acumulados até 8 vezes.</p><p>Quando afetado por 9 acúmulos de Geladura o alvo é afetado por Congelado removendo os acúmulos de Geladura.</p><p>Comumente associado a magias que usam Frio.</p>",
+   "cap": 8
   },
   {
    "id": "congelado",
@@ -191,7 +192,8 @@ export default {
    "kind": "neg",
    "icon": "icons/svg/target.svg",
    "mods": {},
-   "html": "<p>O alvo que falhe em um teste de Mente provocado possui -3 de Acerto para atacar alvos que não sejam aquele que te provocou.</p><ul><li>Esse redutor vale para ataques físicos e magias.</li><li>Este efeito não é acumulável.</li></ul>"
+   "html": "<p>O alvo que falhe em um teste de Mente provocado possui -3 de Acerto para atacar alvos que não sejam aquele que te provocou.</p><ul><li>Esse redutor vale para ataques físicos e magias.</li><li>Este efeito não é acumulável.</li></ul>",
+   "stackable": false
   },
   {
    "id": "quebrado",
@@ -484,7 +486,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/temple.svg",
    "mods": {},
-   "html": "<p>Uma série de possibilidades estão ligadas a resolução deste efeito:</p><ul><li>Caso este alvo tenha causado dano a qualquer outro alvo ele receberá 2d8+Pot*2 de dano sendo queimado por suas transgressões.</li><li>Caso ele tenha curado ou ajudado um alvo em sua ultima rodada receberá 2d8+Pot em cura de seus PEVs sendo recompensado por seus atos benignos.</li><li>Caso tenha feito uma de cada, o Karma pesará para o lado da dor e este sofrerá o efeito de danos.</li><li>Ações consideradas neutras(criar/invocar criaturas, aplicar efeitos negativos ou positivos, etc.) não causam efeito algum. Neste caso, o conjurador receberá os recursos de volta.</li></ul>"
+   "html": "<p>Uma série de possibilidades estão ligadas a resolução deste efeito:</p><ul><li>Caso este alvo tenha causado dano a qualquer outro alvo ele receberá 2d8+Pot*2 de dano sendo queimado por suas transgressões.</li><li>Caso ele tenha curado ou ajudado um alvo em sua ultima rodada receberá 2d8+Pot em cura de seus PEVs sendo recompensado por seus atos benignos.</li><li>Caso tenha feito uma de cada, o Karma pesará para o lado da dor e este sofrerá o efeito de danos.</li><li>Ações consideradas neutras(criar/invocar criaturas, aplicar efeitos negativos ou positivos, etc.) não causam efeito algum. Neste caso, o conjurador receberá os recursos de volta.</li></ul>",
+   "stackable": false
   },
   {
    "id": "invisivel",
@@ -492,7 +495,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/invisible.svg",
    "mods": {},
-   "html": "<p>O alvo se torna transparente, invisível aos olhos desatentos. O tornando inalvejável por aliado e inimigo.</p><ul><li>Inimigos com a passiva Faro, Ver o Invisível ou Visão de Calor ainda podem vê-lo e atacá-lo. - Receber qualquer forma de dano cancela a invisibilidade.</li><li>Ataques e magias em área ainda podem te acertar sem necessidade de testes adicionais.</li><li>Quando o inimigo estiver Desavisado de sua presença e/ou Flanqueado, seu bônus aumenta para +5. (O normal é +2 de Acerto e +2 de dano).</li></ul><p>Realizar qualquer ação que não seja se movimentar ou falar baixinho cancela o efeito.</p>"
+   "html": "<p>O alvo se torna transparente, invisível aos olhos desatentos. O tornando inalvejável por aliado e inimigo.</p><ul><li>Inimigos com a passiva Faro, Ver o Invisível ou Visão de Calor ainda podem vê-lo e atacá-lo. - Receber qualquer forma de dano cancela a invisibilidade.</li><li>Ataques e magias em área ainda podem te acertar sem necessidade de testes adicionais.</li><li>Quando o inimigo estiver Desavisado de sua presença e/ou Flanqueado, seu bônus aumenta para +5. (O normal é +2 de Acerto e +2 de dano).</li></ul><p>Realizar qualquer ação que não seja se movimentar ou falar baixinho cancela o efeito.</p>",
+   "stackable": false
   },
   {
    "id": "subterraneo",
@@ -500,7 +504,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/aura.svg",
    "mods": {},
-   "html": "<p>O alvo está embaixo da terra e não pode ser alvejado normalmente. Ataques com alcance 1 ou 2 feitos desta posição contra alvos que não estejam na mesma condição causam +2d de dano e revelam o alvo submerso.</p><ul><li>Se o chão for feito de pedra ou cimento ou algo mais duro que isso esse efeito não pode ser aplicado.</li></ul>"
+   "html": "<p>O alvo está embaixo da terra e não pode ser alvejado normalmente. Ataques com alcance 1 ou 2 feitos desta posição contra alvos que não estejam na mesma condição causam +2d de dano e revelam o alvo submerso.</p><ul><li>Se o chão for feito de pedra ou cimento ou algo mais duro que isso esse efeito não pode ser aplicado.</li></ul>",
+   "stackable": false
   },
   {
    "id": "submergido",
@@ -508,7 +513,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/whale.svg",
    "mods": {},
-   "html": "<p>O alvo está embaixo da água e não pode ser alvejado normalmente. Ataques com alcance 1 ou 2 feitos desta posição contra alvos que não estejam na mesma condição causam +2d de dano e revelam o alvo submerso.</p>"
+   "html": "<p>O alvo está embaixo da água e não pode ser alvejado normalmente. Ataques com alcance 1 ou 2 feitos desta posição contra alvos que não estejam na mesma condição causam +2d de dano e revelam o alvo submerso.</p>",
+   "stackable": false
   },
   {
    "id": "coral",
@@ -516,7 +522,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/coins.svg",
    "mods": {},
-   "html": "<p>O alvo é afligido com esporos mortais de coral marinho.</p><p>Caso o alvo realize uma ação que cause dano ele será curado. Caso o alvo realize qualquer outra ação que não cause dano(exceto movimento), ele será Petrificado.</p><ul><li>Os esporos desta magia tem 50% de chance de permanecerem dormentes no corpo da vítima após o primeiro efeito ter sido ativado.</li></ul>"
+   "html": "<p>O alvo é afligido com esporos mortais de coral marinho.</p><p>Caso o alvo realize uma ação que cause dano ele será curado. Caso o alvo realize qualquer outra ação que não cause dano(exceto movimento), ele será Petrificado.</p><ul><li>Os esporos desta magia tem 50% de chance de permanecerem dormentes no corpo da vítima após o primeiro efeito ter sido ativado.</li></ul>",
+   "stackable": false
   },
   {
    "id": "petrificacao",
@@ -532,7 +539,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/daze.svg",
    "mods": {},
-   "html": "<p>O alvo está controlado mentalmente pelo lançador do efeito. Durante a manutenção o lançador do efeito escolhe uma magia do arsenal do alvo e em quem será lançada. O alvo do efeito então desempenha essa única ação.</p><ul><li>Apenas magias já usadas neste combate, ou em encontros prévios pode ser escolhida. Ou seja o lançador do efeito deve ter visto/presenciado/ouvido sobre o conhecimento da magia pelo alvo.</li><li>Apenas uma ordem pode ser feita por alvo deste efeito.</li><li>O alvo pode escolher resistir ao efeito de controle com sua pura força de vontade e NÃO desempenhar a ordem, nesse caso ele ainda deve pagar o custo da magia e abdica da ação equivalente para o uso da mesma.</li></ul>"
+   "html": "<p>O alvo está controlado mentalmente pelo lançador do efeito. Durante a manutenção o lançador do efeito escolhe uma magia do arsenal do alvo e em quem será lançada. O alvo do efeito então desempenha essa única ação.</p><ul><li>Apenas magias já usadas neste combate, ou em encontros prévios pode ser escolhida. Ou seja o lançador do efeito deve ter visto/presenciado/ouvido sobre o conhecimento da magia pelo alvo.</li><li>Apenas uma ordem pode ser feita por alvo deste efeito.</li><li>O alvo pode escolher resistir ao efeito de controle com sua pura força de vontade e NÃO desempenhar a ordem, nesse caso ele ainda deve pagar o custo da magia e abdica da ação equivalente para o uso da mesma.</li></ul>",
+   "stackable": false
   },
   {
    "id": "peconha",
@@ -550,7 +558,8 @@ export default {
    "mods": {
     "semMana": 1
    },
-   "html": "<p>O alvo perde uma parte de si e não poderá recuperar Mana de nenhuma forma.</p><p>Além disso quando uma alma é separada de seu corpo, tanto a alma quanto o corpo contam como alvos distintos para afetarem o mesmo alvo.</p><ul><li>O alvo principal só é curado de fato quando ambas alma e corpo recebem efeitos de cura, se diferentes valores de cura forem aplicados, ex: o corpo é curado 20 e a alma em 10 apenas o menor valor entre os dois é restaurado a ambos, ambos corpo e alma recuperam 10.</li><li>A alma é considerada um novo alvo, e quando corpo OU alma recebem uma fonte de dano ambas sofrem. Caso ambas sejam alvejadas por um ataque/magia que acerte as duas, o dano é contabilizado duas vezes(e reduzido duas vezes também).</li><li>Se a alma for destruída antes do corpo, o alvo ficará Desalmado para sempre.</li><li>Se o corpo for destruído, a alma ficará vagando pela eternidade(ou até achar outro corpo...)</li></ul>"
+   "html": "<p>O alvo perde uma parte de si e não poderá recuperar Mana de nenhuma forma.</p><p>Além disso quando uma alma é separada de seu corpo, tanto a alma quanto o corpo contam como alvos distintos para afetarem o mesmo alvo.</p><ul><li>O alvo principal só é curado de fato quando ambas alma e corpo recebem efeitos de cura, se diferentes valores de cura forem aplicados, ex: o corpo é curado 20 e a alma em 10 apenas o menor valor entre os dois é restaurado a ambos, ambos corpo e alma recuperam 10.</li><li>A alma é considerada um novo alvo, e quando corpo OU alma recebem uma fonte de dano ambas sofrem. Caso ambas sejam alvejadas por um ataque/magia que acerte as duas, o dano é contabilizado duas vezes(e reduzido duas vezes também).</li><li>Se a alma for destruída antes do corpo, o alvo ficará Desalmado para sempre.</li><li>Se o corpo for destruído, a alma ficará vagando pela eternidade(ou até achar outro corpo...)</li></ul>",
+   "stackable": false
   },
   {
    "id": "silencio",
@@ -597,16 +606,22 @@ export default {
    "name": "Voador",
    "kind": "state",
    "icon": "icons/svg/wing.svg",
-   "mods": {},
-   "html": "<p>O personagem abre as asas (ação de movimento) e voa: só armas com alcance maior que 1 o alcançam, desloca +1 espaço e passa sobre obstáculos naturais, fica imune a efeitos e magias que afetam o terreno e não pode atacar com armas de alcance 1, contra-atacar ou fazer ataques de oportunidade sem abandonar o voo. Algumas armas (principalmente Vetoriais), magias e habilidades têm efeito maior contra Voadores.</p>"
+   "mods": {
+    "deslocamento": 1
+   },
+   "html": "<p>O personagem abre as asas (ação de movimento) e voa: só armas com alcance maior que 1 o alcançam, desloca +1 espaço e passa sobre obstáculos naturais, fica imune a efeitos e magias que afetam o terreno e não pode atacar com armas de alcance 1, contra-atacar ou fazer ataques de oportunidade sem abandonar o voo. Algumas armas (principalmente Vetoriais), magias e habilidades têm efeito maior contra Voadores.</p>",
+   "stackable": false
   },
   {
    "id": "montado",
    "name": "Montado",
    "kind": "state",
    "icon": "icons/svg/aura.svg",
-   "mods": {},
-   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde.</p>"
+   "mods": {
+    "deslocamento": 2
+   },
+   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde.</p>",
+   "stackable": false
   },
   {
    "id": "desavisado",
@@ -614,7 +629,8 @@ export default {
    "kind": "state",
    "icon": "icons/svg/unconscious.svg",
    "mods": {},
-   "html": "<p>O inimigo está distraído e não percebe o personagem: +2 de acerto e +2 de dano contra ele. Não cumulativo.</p>"
+   "html": "<p>O inimigo está distraído e não percebe o personagem: +2 de acerto e +2 de dano contra ele. Não cumulativo.</p>",
+   "stackable": false
   },
   {
    "id": "flanqueado",
@@ -622,7 +638,16 @@ export default {
    "kind": "state",
    "icon": "icons/svg/combat.svg",
    "mods": {},
-   "html": "<p>Dois ou mais aliados atacam o mesmo inimigo de lados opostos: +2 de acerto e +2 de dano. Não cumulativo.</p>"
+   "html": "<p>Dois ou mais aliados atacam o mesmo inimigo de lados opostos: +2 de acerto e +2 de dano. Não cumulativo.</p>",
+   "stackable": false
+  },
+  {
+   "id": "anticura",
+   "name": "Anti-Cura",
+   "kind": "neg",
+   "mods": {},
+   "icon": "icons/magic/unholy/strike-body-life-soul-purple.webp",
+   "html": "<p>A energia vital do alvo é corrompida: enquanto durar, ele não pode receber cura de nenhuma fonte (Regeneração inclusive). Dura uma rodada por acúmulo. Comumente associado à Ruína.</p>"
   }
  ]
 };

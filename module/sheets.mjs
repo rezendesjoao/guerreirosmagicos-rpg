@@ -1,8 +1,9 @@
 import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
+import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
 import { effectStacks } from "./data.mjs";
 
-import { CASTINGS, MagicData } from "./data.mjs";
+import { CASTINGS, MagicData, effectLinesText, parseEffectLines } from "./data.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -75,7 +76,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       openHeritages: CharacterSheet.#onOpenHeritages,
       effectStep: CharacterSheet.#onEffectStep,
       effectAdd: CharacterSheet.#onEffectAdd,
-      rollHeritage: CharacterSheet.#onRollHeritage
+      rollHeritage: CharacterSheet.#onRollHeritage,
+      abilityUse: CharacterSheet.#onAbilityUse,
+      abilityRenew: CharacterSheet.#onAbilityRenew
     }
   };
 
@@ -166,6 +169,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
         id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       })).sort((x, y) => x.name.localeCompare(y.name)),
+      abilities: abilitiesView(actor),
+      isGM: game.user.isGM,
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
       magics: itemsOf("magia"),
@@ -304,6 +309,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return addStacks(this.actor, target.closest("[data-effect]").dataset.effect, Number(target.dataset.step) || 0);
   }
 
+  static #onAbilityUse(event, target) {
+    return useAbility(this.actor, target.closest("[data-ability]").dataset.ability);
+  }
+
+  static #onAbilityRenew() {
+    return renewAbilities(this.actor);
+  }
+
   static #onEffectAdd(event, target) {
     const id = target.closest(".gm-effects__add").querySelector("select")?.value;
     if (id) return addStacks(this.actor, id, 1);
@@ -409,7 +422,9 @@ export class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       weaponCategories: WEAPON_CATEGORIES,
       materials: Object.entries(MATERIALS).map(([key, label]) => ({ key, label, value: item.system.materiais?.[key] ?? 0 })),
       maneuverGroups: { "": "—", ...MANEUVER_GROUPS },
-      fruits: Object.fromEntries(Object.entries(FRUITS).map(([k, v]) => [k, L(v)]))
+      fruits: Object.fromEntries(Object.entries(FRUITS).map(([k, v]) => [k, L(v)])),
+      damageTypes: Object.fromEntries(Object.entries(CONFIG.GM.DAMAGE_TYPES).map(([k, v]) => [k, L(v)])),
+      efeitosText: effectLinesText(item.system.efeitos)
     });
   }
 
@@ -419,6 +434,10 @@ export class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     if (data.system?.rolagensText !== undefined) {
       data.system.rolagens = MagicData.parseRolagens(data.system.rolagensText);
       delete data.system.rolagensText;
+    }
+    if (data.system?.efeitosText !== undefined) {
+      data.system.efeitos = parseEffectLines(data.system.efeitosText);
+      delete data.system.efeitosText;
     }
     const typed = data.system?.escolha?.optionsText;
     if (typed !== undefined) {

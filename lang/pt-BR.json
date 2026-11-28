@@ -40,7 +40,9 @@
       "divindade": "Divindade",
       "tamanho": "Tamanho",
       "deslocamento": "Desloc.",
-      "deslocamentoTip": "Deslocamento em espaços: 4 (5 quadrúpede, 6 montado, 5 voando). O número em destaque já soma a herança e os efeitos."
+      "deslocamentoTip": "Deslocamento em espaços: 4 (5 quadrúpede, 6 montado, 5 voando). O número em destaque já soma a herança e os efeitos.",
+      "tipo": "Tipo",
+      "tipoTip": "Tipo de criatura (Morto-Vivo, Construto, Fera…): Benção causa +3 por acúmulo contra Mortos-Vivos"
     },
     "Pool": {
       "energia": "Energia Vital",
@@ -269,7 +271,11 @@
       "burn": "−{n} PEV (queimadura)",
       "regen": "+{n} PEV (regeneração)",
       "barrier": "+{n} Barreira (álgido)",
-      "mana": "+1 Mana"
+      "mana": "+1 Mana",
+      "bleed": "−{n} PEV (sangramento, {e} esforços)",
+      "karmaHarm": "Karma: −{n} PEV (pelas transgressões)",
+      "karmaHelp": "Karma: +{n} PEV (pelos atos benignos)",
+      "karmaNeutral": "Karma neutro: nada acontece ({caster} recebe os recursos de volta)"
     },
     "Apply": {
       "damage": "Aplicar dano",
@@ -307,6 +313,405 @@
       "mental": "1 ponto mental",
       "livre": "1 ponto livre",
       "eaten": "{name} comeu o fruto e ganhou {point} para distribuir."
+    },
+    "Damage": {
+      "label": "Tipo de dano",
+      "fisico": "Físico",
+      "magico": "Mágico",
+      "calor": "Calor",
+      "frio": "Frio",
+      "eletrico": "Elétrico"
+    },
+    "Auto": {
+      "label": "Efeitos automáticos",
+      "lines": "Efeitos aplicados",
+      "linesHint": "Um por linha: nome, acúmulos, teste para resistir e dificuldade. Ex.: \"Queimadura 2 Corpo\", \"Provocar 1 Mente Precisão\" (10 + Precisão do usuário), \"Lentidão 3 Mente 14\", \"Bravura 2 Si\" (em si mesmo). Sem dificuldade: 10 + Disciplina do usuário. Crítico dobra os acúmulos e não deixa resistir.",
+      "self": "em si",
+      "noGM": "Nenhum mestre conectado para aplicar isso num personagem que você não controla.",
+      "resistFlavor": "Resistir a {effect}: teste de {attr} contra {dc}",
+      "resisted": "resistiu",
+      "notResisted": "não resistiu",
+      "reflected": "{name} reflete a magia de volta para {caster} (Reflexão).",
+      "immuneWet": "{name} está Molhado: imune a Queimadura.",
+      "immuneFlying": "{name} está voando: imune a {effect}.",
+      "veil": "O Véu de {name} bloqueia {effect} (−1 Véu).",
+      "frozen": "{name} chegou a 9 acúmulos de Geladura e ficou Congelado.",
+      "venom": "{name} juntou 5 acúmulos de Veneno: vira Peçonha.",
+      "witchfire": "Fogo de Bruxa: {effect} salta de {name} para {other} (×{n}).",
+      "washed": "{name} foi lavado: perde {effects}.",
+      "fear": "{name} foge com medo ({n} espaços).",
+      "mountPanic": "A montaria de {name} entra em pânico (Ação Padrão de Animais para acalmar).",
+      "mountFlee": "A montaria de {name} entra em pavor e tenta fugir do local.",
+      "stink": "{name} se afasta do fedor de {other}.",
+      "nightmare": "Pesadelo: {name} perde {n} PEV (a Mana) e fica com a Mana zerada.",
+      "silenced": "Silêncio: {name} perde {n} efeitos benéficos.",
+      "stone": "pedra",
+      "petrified": "{name} virou pedra (Petrificação): não age e tem +20 de Redução de Dano.",
+      "petrifyCount": "Petrificação de {name}: faltam {n} ações.",
+      "frozenHit": "Congelado: {name} recebe o dobro do dano físico e descongela.",
+      "venomHit": "Peçonha: {name} recebe o dobro do dano.",
+      "gaia": "Gaia: {name} se mantém de pé com {n} PEV.",
+      "grace": "Graça: {name} volta com {n} PEV.",
+      "seen": "{name} recebeu dano e deixou de estar Invisível.",
+      "seenActing": "{name} agiu e deixou de estar Invisível.",
+      "woke": "{name} acordou com o dano (Sono).",
+      "shockHold": "Choque: {name} passou no teste de Mente ({total} vs 12) e segura o que tem em mãos.",
+      "shockDrop": "Choque: {name} falhou no teste de Mente ({total} vs 12) e deixa cair o objeto que segurava!",
+      "shockChain": "Choque atrai a eletricidade: {name} também é atingido (perto de {other}).",
+      "wetCold": "{name} está Molhado: o Frio aumenta a Geladura em 1.",
+      "coralHeal": "Coral: {name} causou dano e é curado em {n}.",
+      "coralStone": "Coral: {name} agiu sem causar dano e é Petrificado!",
+      "coralStays": "Os esporos de Coral de {name} ficam dormentes no corpo.",
+      "coralGone": "Os esporos de Coral de {name} se dissipam.",
+      "ignitionAttack": "Ignição: {name} pode atacar mais uma vez com a arma em mãos.",
+      "ardor": "Ardor: {name} perde 1 de Mana.",
+      "retaliate": "Retaliar: {name} devolve {n} de dano a {attacker}.",
+      "revealed": "{name} atacou de baixo e foi revelado.",
+      "opportunity": "fora da vez (oportunidade / reação)",
+      "untargetable": "inalvejável ({effect})",
+      "untargetableName": "{name} não pode ser alvejado ({effect}).",
+      "cantMove": "{name} não pode se mover ({effect}).",
+      "stinkBlock": "{name} não pode ficar adjacente (na cruz) a {other}: Fedorento.",
+      "noActFrozen": "{name} está Congelado e não pode agir.",
+      "noActStone": "{name} é pedra (Petrificação) e não pode agir.",
+      "noActSleep": "{name} está com Sono e não pode agir fora da sua vez.",
+      "noActPlasma": "{name} está com Plasma e não pode fazer ataques básicos.",
+      "noActSilence": "{name} está Silenciado e não pode conjurar magias com palavras.",
+      "noActDisoriented": "{name} está Desorientado e não pode fazer ataques de oportunidade.",
+      "leaveFlight": "{name} está voando: para atacar com alcance 1 ou fora da vez precisa abandonar o voo. Abandonar o voo?",
+      "impetoTurn": "Ímpeto",
+      "soulName": "Alma de {name}",
+      "body": "corpo",
+      "soul": "alma",
+      "soulWait": "Desalmado: {name} recebeu {n} de cura no {part}; falta curar a {other} (vale a menor das duas).",
+      "soulHealed": "Desalmado: corpo e alma curados, {name} recupera {n}.",
+      "slaveTitle": "A ordem para {name}",
+      "slavePick": "{master} escolhe uma magia já vista para o escravo conjurar:",
+      "slaveNone": "Nenhuma magia deste alvo foi vista em combate ainda.",
+      "slaveCommand": "{name} recebe a ordem: {spell}",
+      "slaveObey": "Obedecer (conjurar)",
+      "slaveResist": "Resistir à ordem",
+      "slaveResisted": "{name} resiste à ordem: paga {n} de custo e perde a ação.",
+      "antiHeal": "{name} está com Anti-Cura: a cura não tem efeito."
+    },
+    "Ability": {
+      "label": "Habilidades da Herança",
+      "title": "Habilidades da Herança",
+      "use": "Usar",
+      "confirm": "Confirmar",
+      "renew": "Renovar usos",
+      "renewTip": "Novo capítulo: renova os usos limitados e as recargas",
+      "renewed": "Usos e recargas de {name} renovados.",
+      "notReady": "{name} ainda não está pronta (recarga ou já usada).",
+      "needTarget": "Mire (target) o alvo da habilidade.",
+      "recharging": "recarga {n}/6",
+      "recharged": "{name} recarregada (d6: {d})",
+      "stillRecharging": "{name} em recarga (d6: {d}, total {n})",
+      "active": "ativa",
+      "linked": "ligado a {name}",
+      "foreseeing": "prevê {name}",
+      "used": {
+        "combate": "usada neste combate",
+        "cena": "usada nesta cena",
+        "capitulo": "usada neste capítulo"
+      },
+      "kind": {
+        "passiva": "Passiva",
+        "acao": "Ação",
+        "reacao": "Reação",
+        "manutencao": "Manutenção"
+      },
+      "why": {
+        "will": "por vontade",
+        "down": "PEV abaixo de −1",
+        "mind": "falhou num teste de Mente",
+        "scene": "fim da cena"
+      },
+      "wingsTitle": "Asas",
+      "flying": "{name} abre as asas e fica Voador.",
+      "landed": "{name} pousa (deixa de ser Voador).",
+      "accidentSoftened": "Aura do Vathal: o acidente cai de {from} para {to}.",
+      "noAccident": "nenhum acidente",
+      "amplified": "amplificada +{n}",
+      "half": "metade",
+      "foresee": "Prever Movimentos",
+      "min10": "mín. 10",
+      "testBonus": "{name} usa {ability}: {extra} → total {total}.",
+      "noThread": "sem fio",
+      "pickSenses": "escolha os sentidos",
+      "threadDrawn": "puxou o {fio}",
+      "threadSpent": "{fio} gasto nesta magia",
+      "threadDropped": "{name} descarta o fio.",
+      "jasmim": "Fio Jasmim: {name} foi abatido, recebe 5 de Barreira e luta ao lado de {other} por 1 rodada.",
+      "fio": {
+        "ametista": "Fio Ametista (custo −1)",
+        "ambar": "Fio Âmbar (alcance +1)",
+        "esmeralda": "Fio Esmeralda (dificuldade −1)",
+        "carmesim": "Fio Carmesim (+1d de dano/cura)",
+        "turquesa": "Fio Turquesa (curados ganham 2 Fortificar)",
+        "verdejante": "Fio Verdejante (+1 Trevo no efeito benéfico)",
+        "lilas": "Fio Lilás (adjacentes ao alvo +1 Mana)",
+        "iris": "Fio Íris (cura vira dano e dano vira cura)",
+        "sepia": "Fio Sépia (repete a magia pela metade)",
+        "opalino": "Fio Opalino (curas aplicam 2 Regeneração)",
+        "violeta": "Fio Violeta (efeitos negativos aplicam 2 Veneno)",
+        "jade": "Fio Jade (efeitos benéficos aplicam 2 Retaliar)",
+        "cereja": "Fio Cereja (alvo +3 de iniciativa)",
+        "girassol": "Fio Girassol (curas dão Sabedoria em Barreira)",
+        "jasmim": "Fio Jasmim (abatido vira aliado por 1 rodada)",
+        "orquidea": "Fio Orquídea (dificuldade −1)"
+      },
+      "mark": {
+        "montanha": "Marca da Montanha",
+        "brisa": "Marca da Brisa",
+        "fortaleza": "Marca da Fortaleza",
+        "restauracao": "Marca da Restauração",
+        "destruicao": "Marca da Destruição"
+      },
+      "sense": {
+        "audicao": "Audição Aguçada",
+        "visao": "Visão Aguçada",
+        "faro": "Faro"
+      },
+      "dir": {
+        "n": "Norte ↑",
+        "ne": "Nordeste ↗",
+        "e": "Leste →",
+        "se": "Sudeste ↘",
+        "s": "Sul ↓",
+        "so": "Sudoeste ↙",
+        "o": "Oeste ←",
+        "no": "Noroeste ↖"
+      },
+      "vislumbre": {
+        "name": "Vislumbre Estratégico",
+        "text": "Reação nos cartões de teste, ataque e conjuração: 2 de Mana por ponto mudado num dado, para cima ou para baixo. Crítico assim acerta sempre e ignora Defesa e Redução de Dano, sem dobrar dano nem acúmulos.",
+        "ask": "Escolha o novo valor de cada dado (2 de Mana por ponto mudado). Mana: {mana}.",
+        "paid": "{name} gasta {n} de Mana para mudar {moved} ponto(s) nos dados.",
+        "sure": "Acerto garantido pelo Vislumbre: ignora Defesa e Redução de Dano, sem dobrar."
+      },
+      "improvisacao": {
+        "name": "Improvisação",
+        "text": "Durante um descanso, cria um Item Improvisado (corda, gancho, tocha, vara, bandagem, cobertor, chave) direto no inventário.",
+        "ask": "Que item improvisar?",
+        "desc": "Improvisado: reproduz parcialmente o item mundano, com eficácia ou durabilidade reduzida.",
+        "done": "{name} improvisa: {item}."
+      },
+      "dinheiro": {
+        "name": "Dinheiro fala!!",
+        "text": "Durante um descanso, gasta Capital (Comum 1, Especializado 2, Raro 3) e o item mundano aparece no inventário.",
+        "ask": "Capital: {n}/{max}. Que item e de que categoria?",
+        "itemName": "Nome do item",
+        "comum": "Item Comum (1 Capital)",
+        "especializado": "Item Especializado (2 Capital)",
+        "raro": "Item Raro (3 Capital)",
+        "poor": "Capital insuficiente ({n}).",
+        "desc": "Adquirido com Capital (Dinheiro fala!!).",
+        "done": "{name} adquire {item} por {n} de Capital."
+      },
+      "capital": {
+        "name": "Recuperar Capital",
+        "text": "Nova aventura ou fase: o Capital volta ao máximo.",
+        "done": "{name} recupera o Capital ({n})."
+      },
+      "escamas": {
+        "name": "Armadura de Escamas",
+        "text": "Imune ao dano e aos efeitos negativos das magias do arcano escolhido (automático).",
+        "immune": "Armadura de Escamas: {name} é imune a {effect} deste arcano.",
+        "immuneDamage": "Armadura de Escamas: {name} é imune ao dano deste arcano."
+      },
+      "baforada": {
+        "name": "Baforada Elemental",
+        "text": "Ação padrão: cone de 2d8 + Resiliência do elemento escolhido e o segundo efeito (com teste). Recarga: d6 na manutenção, somando até 6.",
+        "flavor": "Baforada Elemental de {name} ({choice})",
+        "heal": "Aliados: metade do dano como cura",
+        "noScales": "Escolha a Armadura de Escamas na herança primeiro."
+      },
+      "lascas": {
+        "name": "Lascas Translúcidas",
+        "text": "Acertado pelo seu elemento: +3 Bravura e +3 Genialidade na hora. Uma vez por combate (automático).",
+        "done": "Lascas Translúcidas: {name} recebe +3 Bravura e +3 Genialidade."
+      },
+      "inflexiveis": {
+        "name": "Escamas Inflexíveis",
+        "text": "3 de Redução de Dano contra dano físico (automático)."
+      },
+      "tirano": {
+        "name": "Compleição do Tirano",
+        "text": "Abre as asas (ação padrão) e fica Voador; de novo para pousar."
+      },
+      "asasFolkas": {
+        "name": "Asas da Imaginação",
+        "text": "Fica Voador (ou pousa)."
+      },
+      "tecelao": {
+        "name": "Tecelão Prismático",
+        "text": "Na manutenção puxa um fio aleatório (só um por vez); a próxima magia gasta o fio e recebe o efeito. O botão descarta o fio atual."
+      },
+      "essencia": {
+        "name": "Essência Celestial",
+        "text": "Nenhuma queda causa dano ao Deva."
+      },
+      "shanti": {
+        "name": "Shanti",
+        "text": "Liga-se ao alvo: efeitos são compartilhados, curas e barreiras passam pela metade e a Mana é uma só. Acaba por vontade, PEV abaixo de −1, falha em teste de Mente ou se um sair da cena.",
+        "start": "Shanti: {name} e {other} estão ligados.",
+        "end": "Shanti entre {name} e {other} acabou ({why}).",
+        "shared": "Shanti: {name} também recebe {effect} ×{n}."
+      },
+      "nirvana": {
+        "name": "Nirvana",
+        "text": "Abre as asas (Voador) e, uma vez por cena, remove 1 efeito negativo simples de todos a até 2 espaços.",
+        "cleansed": "Nirvana: {name} perde {effect}.",
+        "nothing": "Nirvana: ninguém por perto tinha efeito negativo."
+      },
+      "moksha": {
+        "name": "Moksha",
+        "text": "Anda por paredes e tetos e nunca sofre dano de queda: está sempre Voador (entra assim no combate)."
+      },
+      "emanacao": {
+        "name": "Emanação Titânica",
+        "text": "Ação padrão: uma categoria de tamanho a mais, +2 Resiliência (com os PEV) e duas Marcas por ação. Acaba no fim da cena, com PEV abaixo de −1 ou falha em teste de Mente.",
+        "start": "{name} entra em Emanação Titânica.",
+        "end": "A Emanação Titânica de {name} acabou ({why})."
+      },
+      "artesao": {
+        "name": "Artesão Nato",
+        "text": "Ação rápida: uma Marca nos alvos (ou em si). Montanha: Bravura; Brisa: Celeridade; Fortaleza: 2d8 + Precisão de Barreira; Restauração: 2 Álgido; Destruição: 2d8 + Precisão de dano na Barreira. Até 3 ativas.",
+        "ask": "Que Marca criar?",
+        "marked": "{name} recebe a {mark}.",
+        "barrier": "{name} ganha {n} de Barreira.",
+        "broke": "{name} perde {n} de Barreira."
+      },
+      "instinto": {
+        "name": "Instinto Primordial",
+        "text": "Nos testes: +1d6 em feitos atléticos ou de criação em condições extremas; em ambiente natural o feito atlético nunca fica abaixo de 10."
+      },
+      "estrutura": {
+        "name": "Estrutura Viva",
+        "text": "Nos testes: +1d6 em feitos atléticos ou de criação estrutural; o que cria ou sustenta recebe +1d de estabilidade."
+      },
+      "montanha": {
+        "name": "Mão da Montanha",
+        "text": "Nos testes: +1d6 ao fabricar, reparar, reforçar ou analisar armas, armaduras, mecanismos e estruturas."
+      },
+      "telestesia": {
+        "name": "Telestesia",
+        "text": "Ação: o alvo testa Mente contra 10 + Disciplina; se falhar, escolha ler pensamentos, analisar o poder de combate, revelar tesouros ou prever movimentos (+1 Guarda contra ele).",
+        "ask": "{name} falhou. O que ler?",
+        "ler": "Ler Pensamentos",
+        "analisar": "Analisar Poder de Combate",
+        "revelar": "Revelar Tesouro",
+        "prever": "Prever Movimentos",
+        "resisted": "{name} resistiu à Telestesia.",
+        "lerDone": "{name} lê os pensamentos de {other}: +2 em testes de Interrogatório, Intimidação ou Lábia contra ele.",
+        "preverDone": "{name} prevê os movimentos de {other}: +1 de Defesa contra ele até o fim do combate.",
+        "nothing": "Nada de valor."
+      },
+      "dadiva": {
+        "name": "Dádiva",
+        "text": "Ao aplicar um efeito positivo, recebe metade dos acúmulos; ao receber, os aliados adjacentes dividem metade (mínimo 1). Automático.",
+        "gave": "Dádiva: {name} também recebe {effect}.",
+        "spread": "Dádiva: os aliados de {name} recebem {effect} ×{n}."
+      },
+      "adversidade": {
+        "name": "Adversidade",
+        "text": "Ao receber efeito negativo: +1 Celeridade. Ao aplicar: +1 Bravura (magia) ou +1 Genialidade (ataque físico). Automático.",
+        "got": "Adversidade: {name} ganha 1 Celeridade.",
+        "gave": "Adversidade: {name} ganha 1 {effect}."
+      },
+      "sedimentacao": {
+        "name": "Sedimentação",
+        "text": "Efeito negativo em si ou num aliado adjacente: na manutenção remove 1 acúmulo dele e dá +2 de Barreira (a você e ao aliado). Automático.",
+        "done": "Sedimentação: −1 {effect} em {name}, +2 Barreira"
+      },
+      "devorar": {
+        "name": "Devorar",
+        "text": "Cura ou efeito positivo num alvo adjacente: rouba metade dos acúmulos ou da cura. Automático.",
+        "stole": "Devorar: {name} rouba {n} de {effect} de {other}.",
+        "heal": "Devorar: {name} rouba {n} da cura de {other}."
+      },
+      "sentidos": {
+        "name": "Sentidos Especiais",
+        "text": "Dois sentidos aguçados (o botão escolhe). Faro vê o Invisível; Visão Aguçada recebe +1 acúmulo de Ofuscado e Faro +1 de Fedorento.",
+        "ask": "Escolha dois sentidos.",
+        "two": "Escolha exatamente dois sentidos."
+      },
+      "senhor": {
+        "name": "Senhor da Espécie",
+        "text": "Ação: os animais mirados testam Mente contra 10 + Disciplina; quem falhar passa para o seu lado (1 por Ranque de Guerreiro Mágico).",
+        "resisted": "{name} resiste ao comando.",
+        "controlled": "{name} passa a obedecer {master}."
+      },
+      "fera": {
+        "name": "A Fera Interior",
+        "text": "5 acúmulos de Fúria em si. Uma vez por capítulo (o mestre renova).",
+        "done": "{name} libera a Fera Interior (5 Fúria)."
+      },
+      "ferais": {
+        "name": "Armas Ferais",
+        "text": "Ataque com garras ou mordida: 2d4 + Força, e um ataque básico extra por rodada."
+      },
+      "coracao": {
+        "name": "Coração Verde",
+        "text": "Liga-se emocionalmente ao alvo (Sabedoria 0 ou mais). Acaba por vontade, PEV abaixo de −1 ou falha em teste de Mente.",
+        "start": "Coração Verde: {name} sente as emoções de {other}.",
+        "end": "O Coração Verde de {name} se desfaz ({why}).",
+        "empty": "{name} não tem emoção consciente para o Coração Verde."
+      },
+      "aura": {
+        "name": "Aura do Vathal",
+        "text": "Magias do seu arcano a até 3 espaços ganham um botão de reação para amplificar (+ nível no arcano), e os acidentes delas caem um nível. Automático.",
+        "button": "Amplificar ({name}, +{n})",
+        "amplified": "{name} amplifica a magia em +{n}."
+      },
+      "asasYks": {
+        "name": "Corrente Aérea — Voo",
+        "text": "Abre as asas e sopra o vento: fica Voador (ou pousa)."
+      },
+      "aquatico": {
+        "name": "Domador das Ondas — Respiração Aquática",
+        "text": "Respira debaixo d'água e não sofre penalidade ao se deslocar na água."
+      },
+      "telurica": {
+        "name": "Pressão Telúrica — Escavar",
+        "text": "Entra no subterrâneo (Subterrâneo) ou volta à superfície.",
+        "down": "{name} desce para o subterrâneo.",
+        "up": "{name} volta à superfície."
+      },
+      "naturais": {
+        "name": "Armas Naturais",
+        "text": "Chifres ou cascos: ataque desarmado de 1d6 + Força."
+      },
+      "erratica": {
+        "name": "Movimentação Errática",
+        "text": "Ignora as penalidades de terreno difícil."
+      },
+      "atracao": {
+        "name": "Encantamento de Atração",
+        "text": "Ao acertar, conduz o alvo até 3 quadrados (ou um aliado mirado). Recarga: 6 no d6 da manutenção.",
+        "ask": "Para que direção e quantos quadrados?",
+        "done": "{name} é conduzido {n} quadrado(s)."
+      },
+      "carga": {
+        "name": "Carga Sangrenta",
+        "text": "Depois de correr 6 espaços ou mais no turno, um ataque básico extra. Recarga: 6 no d6 da manutenção.",
+        "short": "Correu só {n} espaços neste turno (precisa de 6).",
+        "noWeapon": "Nenhuma arma para a investida.",
+        "done": "{name} investe após correr {n} espaços!"
+      },
+      "labirintica": {
+        "name": "Lógica Labiríntica",
+        "text": "Nos testes de Sobrevivência para não se perder: +2d."
+      },
+      "equino": {
+        "name": "Corpo Equino",
+        "text": "Ocupa 2×2 e está sempre Montado (automático)."
+      },
+      "afinidade": {
+        "name": "Afinidade com a Natureza",
+        "text": "Nos testes de Sobrevivência, Animais, Natureza e Medicina: +2d."
+      }
     }
   }
 }

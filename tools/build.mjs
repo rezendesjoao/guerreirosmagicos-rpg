@@ -161,7 +161,8 @@ for (const m of read("magias.json")) {
   magiaDocs.push({
     _id: mid, _key: `!items!${mid}`, name: m.name, type: "magia", img: spellIcon(m.name === "Barreira Mágica" ? "Barreira" : m.name), folder: afid, sort: 0,
     system: { frase: m.frase, custo: m.custo, alcance: m.alcance, conjuracao: m.conjuracao, reacao: m.reacao, dificuldade: m.dificuldade,
-      nivel: "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao },
+      nivel: "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao,
+      elemento: m.elemento ?? "magico", efeitos: m.efeitos ?? [] },
     effects: [], flags: {}
   });
 }
@@ -178,7 +179,7 @@ read("manobras.json").forEach((m, i) => {
   manobraDocs.push({
     _id: mid, _key: `!items!${mid}`, name: m.name, type: "manobra", folder: id(`folder:manobras:${m.grupo}`), sort: (i + 1) * 100,
     img: exists(MANEUVER_ICONS[m.grupo]) ? MANEUVER_ICONS[m.grupo] : "icons/magic/control/buff-flight-wings-runes-blue.webp",
-    system: { grupo: m.grupo, custo: m.custo, acumulavel: m.acumulavel, descricao: m.descricao }, effects: [], flags: {}
+    system: { grupo: m.grupo, custo: m.custo, acumulavel: m.acumulavel, descricao: m.descricao, efeitos: m.efeitos ?? [] }, effects: [], flags: {}
   });
 });
 
@@ -199,7 +200,7 @@ for (const w of read("armas.json")) {
     _id: wid, _key: `!items!${wid}`, name: w.name, type: "arma", img: (icon && exists(icon)) ? icon : "icons/weapons/swords/sword-guard-blue.webp",
     folder: rankFolder.get(w.ranque), sort: 0,
     system: { ranque: w.ranque, tipo: w.tipo, categoria: w.categoria, propriedades: w.propriedades, evolucao: w.evolucao, materiais: w.materiais,
-      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, peso: "", valor: "", descricao: "" },
+      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, elemento: w.elemento ?? "fisico", efeitos: w.efeitos ?? [], peso: "", valor: "", descricao: "" },
     effects: [], flags: {}
   });
 }

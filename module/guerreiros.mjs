@@ -6,7 +6,9 @@ import * as CONFIG_GM from "./config.mjs";
 import { CharacterData, ITEM_MODELS } from "./data.mjs";
 import { CharacterSheet, ItemSheet } from "./sheets.mjs";
 import { castMagic, registerChatButtons, rollAttack, rollTest, useManeuver } from "./rolls.mjs";
-import { EFFECTS, addStacks, applyBarrier, applyDamage, applyHealing, registerCombatHooks, registerEffectHooks, registerEffects, setStacks } from "./effects.mjs";
+import { EFFECTS, DAMAGE_TYPES, addStacks, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, registerCombatHooks, registerEffectHooks, registerEffects, registerSocket, setStacks } from "./effects.mjs";
+import { registerGridHooks } from "./grid.mjs";
+import { ABILITIES, registerAbilities, useAbility } from "./abilities.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -58,10 +60,12 @@ class GuerreirosItem extends Item {
 
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Guerreiros Mágicos RPG — inicializando`);
-  CONFIG.GM = { ...CONFIG_GM, EFFECTS };
+  CONFIG.GM = { ...CONFIG_GM, EFFECTS, DAMAGE_TYPES };
   registerEffects();
   registerEffectHooks();
   registerCombatHooks();
+  registerGridHooks();
+  registerAbilities();
 
   CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
@@ -78,7 +82,11 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyDamage, applyHealing, applyBarrier } };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility } };
+});
+
+Hooks.once("ready", () => {
+  registerSocket();
 });
 
 /** New items get an icon of their kind. */
