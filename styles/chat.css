@@ -1,0 +1,178 @@
+/* =====================================================================================================
+   GUERREIROS MÁGICOS — os cartões do chat, com o céu e o cristal da ficha.
+
+   A mensagem inteira vira uma página de cristal com a borda de céu; o cartão abre com uma faixa azul
+   (a mesma do cabeçalho da ficha), os dados são gemas, os botões são pílulas. As mensagens do sistema
+   recebem a classe .gm-message (module/rolls.mjs).
+   ===================================================================================================== */
+
+.chat-message.gm-message {
+  --gm-ink: #1b2648;
+  --gm-ink-2: #43507c;
+  --gm-ink-3: #7884a8;
+  --gm-sky-night: #142a5c;
+  --gm-sky-deep: #1d3d84;
+  --gm-sky: #3d7fd8;
+  --gm-sky-2: #7db6f1;
+  --gm-sky-pale: #d8eafc;
+  --gm-violet: #7a5cd0;
+  --gm-magenta: #b8489c;
+  --gm-hair: #2b4c8f24;
+  --gm-hair-2: #2b4c8f40;
+  --gm-title: "Cormorant Garamond", "Gelasio", "Georgia", serif;
+  --gm-caps: "Cinzel", "Gelasio", "Georgia", serif;
+  --gm-serif: "Gelasio", "Georgia", serif;
+  --gm-sparkles: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'><g fill='%23ffffff'><path d='M22 18l1.6 4.4 4.4 1.6-4.4 1.6L22 30l-1.6-4.4-4.4-1.6 4.4-1.6z' fill-opacity='.35'/><path d='M118 12l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z' fill-opacity='.4'/><path d='M78 70l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z' fill-opacity='.28'/><circle cx='140' cy='84' r='1.2' fill-opacity='.45'/><circle cx='52' cy='96' r='.9' fill-opacity='.4'/><circle cx='98' cy='40' r='.8' fill-opacity='.5'/></g></svg>");
+  position: relative;
+  padding: 6px 8px 8px;
+  border: 1px solid #9cc2ee;
+  border-radius: 10px;
+  background:
+    radial-gradient(70% 50% at 100% 100%, #7a5cd014, transparent 70%),
+    linear-gradient(180deg, #fbfdff 0%, #eef5fe 100%);
+  box-shadow: 0 0 0 1px #ffffff, 0 6px 16px -8px #142a5c88;
+  color: var(--gm-ink);
+  font-family: var(--gm-serif);
+}
+.chat-message.gm-message[data-gm-crit="hit"] { border-color: #a78be6; box-shadow: 0 0 0 1px #fff, 0 0 12px #7a5cd055; }
+.chat-message.gm-message[data-gm-crit="supreme"] { border-color: #e6c063; box-shadow: 0 0 0 1px #fff, 0 0 16px #f6d77a99; }
+.chat-message.gm-message[data-gm-crit="fumble"] { border-color: #8e4a5a; box-shadow: 0 0 0 1px #fff, 0 0 10px #8e1f3544; }
+
+/* Quem fala e quando */
+.chat-message.gm-message .message-header { margin-bottom: 4px; color: var(--gm-ink-3); }
+.chat-message.gm-message .message-sender { font-family: var(--gm-title); font-weight: 700; font-size: 15px; color: var(--gm-sky-deep); }
+.chat-message.gm-message .message-metadata, .chat-message.gm-message .message-metadata a { color: var(--gm-ink-3); }
+.chat-message.gm-message .message-content { color: var(--gm-ink); font-size: 13px; }
+
+/* -----------------------------------------------------------------------------------------------------
+   O cartão: a faixa de céu no topo
+   ----------------------------------------------------------------------------------------------------- */
+.chat-message.gm-message .gm-card header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 8px;
+  background:
+    var(--gm-sparkles),
+    radial-gradient(40% 140% at 80% -20%, #ffffff40, transparent 70%),
+    linear-gradient(115deg, var(--gm-sky-night) 0%, var(--gm-sky-deep) 45%, #3470c4 85%, #5b97e2 100%);
+  box-shadow: inset 0 0 0 1px #ffffff30, 0 4px 10px -6px #142a5c;
+  color: #fff;
+}
+.chat-message.gm-message[data-gm-kind="magic"] .gm-card header,
+.chat-message.gm-message .gm-card--maneuver header {
+  background: var(--gm-sparkles), radial-gradient(40% 140% at 80% -20%, #ffffff40, transparent 70%), linear-gradient(115deg, #24195a 0%, #4e3a9a 50%, #7a5cd0 100%);
+}
+.chat-message.gm-message .gm-card header img { width: 38px; height: 38px; flex: none; border: 1px solid #ffffffd0; border-radius: 8px; background: #142a5c; box-shadow: 0 0 10px #9fd0ff66; object-fit: cover; }
+.chat-message.gm-message .gm-card header small { font-family: var(--gm-caps); font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #bcd8ff; }
+.chat-message.gm-message .gm-card header h3 { margin: 0; border: none; font-family: var(--gm-title); font-weight: 700; font-size: 20px; line-height: 1.05; color: #fff; text-shadow: 0 0 10px #9fd0ff88, 0 1px 3px #0a173a99; }
+
+/* Frase de conjuração, dados do item */
+.chat-message.gm-message .gm-frase { margin: 0 2px 6px; font-family: var(--gm-title); font-style: italic; font-size: 15px; color: #4e3a9a; }
+.chat-message.gm-message .gm-card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 2px 6px; padding: 5px 8px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 12px; }
+.chat-message.gm-message .gm-card dt { align-self: center; font-family: var(--gm-caps); font-size: 8.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gm-ink-3); }
+.chat-message.gm-message .gm-card dd { margin: 0; font-weight: 600; color: var(--gm-ink); }
+.chat-message.gm-message .gm-card p { margin: 4px 2px 0; font-size: 12.5px; line-height: 1.45; color: var(--gm-ink-2); }
+.chat-message.gm-message .gm-card ul { margin: 4px 2px 0; padding-left: 16px; font-size: 12.5px; color: var(--gm-ink-2); }
+
+/* -----------------------------------------------------------------------------------------------------
+   A rolagem: as gemas dos dados, a fórmula e o total
+   ----------------------------------------------------------------------------------------------------- */
+.chat-message.gm-message .gm-roll-line { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: #ffffffc8; box-shadow: inset 0 0 0 1px var(--gm-hair); }
+.chat-message.gm-message .gm-dice { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Each die is a crystal cut as a diamond */
+.chat-message.gm-message .gm-die {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: radial-gradient(circle at 40% 30%, #ffffff, #dcebfc 50%, #9cc2ee);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--gm-sky-deep);
+}
+.chat-message.gm-message .gm-die.is-match { background: radial-gradient(circle at 35% 28%, #ffffff, var(--gm-sky-2) 45%, var(--gm-sky)); color: #fff; text-shadow: 0 1px 2px #142a5c; }
+.chat-message.gm-message[data-gm-crit="hit"] .gm-die.is-match { background: radial-gradient(circle at 35% 28%, #fff, #b49bf0 45%, var(--gm-violet)); }
+.chat-message.gm-message[data-gm-crit="supreme"] .gm-die.is-match { background: radial-gradient(circle at 35% 28%, #fffbe8, #e6c063 55%, #b98a24); color: #5a3d00; text-shadow: none; }
+.chat-message.gm-message[data-gm-crit="fumble"] .gm-die.is-match { background: radial-gradient(circle at 35% 28%, #c9ccd6, #5a6070 60%, #2e3240); color: #fff; }
+.chat-message.gm-message .gm-formula { flex: 1; min-width: 0; font-size: 11px; color: var(--gm-ink-3); }
+.chat-message.gm-message .gm-total { font-family: var(--gm-title); font-weight: 700; font-size: 32px; line-height: .9; color: var(--gm-sky-deep); text-shadow: 0 0 10px #7db6f155; }
+
+/* Crítico, dificuldade alcançada, alvos */
+.chat-message.gm-message .gm-crit { margin: 6px 0 2px; padding: 4px 10px; border-radius: 14px; font-family: var(--gm-title); font-weight: 700; font-size: 14px; line-height: 1.2; text-align: center; color: #fff; background: linear-gradient(115deg, var(--gm-violet), var(--gm-magenta)); box-shadow: 0 3px 8px -4px #7a5cd0; }
+.chat-message.gm-message .gm-crit--supreme { background: radial-gradient(circle at 30% 30%, #fffbe8, #e6c063 60%, #b98a24); color: #5a3d00; box-shadow: 0 0 12px #f6d77a; }
+.chat-message.gm-message .gm-crit--fumble { background: linear-gradient(115deg, #2e3240, #5a2a36); box-shadow: 0 3px 8px -4px #2e3240; }
+.chat-message.gm-message .gm-reach { margin: 6px 2px 0; font-size: 12px; color: var(--gm-ink-2); }
+.chat-message.gm-message .gm-reach strong { font-family: var(--gm-title); font-size: 14px; color: var(--gm-sky-deep); }
+.chat-message.gm-message .gm-facts { margin: 4px 2px 0; padding-top: 4px; border-top: 1px dashed var(--gm-hair-2); font-size: 11.5px; color: var(--gm-ink-3); }
+.chat-message.gm-message .gm-targets { margin: 5px 0 0; padding: 0; list-style: none; }
+.chat-message.gm-message .gm-targets li { display: flex; align-items: baseline; gap: 4px; padding: 2px 8px; border-radius: 6px; background: #ffffffb0; font-size: 12px; }
+.chat-message.gm-message .gm-targets li + li { margin-top: 2px; }
+.chat-message.gm-message .gm-targets li strong { margin-left: auto; font-family: var(--gm-caps); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.chat-message.gm-message .gm-targets li.is-hit { box-shadow: inset 3px 0 0 #2c8a6a; }
+.chat-message.gm-message .gm-targets li.is-miss { box-shadow: inset 3px 0 0 #a8243b; }
+.chat-message.gm-message .gm-gain { margin: 5px 2px 0; font-size: 11.5px; font-weight: 600; color: var(--gm-violet); }
+.chat-message.gm-message .gm-cast-test { margin: 0 0 6px; padding: 0; background: none; }
+.chat-message.gm-message .gm-cast-test.is-fail .gm-roll-line { background: #fdf0f2; box-shadow: inset 0 0 0 1px #a8243b33; }
+.chat-message.gm-message .gm-accident { margin: 5px 0 0; padding: 4px 8px; border-radius: 6px; background: #fdecef; box-shadow: inset 3px 0 0 #a8243b; font-size: 12px; color: #6e1a2b; }
+
+/* -----------------------------------------------------------------------------------------------------
+   Os botões: pílulas de cristal
+   ----------------------------------------------------------------------------------------------------- */
+.chat-message.gm-message .gm-card__buttons { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.chat-message.gm-message .gm-card__buttons button {
+  flex: 1 1 45%;
+  min-width: 0;
+  height: auto;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff, #e9f2fd);
+  box-shadow: inset 0 0 0 1px #3d7fd877, 0 2px 4px -2px #1d3d8466;
+  font-family: var(--gm-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--gm-sky-deep);
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.chat-message.gm-message .gm-card__buttons button i { color: var(--gm-sky); }
+.chat-message.gm-message .gm-card__buttons button:hover:not(:disabled) { background: linear-gradient(180deg, #5b97e2, var(--gm-sky-deep)); color: #fff; box-shadow: 0 0 10px #7db6f188; }
+.chat-message.gm-message .gm-card__buttons button:hover:not(:disabled) i { color: #fff; }
+.chat-message.gm-message .gm-card__buttons button:disabled { opacity: .45; cursor: default; }
+.chat-message.gm-message .gm-card__buttons--pay button { background: linear-gradient(180deg, #ffffff, #f1ecff); box-shadow: inset 0 0 0 1px #7a5cd077, 0 2px 4px -2px #4e3a9a66; color: #4e3a9a; }
+.chat-message.gm-message .gm-card__buttons--pay button i { color: var(--gm-violet); }
+.chat-message.gm-message .gm-card__buttons--pay button:hover:not(:disabled) { background: linear-gradient(180deg, #9b7fe6, #4e3a9a); }
+
+/* -----------------------------------------------------------------------------------------------------
+   As rolagens de dano, cura e efeito (o cartão de dados do próprio Foundry, vestido de cristal)
+   ----------------------------------------------------------------------------------------------------- */
+.chat-message.gm-message .flavor-text {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--gm-sparkles), linear-gradient(115deg, var(--gm-sky-night), var(--gm-sky-deep) 50%, #3470c4);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+  color: #fff;
+}
+.chat-message.gm-message .flavor-text .gm-flavor { font-family: var(--gm-title); font-weight: 700; font-size: 16px; color: #fff; text-shadow: 0 0 8px #9fd0ff88; }
+.chat-message.gm-message .flavor-text .gm-card__buttons { margin-top: 6px; }
+.chat-message.gm-message .dice-roll .dice-formula,
+.chat-message.gm-message .dice-roll .dice-total {
+  border: none;
+  border-radius: 8px;
+  background: #ffffffc8;
+  box-shadow: inset 0 0 0 1px var(--gm-hair);
+  color: var(--gm-ink-2);
+}
+.chat-message.gm-message .dice-roll .dice-formula { font-size: 12px; }
+.chat-message.gm-message .dice-roll .dice-total { margin-top: 4px; font-family: var(--gm-title); font-weight: 700; font-size: 26px; color: var(--gm-sky-deep); text-shadow: 0 0 10px #7db6f155; }
+.chat-message.gm-message .dice-tooltip .dice { background: #ffffffb0; border-radius: 6px; }
+
+/* A manutenção (só o mestre vê) */
+.chat-message.gm-message.whisper { border-style: dashed; }

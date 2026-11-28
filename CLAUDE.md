@@ -43,7 +43,7 @@ ortografia corrigida.
   Downloads): o texto do jogo. `node tools/build.mjs` gera
   `src/packs/` e compila `packs/` (herancas, regras, tabelas) com o CLI do Foundry da Eternia; `src/packs` e `packs`
   não vão para o git, o zip leva `packs`. Ids estáveis por nome.
-- `styles/guerreiros.css`: tudo. `styles/fonts.css`: Cinzel e Cormorant Garamond (Google Fonts), Gelasio embutida.
+- `styles/guerreiros.css`: ficha e itens; `styles/chat.css`: os cartões (mensagens com a classe `gm-message`, posta no `renderChatMessageHTML` de `rolls.mjs`). `styles/fonts.css`: Cinzel e Cormorant Garamond (Google Fonts), Gelasio embutida.
 
 ## Regras de código
 - Código e comentários em inglês; interface em `lang/pt-BR.json` (registrado também para `en`).

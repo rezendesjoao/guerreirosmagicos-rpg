@@ -288,6 +288,17 @@ function receivers() {
 
 /** The buttons of the cards. */
 export function registerChatButtons() {
+  // The messages of the system wear the sheet's sky and crystal (styles/chat.css)
+  Hooks.on("renderChatMessageHTML", (message, html) => {
+    const ours = message.flags?.[SYSTEM_ID] || /gm-card|gm-flavor/.test(`${message.content}${message.flavor}`);
+    if (!ours) return;
+    html.classList.add("gm-message");
+    const kind = message.flags?.[SYSTEM_ID]?.kind;
+    if (kind) html.dataset.gmKind = kind;
+    const crit = message.flags?.[SYSTEM_ID]?.crit;
+    if (crit) html.dataset.gmCrit = crit;
+  });
+
   Hooks.on("renderChatMessageHTML", (message, html) => {
     const data = message.flags?.[SYSTEM_ID];
     if (!data) return;

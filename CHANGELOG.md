@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+- Cartões do chat com a cara da ficha: faixa de céu no topo (violeta nas magias e manobras), página de cristal,
+  dados como cristais lapidados (os que formam o crítico acendem), total grande, botões em pílula e borda que brilha
+  em violeta no crítico, dourado no supremo e escura na falha crítica. As rolagens de dano e cura também.
+
 ## 0.3.2
 
 - A **Falha Crítica** e o **Acerto Crítico Supremo** só acontecem quando **todos** os dados da rolagem caem em 1 (ou
