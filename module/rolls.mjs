@@ -1,6 +1,6 @@
 import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
-import { CHAT_ACTIONS, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
+import { CHAT_ACTIONS, MANEUVER_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, tokensOf } from "./grid.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -225,7 +225,8 @@ export async function rollAttack(item) {
   const reach = reachOf(item);
   if (actor && !(await beginAction(actor, "attack", { reach, damaging: !!sys.dano, item }))) return null;
   const opportunity = actor ? !ownTurn(actor) : false;
-  const acerto = actor?.system.acerto ? ` + ${actor.system.acerto}` : "";
+  const man = actor ? await filter("attackMods", { hit: 0, dmg: 0, dice: 0, notes: [] }, actor, item) : { hit: 0, dmg: 0, dice: 0, notes: [] };
+  const acerto = ((actor?.system.acerto ?? 0) + man.hit) ? ` + ${(actor?.system.acerto ?? 0) + man.hit}` : "";
   const formula = resolveFormula(actor, sys.acerto || `${testDice()}d6 + Precisão`) + acerto + manaTerm(actor);
   let roll;
   try {
@@ -285,16 +286,19 @@ export async function rollAttack(item) {
     : `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa}${r.mods.hit ? ` · ${r.total}` : ""}${r.hp ? ` · PEV ${r.hp}` : ""})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong>${r.mods.notes.length ? ` <small class="gm-mods">${escape(r.mods.notes.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : "";
   const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg, dice: r.mods.dice }]));
   const showEffects = !results.length || hits.length;
-  const buttons = (sys.dano ? `<button type="button" data-gm-action="damage"><i class="fa-solid fa-burst"></i> ${L(isCritHit(crit.crit) ? "GM.Roll.damageCrit" : "GM.Roll.damage")}</button>` : "")
+  let buttons = (sys.dano ? `<button type="button" data-gm-action="damage"><i class="fa-solid fa-burst"></i> ${L(isCritHit(crit.crit) ? "GM.Roll.damageCrit" : "GM.Roll.damage")}</button>` : "")
     + ((!results.length && canGainMana(actor)) ? manaButton() : "")
     + (showEffects ? effectButtons(sys.efeitos) : "")
     + (actor ? await filter("rollButtons", "", actor, "attack", { hits: hits.length }) : "");
+  const reactions = actor ? await filter("attackReactions", "", actor, results, { crit: crit.crit, opportunity }) : "";
+  if (reactions) buttons += reactions;
+  if (man.notes.length) auto.unshift(...man.notes);
   const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${auto.length ? `<ul class="gm-auto">${auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}`;
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
     content: cardHTML({ title: item.name, subtitle: L("GM.Roll.attack"), roll, crit, buttons, extra, reach: !results.length }),
-    flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid),
+    flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid), manDmg: man.dmg, manDice: man.dice,
       checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) } }
   });
 }
@@ -337,12 +341,13 @@ export function rollDamage(item, crit, attack = {}) {
   const actor = item.actor;
   let dano = item.system.dano;
   if (actor && effectStacks(actor).bencao) dano = blessed(dano);
-  const base = resolveFormula(actor, dano) + manaTerm(actor);
+  if (attack.manDice) dano = moreDice(dano, attack.manDice);
+  const base = resolveFormula(actor, dano) + manaTerm(actor) + (attack.manDmg ? ` + ${attack.manDmg}` : "");
   const doubled = isCritHit(crit);
   const faces = Number(String(item.system.dano).match(/d(\d+)/i)?.[1] ?? 6);
   return rollApplied(actor, doubled ? `(${base}) * 2` : base, F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) }), "damage", {
     ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD },
-    perTarget: attack.perTarget ?? {}
+    perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}
   });
 }
 
@@ -373,7 +378,8 @@ export async function castMagic(item, { forced = false } = {}) {
     if (!used.has(item.id)) await write(actor, { [`flags.${SYSTEM_ID}.magiasUsadas`]: [...used, item.id] });
   }
   // What the heritages change in this casting (the threads of the Folkas…)
-  const mods = actor ? await filter("castMods", { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null }, actor, item) : { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null };
+  const blank = { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null, bonus: 0, dmgBonus: 0, ignoreBarrier: false };
+  const mods = actor ? await filter("castMods", blank, actor, item) : blank;
   const cost = Math.max(0, mods.cost);
   const dificuldade = Math.max(0, mods.dificuldade);
   const arcano = CONFIG.GM.ARCANOS[sys.arcano]?.label ?? "";
@@ -386,7 +392,7 @@ export async function castMagic(item, { forced = false } = {}) {
   let castCrit = null;
   if (dificuldade > 0) {
     const dice = testDice();
-    roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}`, { valor: attributeValue(actor, "disciplina") }).evaluate());
+    roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}${mods.bonus ? ` + ${mods.bonus}` : ""}`, { valor: attributeValue(actor, "disciplina") }).evaluate());
     const crit = critOf(roll, dice);
     castCrit = crit.crit;
     const success = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= dificuldade));
@@ -432,7 +438,7 @@ export async function castMagic(item, { forced = false } = {}) {
   </div>`;
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), content, rolls: roll ? [roll] : [],
-    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0 } }
+    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
   });
   if (actor) await fire("cast", actor, item, message, info);
   return message;
@@ -453,24 +459,33 @@ export function rollSpell(item, index, crit = null, cast = {}) {
   if ((cast.fio === "iris") && ((kind === "damage") || (kind === "heal"))) kind = (kind === "damage") ? "heal" : "damage";
   let base = r.formula;
   if ((cast.fio === "carmesim") && ((kind === "damage") || (kind === "heal"))) base = moreDice(base);
-  let formula = resolveFormula(actor, base) + (kind ? manaTerm(actor) : "") + ((kind && cast.amp) ? ` + ${cast.amp}` : "");
+  let formula = resolveFormula(actor, base) + (kind ? manaTerm(actor) : "") + ((kind && cast.amp) ? ` + ${cast.amp}` : "") + (((kind === "damage") && cast.dmgBonus) ? ` + ${cast.dmgBonus}` : "");
   const doubled = (kind === "damage") && isCritHit(crit);
   if (doubled) formula = `(${formula}) * 2`;
   if (cast.half) formula = `floor((${formula}) / 2)`;
-  const tags = [doubled && L("GM.Roll.doubled"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
+  const tags = [doubled && L("GM.Roll.doubled"), ((kind === "damage") && cast.dmgBonus) && `+${cast.dmgBonus}`, ((kind === "damage") && cast.ignoreBarrier) && L("GM.Maneuver.pastBarrier"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
     cast.fio && (["iris", "carmesim"].includes(cast.fio)) && L(`GM.Ability.fio.${cast.fio}`)].filter(Boolean);
   return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${tags.length ? ` (${tags.join(", ")})` : ""}`, kind, {
-    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null }
+    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier },
+    ignored: cast.ignored ?? []
   });
 }
 
 /** A Mana maneuver: pays its cost in Mana (it never gives Mana back), tells the table and offers its effects. */
-export async function useManeuver(item) {
+/** A maneuver's key from its name ("Golpe Poderoso" → "golpe poderoso"). */
+export const maneuverKey = item => String(item?.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+export async function useManeuver(item, ctx = {}) {
   const actor = item.actor;
   const cost = item.system.custo ?? 0;
+  const def = MANEUVER_RUN[maneuverKey(item)];
   if (actor) {
-    if (!(await beginAction(actor, "maneuver", { damaging: false, item }))) return null;
-    if (!(await spendMana(actor, cost))) return ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
+    if (def?.check && !(await def.check(actor, Object.assign(ctx, { item })))) return null;
+    if (!def?.reaction && !(await beginAction(actor, "maneuver", { damaging: false, item }))) return null;
+    if (!(await spendMana(actor, cost))) {
+      ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
+      return null;
+    }
   }
   const effects = effectButtons(item.system.efeitos);
   const content = `<div class="gm-card gm-card--maneuver">
@@ -479,7 +494,9 @@ export async function useManeuver(item) {
     ${item.system.descricao ? `<p>${escape(item.system.descricao).replace(/\n/g, "<br>")}</p>` : ""}
     ${effects ? `<div class="gm-card__buttons">${effects}</div>` : ""}
   </div>`;
-  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [SYSTEM_ID]: { kind: "maneuver", actorUuid: actor?.uuid, itemId: item.id } } });
+  const message = await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [SYSTEM_ID]: { kind: "maneuver", actorUuid: actor?.uuid, itemId: item.id } } });
+  if (actor && def?.run) await def.run(actor, item, ctx);
+  return message;
 }
 
 /** The tokens a card applies to: the user's targets, or else the controlled tokens. */
@@ -497,8 +514,15 @@ async function applyCard(message, action) {
   const ctx = { ...(data.ctx ?? {}), attacker: source, healer: source };
   const list = receivers();
   if (!list.length) return ui.notifications.warn(L("GM.Apply.none"));
-  for (const token of list) {
-    const target = actorOfToken(token);
+  for (let token of list) {
+    let target = actorOfToken(token);
+    if ((data.ignored ?? []).includes(target.uuid)) continue;
+    const interposer = (action === "applyDamage") ? data.interpose?.[flagKey(target.uuid)] : null;
+    const extraOf = data.perTarget?.[flagKey(target.uuid)];
+    if (interposer && fromUuidSync(interposer)) {
+      target = fromUuidSync(interposer);
+      token = tokenOfActor(target) ?? token;
+    }
     const soul = !!token.getFlag(SYSTEM_ID, "soulOf");
     if ((action === "applyDamage") && source && (ctx.source === "spell")) {
       const block = targetBlock(source, target, { reach: ctx.reach, area: ctx.area });
@@ -508,7 +532,7 @@ async function applyCard(message, action) {
       }
     }
     if (action === "applyDamage") {
-      const extra = data.perTarget?.[flagKey(target.uuid)] ?? {};
+      const extra = extraOf ?? {};
       let amount = total;
       if (extra.dice) amount += (await new Roll(`${extra.dice}d${ctx.faces ?? 6}`).evaluate()).total;
       const r = await applyDamage(target, amount, { ...ctx, bonus: extra.bonus ?? 0, token });
@@ -535,6 +559,7 @@ async function applyEffectLine(message, index, half = false) {
   const hitOnly = (data.kind === "attack") && data.hitUuids?.length;
   for (const { token, actor: target } of targets) {
     if (hitOnly && !line.self && !data.hitUuids.includes(target.uuid)) continue;
+    if (!line.self && (data.ignored ?? []).includes(target.uuid)) continue;
     await applyEffect(target, line.id, n, {
       source: actor, sourceToken, token,
       resist: (crit || line.self) ? null : (line.resist || null), dc: effectDC(actor, line),
@@ -584,7 +609,7 @@ export function registerChatButtons() {
           else ui.notifications.warn(L("GM.Roll.manaFull"));
         }
         else if (action === "damage" && item) await rollDamage(item, data.crit, data);
-        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, half: button.dataset.half === "1" });
+        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, half: button.dataset.half === "1", dmgBonus: data.dmgBonus, ignoreBarrier: data.ignoreBarrier, ignored: data.ignored });
         else if (action === "accident") {
           const n = (data.cost ?? 0) * 2;
           if (data.accident === "dreno") await actor.update({ "system.mana.value": sys.mana.value - n });

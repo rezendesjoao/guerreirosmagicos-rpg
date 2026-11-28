@@ -1,6 +1,7 @@
 import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
 import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
+import { maneuversView } from "./maneuvers.mjs";
 import { effectStacks } from "./data.mjs";
 
 import { CASTINGS, MagicData, effectLinesText, parseEffectLines } from "./data.mjs";
@@ -170,6 +171,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       })).sort((x, y) => x.name.localeCompare(y.name)),
       abilities: abilitiesView(actor),
+      maneuverStrip: await maneuversView(actor),
+      manaNow: sys.mana.value,
       isGM: game.user.isGM,
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),

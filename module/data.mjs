@@ -44,6 +44,8 @@ export function effectMods(actor) {
       else add(key, per * capped);
     }
   }
+  // Postura Defensiva: +2 Defesa until the next action
+  if (actor?.getFlag?.("guerreirosmagicos", "postura")) add("defesa", 2);
   // Emanação Titânica: +2 Resiliência (and the Energia Vital that comes with it)
   if (actor?.getFlag?.("guerreirosmagicos", "emanacao")) add("resiliencia", 2);
   // The stone of Petrificação: no action and +20 Redução de Dano

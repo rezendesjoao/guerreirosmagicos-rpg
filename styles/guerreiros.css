@@ -920,3 +920,21 @@
 .gm-character .gm-ability__text { grid-area: text; font-size: 11.5px; line-height: 1.35; color: var(--gm-ink-2); }
 .gm-character .gm-ability__use { grid-area: use; padding: 2px 9px; border-radius: 10px; font-size: 11px; color: #fff; background: linear-gradient(115deg, var(--gm-sky-deep), var(--gm-violet)); }
 .gm-character .gm-ability__use:hover { filter: brightness(1.15); }
+
+/* Manobras de Mana: a compact strip of chips (cost, name, armed uses); dim when the Mana does not pay */
+.gm-character .gm-maneuvers { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin: -6px 0 16px; }
+.gm-character .gm-maneuvers__mana { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; color: #fff; background: linear-gradient(115deg, var(--gm-sky-deep), var(--gm-sky)); }
+.gm-character .gm-maneuvers__group { display: inline-flex; flex-wrap: wrap; gap: 4px; padding-left: 6px; border-left: 2px solid var(--gm-hair-2); }
+.gm-character .gm-maneuvers__group--fisica { border-left-color: #c8742c; }
+.gm-character .gm-maneuvers__group--magica { border-left-color: var(--gm-violet); }
+.gm-character .gm-maneuvers__group--defensiva { border-left-color: #2c8a6a; }
+.gm-character .gm-mchip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 2px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--gm-hair-2); font-size: 11.5px; color: var(--gm-ink); cursor: pointer; transition: box-shadow .15s, transform .15s; }
+.gm-character .gm-mchip:hover { box-shadow: inset 0 0 0 1px var(--gm-sky), 0 0 8px #7db6f188; transform: translateY(-1px); }
+.gm-character .gm-mchip b { min-width: 17px; height: 17px; display: inline-grid; place-items: center; border-radius: 50%; font-size: 10px; color: #fff; background: var(--gm-sky-deep); }
+.gm-character .gm-maneuvers__group--fisica .gm-mchip b { background: #c8742c; }
+.gm-character .gm-maneuvers__group--magica .gm-mchip b { background: var(--gm-violet); }
+.gm-character .gm-maneuvers__group--defensiva .gm-mchip b { background: #2c8a6a; }
+.gm-character .gm-mchip.is-poor { opacity: .45; }
+.gm-character .gm-mchip.is-armed { box-shadow: inset 0 0 0 1px var(--gm-magenta), 0 0 9px #b8489c66; }
+.gm-character .gm-mchip__armed { font-style: normal; font-size: 10px; font-weight: 700; color: var(--gm-magenta); }
+.gm-character .gm-mchip__react { font-size: 8.5px; color: var(--gm-magenta); opacity: .75; }

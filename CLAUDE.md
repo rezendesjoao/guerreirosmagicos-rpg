@@ -37,6 +37,9 @@ ortografia corrigida.
   (`recarga`, `usado`); fio em `flags.fio`. Mana gasta sempre por `spendMana` (Shanti). Interpretações: nível no arcano
   = nota da Maestria da disciplina (F = 1 … S = 7); Anti-Cura impede toda cura; Restauração dá 2 Álgido; o painel
   oculto do navegador trava animações de token (teste com `animate: false`).
+- Manobras de Mana em `module/maneuvers.mjs`: reconhecidas pelo nome (`KEYS`); as de próximo golpe/magia ficam em
+  `flags.guerreirosmagicos.armadas` e são gastas pelos gatilhos attackMods, castMods, barrierIn, damageIn e
+  resistBonus; reações viram botões via attackReactions e castButtons. A faixa da ficha é `maneuversView`.
 - Escolhas minhas onde o texto não fecha (confirmar com o usuário): Congelado aos 9 de Geladura (o texto do Congelado
   diz 5); Molhado −2 de Calor por acúmulo; Choque testa Mente contra 12; resistência padrão = 10 + Disciplina do
   usuário; Retaliar só quando o ataque acerta; Coral cura o tanto de dano que causou.

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.1 — manobras de Mana automáticas
+
+- A aba Ficha ganhou a faixa **Manobras de Mana**: uma ficha por manobra, agrupadas por cor (Física, Mágica,
+  Defensiva), com o custo, a Mana disponível ao lado; clique usa e paga. As que a Mana não paga ficam apagadas, as
+  armadas brilham com ×N e as reações têm um raio.
+- **Armadas para a próxima rolagem** (acumulam quando a regra diz Sim): Golpe Poderoso (+2 de dano), Golpe Acurado
+  (+2 de acerto), Golpe Fatal (+5d), Canalizar Mana (+1 no teste de Disciplina), Explosão de Mana (+5 de dano da
+  magia), Cascavel (a próxima magia ignora barreiras), Barreira Aprimorada (+2 na próxima barreira que der), Película
+  Protetora (−2 no próximo dano), Vontade Inabalável e Corpo Fechado (+2 no próximo teste de Mente / Corpo).
+- **Tomar a Iniciativa:** +10 na rodada seguinte, um por lado. **Postura Defensiva:** +2 de Defesa até a próxima ação.
+  **Provocar:** alvo a até 6 espaços testa Mente contra 10 + Precisão e fica Provocado por 2 rodadas.
+- **Reações no chat:** Contra-Atacar (no cartão do ataque, para o atacado, com alcance da arma), Interpor (aliado
+  adjacente recebe o dano; Acerto Crítico ignora), Ignorar Alvo (nas magias em área, 2 de Mana por alvo mirado);
+  Golpe Relâmpago ataca de novo na hora.
+
 ## 0.4.0 — efeitos e heranças automáticos
 
 - **Todos os efeitos agem sozinhos.** Ligar um efeito pelo HUD do token, pela ficha ou por um botão do chat passa

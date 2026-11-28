@@ -57,6 +57,8 @@ export async function filter(name, value, ...args) {
 }
 /** Chat buttons the abilities add: action → { run(message, button, actor), allowed(message, actor) }. */
 export const CHAT_ACTIONS = {};
+/** What each Mana maneuver does: key → { check(actor, ctx), run(actor, item, ctx) } (module/maneuvers.mjs). */
+export const MANEUVER_RUN = {};
 
 /** Silêncio takes away the good magical effects: every positive one and these states. */
 const GOOD_STATES = ["gaia", "graca", "veu", "invisivel", "reflexao"];
@@ -198,7 +200,7 @@ const who = actor => `<strong>${escape(actor.name)}</strong>`;
  */
 export async function resist(target, kind, dc, id) {
   const { attributeValue, critOf, applyLuck } = await import("./rolls.mjs");
-  const value = (id === "molhado") ? 0 : attributeValue(target, kind);
+  const value = ((id === "molhado") ? 0 : attributeValue(target, kind)) + await filter("resistBonus", 0, target, kind);
   const mana = target.system.manaBonus ?? 0;
   const roll = await applyLuck(target, await new Roll(`3d6 + ${value}${mana ? ` + ${mana}` : ""}`).evaluate());
   const crit = critOf(roll, 3).crit;
@@ -421,7 +423,7 @@ export async function applyDamage(actor, amount, ctx = {}) {
 
   // Barreira first, then the Energia Vital; Gaia keeps the character standing, Graça brings it back
   const sys = actor.system;
-  const fromBarrier = Math.min(sys.barreira.value, dmg);
+  const fromBarrier = ctx.ignoreBarrier ? 0 : Math.min(sys.barreira.value, dmg);
   let energia = sys.energia.value - (dmg - fromBarrier);
   if ((energia <= 0) && (sys.energia.value > 0 || dmg > 0)) {
     if (s.gaia) {
@@ -556,6 +558,7 @@ export async function applyBarrier(actor, amount, ctx = {}) {
     return applyBarrier(giver, amount, { ...ctx, reflected: true, healer: actor });
   }
   let value = Math.round(amount);
+  value = await filter("barrierIn", value, actor, ctx);
   if ((ctx.source === "spell") && has(actor, "bolhamagica")) value -= 2 * has(actor, "bolhamagica");
   value = Math.max(0, value);
   await actor.update({ "system.barreira.value": Math.min(actor.system.barreira.max, actor.system.barreira.value + value) });
@@ -633,6 +636,7 @@ export async function beginAction(actor, kind, info = {}) {
 
   // What an action sets off
   const lines = [];
+  if (actor.getFlag(SYSTEM_ID, "postura")) await write(actor, { [`flags.${SYSTEM_ID}.-=postura`]: null });
   if (s.invisivel) {
     await setStacks(actor, "invisivel", 0);
     lines.push(F("GM.Auto.seenActing", { name: who(actor) }));

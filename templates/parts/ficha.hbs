@@ -53,6 +53,22 @@
     {{/if}}
   </div>
 
+  {{#if maneuverStrip.length}}
+  <div class="gm-maneuvers">
+    <span class="gm-cap" data-tooltip="{{localize 'GM.Maneuver.stripTip'}}">{{localize "GM.Maneuver.plural"}}</span>
+    <span class="gm-maneuvers__mana" data-tooltip="{{localize 'GM.Pool.manaShort'}}"><i class="fa-solid fa-droplet"></i> {{manaNow}}</span>
+    {{#each maneuverStrip as |g|}}
+    <span class="gm-maneuvers__group gm-maneuvers__group--{{g.group}}">
+      {{#each g.list as |m|}}
+      <a class="gm-mchip {{#if m.armed}}is-armed{{/if}} {{#if m.poor}}is-poor{{/if}} {{#if m.reaction}}is-reaction{{/if}}" data-item-id="{{m.id}}" {{#if @root.editable}}data-action="itemUse"{{/if}} data-tooltip="{{m.short}}">
+        <b>{{m.cost}}</b><span>{{m.name}}</span>{{#if m.armed}}<i class="gm-mchip__armed">×{{m.armed}}</i>{{/if}}{{#if m.reaction}}<i class="fa-solid fa-bolt gm-mchip__react"></i>{{/if}}
+      </a>
+      {{/each}}
+    </span>
+    {{/each}}
+  </div>
+  {{/if}}
+
   {{#if abilities.length}}
   <div class="gm-abilities">
     <header class="gm-head"><h3>{{localize "GM.Ability.title"}}</h3>

@@ -9,6 +9,7 @@ import { castMagic, registerChatButtons, rollAttack, rollTest, useManeuver } fro
 import { EFFECTS, DAMAGE_TYPES, addStacks, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, registerCombatHooks, registerEffectHooks, registerEffects, registerSocket, setStacks } from "./effects.mjs";
 import { registerGridHooks } from "./grid.mjs";
 import { ABILITIES, registerAbilities, useAbility } from "./abilities.mjs";
+import { registerManeuvers } from "./maneuvers.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -66,6 +67,7 @@ Hooks.once("init", () => {
   registerCombatHooks();
   registerGridHooks();
   registerAbilities();
+  registerManeuvers();
 
   CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
