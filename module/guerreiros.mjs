@@ -10,6 +10,7 @@ import { EFFECTS, DAMAGE_TYPES, addStacks, applyBarrier, applyDamage, applyEffec
 import { registerGridHooks } from "./grid.mjs";
 import { ABILITIES, registerAbilities, useAbility } from "./abilities.mjs";
 import { registerManeuvers } from "./maneuvers.mjs";
+import { registerSpells, spellList } from "./spells.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -68,6 +69,7 @@ Hooks.once("init", () => {
   registerGridHooks();
   registerAbilities();
   registerManeuvers();
+  registerSpells();
 
   CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
@@ -84,7 +86,7 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility } };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList };
 });
 
 Hooks.once("ready", () => {

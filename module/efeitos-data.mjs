@@ -648,6 +648,69 @@ export default {
    "mods": {},
    "icon": "icons/magic/unholy/strike-body-life-soul-purple.webp",
    "html": "<p>A energia vital do alvo é corrompida: enquanto durar, ele não pode receber cura de nenhuma fonte (Regeneração inclusive). Dura uma rodada por acúmulo. Comumente associado à Ruína.</p>"
+  },
+  {
+   "id": "derrubado",
+   "name": "Derrubado",
+   "kind": "neg",
+   "icon": "icons/svg/falling.svg",
+   "mods": {
+    "defesaFixa": -2
+   },
+   "stackable": false,
+   "html": "<p>O alvo está caído no chão: −2 na Defesa. Levanta-se ao se mover (o primeiro deslocamento o põe de pé) ou na manutenção seguinte.</p>"
+  },
+  {
+   "id": "agarrado",
+   "name": "Agarrado",
+   "kind": "neg",
+   "icon": "icons/svg/net.svg",
+   "mods": {},
+   "html": "<p>Preso por tentáculos, pirâmides ou outras amarras mágicas: não pode se mover por conta própria e não pode evadir (os ataques contra ele ignoram a sua Agilidade na Defesa). Dura uma rodada por acúmulo.</p>"
+  },
+  {
+   "id": "pacificado",
+   "name": "Pacificado",
+   "kind": "neg",
+   "icon": "icons/svg/sun.svg",
+   "mods": {},
+   "stackable": false,
+   "html": "<p>Acalmado pela magia: não pode atacar nem realizar ações agressivas (magias de dano, manobras ofensivas), mas se defende normalmente. Qualquer ameaça óbvia (receber dano) anula o efeito.</p>"
+  },
+  {
+   "id": "desabilitado",
+   "name": "Desabilitado",
+   "kind": "neg",
+   "icon": "icons/svg/stoned.svg",
+   "mods": {},
+   "stackable": false,
+   "html": "<p>Desligado por completo (Construtos atingidos por Estrelas Cadentes): não age nem se move até a próxima manutenção.</p>"
+  },
+  {
+   "id": "fogoselvagem",
+   "name": "Fogo Selvagem",
+   "kind": "neg",
+   "icon": "icons/svg/explosion.svg",
+   "mods": {},
+   "html": "<p>Chamas doentias e pegajosas (Peste Ígnea). Na manutenção o alvo perde 1 PEV por acúmulo (dano de Calor contínuo) e as chamas saltam: cada criatura adjacente recebe 1 acúmulo de Queimadura. Não é apagado por Molhado.</p>"
+  },
+  {
+   "id": "primavera",
+   "name": "Primavera",
+   "kind": "state",
+   "icon": "icons/svg/oak.svg",
+   "mods": {},
+   "cap": 5,
+   "html": "<p>Uma nuvem de pétalas circunda o alvo (Infusão Primavera): a cada vez que recebe dano ganha 1 acúmulo, até 5. O conjurador pode ativá-los com uma ação normal: Pot × 1 de dano por acúmulo em área 2x2 ao redor do alvo (Infusão Inverno se o alvo tiver Geladura).</p>"
+  },
+  {
+   "id": "transformado",
+   "name": "Transformado",
+   "kind": "state",
+   "icon": "icons/svg/pawprint.svg",
+   "mods": {},
+   "stackable": false,
+   "html": "<p>Reduzido à forma de uma Podorna (Feitiçaria) ou de outra fera: não pode utilizar magias, técnicas, armas nem habilidades raciais, e não consegue falar.</p>"
   }
  ]
 };

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.5.0 — compêndio de magias automatizado (ranques E a B)
+
+- **136 magias novas** no compêndio Magias: Desvelar (ranque E) e todas as dos ranques D, C e B dos handouts, com
+  palavras, custo, alcance, conjuração, dificuldade, nível, ranque, arcano, elemento, rolagens e efeitos. As de
+  ranque E ganharam o nível (Novato/Aprendiz), que a Reflexão usa. Ícones por arcano e elemento.
+- **Toda magia se resolve sozinha** (`module/spells.mjs`): ao sair no teste de Disciplina, a magia acha os alvos
+  (os marcados com T, a área ao redor do alvo ou do conjurador, cone, linha, o primeiro no caminho do projétil, um
+  quadrado clicado), rola com os atributos do conjurador (+1 por 5 de Mana, fios dos Folkas, amplificação dos
+  Vathal, crítico dobra dano e acúmulos e dispensa o teste) e aplica dano, cura, barreira e efeitos com teste de
+  resistência, condições de alvo (Morto-Vivo, Construto, Besta, Demônio, Espírito, Réptil/Dracun, sagrado, pelagem,
+  Elite/Boss pelo campo Tipo da ficha e pela herança), noite e chuva da cena. Sem alvo, o cartão guarda o botão
+  **Resolver magia**. Um cartão de Resolução mostra as rolagens e o que aconteceu, com botões de acompanhamento
+  (Explosão Rápida, Ativar Primavera, Arremessar, Manter o toque, Relâmpago, Apagar a luz, Detonar, Trazer de
+  volta…).
+- **Áreas que ficam na cena** (desenho na cena, agem na manutenção e quando alguém entra): poça de ácido, cerca e
+  muro de fogo (empurra para trás), Inferno, glifo oculto, névoa fétida, névoa misteriosa (avança e oculta
+  aliados), borrasca de areia, chão derretido, águas-vivas, garoa, ar estagnado, portais e buraco negro (puxa).
+  Apagar o desenho desfaz a área.
+- **Invocações**: estalagmite e muralha de gelo (bloqueiam passagem e têm durabilidade), soldados de terracota (com
+  maça, agem depois do mestre, somem em 3 rodadas ou a mais de 20 espaços), totem (Gaia aos adjacentes), pirâmide
+  vítrea (prende e corta magias pela metade), Eco/Miragem, esfera de sangue (cura o conjurador ou explode).
+- **Marcas com duração**: Eclipse (explode na manutenção ou se o alvo conjurar), Lapso (repete na primeira ação),
+  Contrato da Agonia, Armadura Elétrica (descarga em quem golpeia de perto), Leque de Adagas (dispara em quem chega a
+  4), Kyrie, Escudo Besouro (+1 Mana ao quebrar), Bafagem/Tapume (−1d de Vetoriais/Hastes), Aço Hecatonquíro,
+  Sacrifício (trava a cura), Diadema (+10 de Disciplina), Necromancia (controle), Feitiçaria (Transformado),
+  Desvelar (leitura a cada rodada, 1 de Mana), Voz do Mar (eco no seu próximo turno), Arauto da Chuva, Desejo de
+  Urano (muda o clima da cena após 1d4 rodadas), Rebobinar (volta ao início do combate).
+- **Efeitos novos**: Derrubado, Agarrado, Pacificado, Desabilitado, Fogo Selvagem, Primavera e Transformado. Benção e
+  Maldição se anulam. Karma neutro devolve a Mana do Lume do Julgamento.
+- Conjurações **Total** e **Conjunta** na ficha da magia. Empurrões esperam o token assentar (no Foundry 14 a
+  posição só muda no fim da animação).
+
 ## 0.4.1 — manobras de Mana automáticas
 
 - A aba Ficha ganhou a faixa **Manobras de Mana**: uma ficha por manobra, agrupadas por cor (Física, Mágica,

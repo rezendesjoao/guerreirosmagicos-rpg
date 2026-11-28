@@ -1,6 +1,6 @@
 import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
-import { CHAT_ACTIONS, MANEUVER_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
+import { ATTACK_TARGET_MODS, CHAT_ACTIONS, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, tokensOf } from "./grid.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -211,6 +211,9 @@ export function attackMods(attacker, target, aTok, tTok, item) {
     out.reveal = under;
     out.notes.push(`${EFFECTS[under].name} +2d`);
   }
+  for (const fn of ATTACK_TARGET_MODS) {
+    try { fn(attacker, target, aTok, tTok, item, out); } catch(err) { console.error(`${SYSTEM_ID} | attack mods`, err); }
+  }
   return out;
 }
 
@@ -266,6 +269,7 @@ export async function rollAttack(item) {
         await write(r.actor, { "system.mana.value": r.actor.system.mana.value - 1 });
         auto.push(F("GM.Auto.ardor", { name: escape(r.name) }));
       }
+      for (const on of r.mods.onHit ?? []) await applyEffect(r.actor, on.id, on.n, { source: actor, quiet: true });
       const back = effectStacks(r.actor).retaliar;
       if (back) {
         await applyDamage(actor, back, { source: "other", attacker: r.actor, quiet: true });
@@ -346,7 +350,7 @@ export function rollDamage(item, crit, attack = {}) {
   const doubled = isCritHit(crit);
   const faces = Number(String(item.system.dano).match(/d(\d+)/i)?.[1] ?? 6);
   return rollApplied(actor, doubled ? `(${base}) * 2` : base, F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) }), "damage", {
-    ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD },
+    ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD, crit: doubled, reach: reachOf(item) },
     perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}
   });
 }
@@ -372,6 +376,8 @@ export async function castMagic(item, { forced = false } = {}) {
   const sys = item.system;
   if (actor && (actor.system.mana.value < 0)) return ui.notifications.warn(L("GM.Magic.negativeMana"));
   const damaging = (sys.rolagens ?? []).some(r => applyKind(r.rotulo) === "damage");
+  const auto = SPELL_RUN[spellKey(item)] ?? null;
+  if (actor && !forced && auto?.canCast && !(await auto.canCast(actor, item))) return null;
   if (actor && !forced && !(await beginAction(actor, "spell", { damaging, verbal: !!sys.frase, item }))) return null;
   if (actor && forced) {
     const used = new Set(actor.getFlag(SYSTEM_ID, "magiasUsadas") ?? []);
@@ -419,8 +425,9 @@ export async function castMagic(item, { forced = false } = {}) {
   ].filter(([, v]) => (v !== "") && (v !== null) && (v !== undefined)).map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join("");
   const info = { accident, cost, fio: mods.fio, arcano: sys.arcano, crit: castCrit, roll };
   const extraButtons = actor ? (await filter("castButtons", "", actor, item, info)) + (roll ? await filter("rollButtons", "", actor, "magic") : "") : "";
-  const rolls = (sys.rolagens ?? []).map((r, i) => `<button type="button" data-gm-action="spellRoll" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${escape(r.rotulo)}</button>`).join("")
-    + (accident ? "" : effectButtons(sys.efeitos));
+  const rolls = (auto && actor) ? (accident ? "" : `<button type="button" data-gm-action="spellResolve"><i class="fa-solid fa-wand-magic-sparkles"></i> ${L("GM.Spell.resolve")}</button>`)
+    : (sys.rolagens ?? []).map((r, i) => `<button type="button" data-gm-action="spellRoll" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${escape(r.rotulo)}</button>`).join("")
+      + (accident ? "" : effectButtons(sys.efeitos));
   const pay = cost ? `<button type="button" data-gm-action="payMana"><i class="fa-solid fa-droplet"></i> ${F("GM.Magic.payMana", { n: cost })}</button>`
     + `<button type="button" data-gm-action="payEnergy"><i class="fa-solid fa-heart"></i> ${F("GM.Magic.payEnergy", { n: cost })}</button>` : "";
   const accidentButton = ["dreno", "queima"].includes(accident) ? `<button type="button" data-gm-action="accident"><i class="fa-solid fa-skull"></i> ${F(`GM.Accident.${accident}Apply`, { n: cost * 2 })}</button>` : "";
@@ -441,8 +448,13 @@ export async function castMagic(item, { forced = false } = {}) {
     flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
   });
   if (actor) await fire("cast", actor, item, message, info);
+  // An automated spell resolves itself at once (the button stays for when it still waits on targets)
+  if (auto && actor && !accident) await auto.resolve(item, message);
   return message;
 }
+
+/** A spell's key from its name ("Luz Resplandecente" → "luz resplandecente"). */
+export const spellKey = item => String(item?.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 /** Benção and the Fio Carmesim: one more die of a formula ("1d8 + Força" → "2d8 + Força"). */
 export const moreDice = (formula, n = 1) => String(formula).replace(/(\d*)d(\d+)/i, (m, k, f) => `${(Number(k) || 1) + n}d${f}`);
@@ -466,7 +478,7 @@ export function rollSpell(item, index, crit = null, cast = {}) {
   const tags = [doubled && L("GM.Roll.doubled"), ((kind === "damage") && cast.dmgBonus) && `+${cast.dmgBonus}`, ((kind === "damage") && cast.ignoreBarrier) && L("GM.Maneuver.pastBarrier"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
     cast.fio && (["iris", "carmesim"].includes(cast.fio)) && L(`GM.Ability.fio.${cast.fio}`)].filter(Boolean);
   return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${tags.length ? ` (${tags.join(", ")})` : ""}`, kind, {
-    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier },
+    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier, crit: doubled },
     ignored: cast.ignored ?? []
   });
 }

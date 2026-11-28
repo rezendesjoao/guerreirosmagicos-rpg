@@ -238,7 +238,7 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
 }
 
 /** How a spell is cast. */
-export const CASTINGS = { "": "—", "Rápida": "Rápida", "Normal": "Normal", "Reação": "Reação" };
+export const CASTINGS = { "": "—", "Rápida": "Rápida", "Normal": "Normal", "Total": "Total", "Conjunta": "Conjunta", "Reação": "Reação" };
 
 /**
  * A spell: its words, cost (paid in Mana or Energia Vital, the caster's choice), range, casting, difficulty, level

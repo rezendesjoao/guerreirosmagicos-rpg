@@ -129,10 +129,19 @@ const SPELL_ICONS = {
   "Dardo Arcano": "icons/magic/unholy/projectile-bolts-salvo-pink.webp",
   "Ar Estagnado": "icons/magic/air/fog-gas-smoke-swirling-gray.webp"
 };
-const spellIcon = name => {
-  const p = SPELL_ICONS[name];
-  const file = p && path.join("C:/Users/Administrador/AppData/Local/Programs/Foundry Virtual Tabletop/resources/app/public", p);
-  return (p && fs.existsSync(file)) ? p : "icons/magic/symbols/runes-star-blue.webp";
+/** The other spells get an icon by their element, else by their arcano. */
+const ELEMENT_ICONS = { calor: "icons/magic/fire/projectile-fireball-orange.webp", eletrico: "icons/magic/lightning/bolt-forked-blue.webp", frio: "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp" };
+const ARCANO_ICONS = {
+  sol: "icons/magic/light/beam-rays-yellow.webp", ceu: "icons/magic/air/wind-swirl-gray-blue.webp", terra: "icons/magic/earth/projectiles-stone-salvo.webp",
+  agua: "icons/magic/water/wave-water-blue.webp", lua: "icons/magic/control/hypnosis-mesmerism-swirl.webp", estrela: "icons/magic/symbols/star-rising-purple.webp",
+  proibida: "icons/magic/unholy/orb-glowing-purple.webp", cura: "icons/magic/life/cross-area-circle-green-white.webp",
+  protecao: "icons/magic/defensive/barrier-shield-dome-blue-purple.webp", ruina: "icons/magic/death/skull-energy-light-purple.webp"
+};
+const spellIcon = (name, m = {}) => {
+  const PUBLIC = "C:/Users/Administrador/AppData/Local/Programs/Foundry Virtual Tabletop/resources/app/public";
+  const ok = p => p && (!fs.existsSync(PUBLIC) || fs.existsSync(path.join(PUBLIC, p)));
+  for (const p of [SPELL_ICONS[name], ELEMENT_ICONS[m.elemento], ARCANO_ICONS[m.arcano]]) if (ok(p)) return p;
+  return "icons/magic/symbols/runes-star-blue.webp";
 };
 const FOUNDRY_PUBLIC = "C:/Users/Administrador/AppData/Local/Programs/Foundry Virtual Tabletop/resources/app/public";
 const exists = p => !fs.existsSync(FOUNDRY_PUBLIC) || fs.existsSync(path.join(FOUNDRY_PUBLIC, p));
@@ -159,9 +168,9 @@ for (const m of read("magias.json")) {
   const afid = folder(`a:${m.arcano}`, arcLabel, dfid, 0);
   const mid = id(`magia:${m.name === "Barreira Mágica" ? "Barreira" : m.name}`);
   magiaDocs.push({
-    _id: mid, _key: `!items!${mid}`, name: m.name, type: "magia", img: spellIcon(m.name === "Barreira Mágica" ? "Barreira" : m.name), folder: afid, sort: 0,
+    _id: mid, _key: `!items!${mid}`, name: m.name, type: "magia", img: spellIcon(m.name === "Barreira Mágica" ? "Barreira" : m.name, m), folder: afid, sort: 0,
     system: { frase: m.frase, custo: m.custo, alcance: m.alcance, conjuracao: m.conjuracao, reacao: m.reacao, dificuldade: m.dificuldade,
-      nivel: "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao,
+      nivel: m.nivel ?? "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao,
       elemento: m.elemento ?? "magico", efeitos: m.efeitos ?? [] },
     effects: [], flags: {}
   });

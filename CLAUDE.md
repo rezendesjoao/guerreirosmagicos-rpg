@@ -40,6 +40,28 @@ ortografia corrigida.
 - Manobras de Mana em `module/maneuvers.mjs`: reconhecidas pelo nome (`KEYS`); as de próximo golpe/magia ficam em
   `flags.guerreirosmagicos.armadas` e são gastas pelos gatilhos attackMods, castMods, barrierIn, damageIn e
   resistBonus; reações viram botões via attackReactions e castButtons. A faixa da ficha é `maneuversView`.
+- Magias em `module/spells.mjs` (pedido de 2026-11-28: o compêndio inteiro, ranques E a B, 100% automático), por
+  nome (`spellKey`, `SPELL_RUN`); a maquinaria em `module/spell-engine.mjs`: `Cast` (alvos, `roll`, `hit`, `fx`,
+  `heal`, `barrier`, cartão de Resolução com botões `spellAct`), grade (área N×N = raio floor(N/2), mínimo 1, em
+  Chebyshev; cone/linha a partir do conjurador na direção do alvo; projétil acerta o primeiro no caminho), zonas
+  (flag `zones` da cena + Drawing; `ZONES[kind].tick/enter/end`), invocações (atores na pasta Invocações, flag
+  `summon`; `object` bloqueia passagem) e marcas (`flags.guerreirosmagicos.magia.<chave>`, `until` = rodada do fim).
+  `castMagic` chama `resolve` logo após o teste; sem alvo, o botão Resolver magia fica. Os dados vêm de
+  `tools/magias-novas.mjs` (gera `src/data/magias.json`; rode-o de novo só para recriar). Gatilhos novos em
+  `effects.mjs`: action (beginAction), roundStart (fim da manutenção), keepStack; `ATTACK_TARGET_MODS` em
+  attackMods (com `onHit`); `gmOp`/`registerGMOp` para o que só o mestre cria. Testes: um mundo com Mago/inimigos e
+  `SPELL_RUN[chave].resolve(item, null)` com os diálogos respondidos (todas as 153 sem erro em 2026-11-28).
+- Escolhas minhas nas magias (confirmar com o usuário): áreas ofensivas só pegam o outro lado e as de ajuda só o
+  seu; resistência = 10 + Disciplina (Incêndio, Glifo, Necromancia e Feitiçaria usam o total do teste do
+  conjurador); Derrubado = −2 Defesa até se mover; Agarrado = não anda nem evade (ataques somam a Agilidade dele);
+  Fogo Selvagem = 1 por acúmulo na manutenção e 1 Queimadura nos adjacentes; Peste Ígnea dobra, queima e ativa o
+  Fogo Selvagem na hora; Gavinhas = 2 Enraizado; poça de ácido = Pot por manutenção e ao entrar, 3 rodadas;
+  durações não escritas = 3 rodadas (Borrasca, Ar Estagnado, Muralha de Gelo, Névoa Fétida…); Totem com
+  durabilidade 10 + Sab×2; Lufada leva 1 a 3 quadrados; Kyrie Profanum devolve o d4 a quem feriu; Mortalha cura na
+  hora o mesmo que a Regeneração; Super Derretimento centrado no conjurador (que não queima); Bolha Mágica com custo
+  3, alcance 4, dif. 12 (o handout só tem a linha do efeito); a versão B do Eco Silencioso virou "Miragem Estática"
+  (nome do encantamento); Ventríloquo ficou fora (handout vazio); Mordida do Wendigo só dá Anti-Cura (o handout não
+  tem dano).
 - Escolhas minhas onde o texto não fecha (confirmar com o usuário): Congelado aos 9 de Geladura (o texto do Congelado
   diz 5); Molhado −2 de Calor por acúmulo; Choque testa Mente contra 12; resistência padrão = 10 + Disciplina do
   usuário; Retaliar só quando o ataque acerta; Coral cura o tanto de dano que causou.

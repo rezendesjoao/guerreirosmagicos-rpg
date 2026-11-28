@@ -59,6 +59,10 @@ export async function filter(name, value, ...args) {
 export const CHAT_ACTIONS = {};
 /** What each Mana maneuver does: key → { check(actor, ctx), run(actor, item, ctx) } (module/maneuvers.mjs). */
 export const MANEUVER_RUN = {};
+/** What each spell does when cast: key → { resolve, canCast } (module/spells.mjs). */
+export const SPELL_RUN = {};
+/** Per-target attack modifiers the spells add (Bafagem, Agarrado, Aço…): fn(attacker, target, aTok, tTok, item, out). */
+export const ATTACK_TARGET_MODS = [];
 
 /** Silêncio takes away the good magical effects: every positive one and these states. */
 const GOOD_STATES = ["gaia", "graca", "veu", "invisivel", "reflexao"];
@@ -103,6 +107,12 @@ const GM_OPS = {
   }
 };
 
+/** Register an operation the GM does for players (the spells create tokens, drawings, scene state…). */
+export function registerGMOp(name, fn) { GM_OPS[name] = fn; }
+
+/** Run an operation as the GM: here when this user is a GM, else relayed to the active GM. */
+export const gmOp = (name, ...args) => (game.user.isGM ? GM_OPS[name]?.(...args) : relay(name, ...args));
+
 /** The socket: the active GM does what a player asked and answers when it is done. */
 export function registerSocket() {
   game.socket.on(SOCKET, async msg => {
@@ -118,7 +128,7 @@ export function registerSocket() {
 }
 
 /** Ask the GM to do it (and wait, at most a few seconds). */
-function relay(op, ...args) {
+export function relay(op, ...args) {
   if (!game.users.activeGM) {
     ui.notifications.warn(L("GM.Auto.noGM"));
     return Promise.resolve();
@@ -182,7 +192,7 @@ const frozenLock = (actor, id) => ((id === "geladura") || (id === "congelado")) 
 const tokenFor = (actor, token = null) => token ?? tokensOf(actor)[0] ?? null;
 
 /** An actor's line in the chat (the automatic effects tell the table what they did). */
-function report(lines, title = L("GM.Auto.label")) {
+export function report(lines, title = L("GM.Auto.label")) {
   if (!lines.length) return null;
   return ChatMessage.create({
     content: `<div class="gm-card gm-card--auto"><header><div><small>${L("GM.Auto.label")}</small><h3>${escape(title)}</h3></div></header><ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul></div>`
@@ -349,6 +359,15 @@ async function onLand(target, id, gained, ctx, lines) {
       if (gone.length) lines.push(F("GM.Auto.silenced", { name: who(target), n: gone.length }));
       break;
     }
+    case "bencao":
+    case "maldicao": {
+      const other = (id === "bencao") ? "maldicao" : "bencao";
+      if (has(target, other)) {
+        await setStacks(target, other, 0);
+        lines.push(F("GM.Auto.cancels", { name: who(target), effect: EFFECTS[id].name, other: EFFECTS[other].name }));
+      }
+      break;
+    }
     case "petrificacao":
       if (ctx.stone) await setStacks(target, "petrificacao", 1, { flags: { contador: 0, pedra: true }, suffix: ` (${L("GM.Auto.stone")})` });
       break;
@@ -445,6 +464,10 @@ export async function applyDamage(actor, amount, ctx = {}) {
       await setStacks(actor, "invisivel", 0);
       lines.push(F("GM.Auto.seen", { name: who(actor) }));
     }
+    if (s.pacificado && isAttack) {
+      await setStacks(actor, "pacificado", 0);
+      lines.push(F("GM.Auto.pacifyEnds", { name: who(actor) }));
+    }
     if (direct && s.sono) {
       await setStacks(actor, "sono", 0);
       lines.push(F("GM.Auto.woke", { name: who(actor) }));
@@ -469,7 +492,7 @@ export async function applyDamage(actor, amount, ctx = {}) {
     const mine = tokenFor(actor, ctx.token);
     if (mine) {
       for (const other of canvas.scene?.tokens.contents ?? []) {
-        if (!other.actor || (other.actor === actor) || !has(other.actor, "choque") || (squares(mine, other) > 4)) continue;
+        if (!other.actor || (other.actor === actor) || !(has(other.actor, "choque") || other.actor.getFlag(SYSTEM_ID, "magia")?.armadura) || (squares(mine, other) > 4)) continue;
         lines.push(F("GM.Auto.shockChain", { name: who(other.actor), other: who(actor) }));
         await applyDamage(other.actor, amount, { ...ctx, chained: true, token: other });
       }
@@ -620,6 +643,9 @@ export async function beginAction(actor, kind, info = {}) {
   const name = actor.name;
   const no = key => { ui.notifications.warn(F(key, { name })); return false; };
   if (s.congelado) return no("GM.Auto.noActFrozen");
+  if (s.desabilitado) return no("GM.Auto.noActDisabled");
+  if (s.transformado && ["attack", "spell", "maneuver"].includes(kind)) return no("GM.Auto.noActTransformed");
+  if (s.pacificado && ((kind === "attack") || info.damaging)) return no("GM.Auto.noActPacified");
   if (actor.system.efeitos?.pedra) return no("GM.Auto.noActStone");
   const outOfTurn = !ownTurn(actor);
   if (s.sono && outOfTurn) return no("GM.Auto.noActSleep");
@@ -663,6 +689,7 @@ export async function beginAction(actor, kind, info = {}) {
   }
   if ((kind === "attack") && s.ignicao) lines.push(F("GM.Auto.ignitionAttack", { name: who(actor) }));
   await report(lines);
+  await fire("action", actor, kind, info);
   return true;
 }
 
@@ -694,6 +721,11 @@ export async function maintenance(combat) {
       parts.push(F("GM.Maintenance.bleed", { n: damage, e: efforts }));
     }
     if (efforts) await actor.unsetFlag(SYSTEM_ID, "esforcos");
+    if (stacks.fogoselvagem) {
+      const { damage } = await applyDamage(actor, stacks.fogoselvagem, { source: "dot", type: "calor", quiet: true });
+      parts.push(F("GM.Maintenance.wildfire", { n: damage }));
+      await wildfireSpread(actor);
+    }
     if (stacks.regeneracao) {
       await applyHealing(actor, stacks.regeneracao, { instant: false });
       parts.push(F("GM.Maintenance.regen", { n: stacks.regeneracao }));
@@ -710,16 +742,28 @@ export async function maintenance(combat) {
     for (const effect of actor.effects.contents) {
       const id = [...(effect.statuses ?? [])][0];
       if (!id || !EFFECTS[id] || (EFFECTS[id].kind === "state") || frozenLock(actor, id)) continue;
+      if (await filter("keepStack", false, actor, id)) continue;
       await setStacks(actor, id, stacksOf(effect) - 1);
     }
     if (even && await gainMana(actor)) parts.push(L("GM.Maintenance.mana"));
     if (parts.length) lines.push(`<li><strong>${escape(actor.name)}</strong>: ${parts.join(", ")}</li>`);
   }
+  await fire("roundStart", combat);
   const title = F(even ? "GM.Maintenance.titleEven" : "GM.Maintenance.title", { round: combat.round });
   return ChatMessage.create({
     content: `<div class="gm-card"><header><div><small>${L("GM.Maintenance.label")}</small><h3>${title}</h3></div></header>${lines.length ? `<ul>${lines.join("")}</ul>` : `<p>${L("GM.Maintenance.nothing")}</p>`}</div>`,
     whisper: game.users.filter(u => u.isGM).map(u => u.id)
   });
+}
+
+/** Fogo Selvagem: the flames jump, 1 Queimadura to every creature next to the burning one. */
+export async function wildfireSpread(actor) {
+  const mine = tokenFor(actor);
+  if (!mine) return;
+  for (const other of canvas.scene?.tokens.contents ?? []) {
+    if (!other.actor || (other.actor === actor) || !adjacent(mine, other) || other.actor.getFlag(SYSTEM_ID, "summon")?.object) continue;
+    await applyEffect(other.actor, "queimadura", 1, { token: other, quiet: true });
+  }
 }
 
 /**
@@ -740,7 +784,11 @@ async function judgeKarma(actor) {
     const roll = await new Roll(`2d8 + ${pot}`).evaluate();
     await applyHealing(actor, roll.total, { instant: false });
     text = F("GM.Maintenance.karmaHelp", { n: roll.total });
-  } else text = F("GM.Maintenance.karmaNeutral", { caster: escape(caster.name) });
+  } else {
+    text = F("GM.Maintenance.karmaNeutral", { caster: escape(caster.name) });
+    const refund = effectOf(actor, "karma")?.getFlag(SYSTEM_ID, "custo") ?? 0;
+    if (refund && caster.system?.mana) await write(caster, { "system.mana.value": Math.min(caster.system.mana.max, caster.system.mana.value + refund) });
+  }
   await actor.unsetFlag(SYSTEM_ID, "deeds");
   await setStacks(actor, "karma", 0);
   return text;

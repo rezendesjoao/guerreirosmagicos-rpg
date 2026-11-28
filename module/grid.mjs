@@ -69,6 +69,8 @@ export function moveBlock(actor) {
   const stacks = effectStacks(actor);
   if (stacks.enraizado) return "enraizado";
   if (stacks.congelado) return "congelado";
+  if (stacks.agarrado) return "agarrado";
+  if (stacks.desabilitado) return "desabilitado";
   if (actor.system?.efeitos?.pedra) return "petrificacao";
   return null;
 }
@@ -108,7 +110,11 @@ export async function pushAway(doc, from, n) {
     y = ny;
     moved++;
   }
-  if (moved) await doc.update({ x, y }, { gmForced: true, animate: true });
+  if (moved) {
+    await doc.update({ x, y }, { gmForced: true, animate: true });
+    // Foundry 14 commits the position as the movement plays: wait for it, so the next push sees where it stands
+    for (let i = 0; (i < 40) && ((doc.x !== x) || (doc.y !== y)); i++) await new Promise(r => setTimeout(r, 50));
+  }
   return moved;
 }
 
