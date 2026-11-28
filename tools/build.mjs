@@ -80,7 +80,7 @@ const journals = read("regras.json").map((j, i) => {
   const jid = id(`journal:${j.name}`);
   return {
     _id: jid, _key: `!journal!${jid}`, name: j.name, folder: null, sort: (i + 1) * 1000, flags: {},
-    pages: j.pages.map((p, k) => {
+    pages: ((j.name === "Armas") ? weaponPages() : j.pages).map((p, k) => {
       const pid = id(`page:${j.name}:${p.name}`);
       return { _id: pid, _key: `!journal.pages!${jid}.${pid}`, name: p.name, type: "text", sort: (k + 1) * 100,
         title: { show: false, level: 1 }, text: { format: 1, content: p.html }, flags: {} };
@@ -192,26 +192,140 @@ read("manobras.json").forEach((m, i) => {
   });
 });
 
-// Weapons: a folder per rank
-const WEAPON_ICONS = { "Adaga": "icons/weapons/daggers/dagger-straight-blue.webp", "Espada Longa": "icons/weapons/swords/sword-guard-blue.webp",
-  "Lança": "icons/weapons/polearms/spear-flared-blue.webp", "Clava": "icons/weapons/clubs/club-banded-brown.webp" };
+// Weapons: a folder per Maestria discipline, a folder per rank of Maestria inside it, and the scores (partituras)
+const WEAPON_ICONS = {
+  "Adaga": "icons/weapons/daggers/dagger-straight-blue.webp", "Foice Curta": "icons/weapons/sickles/sickle-curved.webp",
+  "Espada Curta": "icons/weapons/swords/shortsword-guard-silver.webp", "Sabre": "icons/weapons/swords/scimitar-guard.webp",
+  "Espada Longa": "icons/weapons/swords/sword-guard-blue.webp", "Shuriken": "icons/weapons/thrown/shuriken-blue.webp",
+  "Kodachi": "icons/weapons/swords/sword-katana-purple.webp", "Baselarda": "icons/weapons/daggers/dagger-double-black.webp",
+  "Florete": "icons/weapons/swords/rapier-ornate-blue.webp", "Cimitarra": "icons/weapons/swords/scimitar-blue.webp",
+  "Kusarigama": "icons/weapons/sickles/sickle-kusarigama-chain.webp", "Espada Bastarda": "icons/weapons/swords/greatsword-crossguard-steel.webp",
+  "Chokuto": "icons/weapons/swords/sword-katana.webp", "Garra": "icons/weapons/fist/claw-straight-gold.webp",
+  "Gládio": "icons/weapons/swords/shortsword-broad-blue.webp", "Foice Grande": "icons/weapons/sickles/scythe-curved-steel.webp",
+  "Wakizashi": "icons/weapons/swords/sword-katana-purple.webp", "Chakram": "icons/weapons/thrown/chakram-steel.webp",
+  "Katar": "icons/weapons/fist/fist-katar-silver.webp", "Alfange": "icons/weapons/swords/scimitar-broad.webp",
+  "Falcione": "icons/weapons/swords/machete.webp", "Zweihander": "icons/weapons/swords/greatsword-crossguard-flanged.webp",
+  "Claymore": "icons/weapons/swords/greatsword-blue.webp", "Catana": "icons/weapons/swords/greatsword-sheathed.webp",
+  "Vara": "icons/weapons/staves/staff-simple.webp", "Lança": "icons/weapons/polearms/spear-flared-blue.webp",
+  "Azagaia": "icons/weapons/polearms/javelin-flared.webp", "Tridente": "icons/weapons/polearms/trident-silver-blue.webp",
+  "Bordão": "icons/weapons/staves/staff-hooked-banded.webp", "Bisarma": "icons/weapons/polearms/glaive-hooked-steel.webp",
+  "Bidente": "icons/weapons/polearms/spear-hooked-double-engraved.webp", "Lucerne": "icons/weapons/polearms/halberd-crescent-steel.webp",
+  "Partisan": "icons/weapons/polearms/spear-hooked-broad.webp", "Trishula": "icons/weapons/polearms/trident-curved-steel.webp",
+  "San Jie Gun": "icons/weapons/staves/staff-ornate-hook.webp", "Alabarda": "icons/weapons/polearms/halberd-engraved-steel.webp",
+  "Naginata": "icons/weapons/polearms/glaive-simple.webp", "Sarissa": "icons/weapons/polearms/pike-flared-brown.webp",
+  "Quindente": "icons/weapons/polearms/spear-hooked-double-jeweled.webp", "Porrete": "icons/weapons/clubs/club-simple-black.webp",
+  "Clava": "icons/weapons/clubs/club-banded-brown.webp", "Machado": "icons/weapons/axes/axe-broad-simple.webp",
+  "Soqueira": "icons/weapons/fist/fist-knuckles-brass.webp", "Maça": "icons/weapons/maces/mace-flanged-steel.webp",
+  "Picareta": "icons/weapons/axes/pickaxe-iron-green.webp", "Machadinha": "icons/weapons/axes/axe-broad-worn.webp",
+  "Machado Duplo": "icons/weapons/axes/axe-battle-black.webp", "Cestus": "icons/weapons/fist/fist-knuckles-spiked-grey.webp",
+  "Marreta": "icons/weapons/hammers/hammer-double-steel.webp", "Tonfa": "icons/weapons/clubs/baton-night-stick-truncheon.webp",
+  "Mangual": "icons/weapons/maces/flail-spiked-grey.webp", "Machado Grande": "icons/weapons/axes/axe-battle-heavy-black.webp",
+  "Tekkõ": "icons/weapons/fist/fist-knuckles-spiked-gold.webp", "Estilingue": "icons/weapons/slings/slingshot-wood.webp",
+  "Arco Curto": "icons/weapons/bows/shortbow-recurve.webp", "Pistola": "icons/weapons/guns/gun-pistol-flintlock.webp",
+  "Chicote": "icons/weapons/misc/whip-red-yellow.webp", "Arco Longo": "icons/weapons/bows/longbow-recurve-leather-brown.webp",
+  "Besta": "icons/weapons/crossbows/crossbow-simple-brown.webp", "Corrente": "icons/weapons/misc/chain-hook.webp",
+  "Yumi": "icons/weapons/bows/longbow-gold-pink.webp", "Rifle": "icons/weapons/guns/gun-topbarrel.webp",
+  "Flagrum": "icons/weapons/misc/flail-whip.webp", "Arbalesta": "icons/weapons/crossbows/crossbow-heavy-black.webp",
+  "Canhão": "icons/weapons/artillery/cannon-engraved-gold.webp", "Rondel": "icons/equipment/shield/buckler-wooden-round-hole.webp",
+  "Broquel": "icons/equipment/shield/buckler-wooden-boss.webp", "Áspis": "icons/equipment/shield/heater-wooden-blue.webp",
+  "Pelta": "icons/equipment/shield/heater-steel-gray.webp", "Parma": "icons/equipment/shield/buckler-iron-cross-gray.webp",
+  "Rondache": "icons/equipment/shield/heater-steel-spiral.webp", "Scutum": "icons/equipment/shield/Scutum-steel-worn.webp",
+  "Tacho": "icons/equipment/shield/buckler-wooden-boss-steel.webp", "Alaúde": "icons/tools/instruments/lute-gold-brown.webp",
+  "Flauta": "icons/tools/instruments/flute-simple-wood.webp", "Lira": "icons/tools/instruments/harp-lap-brown.webp",
+  "Violino": "icons/tools/instruments/harp-gold-glowing.webp", "Castanholas": "icons/tools/instruments/chimes-wood-brown.webp",
+  "Faixa de Dança": "icons/equipment/waist/sash-cloth-gold-purple.webp", "Leque Laminado": "icons/weapons/thrown/fan-steel.webp",
+  "Leques Gêmeos": "icons/weapons/thrown/fan-steel.webp"
+};
+const WEAPON_DISC_ICONS = {
+  laminas: "icons/weapons/swords/sword-guard-blue.webp", hastes: "icons/weapons/polearms/spear-flared-blue.webp",
+  impacto: "icons/weapons/maces/mace-round-steel.webp", vetorial: "icons/weapons/bows/shortbow-recurve.webp",
+  escudos: "icons/equipment/shield/heater-steel-worn.webp", performatica: "icons/tools/instruments/lute-gold-brown.webp"
+};
+const WEAPON_DISC_LABEL = { laminas: "Lâminas", hastes: "Hastes", impacto: "Impacto", vetorial: "Vetorial", escudos: "Escudos", performatica: "Performática" };
+const ARMAS = read("armas.json");
 const armaDocs = [];
-const rankFolder = new Map();
-for (const w of read("armas.json")) {
-  if (!rankFolder.has(w.ranque)) {
-    const fid = id(`folder:armas:${w.ranque}`);
-    rankFolder.set(w.ranque, fid);
-    armaDocs.push({ _id: fid, _key: `!folders!${fid}`, name: `Ranque ${w.ranque}`, type: "Item", folder: null, sorting: "a", sort: "FEDCBAS".indexOf(w.ranque) * 1000, color: null, flags: {} });
-  }
+const armaFolders = new Map();
+const armaFolder = (key, name, parent, sort) => {
+  if (armaFolders.has(key)) return armaFolders.get(key);
+  const fid = id(`folder:armas:${key}`);
+  armaFolders.set(key, fid);
+  armaDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "a", sort, color: null, flags: {} });
+  return fid;
+};
+const discKeys = Object.keys(WEAPON_DISC_LABEL);
+ARMAS.armas.forEach((w, i) => {
+  const dfid = armaFolder(`d:${w.disciplina}`, WEAPON_DISC_LABEL[w.disciplina], null, (discKeys.indexOf(w.disciplina) + 1) * 1000);
+  const rfid = armaFolder(`r:${w.disciplina}:${w.ranque}`, `Ranque ${w.ranque}`, dfid, ("FEDCBAS".indexOf(w.ranque) + 1) * 100);
   const wid = id(`arma:${w.name}`);
-  const icon = WEAPON_ICONS[w.name];
+  const icon = [WEAPON_ICONS[w.name], WEAPON_DISC_ICONS[w.disciplina]].find(p => p && exists(p)) ?? "icons/weapons/swords/sword-guard-blue.webp";
+  const desc = [
+    w.exclusiva && `Arma exclusiva dos ${w.exclusiva}.`,
+    `Pede Maestria ${w.ranque} em ${WEAPON_DISC_LABEL[w.disciplina]}${w.tambem.length ? `; também serve como ${w.tambem.map(t => `${WEAPON_DISC_LABEL[t.disciplina]} (${t.ranque})`).join(", ")}` : ""}.`,
+    (w.critico === 1) && `Crítico: ${w.criticoTexto}.`,
+    ...w.notas
+  ].filter(Boolean).join(" ");
   armaDocs.push({
-    _id: wid, _key: `!items!${wid}`, name: w.name, type: "arma", img: (icon && exists(icon)) ? icon : "icons/weapons/swords/sword-guard-blue.webp",
-    folder: rankFolder.get(w.ranque), sort: 0,
-    system: { ranque: w.ranque, tipo: w.tipo, categoria: w.categoria, propriedades: w.propriedades, evolucao: w.evolucao, materiais: w.materiais,
-      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, elemento: w.elemento ?? "fisico", efeitos: w.efeitos ?? [], peso: "", valor: "", descricao: "" },
+    _id: wid, _key: `!items!${wid}`, name: w.name, type: "arma", img: icon, folder: rfid, sort: i * 10,
+    system: { ranque: w.ranque, disciplina: w.disciplina, tipo: w.tipo, categoria: w.categoria, propriedades: w.propriedades, evolucao: w.evolucao, materiais: w.materiais,
+      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, elemento: "fisico", efeitos: [], duasMaos: false, peso: "", valor: "", descricao: desc },
     effects: [], flags: {}
   });
+});
+// The scores: objects "Partitura: <song>" that teach the song to whoever has the rank of Performática to read it
+const scoresFolder = armaFolder("partituras", "Partituras", null, 9000);
+ARMAS["canções"].filter(s => s.partitura).forEach((s, i) => {
+  const rfid = armaFolder(`partituras:${s.partitura}`, `Ranque ${s.partitura}`, scoresFolder, ("FEDCBAS".indexOf(s.partitura) + 1) * 100);
+  const sid = id(`partitura:${s.name}`);
+  armaDocs.push({
+    _id: sid, _key: `!items!${sid}`, name: `Partitura: ${s.name}`, type: "objeto", folder: rfid, sort: i * 10,
+    img: exists("icons/sundries/documents/document-sealed-signatures-red.webp") ? "icons/sundries/documents/document-sealed-signatures-red.webp" : "icons/svg/book.svg",
+    system: { quantidade: 1, descricao: `${s.tipo === "danca" ? "Dança" : "Música"} — ${s.subtitulo}. ${s.efeito}${s.alcance ? ` Alcance ${s.alcance}.` : ""} Ler e aprender pede Maestria ${s.partitura} em Performática; depois, performe-a com qualquer foco de Performance.` },
+    effects: [], flags: {}
+  });
+});
+
+/** The pages of the rules journal "Armas", from armas.json (hoisted: the journals are built above). */
+function weaponPages() {
+  const data = read("armas.json");
+  const LBL = { laminas: "Lâminas", hastes: "Hastes", impacto: "Impacto", vetorial: "Vetorial", escudos: "Escudos", performatica: "Performática" };
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const link = name => `@UUID[Compendium.guerreirosmagicos.armas.Item.${id(`arma:${name}`)}]{${name}}`;
+  const cat = { leve: "Leve", media: "Média", pesada: "Pesada", "": "—" };
+  const pages = [];
+  pages.push({ name: "Armas e Maestria", html: `<h3>Ranque da arma = ranque de Maestria</h3>
+    <p>Cada arma pertence a uma disciplina da Maestria (Lâminas, Hastes, Impacto, Vetorial, Escudos ou Performática) e tem um <strong>ranque</strong>, de F a S: é a nota de Maestria que o personagem precisa ter naquela disciplina para dominá-la. As tabelas por ranque de cada disciplina estão nas páginas seguintes, e o compêndio <em>Armas</em> traz uma pasta por disciplina e uma subpasta por ranque.</p>
+    <p>Atacar com uma arma acima da sua nota não é proibido, mas o cartão do ataque avisa. As passivas e técnicas de uma disciplina só valem com arma daquela disciplina.</p>
+    <p>A <strong>Evolução</strong> de uma arma diz em quais armas do ranque seguinte ela pode ser transformada.</p>
+    <h3>Armas Híbridas</h3>${data.hibridas.map(p => `<p>${esc(p)}</p>`).join("")}
+    <p>Na ficha, ao atacar com uma arma de dois tipos (ex.: "Impacto / Lâmina"), o sistema pergunta como o golpe é dado e guarda a escolha; o ranque cobrado e as técnicas que valem são os dessa categoria.</p>
+    <h3>Categorias</h3><ul><li><strong>Leve</strong>: pode ser usada nas duas mãos sem penalidade.</li><li><strong>Média</strong>: nas duas mãos com ressalvas. Uma Média e uma Leve: só a média recebe −2 de acerto. Duas Médias: −2 de acerto com as duas.</li><li><strong>Pesada</strong>: não pode ser usada com uma mão; exige as duas.</li></ul>
+    <h3>Crítico</h3><p>A linha Crítico diz quantos dados do acerto precisam cair iguais (ex.: 3 em 4d4). Em armas de um dado só (Zweihander, Mangual: 1d12), o crítico é tirar o maior número do dado.</p>
+    <h3>Materiais</h3><p>As bolinhas coloridas da ficha da arma mostram quanto de cada material foi colocado nela:</p><ul><li><strong>Aurefer</strong> (⚫ preto): armas que precisam de mais material, maiores e pesadas.</li><li><strong>Virídeum</strong> (🟢 verde): design mais robusto e de maior integridade estrutural.</li><li><strong>Copravel</strong> (🟠 laranja): armas mais leves e aerodinâmicas.</li><li><strong>Mitralis</strong> (🔵 azul): sempre uma porção em armas exóticas e estrangeiras.</li></ul>` });
+  for (const [disc, label] of Object.entries(LBL)) {
+    const table = data.tabelas[disc] ?? {};
+    const rows = "FEDCBAS".split("").map(r => {
+      const names = [...(table[r] ?? []), ...((data.semFicha[disc] ?? []).filter(u => u.ranque === r).map(u => `${u.name} <small>(sem ficha)</small>`))];
+      return `<tr><td><strong>${r}</strong></td><td>${names.length ? names.map(n => (n.includes("<small>") ? n : link(n))).join(", ") : "—"}</td></tr>`;
+    }).join("");
+    const own = data.armas.filter(w => w.disciplina === disc);
+    const stats = disc === "performatica"
+      ? `<table><thead><tr><th>Arma</th><th>Ranque</th><th>Categoria</th><th>Performances inatas / propriedades</th></tr></thead><tbody>${own.map(w => `<tr><td>${link(w.name)}</td><td>${w.ranque}</td><td>${cat[w.categoria]}</td><td>${esc(w.propriedades)}${w.dano ? ` · Dano ${esc(w.dano)}` : ""}</td></tr>`).join("")}</tbody></table>`
+      : `<table><thead><tr><th>Arma</th><th>Rq.</th><th>Dano</th><th>Acerto</th><th>Crít.</th><th>Alc.</th><th>Cat.</th><th>Propriedades</th></tr></thead><tbody>${own.map(w => `<tr><td>${link(w.name)}${w.tambem.length ? ` <small>(+${w.tambem.map(t => LBL[t.disciplina]).join(", ")})</small>` : ""}</td><td>${w.ranque}</td><td>${esc(w.dano)}</td><td>${esc(w.acerto)}</td><td>${w.critico === 1 ? "máx." : `${w.critico}d`}</td><td>${esc(w.alcance)}</td><td>${cat[w.categoria]}</td><td>${esc(w.propriedades)}</td></tr>`).join("")}</tbody></table>`;
+    pages.push({ name: label, html: `<h3>${label} por ranque de Maestria</h3><table><thead><tr><th>Ranque</th><th>Armas</th></tr></thead><tbody>${rows}</tbody></table><h3>As armas</h3>${stats}` });
+  }
+  const songs = data["canções"];
+  const songLine = s => `<li><strong>${esc(s.name)}</strong> <em>(${esc(s.subtitulo)})</em>: ${esc(s.efeito)}${s.alcance ? ` Alcance ${esc(s.alcance)}.` : ""}${s.descricao ? ` ${esc(s.descricao)}` : ""}</li>`;
+  const byRank = r => songs.filter(s => s.partitura === r);
+  pages.push({ name: "Performances", html: `${data.performatica.map(p => `<p>${esc(p)}</p>`).join("")}
+    <p>Na ficha, usar uma arma Performática abre a lista do que ela sabe tocar ou dançar (as performances inatas da arma e as partituras que o personagem carrega). O efeito cai sozinho em todos os aliados ou inimigos a até 2 quadrados. As partituras são objetos do compêndio <em>Armas</em> ("Partitura: …"); só performa quem tem a nota de Performática que a partitura pede.</p>
+    <h3>Músicas</h3><ul>${songs.filter(s => s.tipo === "musica").map(songLine).join("")}</ul>
+    <h3>Danças</h3><ul>${songs.filter(s => s.tipo === "danca").map(songLine).join("")}</ul>
+    <h3>Partituras por ranque de Performática</h3><table><thead><tr><th>Ranque</th><th>Música</th><th>Dança</th></tr></thead><tbody>${["E", "C", "A"].map(r => `<tr><td><strong>${r}</strong></td><td>${byRank(r).filter(s => s.tipo === "musica").map(s => esc(s.name)).join(", ") || "—"}</td><td>${byRank(r).filter(s => s.tipo === "danca").map(s => esc(s.name)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>` });
+  const NARRATIVE = { "Companheira": "narrativa", "Duas Mãos": "narrativa", "Leve": "narrativa", "Média": "narrativa", "Pesada": "narrativa",
+    "Multiuso": "narrativa", "Munição Mágica": "narrativa", "Repulsora": "narrativa", "Canto da Colheita": "a colheita é narrativa", "Canto da Pedra": "a mineração é narrativa",
+    "Montada": "a empunhadura é narrativa" };
+  pages.push({ name: "Propriedades", html: `<p>O que cada propriedade faz. O sistema aplica todas sozinho ao atacar, causar dano, na manutenção e nas manobras, a não ser as marcadas como <em>narrativas</em> (a ficha não sabe em que mão está cada arma).</p><dl>${data.propriedades.map(p => `<dt><strong>${esc(p.name)}</strong>${NARRATIVE[p.name] ? ` <em>(${NARRATIVE[p.name]})</em>` : ""}</dt><dd>${p.texto.map(esc).join("<br>")}${p.notas.length ? `<br><em>Notas do mestre (valem no lugar do texto acima):</em> ${p.notas.map(esc).join(" ")}` : ""}</dd>`).join("")}</dl>` });
+  return pages;
 }
 
 // Milestone fruits
@@ -226,6 +340,55 @@ const frutoDocs = FRUITS.map(([name, ponto, img, text]) => {
     system: { ponto, descricao: text }, effects: [], flags: {} };
 });
 
+// Maestria techniques: a folder per discipline, a folder per rank inside it
+const DISC_LABEL = {
+  laminas: "Lâminas", hastes: "Hastes", impacto: "Impacto", vetorial: "Vetorial", escudos: "Escudos", performatica: "Performáticas",
+  energia: "Magias", criacao: "Magias", busca: "Busca", subterfugio: "Subterfúgio", conhecimento: "Conhecimento", alquimia: "Alquimia",
+  influencia: "Influência", movimentacao: "Movimentação", animais: "Animais", invocacoes: "Invocações", fe: "Fé", autoridade: "Autoridade"
+};
+const RANK_LABEL = { B: "B · Especialista", C: "C · Adepto", D: "D · Aprendiz", E: "E · Iniciado", lingua: "Línguas", treino: "Treinamentos de Animais", "": "Geral" };
+const RANK_ORDER = ["B", "C", "D", "E", "lingua", "treino", ""];
+const TECH_ICONS = {
+  laminas: "icons/skills/melee/strike-sword-steel-yellow.webp", hastes: "icons/weapons/polearms/spear-flared-blue.webp",
+  impacto: "icons/skills/melee/strike-hammer-destructive-orange.webp", vetorial: "icons/weapons/bows/longbow-recurve-leather-brown.webp",
+  escudos: "icons/equipment/shield/heater-steel-worn.webp", performatica: "icons/tools/instruments/lute-gold-brown.webp",
+  energia: "icons/magic/symbols/runes-star-blue.webp", criacao: "icons/magic/water/wave-water-blue.webp", busca: "icons/tools/scribal/magnifying-glass.webp",
+  subterfugio: "icons/skills/social/theft-pickpocket-bribery-brown.webp", conhecimento: "icons/sundries/books/book-open-turquoise.webp",
+  alquimia: "icons/consumables/potions/bottle-round-corked-pink.webp", influencia: "icons/skills/social/diplomacy-handshake.webp",
+  movimentacao: "icons/skills/movement/feet-winged-boots-blue.webp", animais: "icons/creatures/mammals/wolf-howl-moon-gray.webp",
+  invocacoes: "icons/magic/symbols/runes-triangle-blue.webp", fe: "icons/magic/holy/prayer-hands-glowing-yellow.webp",
+  autoridade: "icons/skills/social/intimidation-impressing.webp"
+};
+const techIcon = disc => (TECH_ICONS[disc] && exists(TECH_ICONS[disc])) ? TECH_ICONS[disc] : "icons/magic/light/explosion-star-glow-blue.webp";
+const maestriaDocs = [];
+const techFolders = new Map();
+const techFolder = (key, name, parent, sort) => {
+  if (techFolders.has(key)) return techFolders.get(key);
+  const fid = id(`folder:maestrias:${key}`);
+  techFolders.set(key, fid);
+  maestriaDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "a", sort, color: null, flags: {} });
+  return fid;
+};
+const discOrder = Object.keys(DISC_LABEL);
+read("maestrias.json").forEach((t, i) => {
+  const label = DISC_LABEL[t.disciplina] ?? t.disciplina;
+  const dfid = techFolder(`d:${label}`, label, null, (discOrder.indexOf(t.disciplina) + 1) * 1000);
+  const rfid = techFolder(`r:${label}:${t.ranque}`, RANK_LABEL[t.ranque] ?? t.ranque, dfid, (RANK_ORDER.indexOf(t.ranque) + 1) * 100);
+  const tid = id(`tecnica:${t.chave}`);
+  const desc = [t.descricao, t.notas && `Notas do mestre: ${t.notas}`].filter(Boolean).join("\n\n") || "Texto ainda não escrito no handout.";
+  maestriaDocs.push({
+    _id: tid, _key: `!items!${tid}`, name: t.name, type: "tecnica", img: techIcon(t.disciplina), folder: rfid, sort: i * 10,
+    system: { disciplina: t.disciplina, chave: t.chave, ranque: ["B", "C", "D", "E"].includes(t.ranque) ? t.ranque : "", tipo: t.tipo, custo: t.custo, recurso: t.recurso, notas: t.notas, descricao: desc },
+    effects: [], flags: {}
+  });
+});
+
+// The songs and dances of the Performática weapons go into the code (module/armas-data.mjs)
+fs.writeFileSync(path.join(ROOT, "module", "armas-data.mjs"),
+  `// Generated by tools/build.mjs from src/data/armas.json: do not edit by hand.
+export default ${JSON.stringify({ songs: ARMAS["canções"] }, null, 1)};
+`);
+
 // The effects with stacks go into the code (module/efeitos-data.mjs): the status effects are registered at init
 const efeitos = read("efeitos.json");
 for (const e of efeitos.efeitos) if (!exists(e.icon)) e.icon = "icons/svg/aura.svg";
@@ -239,7 +402,8 @@ const counts = {
   magias: writePack("magias", magiaDocs),
   manobras: writePack("manobras", manobraDocs),
   armas: writePack("armas", armaDocs),
-  frutos: writePack("frutos", frutoDocs)
+  frutos: writePack("frutos", frutoDocs),
+  maestrias: writePack("maestrias", maestriaDocs)
 };
 console.log("fontes:", JSON.stringify(counts));
 

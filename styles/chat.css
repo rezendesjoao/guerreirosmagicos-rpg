@@ -190,3 +190,5 @@
 .chat-message.gm-message .gm-dtype--calor { background: #d0532c; }
 .chat-message.gm-message .gm-dtype--frio { background: #3a9ad0; }
 .chat-message.gm-message .gm-dtype--eletrico { background: #c9a21a; }
+
+.gm-card--mastery .gm-mastery-text, .gm-card .gm-mastery-text { font-size: 12px; opacity: .85; margin: 4px 0; }

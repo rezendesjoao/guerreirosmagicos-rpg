@@ -18,8 +18,10 @@
         </header>
         <ul class="gm-disc__list">
           {{#each d.techniques as |t|}}
-          <li class="gm-tech gm-item" data-item-id="{{t.id}}" {{#if t.system.descricao}}data-tooltip="{{t.system.descricao}}"{{/if}}>
+          <li class="gm-tech gm-item {{#if t.view.armed}}is-armed{{/if}}" data-item-id="{{t.id}}" {{#if t.system.descricao}}data-tooltip="{{t.system.descricao}}"{{/if}}>
+            {{#if t.system.ranque}}<b class="gm-tech__rank gm-grade--{{t.system.ranque}}">{{t.system.ranque}}</b>{{/if}}
             <input type="text" data-item-field="name" value="{{t.name}}" placeholder="{{localize 'GM.Technique.name'}}">
+            {{#if (and t.view.usable @root.editable)}}<a class="gm-tech__use" data-action="itemUse" data-tooltip="{{t.view.kindLabel}}{{#if t.view.costLabel}} · {{t.view.costLabel}}{{/if}}"><i class="fa-solid fa-bolt"></i></a>{{/if}}
             {{#if @root.editable}}<a class="gm-x" data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
           </li>
           {{/each}}

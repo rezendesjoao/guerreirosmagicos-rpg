@@ -17,6 +17,8 @@
     <label><small>{{localize "GM.Weapon.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}" placeholder="1-2-3"></label>
     <label><small>{{localize "GM.Weapon.tipo"}}</small><input type="text" name="system.tipo" value="{{system.tipo}}" placeholder="Lâmina, Haste, Impacto…"></label>
     <label><small>{{localize "GM.Weapon.categoria"}}</small><select name="system.categoria">{{selectOptions weaponCategories selected=system.categoria}}</select></label>
+    <label><small>{{localize "GM.Weapon.disciplina"}}</small><select name="system.disciplina">{{selectOptions weaponDisciplines selected=system.disciplina}}</select></label>
+    <label class="gm-check"><input type="checkbox" name="system.duasMaos" {{checked system.duasMaos}}><small>{{localize "GM.Weapon.duasMaos"}}</small></label>
     <label class="gm-wide"><small>{{localize "GM.Weapon.propriedades"}}</small><input type="text" name="system.propriedades" value="{{system.propriedades}}"></label>
     <label class="gm-wide"><small>{{localize "GM.Weapon.evolucao"}}</small><input type="text" name="system.evolucao" value="{{system.evolucao}}"></label>
     <div class="gm-wide gm-bonuses gm-materials"><small>{{localize "GM.Weapon.materiais"}}</small>
@@ -59,6 +61,12 @@
     {{/if}}
     {{#if is.tecnica}}
     <label><small>{{localize "GM.Technique.disciplina"}}</small><select name="system.disciplina">{{selectOptions disciplines selected=system.disciplina}}</select></label>
+    <label><small>{{localize "GM.Technique.ranque"}}</small><input type="text" name="system.ranque" value="{{system.ranque}}"></label>
+    <label><small>{{localize "GM.Technique.tipo"}}</small><select name="system.tipo">{{selectOptions techniqueKinds selected=system.tipo}}</select></label>
+    <label><small>{{localize "GM.Technique.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
+    <label><small>{{localize "GM.Technique.recurso"}}</small><select name="system.recurso">{{selectOptions techniqueCosts selected=system.recurso}}</select></label>
+    <label class="gm-wide" data-tooltip="{{localize 'GM.Technique.chaveTip'}}"><small>{{localize "GM.Technique.chave"}}</small><input type="text" name="system.chave" value="{{system.chave}}"></label>
+    {{#if system.notas}}<p class="gm-wide gm-notes"><small>{{localize "GM.Technique.notas"}}</small> {{system.notas}}</p>{{/if}}
     {{/if}}
     {{#if is.heranca}}
     <label class="gm-wide"><small>{{localize "GM.Heritage.chave"}}</small><input type="text" name="system.chave" value="{{system.chave}}"></label>

@@ -710,6 +710,14 @@
    "mods": {},
    "stackable": false,
    "html": "<p>Reduzido à forma de uma Podorna (Feitiçaria) ou de outra fera: não pode utilizar magias, técnicas, armas nem habilidades raciais, e não consegue falar.</p>"
+  },
+  {
+   "id": "espirro",
+   "name": "Espirro",
+   "kind": "neg",
+   "icon": "icons/svg/daze.svg",
+   "mods": {},
+   "html": "<p>Irritação alquímica (Revestimento Irritante): o alvo espirra sem parar. O texto do jogo ainda não diz o que o Espirro faz; por enquanto só marca o alvo, perde 1 acúmulo por manutenção e sai com Neutralização.</p>"
   }
  ]
 }

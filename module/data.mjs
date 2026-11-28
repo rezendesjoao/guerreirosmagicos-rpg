@@ -54,6 +54,10 @@ export function effectMods(actor) {
     add("pedra", 1);
     add("rd", 20);
   }
+  // The Maestria techniques that change a number for good (Trabalho de Pernas, Coração Firme)
+  for (const [key, v] of Object.entries(CONFIG.GM?.masteryMods?.(actor) ?? {})) add(key, v);
+  // The weapons carried (Defesa +1 of the shields)
+  for (const [key, v] of Object.entries(CONFIG.GM?.weaponMods?.(actor) ?? {})) add(key, v);
   return mods;
 }
 
@@ -209,12 +213,17 @@ const description = () => ({ descricao: text() });
 /** Damage types a weapon or spell may deal. */
 const DAMAGE_TYPE_KEYS = { fisico: "Físico", magico: "Mágico", calor: "Calor", frio: "Frio", eletrico: "Elétrico" };
 
+/** The Maestria disciplines a weapon belongs to. */
+export const WEAPON_DISCIPLINES = { "": "—", laminas: "Lâminas", hastes: "Hastes", impacto: "Impacto", vetorial: "Vetorial", escudos: "Escudos", performatica: "Performática" };
+
 export class WeaponData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       ranque: text(),
+      disciplina: new StringField({ required: true, blank: true, initial: "", choices: WEAPON_DISCIPLINES }),
       tipo: text(),
       categoria: new StringField({ required: true, blank: true, initial: "", choices: WEAPON_CATEGORIES }),
+      duasMaos: new BooleanField({ initial: false }),
       propriedades: text(),
       evolucao: text(),
       materiais: new SchemaField(Object.fromEntries(Object.keys(MATERIALS).map(k => [k, int(0, { min: 0 })]))),
@@ -288,10 +297,26 @@ export class ObjectData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** Kinds of a Maestria technique. */
+export const TECHNIQUE_KINDS = {
+  "": "—", passiva: "Passiva", tecnica: "Técnica", reacao: "Reação", acao: "Ação", musical: "Técnica Musical",
+  especializacao: "Especialização", narrativa: "Narrativa", informacao: "Informação", vazio: "A definir"
+};
+
+/**
+ * A Maestria technique: its discipline and rank (E, D, C, B), its kind, its cost (in PEVs or in resources, Mana or
+ * PEVs at the user's choice) and the key module/masteries.mjs automates it by (`chave`, "laminas.corte-duplo").
+ */
 export class TechniqueData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       disciplina: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...DISCIPLINE_NAMES } }),
+      chave: text(),
+      ranque: text(),
+      tipo: new StringField({ required: true, blank: true, initial: "", choices: TECHNIQUE_KINDS }),
+      custo: int(0, { min: 0 }),
+      recurso: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", pev: "PEV", recurso: "Recurso" } }),
+      notas: text(),
       ...description()
     };
   }

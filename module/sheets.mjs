@@ -2,9 +2,10 @@ import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, 
 import { EFFECTS, addStacks } from "./effects.mjs";
 import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
 import { maneuversView } from "./maneuvers.mjs";
+import { techniquesView } from "./masteries.mjs";
 import { effectStacks } from "./data.mjs";
 
-import { CASTINGS, MagicData, effectLinesText, parseEffectLines } from "./data.mjs";
+import { CASTINGS, MagicData, WEAPON_DISCIPLINES, effectLinesText, parseEffectLines } from "./data.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -71,6 +72,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemEdit: CharacterSheet.#onItemEdit,
       itemDelete: CharacterSheet.#onItemDelete,
       itemUse: CharacterSheet.#onItemUse,
+      weaponGrip: CharacterSheet.#onWeaponGrip,
       quantity: CharacterSheet.#onQuantity,
       grade: CharacterSheet.#onGrade,
       roll: CharacterSheet.#onRoll,
@@ -118,6 +120,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const itemsOf = type => actor.items.filter(i => i.type === type).sort((a, b) => a.sort - b.sort);
     const pct = p => (p.max > 0 ? Math.clamp(Math.round((p.value / p.max) * 100), 0, 100) : 0);
     const techniques = itemsOf("tecnica");
+    const techView = Object.fromEntries(techniquesView(actor).map(t => [t.id, t]));
     const enrich = html => TextEditor.implementation.enrichHTML(html ?? "", { secrets: actor.isOwner, relativeTo: actor });
     const attr = (key, label) => {
       const a = sys.atributos[key];
@@ -162,7 +165,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       grades: GRADES,
       maestria: DISCIPLINES.map(row => Object.entries(row).map(([key, name]) => {
         const grade = sys.maestria[key];
-        return { key, name, grade, level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key) };
+        return { key, name, grade, level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
       weapons: itemsOf("arma"),
@@ -172,6 +175,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       })).sort((x, y) => x.name.localeCompare(y.name)),
       abilities: abilitiesView(actor),
       maneuverStrip: await maneuversView(actor),
+      techStrip: Object.values(techView).filter(t => t.active),
       manaNow: sys.mana.value,
       isGM: game.user.isGM,
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
@@ -316,7 +320,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return useAbility(this.actor, target.closest("[data-ability]").dataset.ability);
   }
 
-  static #onAbilityRenew() {
+  static async #onAbilityRenew() {
+    if (this.actor.getFlag(SYSTEM_ID, "tec")) await this.actor.unsetFlag(SYSTEM_ID, "tec");
     return renewAbilities(this.actor);
   }
 
@@ -381,6 +386,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId)?.use();
   }
 
+  /** Versátil: one hand or two. */
+  static #onWeaponGrip(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    return item?.update({ "system.duasMaos": !item.system.duasMaos });
+  }
+
   static #onQuantity(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (!item) return;
@@ -423,8 +434,11 @@ export class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       castings: CASTINGS,
       arcanos: { "": "—", ...Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])) },
       weaponCategories: WEAPON_CATEGORIES,
+      weaponDisciplines: WEAPON_DISCIPLINES,
       materials: Object.entries(MATERIALS).map(([key, label]) => ({ key, label, value: item.system.materiais?.[key] ?? 0 })),
       maneuverGroups: { "": "—", ...MANEUVER_GROUPS },
+      techniqueKinds: CONFIG.GM.TECHNIQUE_KINDS,
+      techniqueCosts: { "": "—", pev: "PEV", recurso: L("GM.Technique.recursos") },
       fruits: Object.fromEntries(Object.entries(FRUITS).map(([k, v]) => [k, L(v)])),
       damageTypes: Object.fromEntries(Object.entries(CONFIG.GM.DAMAGE_TYPES).map(([k, v]) => [k, L(v)])),
       efeitosText: effectLinesText(item.system.efeitos)

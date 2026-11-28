@@ -521,7 +521,7 @@ def("Míssil Aquático", {
   async run(C) {
     const aimed = one(C, { range: 5 });
     if (!aimed) return false;
-    const water = isRaining() || has(C.caster, "submergido") || zones().some(z => ["misteriosa", "aguaviva"].includes(z.kind) && C.token && covers(C.token, zoneCells(z)));
+    const water = isRaining() || has(C.caster, "submergido") || zones().some(z => ["misteriosa", "aguaviva", "poca"].includes(z.kind) && C.token && covers(C.token, zoneCells(z)));
     const range = water ? 10 : 5;
     const t = C.firstOnPath(aimed, range);
     if (!t) return void C.note(L("GM.Spell.nothingOnPath"));

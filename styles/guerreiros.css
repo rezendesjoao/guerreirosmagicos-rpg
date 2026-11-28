@@ -649,6 +649,7 @@
 .gm-character .gm-row-acts { display: flex; justify-content: flex-end; gap: 8px; font-size: 10px; color: var(--gm-ink-3); opacity: 0; transition: opacity .12s; }
 .gm-character .gm-table__row:hover .gm-row-acts { opacity: 1; }
 .gm-character .gm-row-acts a:hover { color: var(--gm-sky); }
+.gm-character .gm-row-acts a.is-on { color: var(--gm-violet, #8b5cf6); }
 .gm-character .gm-row-acts a[data-action="itemDelete"]:hover { color: var(--gm-rose); }
 .gm-character .gm-cost { display: flex; align-items: baseline; gap: 2px; }
 .guerreirosmagicos.gm-character .gm-cost input { width: 34px !important; font-weight: 700; color: #4e3a9a; }
@@ -938,3 +939,13 @@
 .gm-character .gm-mchip.is-armed { box-shadow: inset 0 0 0 1px var(--gm-magenta), 0 0 9px #b8489c66; }
 .gm-character .gm-mchip__armed { font-style: normal; font-size: 10px; font-weight: 700; color: var(--gm-magenta); }
 .gm-character .gm-mchip__react { font-size: 8.5px; color: var(--gm-magenta); opacity: .75; }
+
+/* Maestria techniques: the strip on the Ficha tab and the bolt in the Maestria tab */
+.gm-character .gm-techs { margin-top: -8px; }
+.gm-character .gm-tchip b { background: #2f6fb3; border-radius: 9px; padding: 0 4px; }
+.gm-character .gm-tchip--reacao b { background: var(--gm-magenta); }
+.gm-character .gm-tchip--especializacao { box-shadow: inset 0 0 0 1px #d9b45a; }
+.gm-character .gm-tech__rank { flex: none; width: 14px; height: 14px; margin-right: 3px; display: inline-grid; place-items: center; border-radius: 3px; font-size: 9px; color: #fff; background: var(--gm-sky-deep); }
+.gm-character .gm-tech__use { flex: none; padding: 0 3px; font-size: 10px; color: var(--gm-sky-deep); cursor: pointer; opacity: .65; }
+.gm-character .gm-tech__use:hover { opacity: 1; color: var(--gm-magenta); }
+.gm-character .gm-tech.is-armed input { color: var(--gm-magenta); font-weight: 700; }

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.7.0 — Armas por ranque de Maestria e propriedades automáticas
+
+- **Compêndio Armas completo**: as 81 armas dos handouts (Lâminas, Hastes, Impacto, Vetorial, Escudos e
+  Performática), uma pasta por disciplina e uma subpasta por ranque de Maestria (F a B), com dano, acerto, crítico,
+  alcance, categoria, propriedades, evolução e materiais. As 15 partituras viram objetos ("Partitura: …").
+- **Ranque da arma = ranque de Maestria**: campo novo `disciplina` na arma; o cartão de ataque avisa quando a arma
+  está acima da sua nota naquela disciplina. Armas híbridas perguntam como o golpe é dado e as técnicas seguem essa
+  categoria.
+- **Propriedades automáticas** (`module/weapons.mjs`): Ágil, Clandestina, Posturada, Bushido/Iaijutsu (com o
+  Wugenji), Afiada, Ancoradora, Seladora, Anti-Aéreo, Anti-Cavalaria, Anti-Lâmina/Haste/Vetorial, Interceptadora,
+  Macabra, Lacerante, Acrobática, Ampla, Sísmica, Trespasse, Penetrante, Cruel, Versátil (botão de uma/duas mãos no
+  Arsenal), Recarregável, Arremessável, Defensora, Inquieta, Desarmar, Concentração, Acelerada, Retaliadora,
+  Executora, Exorcista, Canto da Pedra/Colheita, Defesa +1 e as das relíquias (Longa, Grande, Sutil, Mórbida,
+  Opressora, Quebrável, Enferrujada, Afobada). Crítico de arma de um dado = tirar o maior número.
+- **Performances**: instrumentos e leques tocam as músicas e danças inatas e as partituras que o personagem consegue
+  ler; o efeito cai em todos no alcance de 2.
+- Diário de regras "Armas" refeito: Armas e Maestria, uma página por disciplina com a tabela por ranque,
+  Performances e Propriedades.
+
+## 0.6.0 — Maestrias automatizadas (ranques E a B)
+
+- **Compêndio Maestrias**: as 189 técnicas dos handouts (todas as disciplinas, ranques E, D, C e B, línguas,
+  treinamentos de animais e invocações), com ranque, tipo, custo e o texto corrigido; uma pasta por disciplina.
+- **Toda técnica age sozinha** (`module/masteries.mjs`, `module/alchemy.mjs`): passivas nos ataques, no dano, nos
+  testes e na manutenção; técnicas e ações num clique (faixa "Técnicas" na Ficha e raio na aba Maestria); reações
+  como botões nos cartões de ataque (Corte Duplo, Riposte, Ricochete, Legião, Cobertura, Advertência…), nos testes
+  (Profecia, Pequena Prece) e em cartões sussurrados quando um inimigo anda no seu alcance (Bastione, Intercepção,
+  Tiro de Aviso…). Custos em PEV saem da Energia Vital; "recursos" são Mana ou PEV à escolha.
+- **Alquimia completa**: perfumes, bombas, tóxicos, revestimentos e kombuchas feitos com os materiais do inventário,
+  usados na hora ou guardados; Transmutar, Neutralização, Suspensão Volátil. Busca num rolamento só.
+- Efeito novo: Espirro (Revestimento Irritante). Ficha de técnica com ranque, tipo, custo e chave.
+
 ## 0.5.0 — compêndio de magias automatizado (ranques E a B)
 
 - **136 magias novas** no compêndio Magias: Desvelar (ranque E) e todas as dos ranques D, C e B dos handouts, com

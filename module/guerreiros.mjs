@@ -11,6 +11,9 @@ import { registerGridHooks } from "./grid.mjs";
 import { ABILITIES, registerAbilities, useAbility } from "./abilities.mjs";
 import { registerManeuvers } from "./maneuvers.mjs";
 import { registerSpells, spellList } from "./spells.mjs";
+import { masteryList, registerMasteries, useTechnique } from "./masteries.mjs";
+import { registerWeapons } from "./weapons.mjs";
+import { TECHNIQUE_KINDS } from "./data.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -32,6 +35,7 @@ class GuerreirosItem extends Item {
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
+    if (this.type === "tecnica") return useTechnique(this);
     return this.toChat();
   }
 
@@ -41,7 +45,7 @@ class GuerreirosItem extends Item {
     const facts = {
       arma: [["GM.Weapon.acerto", sys.acerto], ["GM.Weapon.dano", sys.dano], ["GM.Weapon.alcance", sys.alcance]],
       objeto: [["GM.Object.quantidade", sys.quantidade]],
-      tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]]],
+      tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]], ["GM.Technique.ranque", sys.ranque], ["GM.Technique.tipo", TECHNIQUE_KINDS[sys.tipo]], ["GM.Technique.custo", sys.custo ? `${sys.custo} ${sys.recurso === "recurso" ? game.i18n.localize("GM.Technique.recursos") : "PEV"}` : ""]],
       heranca: [["GM.Heritage.chave", sys.chave]],
       linhagem: [["GM.Heritage.label", sys.heranca], ["GM.Heritage.bonus", sys.bonusText]],
       fruto: [["GM.Fruit.ponto", game.i18n.localize(CONFIG_GM.FRUITS[sys.ponto] ?? "")]]
@@ -62,7 +66,7 @@ class GuerreirosItem extends Item {
 
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Guerreiros Mágicos RPG — inicializando`);
-  CONFIG.GM = { ...CONFIG_GM, EFFECTS, DAMAGE_TYPES };
+  CONFIG.GM = { ...CONFIG_GM, EFFECTS, DAMAGE_TYPES, TECHNIQUE_KINDS };
   registerEffects();
   registerEffectHooks();
   registerCombatHooks();
@@ -70,6 +74,8 @@ Hooks.once("init", () => {
   registerAbilities();
   registerManeuvers();
   registerSpells();
+  registerMasteries();
+  registerWeapons();
 
   CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
@@ -83,10 +89,11 @@ Hooks.once("init", () => {
   Items.registerSheet(SYSTEM_ID, ItemSheet, { makeDefault: true, label: "GM.Sheet.item" });
 
   Handlebars.registerHelper("gm-eq", (a, b) => a === b);
+  Handlebars.registerHelper("gm-versatile", w => /vers[aá]til/i.test(w?.system?.propriedades ?? ""));
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList };
 });
 
 Hooks.once("ready", () => {

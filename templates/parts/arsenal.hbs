@@ -18,6 +18,7 @@
       <input type="text" data-item-field="system.alcance" value="{{w.system.alcance}}" placeholder="—">
       <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{w.system.descricao}}" placeholder="…">
       <span class="gm-row-acts">
+        {{#if (gm-versatile w)}}<a data-action="weaponGrip" class="{{#if w.system.duasMaos}}is-on{{/if}}" data-tooltip="{{localize 'GM.Weapon.grip'}}: {{#if w.system.duasMaos}}{{localize 'GM.Weapon.gripTwo'}}{{else}}{{localize 'GM.Weapon.gripOne'}}{{/if}}"><i class="fa-solid {{#if w.system.duasMaos}}fa-hands{{else}}fa-hand{{/if}}"></i></a>{{/if}}
         <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
         {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
       </span>

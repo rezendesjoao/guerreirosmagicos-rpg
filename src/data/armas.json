@@ -1,74 +1,2994 @@
-[
- {
-  "name": "Adaga",
-  "tipo": "Lâmina",
-  "dano": "1d4 + Força/2",
-  "acerto": "4d4 + Precisão",
-  "critico": 3,
-  "alcance": "1",
-  "categoria": "leve",
-  "ranque": "F",
-  "propriedades": "Ágil, Multiuso e Clandestina",
-  "evolucao": "Gládio, Leque ou Baselarda",
-  "materiais": {
-   "aurefer": 0,
-   "virideum": 0,
-   "copravel": 1,
-   "mitralis": 0
+{
+ "armas": [
+  {
+   "name": "Adaga",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d4 + Força/2",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "F",
+   "propriedades": "Ágil, Multiuso e Clandestina",
+   "evolucao": "Gládio, Leque Laminado ou Baselarda",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Foice Curta",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d4 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "F",
+   "propriedades": "Canto da Colheita",
+   "evolucao": "Foice Grande",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Espada Curta",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Acelerada e Companheira",
+   "evolucao": "Gládio ou Florete ou Chokuto",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Sabre",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Acrobática e Companheira",
+   "evolucao": "Cimitarra",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Espada Longa",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Versátil e Posturada",
+   "evolucao": "Espada Bastarda ou Cimitarra",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Shuriken",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2-3",
+   "categoria": "leve",
+   "ranque": "E",
+   "propriedades": "Arremessável, Clandestina e Intrujona",
+   "evolucao": "Chakram ou Kusarigama",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [
+    "Essa arma pode ser arremessada 4 espaços abdicando-se dela até ser recuperada."
+   ],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Kodachi",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "5d4 + Precisão",
+   "critico": 4,
+   "criticoTexto": "4d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Bushido e Iaijutsu",
+   "evolucao": "Chokuto ou Kusarigama",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Baselarda",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "D",
+   "propriedades": "Acelerada, Multiuso",
+   "evolucao": "Katar",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Florete",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Precisão",
+   "acerto": "3d6 + Percepção",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Retaliadora e Acelerada",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Cimitarra",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Acrobática e Versátil",
+   "evolucao": "Alfange ou Falcione",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Kusarigama",
+   "disciplina": "laminas",
+   "tipo": "Lâmina / Impacto",
+   "dano": "1d8 + Força(Lâmina) / 1d6 + Força(Corrente)",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Duas Mãos, Multiuso e Desarmar",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Espada Bastarda",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d10 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Versátil e Anti-Cavalaria",
+   "evolucao": "Claymore ou Zweihander",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Chokuto",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "5d4 + Precisão",
+   "critico": 4,
+   "criticoTexto": "4d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Bushido, Iaijutsu e Afiada",
+   "evolucao": "Catana ou Naginata",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Garra",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "D",
+   "propriedades": "Ágil, Clandestina",
+   "evolucao": "Katar",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Gládio",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "C",
+   "propriedades": "Acelerada e Penetrante",
+   "evolucao": "Falcione",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Foice Grande",
+   "disciplina": "laminas",
+   "tipo": "Lâmina / Haste",
+   "dano": "3d4 + Força + Força/2",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1-2",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos, Canto da Colheita e Macabra",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Wakizashi",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "5d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Bushido, Executora e Acelerada",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "Executores Wugenji",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Chakram",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d4 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2-3",
+   "categoria": "leve",
+   "ranque": "C",
+   "propriedades": "Arremessável",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Katar",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d6 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "B",
+   "propriedades": "Ágil e Acelerada",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Alfange",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d12 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "B",
+   "propriedades": "Acrobática",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Falcione",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d10 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "B",
+   "propriedades": "Acrobática e Versátil",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Zweihander",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "2d10 + Força + Força/2",
+   "acerto": "1d12 + Precisão",
+   "critico": 1,
+   "criticoTexto": "Tirar 12 no dado.",
+   "alcance": "1-2",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos, Anti-Cavalaria e Ampla",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 3,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Claymore",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "2d8 + Força + Força/2",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos e Penetrante",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Catana",
+   "disciplina": "laminas",
+   "tipo": "Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "5d4 + Precisão",
+   "critico": 4,
+   "criticoTexto": "4d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Bushido, Iaijutsu e Versátil",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 3
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Vara",
+   "disciplina": "hastes",
+   "tipo": "Haste / Impacto",
+   "dano": "1d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "pesada",
+   "ranque": "F",
+   "propriedades": "Ágil e Acelerada",
+   "evolucao": "Bordão ou Lucerne",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "impacto",
+     "ranque": "F"
+    }
+   ],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Lança",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Versátil, Interceptadora e Montada",
+   "evolucao": "Bisarma ou Partisan",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Azagaia",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Arremessável",
+   "evolucao": "Bidente",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Tridente",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "2d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Versátil e Ancoradora",
+   "evolucao": "Trishula",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Bordão",
+   "disciplina": "hastes",
+   "tipo": "Haste / Impacto",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Defensora e Ágil",
+   "evolucao": "San Jie Gun",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "impacto",
+     "ranque": "D"
+    }
+   ],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Bisarma",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "2d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Interceptadora e Montada",
+   "evolucao": "Alabarda ou Naginata",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Bidente",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Arremessável e Versátil",
+   "evolucao": "Alabarda ou Quindente",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Lucerne",
+   "disciplina": "hastes",
+   "tipo": "Haste / Impacto",
+   "dano": "1d8 + Força + Força/2",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos e Canto da Pedra",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "impacto",
+     "ranque": "C"
+    }
+   ],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Partisan",
+   "disciplina": "hastes",
+   "tipo": "Lâmina / Haste",
+   "dano": "2d4 + Força + Força/2",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d6 Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos e Afiada",
+   "evolucao": "Naginata",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Trishula",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "2d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "media",
+   "ranque": "C",
+   "propriedades": "Versátil e Ancoradora",
+   "evolucao": "Quindente",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "San Jie Gun",
+   "disciplina": "hastes",
+   "tipo": "Haste / Impacto",
+   "dano": "1d4 + Força + 1d4 + Percepção",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Defensora e Ágil",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 2,
+    "copravel": 2,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "impacto",
+     "ranque": "B"
+    }
+   ],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Alabarda",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "1d10 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Penetrante e Anti-Cavalaria",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 3,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Naginata",
+   "disciplina": "hastes",
+   "tipo": "Lâmina / Haste",
+   "dano": "2d6 + Força + Força/2",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d6 Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos e Defensora",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Sarissa",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "3",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Trespasse",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 2,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Quindente",
+   "disciplina": "hastes",
+   "tipo": "Haste",
+   "dano": "3d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2",
+   "categoria": "",
+   "ranque": "B",
+   "propriedades": "Versátil e Ancoradora e Arremessável",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Porrete",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d20",
+   "acerto": "5d4 + Precisão",
+   "critico": 4,
+   "criticoTexto": "4d Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "F",
+   "propriedades": "Inquieta",
+   "evolucao": "Clava ou Maça ou Picareta ou Bordão",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Clava",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "2d8 + Força + Força/2",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d8 Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Sísmica",
+   "evolucao": "Maça ou Picareta ou Marreta",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Machado",
+   "disciplina": "impacto",
+   "tipo": "Impacto / Lâmina",
+   "dano": "1d10 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Versátil e Inquieta",
+   "evolucao": "Machadinha ou Machado Duplo",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "laminas",
+     "ranque": "E"
+    }
+   ],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Soqueira",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d4 + Força / 1d4 + Potência",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "E",
+   "propriedades": "Ágil, Seladora",
+   "evolucao": "Cestus ou Tonfa",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Maça",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "E",
+   "propriedades": "Versátil e Penetrante e Cruel",
+   "evolucao": "Mangual",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Picareta",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d8 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "D",
+   "propriedades": "Canto da Pedra e Penetrante",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Machadinha",
+   "disciplina": "impacto",
+   "tipo": "Impacto / Lâmina",
+   "dano": "1d8 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Arremessável e Inquieta",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "laminas",
+     "ranque": "D"
+    }
+   ],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Machado Duplo",
+   "disciplina": "impacto",
+   "tipo": "Impacto / Lâmina",
+   "dano": "2d12 + Força + Força/2",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Versátil, Inquieta e Cruel",
+   "evolucao": "Machado Grande",
+   "materiais": {
+    "aurefer": 4,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "laminas",
+     "ranque": "D"
+    }
+   ],
+   "ranqueFicha": ""
+  },
+  {
+   "name": "Cestus",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d6 + Força / 1d6 + Percepção / 1d6 + Potência",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "D",
+   "propriedades": "Ágil e Acelerada",
+   "evolucao": "Tonfa ou Tekkõ",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": ""
+  },
+  {
+   "name": "Marreta",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "2d10 + Força + Força/2",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Sísmica e Penetrante",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Tonfa",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d4 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "C",
+   "propriedades": "Defensora e Ágil",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Mangual",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "2d12 + Força + Força/2",
+   "acerto": "1d12 + Precisão",
+   "critico": 1,
+   "criticoTexto": "Tirar 12 do D12",
+   "alcance": "1-2",
+   "categoria": "",
+   "ranque": "B",
+   "propriedades": "Penetrante e Cruel",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Machado Grande",
+   "disciplina": "impacto",
+   "tipo": "Impacto / Lâmina",
+   "dano": "1d12 + Força + Força/2",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "1",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos e Cruel",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 5,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "laminas",
+     "ranque": "B"
+    }
+   ],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Tekkõ",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d6 + Força / 1d6 + Percepção / 1d6 + Potência / 1d6 + Disciplina",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "B",
+   "propriedades": "Ágil e Acelerada",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": ""
+  },
+  {
+   "name": "Estilingue",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d2 + Força",
+   "acerto": "5d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "2-3-4",
+   "categoria": "pesada",
+   "ranque": "F",
+   "propriedades": "Duas Mãos e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Arco Curto",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "3-4-5-6",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Duas Mãos, Concentração e Munição Mágica",
+   "evolucao": "Arco Longo ou Yumi ou Besta",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Pistola",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "2-3-4",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Munição Mágica e Recarregável",
+   "evolucao": "Rifle ou Besta",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [
+    "Possui uma munição já carregada e pronta para uso, ao usá-la não pode atacar novamente com essa arma a não ser que recarregue.",
+    "Recarregar gasta uma ação Rápida ou de Movimento.",
+    "A Manutenção recarrega a arma em mãos automaticamente."
+   ],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Chicote",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "1d2 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "3",
+   "categoria": "pesada",
+   "ranque": "E",
+   "propriedades": "Duas Mãos, Concentração e Lacerante",
+   "evolucao": "Flagrum ou Corrente ou Kusarigama",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Arco Longo",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d8 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "4-5-6-7",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Duas Mãos, Concentração, Anti-Aéreo e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Besta",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d6 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "2-3-4-5",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Duas Mãos, Anti-Aéreo, Recarregável e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Corrente",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "3-4",
+   "categoria": "pesada",
+   "ranque": "D",
+   "propriedades": "Duas Mãos, Concentração e Lacerante",
+   "evolucao": "Flagrum",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Yumi",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d8 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "3-4-5-6",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos, Concentração, Exorcista e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Rifle",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d6 + Força",
+   "acerto": "3d8 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "4-5-6-7-8",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos, Anti-Aéreo, Recarregável e Munição Mágica",
+   "evolucao": "Canhão",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Flagrum",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "1d12 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2-3",
+   "categoria": "pesada",
+   "ranque": "C",
+   "propriedades": "Duas Mãos, Concentração e Ágil",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Arbalesta",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "2d8 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d Iguais",
+   "alcance": "2-3-4-5",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos, Anti-Aéreo, Recarregável e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 3,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Canhão",
+   "disciplina": "vetorial",
+   "tipo": "Vetorial",
+   "dano": "3d6 + Força",
+   "acerto": "2d8 + Precisão",
+   "critico": 2,
+   "criticoTexto": "2d8 Iguais",
+   "alcance": "4-5-6-7",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Duas Mãos, Anti-Aéreo, Recarregável e Munição Mágica",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 4,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Rondel",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "F",
+   "propriedades": "Defensora",
+   "evolucao": "Broquel ou Áspis",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Broquel",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d2 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "E",
+   "propriedades": "Defesa +1",
+   "evolucao": "Pelta ou Parma",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Áspis",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d4 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "E",
+   "propriedades": "Defensora e Arremessável",
+   "evolucao": "Parma ou Tacho",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Pelta",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "D",
+   "propriedades": "Defensora e Anti-Vetorial",
+   "evolucao": "Scutum",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Parma",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "D",
+   "propriedades": "Defensora e Arremessável",
+   "evolucao": "Rondache",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Rondache",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "C",
+   "propriedades": "Defensora, Arremessável e Defesa +1",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 2,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Scutum",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "C",
+   "propriedades": "Defensora e Anti-Vetorial e Anti-Haste",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 3,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  },
+  {
+   "name": "Tacho",
+   "disciplina": "escudos",
+   "tipo": "Escudo",
+   "dano": "1d6 + Força",
+   "acerto": "3d6 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1",
+   "categoria": "",
+   "ranque": "D",
+   "propriedades": "Defensora e Multiuso",
+   "evolucao": "Scutum",
+   "materiais": {
+    "aurefer": 2,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Alaúde",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "pesada",
+   "ranque": "F",
+   "propriedades": "Sonata da Terra e Serenata da Água",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Flauta",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "pesada",
+   "ranque": "F",
+   "propriedades": "Scherzo dos Ventos e Sonata da Terra",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Lira",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "pesada",
+   "ranque": "F",
+   "propriedades": "Scherzo dos Ventos e Serenata da Água",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Violino",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Sonata da Terra e Scherzo dos Ventos e Serenata da Água",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "B"
+  },
+  {
+   "name": "Castanholas",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "leve",
+   "ranque": "F",
+   "propriedades": "Tarantela das Brasas e Dança da Tolice",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 1,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "F"
+  },
+  {
+   "name": "Faixa de Dança",
+   "disciplina": "performatica",
+   "tipo": "Performática",
+   "dano": "",
+   "acerto": "",
+   "critico": 3,
+   "criticoTexto": "Não se Aplica",
+   "alcance": "0",
+   "categoria": "leve",
+   "ranque": "F",
+   "propriedades": "Dança da Tolice e Dança do Ímpeto",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 2,
+    "copravel": 0,
+    "mitralis": 0
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "E"
+  },
+  {
+   "name": "Leque Laminado",
+   "disciplina": "performatica",
+   "tipo": "Lâmina / Performática",
+   "dano": "1d4 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2",
+   "categoria": "media",
+   "ranque": "D",
+   "propriedades": "Ágil, Clandestina e Gavota do Desnorteio",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 1,
+    "mitralis": 1
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [
+    {
+     "disciplina": "laminas",
+     "ranque": "D"
+    }
+   ],
+   "ranqueFicha": "D"
+  },
+  {
+   "name": "Leques Gêmeos",
+   "disciplina": "performatica",
+   "tipo": "Lâmina / Performática",
+   "dano": "1d4 + Força",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d Iguais",
+   "alcance": "1-2",
+   "categoria": "pesada",
+   "ranque": "B",
+   "propriedades": "Ágil, Clandestina, Gavota do Desnorteio",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 0,
+    "virideum": 0,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "C"
+  }
+ ],
+ "tabelas": {
+  "laminas": {
+   "F": [
+    "Adaga",
+    "Foice Curta"
+   ],
+   "E": [
+    "Espada Curta",
+    "Sabre",
+    "Espada Longa",
+    "Machado",
+    "Kodachi",
+    "Shuriken"
+   ],
+   "D": [
+    "Baselarda",
+    "Leque Laminado",
+    "Florete",
+    "Cimitarra",
+    "Kusarigama",
+    "Espada Bastarda",
+    "Machado Duplo",
+    "Machadinha",
+    "Chokuto",
+    "Garra"
+   ],
+   "C": [
+    "Gládio",
+    "Foice Grande",
+    "Wakizashi",
+    "Chakram"
+   ],
+   "B": [
+    "Katar",
+    "Alfange",
+    "Falcione",
+    "Zweihander",
+    "Claymore",
+    "Machado Grande",
+    "Catana"
+   ],
+   "A": [],
+   "S": []
+  },
+  "hastes": {
+   "F": [
+    "Vara"
+   ],
+   "E": [
+    "Lança",
+    "Azagaia",
+    "Tridente"
+   ],
+   "D": [
+    "Bordão",
+    "Bisarma",
+    "Bidente"
+   ],
+   "C": [
+    "Lucerne",
+    "Partisan",
+    "Trishula"
+   ],
+   "B": [
+    "San Jie Gun",
+    "Alabarda",
+    "Naginata",
+    "Sarissa",
+    "Quindente"
+   ],
+   "A": [],
+   "S": []
+  },
+  "impacto": {
+   "F": [
+    "Porrete",
+    "Vara"
+   ],
+   "E": [
+    "Clava",
+    "Maça",
+    "Machado",
+    "Soqueira"
+   ],
+   "D": [
+    "Picareta",
+    "Machado Duplo",
+    "Machadinha",
+    "Bordão",
+    "Cestus"
+   ],
+   "C": [
+    "Marreta",
+    "Lucerne",
+    "Tonfa"
+   ],
+   "B": [
+    "Mangual",
+    "Machado Grande",
+    "San Jie Gun",
+    "Tekkõ"
+   ],
+   "A": [],
+   "S": []
+  },
+  "vetorial": {
+   "F": [
+    "Estilingue"
+   ],
+   "E": [
+    "Arco Curto",
+    "Pistola",
+    "Chicote"
+   ],
+   "D": [
+    "Arco Longo",
+    "Besta",
+    "Corrente"
+   ],
+   "C": [
+    "Yumi",
+    "Rifle",
+    "Flagrum"
+   ],
+   "B": [
+    "Arbalesta",
+    "Canhão"
+   ],
+   "A": [],
+   "S": []
+  },
+  "escudos": {
+   "F": [
+    "Rondel"
+   ],
+   "E": [
+    "Broquel",
+    "Áspis"
+   ],
+   "D": [
+    "Pelta",
+    "Parma",
+    "Tacho"
+   ],
+   "C": [
+    "Rondache",
+    "Scutum"
+   ],
+   "B": [],
+   "A": [],
+   "S": []
+  },
+  "performatica": {
+   "F": [
+    "Flauta",
+    "Alaúde",
+    "Lira",
+    "Castanholas",
+    "Faixa de Dança"
+   ],
+   "E": [],
+   "D": [
+    "Leque Laminado"
+   ],
+   "C": [],
+   "B": [
+    "Violino",
+    "Leques Gêmeos"
+   ],
+   "A": [],
+   "S": []
   }
  },
- {
-  "name": "Espada Longa",
-  "tipo": "Lâmina",
-  "dano": "1d8 + Força",
-  "acerto": "2d8 + Precisão",
-  "critico": 2,
-  "alcance": "1",
-  "categoria": "media",
-  "ranque": "E",
-  "propriedades": "Versátil e Posturada",
-  "evolucao": "Espada Bastarda ou Cimitarra",
-  "materiais": {
-   "aurefer": 1,
-   "virideum": 0,
-   "copravel": 1,
-   "mitralis": 0
-  }
+ "semFicha": {
+  "impacto": [
+   {
+    "name": "Vajra-mushti",
+    "ranque": "A"
+   }
+  ]
  },
- {
-  "name": "Lança",
-  "tipo": "Haste",
-  "dano": "1d6 + Força",
-  "acerto": "3d6 + Precisão",
-  "critico": 3,
-  "alcance": "2",
-  "categoria": "media",
-  "ranque": "E",
-  "propriedades": "Versátil, Interceptadora e Montada",
-  "evolucao": "Bisarma ou Partisan",
-  "materiais": {
-   "aurefer": 1,
-   "virideum": 1,
-   "copravel": 0,
-   "mitralis": 0
+ "canções": [
+  {
+   "name": "Tarantela das Brasas",
+   "tipo": "danca",
+   "subtitulo": "Dança de combustão",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Queimadura.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "queimadura",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Dança da Tolice",
+   "tipo": "danca",
+   "subtitulo": "Dança de enfraquecimento mágico",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Tolice.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "tolice",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Dança do Ímpeto",
+   "tipo": "danca",
+   "subtitulo": "Melodia de movimento",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Furor",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "furor",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Gavota do Desnorteio",
+   "tipo": "danca",
+   "subtitulo": "Dança de desorientação",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Desorientar.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "desorientar",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Dança dos Sete Véus",
+   "tipo": "danca",
+   "subtitulo": "Dança de obscurecimento",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Ofuscado",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "ofuscado",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Tango da Fragilidade",
+   "tipo": "danca",
+   "subtitulo": "Dança de vulnerabilidade",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Frágil.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "fragil",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Valsa da Covardia",
+   "tipo": "danca",
+   "subtitulo": "Dança de enfraquecimento",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Covardia",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "covardia",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Minueto do Azar",
+   "tipo": "danca",
+   "subtitulo": "Dança de infortúnio",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Azarado",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "azarado",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Pavana do Silêncio",
+   "tipo": "danca",
+   "subtitulo": "Dança de selamento",
+   "efeito": "Inimigos em um alcance de 2 recebem 3 acúmulos de Selo.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "selo",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Valsa do Inverno",
+   "tipo": "danca",
+   "subtitulo": "Dança de lentidão",
+   "efeito": "Inimigos em um alcance de 2 recebem 2 acúmulos de Geladura.",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "geladura",
+     "n": 2
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Dança da Ruptura",
+   "tipo": "danca",
+   "subtitulo": "Dança de quebra de defesa",
+   "efeito": "Inimigos em um alcance de 2 recebem 2 acúmulos de Quebra",
+   "alvo": "inimigos",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "quebrado",
+     "n": 2
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Sonata da Terra",
+   "tipo": "musica",
+   "subtitulo": "Melodia ofensiva",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Bravura.",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "bravura",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Serenata da Água",
+   "tipo": "musica",
+   "subtitulo": "Melodia defensiva",
+   "efeito": "Aliados em um alcance de 2 recebem 1 acúmulo de Fortificar",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "fortificar",
+     "n": 1
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Scherzo dos Ventos",
+   "tipo": "musica",
+   "subtitulo": "Melodia de iniciativa",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Celeridade",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "celeridade",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": ""
+  },
+  {
+   "name": "Acorde Perfeito",
+   "tipo": "musica",
+   "subtitulo": "Música de dano",
+   "efeito": "Causa 2d6+Precisão ao primeiro alvo no caminho.",
+   "alvo": "alvo",
+   "raio": 2,
+   "efeitos": [],
+   "dano": "2d6 + Precisão",
+   "alcance": "1-2-3-4",
+   "descricao": "Cria um orbe de som mágico que viaja pelo ar atingindo o primeiro alvo no caminho.",
+   "partitura": "E"
+  },
+  {
+   "name": "Concerto da Mira",
+   "tipo": "musica",
+   "subtitulo": "Melodia de precisão",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Acurácia.",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "acuracia",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Hino da Graça",
+   "tipo": "musica",
+   "subtitulo": "Melodia de auxílio",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Esmero.",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "esmero",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Ária da Renovação",
+   "tipo": "musica",
+   "subtitulo": "Melodia Restauradora",
+   "efeito": "Aliados em um alcance de 2 recebem 4 acúmulos de Regeneração.",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "regeneracao",
+     "n": 4
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "E"
+  },
+  {
+   "name": "Réquiem da Retaliação",
+   "tipo": "musica",
+   "subtitulo": "Melodia de represália",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Retaliar",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "retaliar",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Valsa da Fortuna",
+   "tipo": "musica",
+   "subtitulo": "Melodia da sorte",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Trevo",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "trevo",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Marcha do Bastião",
+   "tipo": "musica",
+   "subtitulo": "Melodia de proteção",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Guarda",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "guarda",
+     "n": 3
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "C"
+  },
+  {
+   "name": "Fantasia Arcana",
+   "tipo": "musica",
+   "subtitulo": "Melodia mágica",
+   "efeito": "Aliados em um alcance de 2 recebem 3xGenialidade e 1xDeslumbramento.",
+   "alvo": "aliados",
+   "raio": 2,
+   "efeitos": [
+    {
+     "id": "genialidade",
+     "n": 3
+    },
+    {
+     "id": "deslumbre",
+     "n": 1
+    }
+   ],
+   "dano": "",
+   "alcance": "",
+   "descricao": "",
+   "partitura": "A"
   }
- },
- {
-  "name": "Clava",
-  "tipo": "Impacto",
-  "dano": "2d8 + Força + Força/2",
-  "acerto": "3d6 + Precisão",
-  "critico": 2,
-  "alcance": "1",
-  "categoria": "pesada",
-  "ranque": "E",
-  "propriedades": "Sísmica",
-  "evolucao": "Maça, Picareta ou Marreta",
-  "materiais": {
-   "aurefer": 1,
-   "virideum": 1,
-   "copravel": 0,
-   "mitralis": 0
+ ],
+ "propriedades": [
+  {
+   "name": "Acelerada",
+   "texto": [
+    "A Manobra de Mana \"Golpe Relâmpago\" custa −2 Mana."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Acrobática",
+   "texto": [
+    "Sempre que atingir um alvo com a mesma categoria de tamanho que a sua, ou menor, salta para trás do alvo se for possível e tiver espaço."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Afiada",
+   "texto": [
+    "A arma possui uma lâmina afiada e pode cortar objetos com facilidade e causar Sangramento quando acertar um alvo que possua sangue."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Afobada",
+   "texto": [
+    "Sua arma vibra com o combate. Caso você já tenha atacado seu oponente com essa mesma arma, você ganha +1 no seu acerto."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Ampla",
+   "texto": [
+    "A arma favorece ataques largos e fere alvos adjacentes ao alvo principal com metade do dano."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Ancoradora",
+   "texto": [
+    "Ao causar dano a um alvo, aplica 1xEnraizado caso o alvo falhe em um teste de Corpo."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Anti-Aéreo",
+   "texto": [
+    "Seu alcance não é reduzido quando ataca alvos Voadores.",
+    "Ao causar dano, retira o efeito Voador do alvo até a Manutenção."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Anti-Cavalaria",
+   "texto": [
+    "Ao causar dano a inimigos sob o efeito Montado aplica Derrubado sem necessidade de testes."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Anti-Haste",
+   "texto": [
+    "Diminui em 1d os ataques feitos com armas da categoria Hastes."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Anti-Lâmina",
+   "texto": [
+    "Diminui em 1d os ataques feitos com armas da categoria Lâminas"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Anti-Vetorial",
+   "texto": [
+    "Diminui em 1d os ataques feitos com armas da categoria Vetorial."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Arremessável",
+   "texto": [
+    "Essa arma pode ser arremessada a até 4 espaços.",
+    "Armas arremessadas por Guerreiros Mágicos retornam a suas mãos durante a manutenção."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Bushido",
+   "texto": [
+    "Ao desembainhar sua lâmina seu dano sobe em uma categoria(De D6 para D8 de D8 para D10 assim por diante). Após o primeiro golpe o dano volta ao normal. A lâmina só pode ser desembainhada se a mesma estiver embainhada. Embainhar arma é uma ação rápido e regenera 5 PEVs.",
+    "Abater um inimigo com o desembainhar de sua arma a embainha automaticamente."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Canto da Colheita",
+   "texto": [
+    "Ajuda a colher ervas e flores de Pontos de Coleta e neutraliza efeitos de Regeneração e Crescimento de alvos do tipo Planta."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Canto da Pedra",
+   "texto": [
+    "Ajuda a retirar minérios de veios e ignora RD e efeitos quando causa dano a inimigos Construtos e Mímicos."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Clandestina",
+   "texto": [
+    "Essa arma é facilmente ocultada em suas vestes e escapa a maioria de revistas que ocorram.",
+    "Seu primeiro ataque com essa arma é um acerto garantido."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Companheira",
+   "texto": [
+    "Ao ser utilizada juntamente com outra arma, ela se torna da mesma Categoria de sua companheira.",
+    "Ex: Se torna leve caso a outra arma na outra mão também seja."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Concentração",
+   "texto": [
+    "Usá-la com um inimigo adjacente a você cede a ele um ataque de oportunidade sobre você."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Cruel",
+   "texto": [
+    "Uma arma destinada a sempre causar grandes estragos.",
+    "Essa arma causa no mínimo 5 de dano."
+   ],
+   "notas": [
+    "Uma arma destinada a causar grandes estragos.",
+    "Sempre que rolar 1 ou 2 nas Rolagens de Dano dessa arma, role novamente. O segundo resultado é o que vale."
+   ]
+  },
+  {
+   "name": "Defensora",
+   "texto": [
+    "Concede um valor de Barreira igual a 3 ou sua Resiliência, o que for maior, durante a Manutenção."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Desarmar",
+   "texto": [
+    "Ao atacar com essa arma você pode usar uma Ação Rápida(caso possua ainda) para tentar apanhar a arma do inimigo caso este falhe em um teste de Corpo contra o seu ataque com esta arma."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Duas Mãos",
+   "texto": [
+    "Essa arma precisa ser usada com duas mãos ao invés de uma."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Enferrujada",
+   "texto": [
+    "Sua arma perdeu seu lustre, que agora está corroída pela ferrugem.",
+    "Dano do dado da arma se torna metade porém aplica Veneno"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Executora",
+   "texto": [
+    "Se o alvo for sentenciado recupera 2 de Mana."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Exorcista",
+   "texto": [
+    "Efeito contra mortos-vivos previne que estes voltem a vida e dando a eles o descanso eterno.",
+    "Mortos-vivos mortos por uma arma como essa não podem reviver."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Grande",
+   "texto": [
+    "Armas maiores que devem ser utilizadas com duas mãos. Possuem 2d ao invés de 1d de dano e acerto."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Iaijutsu",
+   "texto": [
+    "No começo da manutenção, fecha os olhos e se concentra. Nesse período pode trocar até 10 de Iniciativa por acúmulos de: Bravura e/ou Penetração distribuindo 1:1 livremente entre esse efeitos.",
+    "-Nenhum desses acúmulos pode ser aumentado para acima de 5."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Inquieta",
+   "texto": [
+    "A arma simplesmente não consegue se conter e se move sozinha em certos momentos.",
+    "Permite realizar um ataque básico rápido a um alvo no alcance durante a manutenção."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Interceptadora",
+   "texto": [
+    "Causar dano em ataque de oportunidade, o alvo perde movimento restante."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Intrujona",
+   "texto": [
+    "Ao atacar um inimigo flanqueado ou que teve sua Defesa reduzida aplica sua Precisão como dano extra."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Lacerante",
+   "texto": [
+    "Uma arma lacerante SEMPRE aplica 2xFrágil ao alvo."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Leve",
+   "texto": [
+    "Armas dentro dessa categoria podem ser usadas em ambas as mãos sem penalidades."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Longa",
+   "texto": [
+    "Essa arma tem 1 espaço a mais de alcance e pode acertar inimigos voadores."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Macabra",
+   "texto": [
+    "Caso o inimigo esteja no Limiar da Morte(50% ou menos de Energia Vital) seu ataque causa Medo caso falhe em um teste de mente.",
+    "Além disso pode causar ataques de oportunidade a alvos que sejam movidos para fora de sua área de ameaça contra a vontade."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Montada",
+   "texto": [
+    "Pode ser usada com uma só mão quando sobre uma montaria.",
+    "Não ativa Interceptadora quando montado."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Multiuso",
+   "texto": [
+    "Usada para diversas tarefas menores como sobrevivência, cozinha, artesanato, cortar cordas e muitas outras.",
+    "Um teste de ofício feito com uma arma Multiuso, caso o mestre julgar pertinente, recebem +2 em seu resultado."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Munição Mágica",
+   "texto": [
+    "Magias de efeitos rápidas podem ser adicionadas aos projéteis disparados por essa arma.",
+    "-Você faz a conjuração normal e em um sucesso o efeito passa para sua flecha.",
+    "-Caso você use sua flecha com um efeito positivo em um aliado ela não causa dano."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Média",
+   "texto": [
+    "Armas médias podem ser usadas em ambas as mãos com ressalvas:",
+    "Uma Média e Uma Leve - Apenas a arma média recebe o -2 em acerto.",
+    "Duas Médias - Sofre - 2 de acerto com ambas as armas."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Mórbida",
+   "texto": [
+    "Abater um inimigo com esta arma regenera 2 de Mana e Energia Vital."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Opressora",
+   "texto": [
+    "Efeitos que obrigam o alvo a fazer um teste de Corpo, recebem +1 em seus resultados finais."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Penetrante",
+   "texto": [
+    "Ignora até 2 pontos de RD do alvo."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Pesada",
+   "texto": [
+    "Armas pesadas não podem ser usadas com uma mão."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Posturada",
+   "texto": [
+    "Se você não se mover antes de atacar, recebe +2 no teste de acerto e dano com essa lâmina."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Quebrável",
+   "texto": [
+    "A arma é destruída após causar dano.",
+    "Consome 1 Metal qualquer dentre os usados na arma para reparar."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Recarregável",
+   "texto": [
+    "-Possui uma munição já carregada e pronta para uso, ao usá-la não pode atacar novamente com essa arma a não ser que recarregue.",
+    "-Recarregar gasta uma ação Rápida ou de Movimento.",
+    "-A Manutenção recarrega a arma em mãos automaticamente."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Repulsora",
+   "texto": [
+    "Se bloquear um ataque corpo a corpo, pode empurrar o alvo 1 espaço na direção desejada.",
+    "-Inimigos com uma categoria de tamanho superior devem falhar em um teste de Corpo contra o Corpo do usuário ou não são movidas."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Retaliadora",
+   "texto": [
+    "A Manobra de Mana \"Contra-Ataque\" custa −1 Mana.",
+    "Custo do \"Contra-Ataque\" com essa habilidade 2 Mana."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Seladora",
+   "texto": [
+    "Aplica 1xSelo ao alvo caso ele falhe em um teste de Corpo."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Sísmica",
+   "texto": [
+    "Ao atacar um alvo que esteja em contato com o chão, causa dano menor(reduzido em 2 categorias de dano) a alvos adjacentes.",
+    "-Alvos com Acrobacia, armas com Acrobática ou Voadores não são afetados."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Sutil",
+   "texto": [
+    "Essa arma usa Percepção como seu atributo de dano."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Trespasse",
+   "texto": [
+    "Afeta alvos que estão a até 2 espaços atrás do alvo principal.",
+    "Não combina com Arremessável."
+   ],
+   "notas": []
+  },
+  {
+   "name": "Versátil",
+   "texto": [
+    "Pode ser usada de duas formas:",
+    "1 Mão - Pode ser usada com um escudo ou uma outra arma.",
+    "2 Mãos - Quando usada assim adiciona 1d+1/2 da Força como dano adicional"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Ágil",
+   "texto": [
+    "Uma arma Ágil pode atacar 2 vezes durante ação de ataque."
+   ],
+   "notas": []
   }
- }
-]
+ ],
+ "hibridas": [
+  "Algumas armas podem ser utilizadas em mais de uma categoria de proficiência, permitindo diferentes formas de combate. Cada ataque ou técnica deve ser associado a uma única categoria, de acordo com a maneira como a arma é utilizada.",
+  "Essa propriedade não concede acesso automático às passivas, técnicas ou especializações das categorias secundárias. Para usufruir de seus benefícios, o personagem deve atender aos requisitos da categoria correspondente.",
+  "Exemplo: um machado pode ser utilizado como arma de Lâminas ao realizar um golpe cortante ou como arma de Impacto ao desferir um golpe contundente com a cabeça da arma. Cada utilização segue as regras da categoria correspondente."
+ ],
+ "performatica": [
+  "Conforme você avança nos níveis de Performática você terá acesso aos focos de Performance e a performances novas dependendo da opção escolhida.",
+  "Armas performática permitem tocar certas músicas inatas, no entanto partituras devem ser recolhidas para que novas músicas sejam performadas. A partir do momento que obtém uma partitura ela pode ser performada com qualquer foco de Performance.",
+  "A capacidade de ler e aprender uma nova partitura depende exclusivamente de seu Ranque em Performáticas."
+ ],
+ "divergencias": [
+  "Canhão: ficha C, tabela B",
+  "Faixa de Dança: ficha E, tabela F",
+  "Leques Gêmeos: ficha C, tabela B"
+ ]
+}

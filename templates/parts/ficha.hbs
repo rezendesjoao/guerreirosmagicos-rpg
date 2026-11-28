@@ -69,6 +69,18 @@
   </div>
   {{/if}}
 
+  {{#if techStrip.length}}
+  <div class="gm-maneuvers gm-techs">
+    <span class="gm-cap" data-tooltip="{{localize 'GM.Mastery.stripTip'}}">{{localize "GM.Mastery.strip"}}</span>
+    {{#each techStrip as |t|}}
+    <a class="gm-mchip gm-tchip gm-tchip--{{t.kind}} {{#if t.armed}}is-armed{{/if}}" data-item-id="{{t.id}}" {{#if @root.editable}}data-action="itemUse"{{/if}} data-tooltip="{{t.tip}}">
+      {{#if t.costLabel}}<b>{{t.costLabel}}</b>{{/if}}<span>{{t.name}}</span>{{#if t.armed}}<i class="gm-mchip__armed"><i class="fa-solid fa-bolt"></i></i>{{/if}}
+    </a>
+    {{/each}}
+    {{#if isGM}}<a class="gm-head__link" data-action="abilityRenew" data-tooltip="{{localize 'GM.Mastery.renewTip'}}"><i class="fa-solid fa-rotate"></i></a>{{/if}}
+  </div>
+  {{/if}}
+
   {{#if abilities.length}}
   <div class="gm-abilities">
     <header class="gm-head"><h3>{{localize "GM.Ability.title"}}</h3>

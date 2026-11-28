@@ -64,6 +64,13 @@ export const SPELL_RUN = {};
 /** Per-target attack modifiers the spells add (Bafagem, Agarrado, Aço…): fn(attacker, target, aTok, tTok, item, out). */
 export const ATTACK_TARGET_MODS = [];
 
+/**
+ * Who may aim at whom, beyond the effects: `sees(attacker, target)` true lets an attacker aim at the Invisível and
+ * ignore Oculto (Nada se Esconde, Olhar do Predador); `blocks(attacker, target, opts)` returning a reason forbids it
+ * (Desaparecer na Multidão). Filled by module/masteries.mjs.
+ */
+export const TARGET_RULES = { sees: [], blocks: [] };
+
 /** Silêncio takes away the good magical effects: every positive one and these states. */
 const GOOD_STATES = ["gaia", "graca", "veu", "invisivel", "reflexao"];
 
@@ -208,18 +215,19 @@ const who = actor => `<strong>${escape(actor.name)}</strong>`;
  * The resistance test of the target: 3d6 + Corpo or Mente against the difficulty. Molhado cannot be resisted with
  * Corpo or Mente (only the dice). Passing gives 1 Mana.
  */
-export async function resist(target, kind, dc, id) {
+export async function resist(target, kind, dc, id, ctx = {}) {
   const { attributeValue, critOf, applyLuck } = await import("./rolls.mjs");
-  const value = ((id === "molhado") ? 0 : attributeValue(target, kind)) + await filter("resistBonus", 0, target, kind);
+  const value = ((id === "molhado") ? 0 : attributeValue(target, kind)) + await filter("resistBonus", 0, target, kind, id, ctx);
   const mana = target.system.manaBonus ?? 0;
   const roll = await applyLuck(target, await new Roll(`3d6 + ${value}${mana ? ` + ${mana}` : ""}`).evaluate());
   const crit = critOf(roll, 3).crit;
   const passed = (crit === "hit" || crit === "supreme") || ((crit !== "fumble") && (roll.total >= dc));
   if (passed) await gainMana(target);
   else if (kind === "mente") await fire("mindFail", target);
+  if (!passed) await fire("testFailed", target, kind, id, ctx);
   await roll.toMessage({
     speaker: ChatMessage.getSpeaker({ actor: target }),
-    flavor: `<span class="gm-flavor">${F("GM.Auto.resistFlavor", { attr: L(kind === "corpo" ? "GM.Derived.corpo" : "GM.Derived.mente"), dc, effect: EFFECTS[id]?.name ?? id })} — <strong>${L(passed ? "GM.Auto.resisted" : "GM.Auto.notResisted")}</strong></span>`
+    flavor: `<span class="gm-flavor">${F("GM.Auto.resistFlavor", { attr: L(kind === "corpo" ? "GM.Derived.corpo" : "GM.Derived.mente"), dc, effect: EFFECTS[id]?.name ?? ctx.label ?? L(`GM.Auto.resistWhat.${id}`) })} — <strong>${L(passed ? "GM.Auto.resisted" : "GM.Auto.notResisted")}</strong></span>`
   });
   return { passed, margin: dc - roll.total };
 }
@@ -253,7 +261,7 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
   // The resistance test
   let margin = null;
   if (ctx.resist && ctx.dc) {
-    const r = await resist(target, ctx.resist, ctx.dc, id);
+    const r = await resist(target, ctx.resist, ctx.dc, id, ctx);
     if (r.passed) return false;
     margin = r.margin;
   }
@@ -433,7 +441,7 @@ export async function applyDamage(actor, amount, ctx = {}) {
   dmg = Math.max(0, await filter("damageIn", dmg, actor, { ...ctx, type, direct }));
 
   // Redução de Dano (Fortificar, Frágil, the stone), lowered by the attacker's Penetração
-  if (direct && !ctx.ignoreRD) {
+  if (direct && !ctx.ignoreRD && !(await filter("ignoreRD", false, actor, ctx))) {
     let rd = actor.system.reducao ?? 0;
     const pen = ctx.penetracao ?? (attacker && (ctx.source === "weapon") ? has(attacker, "penetracao") : 0);
     if ((rd > 0) && pen) rd = Math.max(0, rd - pen);
@@ -456,7 +464,7 @@ export async function applyDamage(actor, amount, ctx = {}) {
     }
   }
   await actor.update({ "system.barreira.value": sys.barreira.value - fromBarrier, "system.energia.value": energia });
-  await fire("damaged", actor, dmg, { ...ctx, type, energia });
+  await fire("damaged", actor, dmg, { ...ctx, type, energia, raw: Math.round(amount) + (ctx.bonus ?? 0) });
 
   // What damage ends or sets off
   if (dmg > 0) {

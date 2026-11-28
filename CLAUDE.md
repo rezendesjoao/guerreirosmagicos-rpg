@@ -65,6 +65,91 @@ ortografia corrigida.
 - Escolhas minhas onde o texto não fecha (confirmar com o usuário): Congelado aos 9 de Geladura (o texto do Congelado
   diz 5); Molhado −2 de Calor por acúmulo; Choque testa Mente contra 12; resistência padrão = 10 + Disciplina do
   usuário; Retaliar só quando o ataque acerta; Coral cura o tanto de dano que causou.
+- Maestrias em `module/masteries.mjs` + `module/alchemy.mjs` (pedido de 2026-11-28: todas, ranques E a B, 100%
+  automáticas). Texto: `tools/maestrias.mjs` lê `Downloads/maestrias.md` e gera `src/data/maestrias.json` (rode de novo
+  só para recriar; correções de ortografia e tipo/custo errados ficam em `FIXES`/`OVERRIDES`); `build.mjs` faz o pack
+  `maestrias` (pasta por disciplina, subpasta por ranque). Item `tecnica` ganhou `chave` (ex. `laminas.corte-duplo`),
+  `ranque`, `tipo`, `custo`, `recurso` (`pev` | `recurso`), `notas`. Quem tem o quê = itens `tecnica` pela `chave`
+  (ou pelo nome, `keyOf`). Estado em `flags.guerreirosmagicos.tec.<chave com _>` (`armed`, `used` = chave de
+  turno/rodada/combate); marcas em flags `tecMuralha`, `tecMarca`, `tecJuntos`, `tecCoordD`, `tecCacada`, `tecCasulo`,
+  `tecOrdem`, `tecTemp` (acúmulos "até o próximo turno", tirados no `roundStart`), parceiro animal em `tecPartner`.
+  Gatilhos novos: `attackResolved` (rollAttack, com `auto` para linhas no cartão), `testFailed` (resist), `testMods`
+  (rollTest), `resistBonus` agora recebe `(id, ctx)`, `TARGET_RULES.sees/blocks` (targetBlock). `rollAttack(item, opts)`
+  aceita `targets`, `hitMod`, `extra`, `half`, `opportunity`, `technique`, `label`, `free`; `attackMods` pode pôr
+  `pen`, `autoHit`, `forceCrit`, `maximize`; por alvo, `autoHit` e `mult`. Dano da arma leva `penetracao`,
+  `itemUuid`, `weaponTipo`; `perTarget.dice` negativo tira dados; `onlyUuids` limita o cartão. Rastreador de
+  movimento por turno (`WALK`, no `moveToken` de todo cliente); reações a quem anda (Bastione, Linha, Intercepção,
+  Interditar, Tiro de Aviso, Salto Mortal) saem num cartão sussurrado ao dono. Botões: `data-gm-action="mastery"`,
+  `OPS[op]`, uma vez por cartão (`flags.mUsed`). O botão Renovar do mestre também zera `flags.tec`.
+- Escolhas minhas nas maestrias (CONFIRMAR com o usuário):
+  - Gerais: PEV = Energia Vital (custo recusado se não houver PEV suficiente); "recurso" = Mana ou PEV à escolha
+    (como nas magias); ações (padrão/rápida/movimento) não são contadas, só avisadas; passivas de uma disciplina só
+    valem com arma daquela disciplina (Lâminas, Hastes, Impacto, Vetorial, Escudos), pelo `tipo`/nome da arma
+    (`catOf`); "corpo a corpo" = arma não Vetorial com alcance ≤ 2; teste de Corpo/Mente pedido por técnica física =
+    10 + Precisão do usuário (as de Fé usam 10 + Disciplina); "teste de Precisão contra o Corpo do alvo" = 3d6 +
+    Precisão do usuário vira a dificuldade do Corpo do alvo; "o alvo para imediatamente" = 1 Enraizado; "até o início
+    do seu próximo turno" = até a próxima manutenção; "próximo" sem número = 6 espaços.
+  - Texto que não fecha: Wugenji agora age pelas propriedades Iaijutsu e Bushido (`weapons.mjs`); Dragooneiro (propriedade Acrobática), Abalo Sísmico (a Tática
+    das notas do mestre) e Vingador "Hoje Não…" (Incapaz de Lutar a −10) não existem no sistema: ficaram só no
+    texto. Notas "- 1 Mana" do Bastione/Dragooneiro = ganha 1 Mana (só a varredura dá; o salto não é detectável).
+    Bruto do Devastador: arremesso de 1d4 se falhar no Corpo, +1 espaço por recurso num botão. Asceta: o dreno vale
+    em ataques de Impacto. Acupuntura: tronco dá +1 sem teste; vale em qualquer arma. Saque Rápido = 3 Bravura no
+    primeiro ataque de Lâminas de cada combate. Sicário: só avisa a Ação Rápida extra (uma por turno).
+  - Hastes: Interditar virou clique/botão quando um inimigo anda a até alcance+3; Intercepção = ataque e, se acertar,
+    ele para; Perfurar só avisa (marque os alvos da linha). Carga e Investida Montada precisam do deslocamento
+    rastreado no turno (2 em linha reta / 3 montado).
+  - Vetorial: Flechas Gêmeas = −3 de iniciativa e marcar dois alvos; Granada = zona de 5×5 (2 em volta) que estoura
+    com 4d8 físico quando um inimigo entra ou é detonada; Postura do Atirador dura até se mover; Disparo Calculado
+    pergunta quantas ações foram gastas; Finta do Pistoleiro: só Chicote→Disparo (acerto garantido) e
+    Disparo→Chicote (+3 no Laçar) são automáticos; chicote/pistola/arco são reconhecidos pelo nome ou tipo da arma.
+  - Performáticas: B sem texto (Bardabim, Salahmaleko, Mômaro) entraram como "a definir"; Melodia Cativante =
+    Desavisado até a próxima rodada; Acalanto = Pacificado; Estouro Harmônico = cone 1/3/5; dano sonoro = mágico.
+  - Escudos: Legião usa o Interpor do cartão (+1 Fortificar por aliado na rodada, sai na manutenção); Muralha de
+    Escudos = 3 sombras-objeto por 3 rodadas; Muralha Viva = −2 para acertar quem está nela; Aparar automático em
+    todo golpe corpo a corpo, segurando escudo; Gâmbito/Apartar: "frente" = na direção do inimigo mais próximo;
+    Dissipação vale em todo acerto com escudo do Templário; Templário diz "título de Herói" no handout (erro?).
+  - Magias: Hidromante pergunta na conjuração de magia de Água; Condensação = +1 dado (pelo mecanismo do Fio
+    Carmesim) e 1 Geladura em quem a magia ferir; Vaporização = 3 Ofuscado em quem está na área (3×3 se a magia não
+    disser). "Geral E-D-C" (1 ponto de arcano por ranque) não tem onde morar: ficou só informativo.
+  - Busca/Subterfúgio/Conhecimento/Influência: teste de Busca = 3d6 + Percepção (um rolamento com todas as técnicas
+    de Busca); Conhecimento = Sabedoria; Influência pergunta o atributo (Sabedoria por padrão, lembra a última);
+    vantagem de Nada se Esconde não é rolada, só ataque normal em Oculto/Invisível; "das Sombras" perdeu a primeira
+    palavra no handout (ficou "Das Sombras"); "não sabe da sua presença" = alvo Desavisado ou usuário Invisível;
+    Passo Silencioso dá Invisível = total/5; Desaparecer na Multidão vale sempre (passiva) em batalha; Mãos Leves
+    rouba um `objeto` aleatório; Gatuno, Pioneiro, Peregrino, Mecânico, Erudito sem texto. Línguas entraram como
+    informação; Favorável (Flerte) não é um efeito.
+  - Alquimia: materiais = itens `objeto` pelo nome; produto = `objeto` "Bomba: Bomba Incendiária"; perfume 3×3
+    (Perfurmista 5×5: o 4×4 não tem centro) e quem entra na nuvem durante as rodadas também recebe (não repete a
+    cada rodada); tóxico gasta no próximo ataque que acertar; revestimento dura 3 acertos; Espirro virou efeito novo
+    sem regra (só marca); Suspensão Volátil não gasta ingrediente e só pega inimigos; grupos do Transmutar
+    (`GROUPS`) inventados por mim; Kombucha "complexa" = lista `COMPLEX`; Amarela/Ocre só avisam a ação extra;
+    Bomba Hidráulica cria a zona `poca` (conta como água para as magias).
+  - Animais/Fé/Autoridade: parceiro e ave são escolhidos com um alvo marcado (`tecPartner`); Alfa: 2 animais
+    adjacentes à Presa = 2 Quebrado uma vez por rodada; Caçada Coordenada dá a Precisão de quem acertou e propaga o
+    crítico na rodada; Coordenação Animal (C) = +1d no próximo ataque do parceiro; Ninguém Fica para Trás: depois
+    do turno volta ao PEV de antes se não foi curado; Heróis Nunca Morrem usa o maior entre Corpo e Mente, uma vez por
+    sessão (Renovar); Devoção transfere 50% sempre; Profecia: 3d6 guardados, até 3 vezes por sessão, botões nos
+    cartões de teste/ataque/magia; Pequena Prece +1 também; Distração = inimigos adjacentes a você têm −2 para acertar
+    você; Formação Defensiva = −2 para acertar aliados adjacentes a você; Forma Selvagem só marca 3 rodadas (sem
+    ficha de criatura); Cura Clerical = ranque de Fé + 3 usos (F = 3). Invocações sem fichas de criatura: só texto.
+- Armas em `module/weapons.mjs` (pedido de 2026-11-28: as armas dos handouts por ranque de Maestria, propriedades
+  automáticas). Texto: `tools/armas.mjs` lê `Downloads/armas_reliquias.md` e gera `src/data/armas.json` (armas,
+  tabelas por ranque, canções, propriedades); `build.mjs` faz o pack `armas` (pasta por disciplina, subpasta por
+  ranque, pasta Partituras), o diário "Armas" (`weaponPages`) e `module/armas-data.mjs` (as canções). Arma ganhou
+  `disciplina` e `duasMaos`; `catOf` lê primeiro a flag `modo` (híbridas) e depois `disciplina`. Gatilhos novos:
+  `weaponGate` (antes do ataque), `damageFormula` (rollDamage, agora async; pode pôr `ctx`), `ignoreRD`,
+  `maneuverCost`; `damaged` recebe `raw`; attackMods tem `hitDice`. Estado nas flags da arma (`quebrada`,
+  `descarregada`, `arremessada`, `sacada`, `saque`, `modo`) e do personagem (`armaUso`, `semVoo`, `semRetorno`).
+- Escolhas minhas nas armas (CONFIRMAR com o usuário): o ranque vem da tabela "por Ranque" (Canhão B e Leques
+  Gêmeos B, as fichas dizem C; Faixa de Dança F, a ficha diz E; Machado Duplo D, Cestus D e Tekkõ B sem ranque na
+  ficha); arma acima da nota só avisa, não bloqueia; partitura acima da nota não pode ser performada; Cruel segue a
+  nota do mestre (rerrola 1 e 2 uma vez); "sentenciado" (Executora) = alvo no Limiar da Morte (≤ 50%); Clandestina
+  e Afobada contam por combate; Arremessável marca a arma como arremessada quando algum alvo está além do alcance
+  dela; Interceptadora = 1 Enraizado; Ancoradora/Seladora/Macabra testam contra 10 + Precisão; Embainhar (botão no
+  cartão) e o saque que abate regeneram 5 PEV; Iaijutsu é um botão sussurrado na manutenção; Concentração e Macabra
+  mandam cartão sussurrado com o ataque de oportunidade; performances incluem o próprio músico em "aliados".
+  Narrativas: Companheira, Duas Mãos, Leve/Média/Pesada (a ficha não sabe a mão), Multiuso, Munição Mágica,
+  Repulsora; Vajra-mushti (Impacto A) não tem ficha.
 - Dificuldades: 8, 10, 12, 14, 16, 18, 20 (`DIFFICULTIES`; a de 8 chamei de "Muito Fácil").
 
 ## Onde está cada coisa
