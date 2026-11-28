@@ -1,0 +1,121 @@
+[
+ {
+  "name": "Golpe Poderoso",
+  "grupo": "fisica",
+  "custo": 1,
+  "acumulavel": "Sim",
+  "descricao": "Aumenta seu dano com a arma em mãos em +2 para o próximo ataque."
+ },
+ {
+  "name": "Golpe Acurado",
+  "grupo": "fisica",
+  "custo": 1,
+  "acumulavel": "Sim",
+  "descricao": "Aumenta sua precisão com a arma em mãos em +2 para o próximo ataque."
+ },
+ {
+  "name": "Tomar a Iniciativa",
+  "grupo": "fisica",
+  "custo": 3,
+  "acumulavel": "Sim (declarada na manutenção)",
+  "descricao": "Você recebe +10 em sua iniciativa durante a próxima rodada. Apenas um indivíduo de cada lado do combate (aliados e inimigos) pode usar esta manobra por rodada. Se mais de um jogador quiser usá-la, eles escolhem quem a usará nesta rodada."
+ },
+ {
+  "name": "Contra-Ataque",
+  "grupo": "fisica",
+  "custo": 3,
+  "acumulavel": "Não",
+  "descricao": "Reação a um golpe: permite contra-atacar, com a arma em mãos, um alvo no alcance que tenha te atacado com um Ataque Padrão."
+ },
+ {
+  "name": "Golpe Relâmpago",
+  "grupo": "fisica",
+  "custo": 5,
+  "acumulavel": "Sim",
+  "descricao": "Reação: permite executar um Ataque Padrão (ataque básico) extra."
+ },
+ {
+  "name": "Golpe Fatal",
+  "grupo": "fisica",
+  "custo": 7,
+  "acumulavel": "Sim",
+  "descricao": "Adiciona +5d ao seu próximo ataque."
+ },
+ {
+  "name": "Canalizar Mana",
+  "grupo": "magica",
+  "custo": 1,
+  "acumulavel": "Sim",
+  "descricao": "Torna a magia mais maleável: adiciona +1 ao teste de Disciplina da magia."
+ },
+ {
+  "name": "Ignorar Alvo",
+  "grupo": "magica",
+  "custo": 2,
+  "acumulavel": "Sim",
+  "descricao": "Ao usar uma magia em área, pode optar por não acertar um alvo. O custo é pago para cada aliado que você não deseja acertar com este uso da magia."
+ },
+ {
+  "name": "Explosão de Mana",
+  "grupo": "magica",
+  "custo": 3,
+  "acumulavel": "Sim",
+  "descricao": "Condensa sua magia para aumentar a sua potência: causa +5 de dano."
+ },
+ {
+  "name": "Cascavel",
+  "grupo": "magica",
+  "custo": 4,
+  "acumulavel": "Não",
+  "descricao": "Forma um ser serpenteante que contorna escudos, atacando por trás. Ignora o efeito de escudos e barreiras."
+ },
+ {
+  "name": "Interpor",
+  "grupo": "defensiva",
+  "custo": 0,
+  "acumulavel": "Não",
+  "descricao": "Permite receber o dano que seria causado a um aliado adjacente, usando a Defesa dele. Acertos Críticos ignoram esta manobra."
+ },
+ {
+  "name": "Postura Defensiva",
+  "grupo": "defensiva",
+  "custo": 0,
+  "acumulavel": "Não se aplica",
+  "descricao": "Ao abdicar de sua ação principal, você adota uma postura defensiva e sempre alerta, recebendo +2 de Defesa até sua próxima ação."
+ },
+ {
+  "name": "Provocar",
+  "grupo": "defensiva",
+  "custo": 2,
+  "acumulavel": "Não",
+  "descricao": "Com uma ação rápida, força um inimigo num alcance de 6 espaços a escolher você como alvo, se ele falhar num teste de Mente contra a sua Precisão. O efeito Provocar dura 2 rodadas."
+ },
+ {
+  "name": "Barreira Aprimorada",
+  "grupo": "defensiva",
+  "custo": 1,
+  "acumulavel": "Sim",
+  "descricao": "Sua barreira terá +2 de durabilidade."
+ },
+ {
+  "name": "Película Protetora",
+  "grupo": "defensiva",
+  "custo": 1,
+  "acumulavel": "Sim",
+  "descricao": "Reduz em 2 o dano recebido ao recebê-lo."
+ },
+ {
+  "name": "Vontade Inabalável",
+  "grupo": "defensiva",
+  "custo": 2,
+  "acumulavel": "Sim",
+  "descricao": "Aumenta sua Mente em +2 para resistir a um efeito."
+ },
+ {
+  "name": "Corpo Fechado",
+  "grupo": "defensiva",
+  "custo": 2,
+  "acumulavel": "Sim",
+  "descricao": "Aumenta seu Corpo em +2 para resistir a um efeito."
+ }
+]

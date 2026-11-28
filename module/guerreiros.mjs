@@ -5,7 +5,8 @@
 import * as CONFIG_GM from "./config.mjs";
 import { CharacterData, ITEM_MODELS } from "./data.mjs";
 import { CharacterSheet, ItemSheet } from "./sheets.mjs";
-import { castMagic, registerChatButtons, rollAttack, rollTest } from "./rolls.mjs";
+import { castMagic, registerChatButtons, rollAttack, rollTest, useManeuver } from "./rolls.mjs";
+import { EFFECTS, addStacks, applyBarrier, applyDamage, applyHealing, registerCombatHooks, registerEffectHooks, registerEffects, setStacks } from "./effects.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -26,6 +27,7 @@ class GuerreirosItem extends Item {
   async use() {
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
+    if (this.type === "manobra") return useManeuver(this);
     return this.toChat();
   }
 
@@ -37,7 +39,8 @@ class GuerreirosItem extends Item {
       objeto: [["GM.Object.quantidade", sys.quantidade]],
       tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]]],
       heranca: [["GM.Heritage.chave", sys.chave]],
-      linhagem: [["GM.Heritage.label", sys.heranca], ["GM.Heritage.bonus", sys.bonusText]]
+      linhagem: [["GM.Heritage.label", sys.heranca], ["GM.Heritage.bonus", sys.bonusText]],
+      fruto: [["GM.Fruit.ponto", game.i18n.localize(CONFIG_GM.FRUITS[sys.ponto] ?? "")]]
     }[this.type] ?? [];
     const rows = facts.filter(([, v]) => (v !== "") && (v !== undefined) && (v !== null))
       .map(([k, v]) => `<dt>${L(k)}</dt><dd>${escape(v)}</dd>`).join("");
@@ -55,7 +58,10 @@ class GuerreirosItem extends Item {
 
 Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Guerreiros Mágicos RPG — inicializando`);
-  CONFIG.GM = CONFIG_GM;
+  CONFIG.GM = { ...CONFIG_GM, EFFECTS };
+  registerEffects();
+  registerEffectHooks();
+  registerCombatHooks();
 
   CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
@@ -79,7 +85,7 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG_GM };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyDamage, applyHealing, applyBarrier } };
 });
 
 /** New items get an icon of their kind. */
@@ -91,7 +97,9 @@ Hooks.on("preCreateItem", (item, data) => {
     objeto: "icons/containers/bags/pack-leather-white-tan.webp",
     tecnica: "icons/magic/light/explosion-star-glow-blue.webp",
     heranca: "icons/magic/life/heart-cross-strong-flame-blue.webp",
-    linhagem: "icons/magic/life/heart-cross-blue.webp"
+    linhagem: "icons/magic/life/heart-cross-blue.webp",
+    manobra: "icons/magic/control/buff-flight-wings-runes-blue.webp",
+    fruto: "icons/consumables/fruit/pomegranate-red.webp"
   }[item.type];
   if (icon) item.updateSource({ img: icon });
 });

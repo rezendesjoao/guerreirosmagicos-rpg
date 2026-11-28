@@ -7,16 +7,22 @@ cristal, branco, violeta e magenta; dourado só no que brilha). As regras são d
 ortografia corrigida.
 
 ## Regras que a ficha segue
-- Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência, Percepção; mentais Sabedoria,
-  Disciplina, Potência. Criação: 10 físicos, 5 mentais, 5 livres, no máximo 7 por atributo antes da herança.
-- Energia Vital (é a vida; PEVs) = 25 + Resiliência × 3; Mana Máxima = Sabedoria × 2; os dois somam o bônus da
-  herança e um bônus manual. A Mana começa vazia e ganha 1 a cada teste em que se passa (botão no cartão).
-- Corpo, Mente e Defesa = média de dois atributos, arredondada para baixo. Defesa é fixa (o ataque iguala ou supera).
-- Testes: Nd6 + atributo (configuração `testDice`, 2 por padrão; o usuário falou em 2d6, mas o texto do crítico fala
-  em 3 dados). Crítico = todos os dados iguais; arma tem a linha Crítico (quantos dados iguais do acerto). 1s = Falha
-  Crítica, 6s = Acerto Crítico Supremo. Crítico dobra o dano com bônus.
-- Dificuldades: 8, 10, 12, 14, 16, 18, 20 (`DIFFICULTIES`; o usuário chama a de 8 por outro nome, troquei por
-  "Muito Fácil").
+- Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
+  Percepção (mental desde a 0.3). Criação: 5 físicos, 5 mentais, 5 livres, no máximo 7 por atributo antes da herança;
+  os frutos dos marcos (`pontosExtra`) somam pontos e liberam passar de 7.
+- Energia Vital (é a vida; PEVs) = 25 + Resiliência × 3; Mana Máxima = Sabedoria × 2; Barreira máxima = metade da
+  Energia. A Mana zera no início do combate, ganha 1 por teste em que se passa (automático no ataque contra a Defesa
+  dos alvos e na conjuração; botão nos testes) e 1 nas rodadas pares; pode ficar negativa; a cada 5, +1 em todas as
+  rolagens (`manaBonus`). Manobra de Mana nunca dá Mana.
+- Corpo e Mente = média de dois atributos, para baixo. Defesa = 10 + Agilidade + Percepção.
+- Testes: Nd6 + atributo (configuração `testDice`, 2 por padrão; o texto dele do crítico fala em 3 dados nos testes).
+  Crítico = todos os dados iguais; arma tem a linha Crítico. 1s = Falha Crítica, 6s = Supremo. Crítico dobra o dano.
+- Conjurar: Disciplina contra a dificuldade (0 = sem teste); falha = acidente mágico pela diferença (`ACCIDENTS`).
+- Efeitos com acúmulo: status effects do Foundry com `flags.guerreirosmagicos.stacks` (`module/effects.mjs`; os
+  dados saem de `src/data/efeitos.json` para `module/efeitos-data.mjs` no build). Os `mods` por acúmulo entram em
+  `prepareDerivedData`; a manutenção (`maintenance`, no `updateCombat` de nova rodada, pelo mestre ativo) queima,
+  regenera, dá barreira e tira 1 acúmulo dos que não são `state`.
+- Dificuldades: 8, 10, 12, 14, 16, 18, 20 (`DIFFICULTIES`; a de 8 chamei de "Muito Fácil").
 
 ## Onde está cada coisa
 - `module/config.mjs`: atributos, nomes que uma fórmula aceita (`FORMULA_NAMES`), criação, fórmulas das reservas,
@@ -30,7 +36,11 @@ ortografia corrigida.
 - `module/sheets.mjs`: ficha de personagem (trilho, cabeçalho, uma parte por aba em `templates/parts/`; `attr.hbs` é o
   parcial `gm-attr`) e ficha de item. `_onDropItem` cuida da herança: o tipo traz a herança do mesmo compêndio, pergunta
   as escolhas (`askHeritageChoices`) e troca a anterior. `_processFormData` segura o máximo de 7.
-- `src/data/herancas.json` e `src/data/regras.json`: o texto do jogo (HTML). `node tools/build.mjs` gera
+- Magia: `frase`, `custo` (Mana ou Energia Vital, escolha no cartão), `conjuracao`, `reacao`, `dificuldade`, `nivel`,
+  `ranque`, `efeito` (resumo da tabela) e `rolagens` [{rotulo, formula, unidade}], digitadas na ficha do item como
+  linhas "Rótulo = fórmula" (`MagicData.parseRolagens`). A Mana zera no `combatStart` (o mestre ativo faz).
+- `src/data/*.json` (heranças, regras, magias, manobras, armas, efeitos) (do `Magias_Ranque_E.txt` do usuário, em
+  Downloads): o texto do jogo. `node tools/build.mjs` gera
   `src/packs/` e compila `packs/` (herancas, regras, tabelas) com o CLI do Foundry da Eternia; `src/packs` e `packs`
   não vão para o git, o zip leva `packs`. Ids estáveis por nome.
 - `styles/guerreiros.css`: tudo. `styles/fonts.css`: Cinzel e Cormorant Garamond (Google Fonts), Gelasio embutida.

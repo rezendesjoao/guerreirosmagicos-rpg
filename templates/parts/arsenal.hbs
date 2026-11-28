@@ -30,18 +30,20 @@
   <header class="gm-head gm-head--mag"><h3>{{localize "GM.Magic.plural"}}</h3>
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="magia" data-tooltip="{{localize 'GM.Magic.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
-  <div class="gm-table gm-table--gear">
+  <div class="gm-table gm-table--magics">
     <div class="gm-table__head">
-      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span>{{localize "GM.Magic.alcance"}}</span><span>{{localize "GM.Item.descricao"}}</span><span></span>
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span data-tooltip="{{localize 'GM.Magic.custoTip'}}">{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Magic.conjuracao"}}</span><span>{{localize "GM.Magic.alcance"}}</span><span data-tooltip="{{localize 'GM.Magic.dificuldadeTip'}}">{{localize "GM.Magic.dificuldadeShort"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span>{{localize "GM.Magic.arcano"}}</span><span></span>
     </div>
     {{#each magics as |m|}}
     <div class="gm-table__row gm-item" data-item-id="{{m.id}}">
       <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Magic.cast'}}"><img src="{{m.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}">
       <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.custo" value="{{m.system.custo}}"><small>{{localize "GM.Pool.manaShort"}}</small></span>
-      <input class="gm-dmg" type="text" data-item-field="system.efeito" value="{{m.system.efeito}}" placeholder="—">
+      <span class="gm-cast">{{m.system.conjuracao}}{{#if m.system.reacao}} <i class="fa-solid fa-bolt" data-tooltip="{{localize 'GM.Magic.reacao'}}"></i>{{/if}}</span>
       <input type="text" data-item-field="system.alcance" value="{{m.system.alcance}}" placeholder="—">
-      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{m.system.descricao}}" placeholder="…">
+      <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.dificuldade" value="{{m.system.dificuldade}}"></span>
+      <input class="gm-dmg" type="text" data-item-field="system.efeito" value="{{m.system.efeito}}" placeholder="—">
+      <span class="gm-level">{{lookup @root.arcanos m.system.arcano}}</span>
       <span class="gm-row-acts">
         <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
         {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
@@ -49,6 +51,30 @@
     </div>
     {{else}}
     <p class="gm-empty">{{localize "GM.Magic.empty"}}</p>
+    {{/each}}
+  </div>
+  <header class="gm-head gm-head--man"><h3>{{localize "GM.Maneuver.plural"}}</h3>
+    {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="manobra" data-tooltip="{{localize 'GM.Maneuver.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+  </header>
+  <div class="gm-table gm-table--maneuvers">
+    <div class="gm-table__head">
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Maneuver.grupo"}}</span><span>{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Maneuver.acumulavel"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span></span>
+    </div>
+    {{#each maneuvers as |m|}}
+    <div class="gm-table__row gm-item" data-item-id="{{m.id}}">
+      <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Maneuver.use'}}"><img src="{{m.img}}" alt=""></a>
+      <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}">
+      <span class="gm-level">{{m.grupo}}</span>
+      <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.custo" value="{{m.system.custo}}"><small>{{localize "GM.Pool.manaShort"}}</small></span>
+      <span class="gm-level">{{m.system.acumulavel}}</span>
+      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{m.system.descricao}}" placeholder="…">
+      <span class="gm-row-acts">
+        <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
+        {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </span>
+    </div>
+    {{else}}
+    <p class="gm-empty">{{localize "GM.Maneuver.empty"}}</p>
     {{/each}}
   </div>
   <p class="gm-foot">{{localize "GM.Item.foot"}}</p>

@@ -19,7 +19,7 @@
   <div class="gm-points {{#if points.ok}}is-ok{{/if}}" data-tooltip="{{localize 'GM.Points.tip'}}">
     <span class="gm-cap">{{localize "GM.Points.label"}}</span>
     <strong>{{points.usados}}</strong><span>/ {{points.total}}</span>
-    <span class="gm-points__split">{{localize "GM.Points.physical"}} {{points.fisicos}} <i>(mín. {{creation.physical}})</i> · {{localize "GM.Points.mental"}} {{points.mentais}} <i>(mín. {{creation.mental}})</i> · {{localize "GM.Points.max"}} {{creation.max}}</span>
+    <span class="gm-points__split">{{localize "GM.Points.physical"}} {{points.fisicos}} <i>(mín. {{points.minFisicos}})</i> · {{localize "GM.Points.mental"}} {{points.mentais}} <i>(mín. {{points.minMentais}})</i> · {{localize "GM.Points.max"}} {{creation.max}}</span>
     <span class="gm-points__state">{{#if points.ok}}<i class="fa-solid fa-check"></i> {{localize "GM.Points.ok"}}{{else}}<i class="fa-solid fa-triangle-exclamation"></i> {{localize "GM.Points.off"}}{{/if}}</span>
   </div>
 
@@ -36,6 +36,21 @@
       <span>{{d.formula}}</span>
     </div>
     {{/each}}
+  </div>
+
+  <div class="gm-effects">
+    <span class="gm-cap" data-tooltip="{{localize 'GM.Effect.tip'}}">{{localize "GM.Effect.label"}}</span>
+    {{#each effects as |e|}}
+    <span class="gm-effect gm-effect--{{e.kind}}" data-effect="{{e.id}}" data-tooltip="{{e.tip}}">
+      <img src="{{e.img}}" alt=""><span>{{e.name}}</span>{{#unless (eq e.kind "state")}}<b>{{e.n}}</b>{{/unless}}
+      {{#if @root.editable}}<a data-action="effectStep" data-step="-1"><i class="fa-solid fa-minus"></i></a><a data-action="effectStep" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </span>
+    {{else}}
+    <span class="gm-effects__none">{{localize "GM.Effect.none"}}</span>
+    {{/each}}
+    {{#if editable}}
+    <span class="gm-effects__add"><select>{{selectOptions effectChoices}}</select><a data-action="effectAdd" data-tooltip="{{localize 'GM.Effect.add'}}"><i class="fa-solid fa-plus"></i></a></span>
+    {{/if}}
   </div>
 
   <div class="gm-lore">

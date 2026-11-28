@@ -25,7 +25,9 @@ A ficha do Guerreiro Mágico, em cinco abas:
 Testes: clique no nome de um atributo (ou em Corpo e Mente) para rolar os dados + o valor. Todos os dados iguais é
 crítico.
 
-Compêndios: **Heranças Sanguíneas** (9 heranças, 29 tipos: arraste o tipo para a ficha), **Regras** e **Tabelas**.
+Compêndios: **Heranças Sanguíneas** (9 heranças, 29 tipos: arraste o tipo para a ficha), **Magias** (Ranque E), **Regras** e **Tabelas**.
+
+Magias: a imagem conjura e manda o cartão para o chat, com os botões de pagar o custo (Mana ou Energia Vital) e de cada rolagem. A Mana começa em 0 em todo combate e ganha 1 a cada teste em que se passa.
 
 ## Licença
 

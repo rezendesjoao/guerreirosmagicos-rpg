@@ -107,10 +107,129 @@ const table = {
   })
 };
 
+// ---------------------------------------------------------------------------------------------------- Magias
+const SPELL_ICONS = {
+  "Pequena Chama": "icons/magic/fire/flame-burning-hand-orange.webp",
+  "Brilho Focado": "icons/magic/light/orb-lightbulb-gray.webp",
+  "Lufada de Ar": "icons/magic/air/wind-tornado-funnel-blue.webp",
+  "Centelha Elétrica": "icons/magic/lightning/bolt-strike-blue.webp",
+  "Moldar Terra": "icons/magic/earth/projectile-stone-boulder-brown.webp",
+  "Toque Sísmico": "icons/magic/earth/barrier-stone-brown-green.webp",
+  "Criar Água": "icons/magic/water/water-drop-swirl-blue.webp",
+  "Rajada de Bolhas": "icons/magic/water/bubbles-air-water-blue.webp",
+  "Comunhão Espiritual": "icons/magic/perception/eye-ringed-glow-angry-teal.webp",
+  "Dama da Noite": "icons/magic/nature/lotus-glow-pink.webp",
+  "Sutura Espiã": "icons/magic/perception/eye-slit-pink.webp",
+  "Embolsar": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+  "Apagar": "icons/magic/control/debuff-chains-blue.webp",
+  "Fio Herege": "icons/magic/fire/blast-jet-stream-embers-red.webp",
+  "Primeiros Socorros": "icons/magic/life/cross-worn-green.webp",
+  "Remédio": "icons/magic/life/heart-cross-green.webp",
+  "Barreira": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+  "Dardo Arcano": "icons/magic/unholy/projectile-bolts-salvo-pink.webp",
+  "Ar Estagnado": "icons/magic/air/fog-gas-smoke-swirling-gray.webp"
+};
+const spellIcon = name => {
+  const p = SPELL_ICONS[name];
+  const file = p && path.join("C:/Users/Administrador/AppData/Local/Programs/Foundry Virtual Tabletop/resources/app/public", p);
+  return (p && fs.existsSync(file)) ? p : "icons/magic/symbols/runes-star-blue.webp";
+};
+const FOUNDRY_PUBLIC = "C:/Users/Administrador/AppData/Local/Programs/Foundry Virtual Tabletop/resources/app/public";
+const exists = p => !fs.existsSync(FOUNDRY_PUBLIC) || fs.existsSync(path.join(FOUNDRY_PUBLIC, p));
+
+// Spells: a folder per Maestria discipline, a folder per Arcano inside it
+const ARCANOS = {
+  sol: ["Sol", "Cósmica"], lua: ["Lua", "Cósmica"], estrela: ["Estrela", "Cósmica"],
+  ceu: ["Céu", "Criação"], agua: ["Água", "Criação"], terra: ["Terra", "Criação"],
+  ruina: ["Ruína", "Energia"], cura: ["Cura", "Energia"], protecao: ["Proteção", "Energia"], proibida: ["Proibida", "Proibida"]
+};
+const magiaDocs = [];
+const folders = new Map();
+const folder = (key, name, parent, sort) => {
+  if (folders.has(key)) return folders.get(key);
+  const fid = id(`folder:magias:${key}`);
+  folders.set(key, fid);
+  magiaDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "a", sort, color: null, flags: {} });
+  return fid;
+};
+const DISC_ORDER = ["Energia", "Criação", "Cósmica", "Proibida"];
+for (const m of read("magias.json")) {
+  const [arcLabel, disc] = ARCANOS[m.arcano] ?? ["Sem Arcano", "Outras"];
+  const dfid = folder(`d:${disc}`, disc, null, (DISC_ORDER.indexOf(disc) + 1) * 1000);
+  const afid = folder(`a:${m.arcano}`, arcLabel, dfid, 0);
+  const mid = id(`magia:${m.name === "Barreira Mágica" ? "Barreira" : m.name}`);
+  magiaDocs.push({
+    _id: mid, _key: `!items!${mid}`, name: m.name, type: "magia", img: spellIcon(m.name === "Barreira Mágica" ? "Barreira" : m.name), folder: afid, sort: 0,
+    system: { frase: m.frase, custo: m.custo, alcance: m.alcance, conjuracao: m.conjuracao, reacao: m.reacao, dificuldade: m.dificuldade,
+      nivel: "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao },
+    effects: [], flags: {}
+  });
+}
+
+// Mana maneuvers: a folder per group
+const GROUPS = { fisica: "Físicas", magica: "Mágicas", defensiva: "Defensivas" };
+const MANEUVER_ICONS = { fisica: "icons/skills/melee/strike-sword-steel-yellow.webp", magica: "icons/magic/symbols/runes-star-blue.webp", defensiva: "icons/equipment/shield/heater-steel-worn.webp" };
+const manobraDocs = Object.entries(GROUPS).map(([k, name], i) => {
+  const fid = id(`folder:manobras:${k}`);
+  return { _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: null, sorting: "m", sort: (i + 1) * 1000, color: null, flags: {} };
+});
+read("manobras.json").forEach((m, i) => {
+  const mid = id(`manobra:${m.name}`);
+  manobraDocs.push({
+    _id: mid, _key: `!items!${mid}`, name: m.name, type: "manobra", folder: id(`folder:manobras:${m.grupo}`), sort: (i + 1) * 100,
+    img: exists(MANEUVER_ICONS[m.grupo]) ? MANEUVER_ICONS[m.grupo] : "icons/magic/control/buff-flight-wings-runes-blue.webp",
+    system: { grupo: m.grupo, custo: m.custo, acumulavel: m.acumulavel, descricao: m.descricao }, effects: [], flags: {}
+  });
+});
+
+// Weapons: a folder per rank
+const WEAPON_ICONS = { "Adaga": "icons/weapons/daggers/dagger-straight-blue.webp", "Espada Longa": "icons/weapons/swords/sword-guard-blue.webp",
+  "Lança": "icons/weapons/polearms/spear-flared-blue.webp", "Clava": "icons/weapons/clubs/club-banded-brown.webp" };
+const armaDocs = [];
+const rankFolder = new Map();
+for (const w of read("armas.json")) {
+  if (!rankFolder.has(w.ranque)) {
+    const fid = id(`folder:armas:${w.ranque}`);
+    rankFolder.set(w.ranque, fid);
+    armaDocs.push({ _id: fid, _key: `!folders!${fid}`, name: `Ranque ${w.ranque}`, type: "Item", folder: null, sorting: "a", sort: "FEDCBAS".indexOf(w.ranque) * 1000, color: null, flags: {} });
+  }
+  const wid = id(`arma:${w.name}`);
+  const icon = WEAPON_ICONS[w.name];
+  armaDocs.push({
+    _id: wid, _key: `!items!${wid}`, name: w.name, type: "arma", img: (icon && exists(icon)) ? icon : "icons/weapons/swords/sword-guard-blue.webp",
+    folder: rankFolder.get(w.ranque), sort: 0,
+    system: { ranque: w.ranque, tipo: w.tipo, categoria: w.categoria, propriedades: w.propriedades, evolucao: w.evolucao, materiais: w.materiais,
+      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, peso: "", valor: "", descricao: "" },
+    effects: [], flags: {}
+  });
+}
+
+// Milestone fruits
+const FRUITS = [
+  ["Fruto do Vigor", "fisico", "icons/consumables/fruit/apple-ripe-red.webp", "Comido num marco da campanha, dá 1 ponto para os atributos físicos."],
+  ["Fruto da Mente", "mental", "icons/consumables/fruit/berry-shiny-leaf-blue-teal.webp", "Comido num marco da campanha, dá 1 ponto para os atributos mentais."],
+  ["Fruto Prismático", "livre", "icons/consumables/fruit/apple-glowing-green.webp", "Comido num marco da campanha, dá 1 ponto livre, para atributos físicos ou mentais."]
+];
+const frutoDocs = FRUITS.map(([name, ponto, img, text]) => {
+  const fid = id(`fruto:${ponto}`);
+  return { _id: fid, _key: `!items!${fid}`, name, type: "fruto", img: exists(img) ? img : "icons/consumables/fruit/apple-glowing-green.webp", folder: null, sort: 0,
+    system: { ponto, descricao: text }, effects: [], flags: {} };
+});
+
+// The effects with stacks go into the code (module/efeitos-data.mjs): the status effects are registered at init
+const efeitos = read("efeitos.json");
+for (const e of efeitos.efeitos) if (!exists(e.icon)) e.icon = "icons/svg/aura.svg";
+fs.writeFileSync(path.join(ROOT, "module", "efeitos-data.mjs"),
+  `// Generated by tools/build.mjs from src/data/efeitos.json: do not edit by hand.\nexport default ${JSON.stringify(efeitos, null, 1)};\n`);
+
 const counts = {
   herancas: writePack("herancas", herancaDocs),
   regras: writePack("regras", journals),
-  tabelas: writePack("tabelas", [table])
+  tabelas: writePack("tabelas", [table]),
+  magias: writePack("magias", magiaDocs),
+  manobras: writePack("manobras", manobraDocs),
+  armas: writePack("armas", armaDocs),
+  frutos: writePack("frutos", frutoDocs)
 };
 console.log("fontes:", JSON.stringify(counts));
 

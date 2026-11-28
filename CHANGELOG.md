@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0
+
+- **Atributos**: Percepção passou para os mentais (4 físicos e 4 mentais). Criação com 5 pontos físicos, 5 mentais e
+  5 livres. **Defesa = 10 + Agilidade + Percepção**. Fichas antigas são convertidas sozinhas.
+- **Frutos dos marcos** (compêndio Frutos): o Fruto do Vigor, o da Mente e o Prismático dão 1 ponto físico, mental ou
+  livre. Arrastado para a ficha, o fruto é comido. Depois do primeiro fruto, os atributos podem passar de 7.
+- **Três barras**: Barreira (cinza, máximo metade da Energia Vital), PEV (verde) e Mana (violeta). Campo de
+  **deslocamento** (4; o tipo de herança pode mudar).
+- **Mana**: começa em 0 em todo combate; +1 a cada teste em que passa (automático no ataque contra a Defesa do alvo
+  e na conjuração); +1 para todos nas rodadas pares; a cada 5 de Mana, +1 em todas as rolagens; pode ficar negativa
+  (e aí não dá para conjurar).
+- **Conjuração**: teste de Disciplina contra a dificuldade da magia, com crítico; falhando, o **acidente mágico** da
+  tabela (Dreno e Queima com botão para aplicar). Crítico dobra o dano da magia.
+- **Magias**: 19 do Ranque E agrupadas por disciplina e Arcano (Energia: Ruína, Cura, Proteção; Criação: Céu, Água,
+  Terra; Cósmica: Sol, Lua, Estrela; Proibida). Barreira virou **Barreira Mágica**; o campo Nível saiu.
+- **Efeitos com acúmulo** (70): ícones no token pelo HUD e com contador na ficha. Os que mudam números já valem
+  (Lentidão, Bravura, Guarda, Geladura, Fortificar, Frágil, Ofuscado, Acurácia, Selo…). A cada **manutenção** (nova
+  rodada) Queimadura queima, Regeneração cura, Álgido dá Barreira, e cada efeito perde 1 acúmulo.
+- **Aplicar dano, cura e barreira** pelos cartões nos tokens mirados ou selecionados (a Barreira absorve primeiro).
+- **Manobras de Mana** (compêndio, 17): na aba Armas e Magias; clicar gasta a Mana.
+- **Armas**: tipo, categoria (leve, média, pesada), propriedades, evolução e materiais; compêndio com Adaga, Espada
+  Longa, Lança e Clava. "Força/2" arredonda para baixo.
+- **Regras** novas: Combate e Ações, Manobras de Mana, Acidentes Mágicos e Arcanos, Armas, Efeitos e Acúmulos.
+
 ## 0.2.0
 
 - **Heranças Sanguíneas** no compêndio: Morleniano, Dracun Squama, Folkas, Deva, Titã, Marebito, Eranko, Vathal e

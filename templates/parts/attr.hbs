@@ -4,10 +4,10 @@
   {{#if bonus}}
   <strong class="gm-attr__total" data-tooltip="{{localize 'GM.Attr.withHeritage'}}">{{total}}</strong>
   <span class="gm-attr__parts">
-    <input class="gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" max="7" data-tooltip="{{localize 'GM.Attr.base'}}">
-    <b class="{{#if (lt bonus 0)}}is-neg{{/if}}" data-tooltip="{{localize 'GM.Attr.heritageBonus'}}">{{bonusText}}</b>
+    <input class="gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" data-tooltip="{{localize 'GM.Attr.base'}}">
+    <b class="{{#if (lt bonus 0)}}is-neg{{/if}}" data-tooltip="{{bonusTip}}">{{bonusText}}</b>
   </span>
   {{else}}
-  <input class="gm-attr__value gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" max="7">
+  <input class="gm-attr__value gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1">
   {{/if}}
 </div>

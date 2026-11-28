@@ -1,13 +1,17 @@
 {
   "TYPES": {
-    "Actor": { "character": "Guerreiro Mágico" },
+    "Actor": {
+      "character": "Guerreiro Mágico"
+    },
     "Item": {
       "arma": "Arma",
       "magia": "Magia",
       "objeto": "Objeto",
       "tecnica": "Técnica",
       "heranca": "Herança Sanguínea",
-      "linhagem": "Tipo de Herança"
+      "linhagem": "Tipo de Herança",
+      "manobra": "Manobra de Mana",
+      "fruto": "Fruto"
     }
   },
   "GM": {
@@ -19,7 +23,7 @@
     },
     "Settings": {
       "testDice": "Dados dos testes de atributo",
-      "testDiceHint": "Quantos d6 um teste de atributo rola (mais o atributo). O crítico acontece quando todos os dados caem com o mesmo número."
+      "testDiceHint": "Quantos d6 um teste de atributo e a conjuração rolam (mais o atributo). O crítico acontece quando todos os dados caem com o mesmo número."
     },
     "Tab": {
       "ficha": "Ficha",
@@ -38,7 +42,9 @@
       "peso": "Peso",
       "legado": "Legado",
       "divindade": "Divindade",
-      "tamanho": "Tamanho"
+      "tamanho": "Tamanho",
+      "deslocamento": "Desloc.",
+      "deslocamentoTip": "Deslocamento em espaços: 4 (5 quadrúpede, 6 montado, 5 voando). O número em destaque já soma a herança e os efeitos."
     },
     "Pool": {
       "energia": "Energia Vital",
@@ -47,18 +53,24 @@
       "manaShort": "MP",
       "manaMax": "Mana Máxima",
       "energiaTip": "Energia Vital máxima = {base} + Resiliência × {mult} + bônus da herança",
-      "manaTip": "Mana Máxima = Sabedoria × {mult} + bônus da herança. A Mana começa vazia: cada teste em que você passa dá 1 ponto.",
+      "manaTip": "Mana Máxima = Sabedoria × {mult} + bônus da herança. Começa em 0 em todo combate: +1 a cada teste em que passa e +1 nas rodadas pares. A cada {step} de Mana, +1 em todas as rolagens.",
       "energiaBonus": "Bônus de Energia Vital",
       "manaBonus": "Bônus de Mana Máxima",
-      "bonusTip": "Bônus extra (itens, efeitos, recompensas), somado ao que a herança já dá"
+      "bonusTip": "Bônus extra (itens, efeitos, recompensas), somado ao que a herança já dá",
+      "manaReset": "Combate começou: a Mana de {n} personagem(ns) voltou a 0.",
+      "barreira": "Barreira",
+      "barreiraShort": "BAR",
+      "barreiraTip": "Barreira: PEVs temporários. O dano sai primeiro dela. Máximo: metade da Energia Vital máxima.",
+      "manaBonusShort": "nas rolagens",
+      "manaBonusTip": "A cada 5 pontos de Mana, +1 em todas as rolagens (já somado nos dados)"
     },
     "Attr": {
       "physical": "Atributos Físicos",
-      "magical": "Atributos Mágicos",
+      "magical": "Atributos Mentais",
       "physicalShort": "físico",
-      "magicalShort": "mágico",
+      "magicalShort": "mental",
       "totalPhysical": "Total Físico",
-      "totalMagical": "Total Mágico",
+      "totalMagical": "Total Mental",
       "total": "Total",
       "forca": "Força",
       "agilidade": "Agilidade",
@@ -69,9 +81,10 @@
       "disciplina": "Disciplina",
       "potencia": "Potência",
       "base": "Pontos distribuídos (máximo 7)",
-      "heritageBonus": "Bônus da herança",
+      "heritageBonus": "Herança",
       "withHeritage": "Valor final, com a herança",
-      "overMax": "{label}: no máximo {max} pontos distribuídos (a herança pode passar disso)."
+      "overMax": "{label}: no máximo {max} pontos distribuídos na criação (a herança e os frutos podem passar disso).",
+      "effectBonus": "Efeitos"
     },
     "Points": {
       "label": "Pontos",
@@ -80,13 +93,13 @@
       "max": "máx. por atributo",
       "ok": "distribuição certa",
       "off": "confira a distribuição",
-      "tip": "Criação: 10 pontos em atributos físicos, 5 em mentais e 5 livres (20 no total), no máximo 7 em cada um. A herança vem depois."
+      "tip": "Criação: 5 pontos em atributos físicos, 5 em mentais e 5 livres, no máximo 7 em cada um. Os frutos dos marcos somam pontos aqui. A herança vem depois."
     },
     "Derived": {
       "corpo": "Corpo",
       "mente": "Mente",
       "defesa": "Defesa",
-      "defesaTip": "Defesa = (Agilidade + Percepção) / 2, arredondado para baixo. O ataque precisa igualar ou superar."
+      "defesaTip": "Defesa = 10 + Agilidade + Percepção. O ataque precisa igualar ou superar."
     },
     "Destiny": {
       "label": "Destinos",
@@ -145,20 +158,43 @@
       "peso": "Peso",
       "valor": "Valor",
       "attack": "Atacar",
-      "empty": "Nenhuma arma. Use o + para criar ou arraste uma para a ficha."
+      "empty": "Nenhuma arma. Use o + para criar ou arraste uma para a ficha.",
+      "tipo": "Tipo",
+      "categoria": "Categoria",
+      "propriedades": "Propriedades",
+      "evolucao": "Evolução",
+      "materiais": "Materiais"
     },
     "Magic": {
       "plural": "Magias",
       "add": "Nova magia",
       "custo": "Custo",
-      "efeito": "Dano / Efeito",
+      "efeito": "Efeito",
       "alcance": "Alcance",
       "cast": "Conjurar",
-      "payMana": "Pagar {n} de Mana",
-      "payEnergy": "Pagar {n} de Energia Vital",
+      "payMana": "{n} de Mana",
+      "payEnergy": "{n} de PEV",
       "rollEffect": "Rolar efeito",
       "noMana": "Mana insuficiente (você tem {n}).",
-      "empty": "Nenhuma magia. Use o + para criar ou arraste uma para a ficha."
+      "empty": "Nenhuma magia. Use o + para criar ou arraste uma para a ficha.",
+      "frase": "Palavras de conjuração",
+      "custoTip": "Pago com Mana ou com Energia Vital, à escolha de quem conjura",
+      "conjuracao": "Conjuração",
+      "reacao": "Pode ser usada como Reação",
+      "reacaoShort": "pode ser Reação",
+      "dificuldade": "Dificuldade",
+      "dificuldadeShort": "Dif.",
+      "dificuldadeTip": "Dificuldade da magia (0: sem teste)",
+      "noTest": "sem teste",
+      "nivel": "Nível",
+      "ranque": "Ranque",
+      "efeitoResumo": "Resumo do efeito (aparece na tabela)",
+      "rolagens": "Rolagens",
+      "rolagensHint": "Uma por linha: Rótulo = fórmula (ex.: Dano = 1d6 + Pot; Duração = Pot*10 horas). Cada uma vira um botão no cartão.",
+      "arcano": "Arcano",
+      "success": "A magia sai!",
+      "failure": "Falhou: acidente mágico",
+      "negativeMana": "Com Mana negativa, não dá para conjurar magias."
     },
     "Object": {
       "add": "Novo item",
@@ -172,7 +208,7 @@
       "delete": "Apagar",
       "deleteConfirm": "Apagar <strong>{name}</strong> da ficha?",
       "chat": "Mostrar no chat",
-      "foot": "A imagem usa (ataca, conjura ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
+      "foot": "A imagem usa (ataca, conjura, usa a manobra ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
     },
     "Roll": {
       "tip": "Rolar o teste (dados + este valor)",
@@ -187,7 +223,12 @@
       "damageCrit": "Rolar dano (dobrado)",
       "damageOf": "Dano — {name}",
       "damageOfCrit": "Dano crítico (dobrado) — {name}",
-      "badFormula": "Fórmula inválida: {formula}"
+      "badFormula": "Fórmula inválida: {formula}",
+      "hit": "acertou",
+      "miss": "errou",
+      "manaAuto": "+1 Mana (passou no teste)",
+      "manaFull": "Não ganhou Mana (cheia ou bloqueada).",
+      "doubled": "dobrado"
     },
     "Crit": {
       "hit": "Acerto Crítico! Acerta sempre, dano e acúmulos dobrados",
@@ -213,7 +254,63 @@
       "objeto": "Novo item",
       "tecnica": "Nova técnica",
       "heranca": "Nova herança",
-      "linhagem": "Novo tipo de herança"
+      "linhagem": "Novo tipo de herança",
+      "manobra": "Nova manobra",
+      "fruto": "Novo fruto"
+    },
+    "Effect": {
+      "label": "Efeitos",
+      "tip": "Acúmulos: força e duração. A cada manutenção (nova rodada) os efeitos agem e perdem 1 acúmulo.",
+      "none": "nenhum",
+      "add": "Adicionar 1 acúmulo do efeito escolhido",
+      "defeated": "Abatido"
+    },
+    "Maintenance": {
+      "label": "Manutenção",
+      "title": "Rodada {round}",
+      "titleEven": "Rodada {round} (par: +1 Mana)",
+      "nothing": "Nada a resolver.",
+      "burn": "−{n} PEV (queimadura)",
+      "regen": "+{n} PEV (regeneração)",
+      "barrier": "+{n} Barreira (álgido)",
+      "mana": "+1 Mana"
+    },
+    "Apply": {
+      "damage": "Aplicar dano",
+      "heal": "Aplicar cura",
+      "barrier": "Dar barreira",
+      "none": "Selecione ou mire os tokens que recebem.",
+      "notOwner": "Você não controla {name}.",
+      "damaged": "{name}: {n} de dano ({b} na Barreira)."
+    },
+    "Accident": {
+      "dreno": "Dreno de Mana:",
+      "drenoText": "perde {n} de Mana (o dobro do custo).",
+      "drenoApply": "Perder {n} de Mana",
+      "queima": "Queima de Mana:",
+      "queimaText": "perde {n} de Energia Vital (o dobro do custo).",
+      "queimaApply": "Perder {n} de Energia Vital",
+      "alvo": "Alvo Errado:",
+      "alvoText": "o efeito atinge um aliado em vez de um inimigo (ou o contrário) ou faz o oposto, a critério do mestre.",
+      "perdido": "Perdido:",
+      "perdidoText": "o mago entra em transe por 2d6 minutos, indefeso.",
+      "tormento": "Tormento:",
+      "tormentoText": "como Perdido, e um teste de Mente (dificuldade 15) a cada dois minutos ou rodadas para não ser possuído."
+    },
+    "Maneuver": {
+      "plural": "Manobras de Mana",
+      "add": "Nova manobra",
+      "grupo": "Grupo",
+      "acumulavel": "Acumulável",
+      "use": "Usar (paga a Mana)",
+      "empty": "Nenhuma manobra. Arraste do compêndio Manobras de Mana."
+    },
+    "Fruit": {
+      "ponto": "Ponto",
+      "fisico": "1 ponto físico",
+      "mental": "1 ponto mental",
+      "livre": "1 ponto livre",
+      "eaten": "{name} comeu o fruto e ganhou {point} para distribuir."
     }
   }
 }

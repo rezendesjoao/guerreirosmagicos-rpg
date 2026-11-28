@@ -1,0 +1,351 @@
+[
+ {
+  "name": "Pequena Chama",
+  "frase": "Acenda...",
+  "custo": 0,
+  "alcance": "0 ou 4",
+  "conjuracao": "Rápida",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d6+Pot",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.",
+  "efeito": "1d6+Pot",
+  "ranque": "E",
+  "arcano": "sol"
+ },
+ {
+  "name": "Brilho Focado",
+  "frase": "Projétil celeste dos céus, avance!",
+  "custo": 3,
+  "alcance": "4-8",
+  "conjuracao": "Normal",
+  "dificuldade": 11,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d6+Pot",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "O conjurador junta suas mãos próximo ao corpo e começa a carregar um orbe de pura energia e dispara para frente atingindo o primeiro alvo no caminho.\n- Se ele utilizar uma ação de movimento ou rápida para carregar ainda mais, a magia viaja 4 espaços a mais para frente e aplica Ofuscado caso o alvo falhe em um teste de Mente.\n\n- Dano da orbe ignora barreiras",
+  "efeito": "1d6+Pot",
+  "ranque": "E",
+  "arcano": "sol"
+ },
+ {
+  "name": "Lufada de Ar",
+  "frase": "Ventos, movam-se!",
+  "custo": 0,
+  "alcance": "4",
+  "conjuracao": "Rápida",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Conduzindo o ar com suas mãos, faz com que sopre uma lufada de vento que transporta alvos para qualquer direção caso falhem em um teste de Corpo.\n- Alvos devem ter 1 espaço de tamanho para serem transportados. Alvos com mais de 1 espaço de tamanho são automaticamente imunes a este efeito.\n- Caso este efeito seja usado duplamente na mesma rodada sobre o mesmo alvo, ele receberá 3xFuror.\n- Gases e cheiros são desfeitos sem resistência.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "ceu"
+ },
+ {
+  "name": "Centelha Elétrica",
+  "frase": "Pulso...desperte!",
+  "custo": 1,
+  "alcance": "1",
+  "conjuracao": "Rápida",
+  "dificuldade": 9,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d4+Pot",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "Causa uma pequena descarga elétrica pela ponta de seus dedos, a voltagem é forte o suficiente para ligar/desligar alguns aparelhos eletrônicos.\n\n- Confere o efeito Choque a objetos e inimigos abaixo de Elite caso falhem em um teste de Corpo. Construtos abaixo do ranque Elite não conseguem resistir a esse efeito.\n- Com uma ação rápida, o toque pode causar um pequeno dano em adição ao efeito de choque.",
+  "efeito": "1d4+Pot",
+  "ranque": "E",
+  "arcano": "ceu"
+ },
+ {
+  "name": "Moldar Terra",
+  "frase": "Pedra e solo, adaptem-se agora!",
+  "custo": 0,
+  "alcance": "4",
+  "conjuracao": "Normal",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d6+Pot",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos.",
+  "efeito": "1d6+Pot",
+  "ranque": "E",
+  "arcano": "terra"
+ },
+ {
+  "name": "Toque Sísmico",
+  "frase": "Dai-me a capacidade de sentir o coração do mundo...",
+  "custo": 2,
+  "alcance": "0",
+  "conjuracao": "Rápida",
+  "dificuldade": 10,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "O conjurador fecha seus olhos se abaixando para tocar o solo. Ao entrar em contato com o chão feito de terra, você pode rastrear um alvo a sua escolha que esteja em contato com o solo naquele momento sentindo as suas vibrações. Se usada sem um alvo fixo poderá revelar informações relevantes sobre a presença de todos os corpos que estejam em contato com o chão.\n- Caso haja inimigos ocultos em contato com o solo, você saberá onde eles estão e não será pego desprevenido contra eles.\n- Enquanto mantiver seus olhos fechados o conjurador pode se mover por espaços sem luz como se enxergasse através do solo.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "terra"
+ },
+ {
+  "name": "Criar Água",
+  "frase": "Surja, oh jato de vida.",
+  "custo": 0,
+  "alcance": "4",
+  "conjuracao": "Rápida",
+  "dificuldade": 10,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Quantidade de Água",
+    "formula": "Sab*1",
+    "unidade": "litros"
+   }
+  ],
+  "reacao": false,
+  "descricao": "Despeja uma quantidade de água sobre um alvo, encharcando-o e infligindo Molhado\n- Se ingerida, essa água traz uma certa sensação de saciedade.\n- Esta água pode ser usada para lavar sujeira e maus odores, como o efeito Fedorento.\n- Inimigos de tamanho enorme ou gigante não são afetados por Molhado.",
+  "efeito": "Sab*1 litros",
+  "ranque": "E",
+  "arcano": "agua"
+ },
+ {
+  "name": "Rajada de Bolhas",
+  "frase": "Sopro do mar, forma e fere!",
+  "custo": 2,
+  "alcance": "4",
+  "conjuracao": "Normal",
+  "dificuldade": 9,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Expele uma torrente de bolhas de sabão sobre o alvo que se move mais lentamente após ser alvejado.\nAplica 2xLentidão caso o alvo falhe em um teste de Corpo.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "agua"
+ },
+ {
+  "name": "Comunhão Espiritual",
+  "frase": "Vozes veladas, eu os ouço...",
+  "custo": 1,
+  "alcance": "0",
+  "conjuracao": "Rápida",
+  "dificuldade": 9,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Fechando os olhos, é possível notar a menor influência espiritual na área. Ajuda a detectar espíritos e a perceber sua influência em objetos ou pessoas. Enquanto sob este efeito você também pode realizar testes para enxergar objetos ou seres invisíveis estando sob efeito de Visão.\n- Quando esta magia estiver ativa é possível conversar com espíritos para entender suas necessidades.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "lua"
+ },
+ {
+  "name": "Dama da Noite",
+  "frase": "Do véu de prata, um bálsamo desce, que a essência da pele se transfigure e floresça",
+  "custo": 2,
+  "alcance": "1",
+  "conjuracao": "Rápida",
+  "dificuldade": 10,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Esta magia não é uma simples perfumaria; ela manipula a percepção olfativa daqueles ao redor do alvo.\nO conjurador toca o alvo, e uma sutil névoa prateada (visível apenas para o conjurador) envolve-o por alguns instantes. Pelas próximas 3 rodadas, todas as criaturas que sentirem o cheiro do alvo perceberão um aroma agradável e encantador, escolhido pelo conjurador. Esse aroma pode ser algo como jasmim noturno, brisa fresca da floresta, ou até mesmo um cheiro que o alvo normalmente associaria a uma sensação de conforto e bem-estar.\n- Usado em combate, ele libera um aroma adocicado até demais e causa 3xLentidão a um alvo que falhe em um teste de Mente.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "lua"
+ },
+ {
+  "name": "Sutura Espiã",
+  "frase": "Véu da existência, no agora se une, a distante terra.",
+  "custo": 3,
+  "alcance": "1",
+  "conjuracao": "Normal",
+  "dificuldade": 11,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "O conjurador manifesta uma pequena fissura no ar, que funciona como uma janela efêmera para um local distante (no mesmo plano de existência) que o conjurador conhece ou tem em mente. A imagem através da fissura é cristalina e bidimensional, sem som. Por 1 rodada, o conjurador pode observar o local com detalhes surpreendentes, como se estivesse lá. Isso é ideal para espionagem, reconhecimento de terreno perigoso, ou simplesmente para espiar um evento distante. A fenda é visível e perceptível para outros observadores, embora não haja interação física.\n- A magia pode ser estendida escolhendo pagar o custo novamente.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "estrela"
+ },
+ {
+  "name": "Embolsar",
+  "frase": "Agora você vê, e agora...",
+  "custo": 1,
+  "alcance": "1",
+  "conjuracao": "Rápida",
+  "dificuldade": 10,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Com um movimento prestigioso, faz com que um objeto em sua mão desapareça. Este objeto, que apenas você deve estar segurando, não pode ter mais que 5 quilos, é transportado a uma outra dimensão por até 1 dia e pode ser trazido de volta a você utilizando uma ação rápida.\n- Caso você fique inconsciente, o objeto surge em um espaço disponível bem diante de você.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "estrela"
+ },
+ {
+  "name": "Apagar",
+  "frase": "...",
+  "custo": 5,
+  "alcance": "4",
+  "conjuracao": "Normal",
+  "dificuldade": 14,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Anula efeitos temporários, removendo todos os efeitos mágicos ativos de um alvo.\n- Remove efeitos positivos e negativos.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "proibida"
+ },
+ {
+  "name": "Fio Herege",
+  "frase": "No toque das trevas, o brilho se faz lâmina!",
+  "custo": 1,
+  "alcance": "1",
+  "conjuracao": "Normal",
+  "dificuldade": 11,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano da Lâmina",
+    "formula": "1d4+Pot*2",
+    "unidade": ""
+   },
+   {
+    "rotulo": "Dano da Lâmina a Deva",
+    "formula": "2d4+Pot*3",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "O mago conjura da ponta de seus dedos uma lâmina de fogo negro que corta ao toque. Com um gesto como o cortar de uma espada com a ponta de seu dedo, causa dano e aplica Queimadura caso o alvo falhe em um teste de Corpo.\nEste feitiço causa mais dano a criaturas sagradas e herdeiros Deva dobrando também os acúmulos de Queimadura.",
+  "efeito": "1d4+Pot*2",
+  "ranque": "E",
+  "arcano": "proibida"
+ },
+ {
+  "name": "Primeiros Socorros",
+  "frase": "Energize os feridos!",
+  "custo": 0,
+  "alcance": "1",
+  "conjuracao": "Rápida",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Cura",
+    "formula": "1d4+Sab",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "Energia positiva se agrega ao redor do alvo em forma de pequenas luzes que gentilmente restaura 1d4+Sab de um alvo.\nNão pode ser usada em si mesmo.",
+  "efeito": "1d4+Sab",
+  "ranque": "E",
+  "arcano": "cura"
+ },
+ {
+  "name": "Remédio",
+  "frase": "Oh abominável aflição, desapareça!",
+  "custo": 2,
+  "alcance": "4",
+  "conjuracao": "Rápida",
+  "dificuldade": 12,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Remove 1 efeito negativo simples mais recentemente aplicado de um aliado.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "cura"
+ },
+ {
+  "name": "Barreira Mágica",
+  "frase": "Luz geométrica, defenda-me!",
+  "custo": 1,
+  "alcance": "1",
+  "conjuracao": "Rápida",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Durabilidade da Barreira",
+    "formula": "1d4+Sab",
+    "unidade": ""
+   },
+   {
+    "rotulo": "Duração da Preservação",
+    "formula": "Pot*10",
+    "unidade": "horas"
+   }
+  ],
+  "reacao": true,
+  "descricao": "Ergue uma parede de luz protetora transparente que absorve danos. Pode preservar produtos perecíveis para que não estraguem. Concede um valor de Barreira ao alvo.",
+  "efeito": "1d4+Sab",
+  "ranque": "E",
+  "arcano": "protecao"
+ },
+ {
+  "name": "Dardo Arcano",
+  "frase": "Seta de poder maléfico, voe!",
+  "custo": 1,
+  "alcance": "Raio",
+  "conjuracao": "Normal",
+  "dificuldade": 0,
+  "nivel": "",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d4+Potência",
+    "unidade": ""
+   }
+  ],
+  "reacao": false,
+  "descricao": "Um raio tortuoso de energia sombria atinge o alvo e percorre suas aflições como um predador farejando sangue.\n- Esse dardo regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento.",
+  "efeito": "1d4+Potência",
+  "ranque": "E",
+  "arcano": "ruina"
+ },
+ {
+  "name": "Ar Estagnado",
+  "frase": "Que toda desgraça encontre companhia...",
+  "custo": 0,
+  "alcance": "4",
+  "conjuracao": "Rápida",
+  "dificuldade": 10,
+  "nivel": "",
+  "rolagens": [],
+  "reacao": false,
+  "descricao": "Cria uma área de 3x3 ao redor do alvo; o ar torna-se pesado e imóvel, impedindo que seu corpo alivie as próprias aflições e fazendo condições negativas se agravarem rapidamente.\n- Enquanto dentro da área os efeitos negativos do alvo não podem ser diminuídos na manutenção.",
+  "efeito": "",
+  "ranque": "E",
+  "arcano": "ruina"
+ }
+]

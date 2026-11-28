@@ -1,4 +1,4 @@
-import { ATTRIBUTES, BASE_SLOTS, CREATION, DERIVED, DISCIPLINE_NAMES, GRADES, MAGICAL, PHYSICAL, POOLS, SIZES } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, BASE_SLOTS, CREATION, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, WEAPON_CATEGORIES } from "./config.mjs";
 
 const { fields } = foundry.data;
 const { NumberField, StringField, HTMLField, SchemaField, ArrayField, BooleanField } = fields;
@@ -20,9 +20,36 @@ const choiceSchema = () => new SchemaField({
   chosen: text()
 });
 
+/** The stacks of the effects an actor carries: { [effect id]: stacks } (a status effect with flags.guerreirosmagicos.stacks). */
+export function effectStacks(actor) {
+  const stacks = {};
+  for (const effect of actor?.effects ?? []) {
+    if (effect.disabled) continue;
+    const n = Math.max(1, effect.getFlag?.("guerreirosmagicos", "stacks") ?? 1);
+    for (const status of effect.statuses ?? []) stacks[status] = (stacks[status] ?? 0) + n;
+  }
+  return stacks;
+}
+
+/** What the effects change, summed over their stacks (per stack, or per 2 stacks for Geladura). */
+export function effectMods(actor) {
+  const mods = {};
+  const add = (k, v) => { if (v) mods[k] = (mods[k] ?? 0) + v; };
+  const table = CONFIG.GM?.EFFECTS ?? {};
+  for (const [id, n] of Object.entries(effectStacks(actor))) {
+    for (const [key, per] of Object.entries(table[id]?.mods ?? {})) {
+      if (key.endsWith("Por2")) add(key.slice(0, -4), per * Math.floor(n / 2));
+      else if (key === "defesaFixa") add("defesa", per);
+      else add(key, per * n);
+    }
+  }
+  return mods;
+}
+
 /**
- * The Magical Warrior. Base attributes are typed (at most 7 each); the heritage type adds its bonuses. Totals,
- * Corpo, Mente, Defesa, Energia Vital and Mana Máxima and the inventory spaces are derived (never stored).
+ * The Magical Warrior. Base attributes are typed (at most 7 each at creation); the heritage type and the effects add
+ * to them. Totals, Corpo, Mente, Defesa, Energia Vital, Mana Máxima, Barreira Máxima, movement and the inventory
+ * spaces are derived (never stored).
  */
 export class CharacterData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
@@ -39,10 +66,13 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         casa: text()
       }),
       energia: new SchemaField({ value: int(25), bonus: int(0) }),
-      mana: new SchemaField({ value: int(0, { min: 0 }), bonus: int(0) }),
+      mana: new SchemaField({ value: int(0), bonus: int(0) }),
+      barreira: new SchemaField({ value: int(0, { min: 0 }) }),
+      deslocamento: new SchemaField({ base: int(MOVEMENT, { min: 0 }) }),
       capital: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
-      fisicos: new SchemaField(Object.fromEntries(Object.keys(PHYSICAL).map(k => [k, int(0, { min: -5, max: CREATION.max })]))),
-      magicos: new SchemaField(Object.fromEntries(Object.keys(MAGICAL).map(k => [k, int(0, { min: -5, max: CREATION.max })]))),
+      fisicos: new SchemaField(Object.fromEntries(Object.keys(PHYSICAL).map(k => [k, int(0, { min: -5, max: 30 })]))),
+      magicos: new SchemaField(Object.fromEntries(Object.keys(MAGICAL).map(k => [k, int(0, { min: -5, max: 30 })]))),
+      pontosExtra: new SchemaField({ fisicos: int(0, { min: 0 }), mentais: int(0, { min: 0 }), livres: int(0, { min: 0 }) }),
       destinos: new SchemaField({
         a: new SchemaField({ nome: text(), descricao: text() }),
         b: new SchemaField({ nome: text(), descricao: text() })
@@ -55,46 +85,72 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     };
   }
 
-  /** v0.1: Reação became Agilidade, Vida was the same pool as Energia Vital, and the Boletim is now the Maestria. */
+  /**
+   * v0.1: Reação became Agilidade, Vida was the same pool as Energia Vital, the Boletim is now the Maestria.
+   * v0.3: Percepção is a mental attribute.
+   */
   static migrateData(source) {
     if (source.boletim && !source.maestria) source.maestria = source.boletim;
     const f = source.fisicos;
     if (f && ("reacao" in f) && !("agilidade" in f)) f.agilidade = f.reacao;
+    if (f && ("percepcao" in f)) {
+      source.magicos ??= {};
+      if (!("percepcao" in source.magicos)) source.magicos.percepcao = f.percepcao;
+      delete f.percepcao;
+    }
     if (source.vida && !source.energia?.bonus && (source.energia?.value === undefined)) source.energia = { value: source.vida.value };
     return super.migrateData(source);
+  }
+
+  /** Base attributes stop at 7 until the first milestone fruit. */
+  get capped() {
+    const e = this.pontosExtra;
+    return !(e.fisicos || e.mentais || e.livres);
   }
 
   prepareDerivedData() {
     const actor = this.parent;
     const tipo = actor?.items.find(i => i.type === "linhagem") ?? null;
     const bonus = tipo?.system.totalBonus ?? {};
+    const mods = effectMods(actor);
+    this.efeitos = mods;
 
-    // Attributes: what was distributed plus the heritage
+    // Attributes: what was distributed, plus the heritage and the effects
     this.atributos = {};
     for (const key of Object.keys(ATTRIBUTES)) {
       const base = (key in PHYSICAL) ? this.fisicos[key] : this.magicos[key];
-      const extra = bonus[key] ?? 0;
-      this.atributos[key] = { base, bonus: extra, total: base + extra };
+      const extra = (bonus[key] ?? 0) + (mods[key] ?? 0);
+      this.atributos[key] = { base, bonus: extra, heranca: bonus[key] ?? 0, efeito: mods[key] ?? 0, total: base + extra };
     }
     const value = key => this.atributos[key].total;
-    const sum = keys => keys.reduce((a, k) => a + value(k), 0);
+    const sum = keys => keys.reduce((acc, k) => acc + value(k), 0);
     this.totais = { fisico: sum(Object.keys(PHYSICAL)), magico: sum(Object.keys(MAGICAL)) };
     this.totais.geral = this.totais.fisico + this.totais.magico;
     this.derivados = {};
-    for (const [key, d] of Object.entries(DERIVED)) this.derivados[key] = Math.floor((value(d.from[0]) + value(d.from[1])) / 2);
+    for (const [key, d] of Object.entries(DERIVED)) {
+      this.derivados[key] = d.base + Math.floor((value(d.from[0]) + value(d.from[1])) / d.div) + (mods[key] ?? 0);
+    }
 
-    // The distribution of the creation: 10 physical, 5 mental, 5 free
-    const physBase = Object.keys(PHYSICAL).reduce((a, k) => a + this.fisicos[k], 0);
-    const mentBase = Object.keys(MAGICAL).reduce((a, k) => a + this.magicos[k], 0);
-    const total = CREATION.physical + CREATION.mental + CREATION.free;
+    // The distribution: 5 physical, 5 mental, 5 free (plus what the milestone fruits gave)
+    const extra = this.pontosExtra;
+    const physBase = Object.keys(PHYSICAL).reduce((acc, k) => acc + this.fisicos[k], 0);
+    const mentBase = Object.keys(MAGICAL).reduce((acc, k) => acc + this.magicos[k], 0);
+    const minPhys = CREATION.physical + extra.fisicos;
+    const minMent = CREATION.mental + extra.mentais;
+    const total = minPhys + minMent + CREATION.free + extra.livres;
     this.pontos = {
-      fisicos: physBase, mentais: mentBase, usados: physBase + mentBase, total,
-      ok: (physBase + mentBase === total) && (physBase >= CREATION.physical) && (mentBase >= CREATION.mental)
+      fisicos: physBase, mentais: mentBase, usados: physBase + mentBase, total, minFisicos: minPhys, minMentais: minMent,
+      ok: (physBase + mentBase === total) && (physBase >= minPhys) && (mentBase >= minMent)
     };
 
-    // Pools
+    // Pools: Energia Vital, Mana (it may go negative after a magical accident), Barreira (at most half the Energia)
     this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + this.energia.bonus;
     this.mana.max = Math.max(0, value("sabedoria") * POOLS.manaPorSabedoria + (bonus.mana ?? 0) + this.mana.bonus);
+    this.barreira.max = Math.floor(this.energia.max / 2);
+    this.manaBonus = Math.max(0, Math.floor(this.mana.value / MANA_STEP));
+    this.deslocamento.value = Math.max(0, (tipo?.system.deslocamento || this.deslocamento.base) + (mods.deslocamento ?? 0));
+    this.acerto = mods.acerto ?? 0;
+    this.reducao = mods.rd ?? 0;
 
     this.espacos = { max: BASE_SLOTS + value("forca") + this.espacosExtra, usados: 0 };
     if (actor) this.espacos.usados = actor.items.filter(i => i.type === "objeto").length;
@@ -107,7 +163,12 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       ranque: text(),
-      acerto: text("2d6 + Precisão"),
+      tipo: text(),
+      categoria: new StringField({ required: true, blank: true, initial: "", choices: WEAPON_CATEGORIES }),
+      propriedades: text(),
+      evolucao: text(),
+      materiais: new SchemaField(Object.fromEntries(Object.keys(MATERIALS).map(k => [k, int(0, { min: 0 })]))),
+      acerto: text("3d6 + Precisão"),
       critico: int(2, { min: 1 }),
       dano: text(),
       alcance: text(),
@@ -124,9 +185,46 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** How a spell is cast. */
+export const CASTINGS = { "": "—", "Rápida": "Rápida", "Normal": "Normal", "Reação": "Reação" };
+
+/**
+ * A spell: its words, cost (paid in Mana or Energia Vital, the caster's choice), range, casting, difficulty, level
+ * and rank, a summary for the table and the rolls it makes (damage, healing, durability…: label = formula).
+ */
 export class MagicData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { custo: int(0, { min: 0 }), efeito: text(), alcance: text(), ...description() };
+    return {
+      frase: text(),
+      custo: int(0, { min: 0 }),
+      alcance: text(),
+      conjuracao: new StringField({ required: true, blank: true, initial: "", choices: CASTINGS }),
+      reacao: new BooleanField({ initial: false }),
+      dificuldade: int(0, { min: 0 }),
+      nivel: text(),
+      ranque: text(),
+      arcano: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])) } }),
+      efeito: text(),
+      rolagens: new ArrayField(new SchemaField({ rotulo: text(), formula: text(), unidade: text() })),
+      ...description()
+    };
+  }
+
+  /** The rolls typed as lines: "Dano = 1d6 + Pot", "Duração = Pot*10 horas". */
+  get rolagensText() {
+    return this.rolagens.map(r => `${r.rotulo} = ${r.formula}${r.unidade ? ` ${r.unidade}` : ""}`).join("\n");
+  }
+
+  static parseRolagens(text) {
+    return String(text ?? "").split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+      const [rotulo, ...rest] = line.split("=");
+      let formula = rest.join("=").trim();
+      if (!formula) return { rotulo: "Efeito", formula: rotulo.trim(), unidade: "" };
+      const unit = formula.match(/^(.*?)\s+([\p{L}]{3,})$/u);
+      const known = unit && !/^(for|forca|força|agi|agilidade|pre|precisao|precisão|res|resiliencia|resiliência|per|percepcao|percepção|sab|sabedoria|dis|disciplina|pot|potencia|potência|corpo|mente|defesa)$/i.test(unit[2]);
+      if (known) formula = unit[1];
+      return { rotulo: rotulo.trim(), formula, unidade: known ? unit[2] : "" };
+    });
   }
 }
 
@@ -162,6 +260,7 @@ export class LineageData extends foundry.abstract.TypeDataModel {
       escolhidos: new ArrayField(new StringField({ required: true, blank: false, choices: ATTRIBUTES })),
       tamanho: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...SIZES } }),
       capital: new BooleanField({ initial: false }),
+      deslocamento: int(0, { min: 0 }),
       escolha: choiceSchema(),
       descricao: new HTMLField()
     };
@@ -183,6 +282,29 @@ export class LineageData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/** A Mana maneuver: what it costs in Mana, whether it stacks, what it does. Using it never gives Mana back. */
+export class ManeuverData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      grupo: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...MANEUVER_GROUPS } }),
+      custo: int(0, { min: 0 }),
+      acumulavel: text(),
+      ...description()
+    };
+  }
+}
+
+/** A milestone fruit the GM hands out: one more physical, mental or free point. Dropped on a sheet, it is eaten. */
+export class FruitData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      ponto: new StringField({ required: true, blank: false, initial: "livre", choices: FRUITS }),
+      ...description()
+    };
+  }
+}
+
 export const ITEM_MODELS = {
+  manobra: ManeuverData, fruto: FruitData,
   arma: WeaponData, magia: MagicData, objeto: ObjectData, tecnica: TechniqueData, heranca: HeritageData, linhagem: LineageData
 };

@@ -1,0 +1,74 @@
+[
+ {
+  "name": "Adaga",
+  "tipo": "Lâmina",
+  "dano": "1d4 + Força/2",
+  "acerto": "4d4 + Precisão",
+  "critico": 3,
+  "alcance": "1",
+  "categoria": "leve",
+  "ranque": "F",
+  "propriedades": "Ágil, Multiuso e Clandestina",
+  "evolucao": "Gládio, Leque ou Baselarda",
+  "materiais": {
+   "aurefer": 0,
+   "virideum": 0,
+   "copravel": 1,
+   "mitralis": 0
+  }
+ },
+ {
+  "name": "Espada Longa",
+  "tipo": "Lâmina",
+  "dano": "1d8 + Força",
+  "acerto": "2d8 + Precisão",
+  "critico": 2,
+  "alcance": "1",
+  "categoria": "media",
+  "ranque": "E",
+  "propriedades": "Versátil e Posturada",
+  "evolucao": "Espada Bastarda ou Cimitarra",
+  "materiais": {
+   "aurefer": 1,
+   "virideum": 0,
+   "copravel": 1,
+   "mitralis": 0
+  }
+ },
+ {
+  "name": "Lança",
+  "tipo": "Haste",
+  "dano": "1d6 + Força",
+  "acerto": "3d6 + Precisão",
+  "critico": 3,
+  "alcance": "2",
+  "categoria": "media",
+  "ranque": "E",
+  "propriedades": "Versátil, Interceptadora e Montada",
+  "evolucao": "Bisarma ou Partisan",
+  "materiais": {
+   "aurefer": 1,
+   "virideum": 1,
+   "copravel": 0,
+   "mitralis": 0
+  }
+ },
+ {
+  "name": "Clava",
+  "tipo": "Impacto",
+  "dano": "2d8 + Força + Força/2",
+  "acerto": "3d6 + Precisão",
+  "critico": 2,
+  "alcance": "1",
+  "categoria": "pesada",
+  "ranque": "E",
+  "propriedades": "Sísmica",
+  "evolucao": "Maça, Picareta ou Marreta",
+  "materiais": {
+   "aurefer": 1,
+   "virideum": 1,
+   "copravel": 0,
+   "mitralis": 0
+  }
+ }
+]

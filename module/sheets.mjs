@@ -1,4 +1,8 @@
-import { ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, GRADES, MAGICAL, PHYSICAL, POOLS, SIZES, SYSTEM_ID } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
+import { EFFECTS, addStacks } from "./effects.mjs";
+import { effectStacks } from "./data.mjs";
+
+import { CASTINGS, MagicData } from "./data.mjs";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -69,6 +73,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       grade: CharacterSheet.#onGrade,
       roll: CharacterSheet.#onRoll,
       openHeritages: CharacterSheet.#onOpenHeritages,
+      effectStep: CharacterSheet.#onEffectStep,
+      effectAdd: CharacterSheet.#onEffectAdd,
       rollHeritage: CharacterSheet.#onRollHeritage
     }
   };
@@ -113,6 +119,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       const a = sys.atributos[key];
       return {
         key, label: L(label), base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
+        bonusTip: [a.heranca && `${L("GM.Attr.heritageBonus")}: ${signed(a.heranca)}`, a.efeito && `${L("GM.Attr.effectBonus")}: ${signed(a.efeito)}`].filter(Boolean).join(" · "),
         group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max
       };
     };
@@ -126,11 +133,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       editable: this.isEditable,
       sizes: SIZES,
       pools: [
+        { key: "barreira", label: L("GM.Pool.barreira"), short: L("GM.Pool.barreiraShort"), value: sys.barreira.value, max: sys.barreira.max, pct: pct(sys.barreira),
+          tip: L("GM.Pool.barreiraTip") },
         { key: "energia", label: L("GM.Pool.energia"), short: L("GM.Pool.energiaShort"), value: sys.energia.value, max: sys.energia.max, pct: pct(sys.energia),
           tip: F("GM.Pool.energiaTip", { base: POOLS.energiaBase, mult: POOLS.energiaPorResiliencia }) },
         { key: "mana", label: L("GM.Pool.mana"), short: L("GM.Pool.manaShort"), value: sys.mana.value, max: sys.mana.max, pct: pct(sys.mana),
-          tip: F("GM.Pool.manaTip", { mult: POOLS.manaPorSabedoria }) }
+          tip: F("GM.Pool.manaTip", { mult: POOLS.manaPorSabedoria, step: MANA_STEP }), bonus: sys.manaBonus }
       ],
+      deslocamento: sys.deslocamento,
       physical: Object.entries(PHYSICAL).map(([key, label]) => attr(key, label)),
       magical: Object.entries(MAGICAL).map(([key, label]) => attr(key, label)),
       totals: sys.totais,
@@ -152,6 +162,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
       weapons: itemsOf("arma"),
+      maneuvers: itemsOf("manobra").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, grupo: MANEUVER_GROUPS[m.system.grupo] ?? "" })),
+      effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
+        id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+      })).sort((x, y) => x.name.localeCompare(y.name)),
+      effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
+      arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
       magics: itemsOf("magia"),
       objects: itemsOf("objeto"),
       slots: { ...sys.espacos, full: sys.espacos.usados > sys.espacos.max },
@@ -171,7 +187,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const data = super._processFormData(event, form, formData);
     for (const group of ["fisicos", "magicos"]) {
       for (const [key, value] of Object.entries(data.system?.[group] ?? {})) {
-        if (value > CREATION.max) {
+        if ((value > CREATION.max) && this.actor.system.capped) {
           ui.notifications.warn(F("GM.Attr.overMax", { label: L(ATTRIBUTES[key]), max: CREATION.max }));
           data.system[group][key] = CREATION.max;
         }
@@ -225,6 +241,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** A heritage dropped on the sheet: the choices it asks for, and it replaces the one the character had. */
   async _onDropItem(event, item) {
+    if (this.actor.isOwner && (item?.type === "fruto")) return this.#eatFruit(item);
     if (!this.actor.isOwner || !["heranca", "linhagem"].includes(item?.type)) return super._onDropItem(event, item);
     const actor = this.actor;
     const data = [];
@@ -267,6 +284,29 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const created = await actor.createEmbeddedDocuments("Item", data);
     if (!foundry.utils.isEmpty(update)) await actor.update(update);
     return created;
+  }
+
+  /** A milestone fruit: one more point to distribute (physical, mental or free); the fruit is eaten, not kept. */
+  async #eatFruit(item) {
+    const key = { fisico: "fisicos", mental: "mentais", livre: "livres" }[item.system.ponto] ?? "livres";
+    await this.actor.update({ [`system.pontosExtra.${key}`]: this.actor.system.pontosExtra[key] + 1 });
+    ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+      content: `<div class="gm-card"><header><img src="${item.img}" alt=""><div><small>${L("TYPES.Item.fruto")}</small><h3>${foundry.utils.escapeHTML(item.name)}</h3></div></header><p>${F("GM.Fruit.eaten", { name: foundry.utils.escapeHTML(this.actor.name), point: L(FRUITS[item.system.ponto]) })}</p></div>`
+    });
+    // A fruit from the world's items (not a compendium) is used up
+    if (item.isEmbedded) await item.delete();
+    else if (!item.pack && game.items.has(item.id) && item.isOwner) await item.delete();
+    return null;
+  }
+
+  static #onEffectStep(event, target) {
+    return addStacks(this.actor, target.closest("[data-effect]").dataset.effect, Number(target.dataset.step) || 0);
+  }
+
+  static #onEffectAdd(event, target) {
+    const id = target.closest(".gm-effects__add").querySelector("select")?.value;
+    if (id) return addStacks(this.actor, id, 1);
   }
 
   /** A grade one step up (+1) or down (−1). */
@@ -363,13 +403,23 @@ export class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         { key: "energia", label: L("GM.Pool.energia"), value: item.system.bonus.energia },
         { key: "mana", label: L("GM.Pool.manaMax"), value: item.system.bonus.mana }
       ] : [],
-      choiceOptions: (item.system.escolha?.options ?? []).join(", ")
+      choiceOptions: (item.system.escolha?.options ?? []).join(", "),
+      castings: CASTINGS,
+      arcanos: { "": "—", ...Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])) },
+      weaponCategories: WEAPON_CATEGORIES,
+      materials: Object.entries(MATERIALS).map(([key, label]) => ({ key, label, value: item.system.materiais?.[key] ?? 0 })),
+      maneuverGroups: { "": "—", ...MANEUVER_GROUPS },
+      fruits: Object.fromEntries(Object.entries(FRUITS).map(([k, v]) => [k, L(v)]))
     });
   }
 
   /** The options of a choice are typed as one list, separated by commas. */
   _processFormData(event, form, formData) {
     const data = super._processFormData(event, form, formData);
+    if (data.system?.rolagensText !== undefined) {
+      data.system.rolagens = MagicData.parseRolagens(data.system.rolagensText);
+      delete data.system.rolagensText;
+    }
     const typed = data.system?.escolha?.optionsText;
     if (typed !== undefined) {
       data.system.escolha.options = typed.split(",").map(s => s.trim()).filter(Boolean);

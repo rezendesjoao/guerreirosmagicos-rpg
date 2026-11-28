@@ -15,13 +15,36 @@
     <label data-tooltip="{{localize 'GM.Weapon.criticoTip'}}"><small>{{localize "GM.Weapon.critico"}}</small><input type="number" name="system.critico" value="{{system.critico}}" min="1"></label>
     <label><small>{{localize "GM.Weapon.dano"}}</small><input type="text" name="system.dano" value="{{system.dano}}" placeholder="1d6 + Força + 2"></label>
     <label><small>{{localize "GM.Weapon.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}" placeholder="1-2-3"></label>
+    <label><small>{{localize "GM.Weapon.tipo"}}</small><input type="text" name="system.tipo" value="{{system.tipo}}" placeholder="Lâmina, Haste, Impacto…"></label>
+    <label><small>{{localize "GM.Weapon.categoria"}}</small><select name="system.categoria">{{selectOptions weaponCategories selected=system.categoria}}</select></label>
+    <label class="gm-wide"><small>{{localize "GM.Weapon.propriedades"}}</small><input type="text" name="system.propriedades" value="{{system.propriedades}}"></label>
+    <label class="gm-wide"><small>{{localize "GM.Weapon.evolucao"}}</small><input type="text" name="system.evolucao" value="{{system.evolucao}}"></label>
+    <div class="gm-wide gm-bonuses gm-materials"><small>{{localize "GM.Weapon.materiais"}}</small>
+      <div>{{#each materials as |m|}}<label class="gm-mat gm-mat--{{m.key}}"><span><i></i>{{m.label}}</span><input type="number" name="system.materiais.{{m.key}}" value="{{m.value}}" min="0"></label>{{/each}}</div>
+    </div>
     <label><small>{{localize "GM.Weapon.peso"}}</small><input type="text" name="system.peso" value="{{system.peso}}"></label>
     <label><small>{{localize "GM.Weapon.valor"}}</small><input type="text" name="system.valor" value="{{system.valor}}" placeholder="300 Zodia"></label>
     {{/if}}
     {{#if is.magia}}
-    <label><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
-    <label><small>{{localize "GM.Magic.efeito"}}</small><input type="text" name="system.efeito" value="{{system.efeito}}"></label>
+    <label class="gm-wide"><small>{{localize "GM.Magic.frase"}}</small><input class="gm-italic" type="text" name="system.frase" value="{{system.frase}}" placeholder="“…”"></label>
+    <label data-tooltip="{{localize 'GM.Magic.custoTip'}}"><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
+    <label><small>{{localize "GM.Magic.conjuracao"}}</small><select name="system.conjuracao">{{selectOptions castings selected=system.conjuracao}}</select></label>
     <label><small>{{localize "GM.Magic.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}"></label>
+    <label data-tooltip="{{localize 'GM.Magic.dificuldadeTip'}}"><small>{{localize "GM.Magic.dificuldade"}}</small><input type="number" name="system.dificuldade" value="{{system.dificuldade}}" min="0"></label>
+    <label><small>{{localize "GM.Magic.arcano"}}</small><select name="system.arcano">{{selectOptions arcanos selected=system.arcano}}</select></label>
+    <label><small>{{localize "GM.Magic.ranque"}}</small><input type="text" name="system.ranque" value="{{system.ranque}}" placeholder="E"></label>
+    <label class="gm-check"><input type="checkbox" name="system.reacao" {{checked system.reacao}}><small>{{localize "GM.Magic.reacao"}}</small></label>
+    <label class="gm-wide"><small>{{localize "GM.Magic.efeitoResumo"}}</small><input type="text" name="system.efeito" value="{{system.efeito}}" placeholder="1d6 + Pot"></label>
+    <label class="gm-wide" data-tooltip="{{localize 'GM.Magic.rolagensHint'}}"><small>{{localize "GM.Magic.rolagens"}}</small>
+      <textarea name="system.rolagensText" rows="3" placeholder="Dano = 1d6 + Pot">{{system.rolagensText}}</textarea></label>
+    {{/if}}
+    {{#if is.manobra}}
+    <label><small>{{localize "GM.Maneuver.grupo"}}</small><select name="system.grupo">{{selectOptions maneuverGroups selected=system.grupo}}</select></label>
+    <label><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
+    <label><small>{{localize "GM.Maneuver.acumulavel"}}</small><input type="text" name="system.acumulavel" value="{{system.acumulavel}}"></label>
+    {{/if}}
+    {{#if is.fruto}}
+    <label><small>{{localize "GM.Fruit.ponto"}}</small><select name="system.ponto">{{selectOptions fruits selected=system.ponto}}</select></label>
     {{/if}}
     {{#if is.objeto}}
     <label><small>{{localize "GM.Object.quantidade"}}</small><input type="number" name="system.quantidade" value="{{system.quantidade}}" min="0"></label>
