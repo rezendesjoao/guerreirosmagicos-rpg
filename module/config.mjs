@@ -87,6 +87,9 @@ export const MANEUVER_GROUPS = { fisica: "Física", magica: "Mágica", defensiva
 /** Pools: Energia Vital = 25 + Resiliência × 3; Mana Máxima = Sabedoria × 2 (both plus the heritage's bonus). */
 export const POOLS = { energiaBase: 25, energiaPorResiliencia: 3, manaPorSabedoria: 2 };
 
+/** Every test (attribute, Corpo, Mente, the Disciplina of a spell) rolls 3d6 + the value; three equal dice are a critical. */
+export const TEST_DICE = 3;
+
 /** Test difficulties. */
 export const DIFFICULTIES = [
   { value: 8, label: "Muito Fácil" },

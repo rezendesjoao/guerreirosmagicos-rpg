@@ -74,13 +74,6 @@ Hooks.once("init", () => {
   Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   Items.registerSheet(SYSTEM_ID, ItemSheet, { makeDefault: true, label: "GM.Sheet.item" });
 
-  // How many d6 an attribute test rolls
-  game.settings.register(SYSTEM_ID, "testDice", {
-    name: "GM.Settings.testDice", hint: "GM.Settings.testDiceHint",
-    scope: "world", config: true, type: Number, default: 2,
-    choices: { 2: "2d6", 3: "3d6" }
-  });
-
   Handlebars.registerHelper("gm-eq", (a, b) => a === b);
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();

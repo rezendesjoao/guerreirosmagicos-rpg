@@ -1,4 +1,4 @@
-import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID } from "./config.mjs";
+import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import { applyBarrier, applyDamage, applyHealing, canGainMana, gainMana } from "./effects.mjs";
 
@@ -9,8 +9,8 @@ const escape = s => foundry.utils.escapeHTML(String(s ?? ""));
 /** Word typed in a formula → the attribute key it names. */
 const NAME_TO_KEY = Object.fromEntries(Object.entries(FORMULA_NAMES).flatMap(([key, names]) => names.map(n => [n, key])));
 
-/** How many dice an attribute test rolls (a world setting; 2d6 by default). */
-export const testDice = () => game.settings.get(SYSTEM_ID, "testDice") ?? 2;
+/** Tests and casting always roll 3d6; a critical is the same number on all three. */
+export const testDice = () => TEST_DICE;
 
 /** The value of an attribute (with the heritage and the effects) or of Corpo / Mente / Defesa. */
 export function attributeValue(actor, key) {

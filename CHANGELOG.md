@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Os testes (atributos, Corpo, Mente e a Disciplina da conjuração) rolam sempre **3d6 + o valor**; o crítico é o
+  mesmo número nos três dados (1-1-1 Falha Crítica, 6-6-6 Acerto Crítico Supremo). A configuração de 2d6/3d6 saiu.
+  As armas continuam com a própria linha de Crítico.
+
 ## 0.3.0
 
 - **Atributos**: Percepção passou para os mentais (4 físicos e 4 mentais). Criação com 5 pontos físicos, 5 mentais e

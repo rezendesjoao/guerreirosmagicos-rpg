@@ -22,8 +22,7 @@ A ficha do Guerreiro Mágico, em cinco abas:
 4. **Inventário** — Zodia, espaços (5 + 1 por Força) e os itens com descrição e quantidade.
 5. **História** — história e anotações.
 
-Testes: clique no nome de um atributo (ou em Corpo e Mente) para rolar os dados + o valor. Todos os dados iguais é
-crítico.
+Testes: clique no nome de um atributo (ou em Corpo e Mente) para rolar 3d6 + o valor. Os três dados iguais é crítico.
 
 Compêndios: **Heranças Sanguíneas** (9 heranças, 29 tipos: arraste o tipo para a ficha), **Magias** (Ranque E), **Regras** e **Tabelas**.
 

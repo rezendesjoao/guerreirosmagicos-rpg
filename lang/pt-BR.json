@@ -21,10 +21,6 @@
       "tabs": "Abas da ficha",
       "namePlaceholder": "Nome do personagem"
     },
-    "Settings": {
-      "testDice": "Dados dos testes de atributo",
-      "testDiceHint": "Quantos d6 um teste de atributo e a conjuração rolam (mais o atributo). O crítico acontece quando todos os dados caem com o mesmo número."
-    },
     "Tab": {
       "ficha": "Ficha",
       "maestria": "Maestria",
@@ -211,7 +207,7 @@
       "foot": "A imagem usa (ataca, conjura, usa a manobra ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
     },
     "Roll": {
-      "tip": "Rolar o teste (dados + este valor)",
+      "tip": "Rolar o teste (3d6 + este valor)",
       "flavor": "Teste de {label}",
       "test": "Teste",
       "attack": "Ataque",

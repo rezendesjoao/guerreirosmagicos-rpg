@@ -2,7 +2,7 @@
   "id": "guerreirosmagicos",
   "title": "Guerreiros Mágicos RPG",
   "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e o compêndio das Heranças Sanguíneas.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -168,7 +168,7 @@
   "secondaryTokenAttribute": "mana",
   "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
   "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.3.0/guerreirosmagicos.zip",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.3.1/guerreirosmagicos.zip",
   "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
   "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
   "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",

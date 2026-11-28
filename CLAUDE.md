@@ -15,7 +15,7 @@ ortografia corrigida.
   dos alvos e na conjuração; botão nos testes) e 1 nas rodadas pares; pode ficar negativa; a cada 5, +1 em todas as
   rolagens (`manaBonus`). Manobra de Mana nunca dá Mana.
 - Corpo e Mente = média de dois atributos, para baixo. Defesa = 10 + Agilidade + Percepção.
-- Testes: Nd6 + atributo (configuração `testDice`, 2 por padrão; o texto dele do crítico fala em 3 dados nos testes).
+- Testes: sempre 3d6 + atributo (`TEST_DICE`, decisão dele em 2026-11-27); crítico = os três dados iguais.
   Crítico = todos os dados iguais; arma tem a linha Crítico. 1s = Falha Crítica, 6s = Supremo. Crítico dobra o dano.
 - Conjurar: Disciplina contra a dificuldade (0 = sem teste); falha = acidente mágico pela diferença (`ACCIDENTS`).
 - Efeitos com acúmulo: status effects do Foundry com `flags.guerreirosmagicos.stacks` (`module/effects.mjs`; os
