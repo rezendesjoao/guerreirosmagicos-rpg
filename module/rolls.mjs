@@ -57,19 +57,21 @@ async function applyLuck(actor, roll) {
 
 /**
  * Was it a critical? `needed` dice must show the same face (every die of a test; the "Crítico" line of a weapon).
- * 1,1,1 is the critical failure; 6,6,6 the supreme critical.
+ * The critical failure and the supreme critical need EVERY die of the roll: all on 1 (1,1 on 2d6; 1,1,1 on 3d6) or all
+ * on the highest face (6,6 / 6,6,6), whatever is rolled (test, weapon, spell).
  */
 export function critOf(roll, needed) {
-  const faces = roll.dice.flatMap(d => d.results.filter(r => r.active !== false).map(r => r.result));
-  if (!faces.length || !needed || (faces.length < needed)) return { crit: null, faces };
+  const dice = roll.dice.flatMap(d => d.results.filter(r => r.active !== false).map(r => ({ result: r.result, faces: d.faces })));
+  const faces = dice.map(d => d.result);
+  if (!faces.length) return { crit: null, faces };
+  if ((faces.length > 1) && dice.every(d => d.result === 1)) return { crit: "fumble", face: 1, faces };
+  if ((faces.length > 1) && dice.every(d => d.result === d.faces)) return { crit: "supreme", face: faces[0], faces };
+  if (!needed || (faces.length < needed)) return { crit: null, faces };
   const counts = new Map();
   for (const f of faces) counts.set(f, (counts.get(f) ?? 0) + 1);
   const hits = [...counts.entries()].filter(([, n]) => n >= needed).map(([f]) => f);
   if (!hits.length) return { crit: null, faces };
-  const face = Math.max(...hits);
-  if (face === 1) return { crit: "fumble", face, faces };
-  if (face === 6) return { crit: "supreme", face, faces };
-  return { crit: "hit", face, faces };
+  return { crit: "hit", face: Math.max(...hits), faces };
 }
 const isCritHit = crit => (crit === "hit") || (crit === "supreme");
 

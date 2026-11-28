@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- A **Falha Crítica** e o **Acerto Crítico Supremo** só acontecem quando **todos** os dados da rolagem caem em 1 (ou
+  todos no maior número), em teste, arma ou magia: 1-1 / 6-6 numa arma de 2 dados, 1-1-1 / 6-6-6 em 3d6. Uma Clava
+  (3d6, crítico com 2 iguais) que tira 1-5-1 agora é um Acerto Crítico normal, não Falha Crítica.
+
 ## 0.3.1
 
 - Os testes (atributos, Corpo, Mente e a Disciplina da conjuração) rolam sempre **3d6 + o valor**; o crítico é o

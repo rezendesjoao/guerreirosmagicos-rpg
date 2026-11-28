@@ -16,7 +16,7 @@ ortografia corrigida.
   rolagens (`manaBonus`). Manobra de Mana nunca dá Mana.
 - Corpo e Mente = média de dois atributos, para baixo. Defesa = 10 + Agilidade + Percepção.
 - Testes: sempre 3d6 + atributo (`TEST_DICE`, decisão dele em 2026-11-27); crítico = os três dados iguais.
-  Crítico = todos os dados iguais; arma tem a linha Crítico. 1s = Falha Crítica, 6s = Supremo. Crítico dobra o dano.
+  Crítico = todos os dados iguais; arma tem a linha Crítico. Falha Crítica e Supremo só com TODOS os dados da rolagem em 1 (ou no maior número), em qualquer rolagem. Crítico dobra o dano.
 - Conjurar: Disciplina contra a dificuldade (0 = sem teste); falha = acidente mágico pela diferença (`ACCIDENTS`).
 - Efeitos com acúmulo: status effects do Foundry com `flags.guerreirosmagicos.stacks` (`module/effects.mjs`; os
   dados saem de `src/data/efeitos.json` para `module/efeitos-data.mjs` no build). Os `mods` por acúmulo entram em
