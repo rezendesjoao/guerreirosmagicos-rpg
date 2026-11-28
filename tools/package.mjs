@@ -14,11 +14,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "system.json"), "utf8"));
 const DIST = path.join(ROOT, "dist");
 const STAGE = path.join(DIST, manifest.id);
-const FILES = ["system.json", "LICENSE", "README.md", "module", "templates", "styles", "lang", "assets"];
+const FILES = ["system.json", "LICENSE", "README.md", "module", "templates", "styles", "lang", "assets", "packs"];
 
 // The download must be this version's zip on the GitHub release
 const expected = `https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v${manifest.version}/${manifest.id}.zip`;
 if (manifest.download !== expected) throw new Error(`system.json "download" should be ${expected}`);
+
+// Every compendium of the manifest, compiled (node tools/build.mjs)
+for (const pack of manifest.packs ?? []) {
+  if (!fs.existsSync(path.join(ROOT, pack.path, "CURRENT"))) throw new Error(`${pack.path} não foi compilado: node tools/build.mjs`);
+}
 
 fs.rmSync(DIST, { recursive: true, force: true });
 for (const f of FILES) {

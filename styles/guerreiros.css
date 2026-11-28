@@ -276,7 +276,7 @@
 .guerreirosmagicos.gm-character .gm-hero ::placeholder { color: #dbe7ff; }
 
 /* Vida, Energia Vital e Mana */
-.gm-character .gm-hero__pools { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+.gm-character .gm-hero__pools { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
 .gm-character .gm-pool {
   --tone: var(--gm-rose);
   display: grid;
@@ -286,7 +286,6 @@
   column-gap: 5px;
   row-gap: 2px;
 }
-.gm-character .gm-pool--energia { --tone: var(--gm-mint); }
 .gm-character .gm-pool--mana { --tone: var(--gm-lavender); }
 .gm-character .gm-pool__mark {
   grid-area: mark;
@@ -749,3 +748,106 @@
 .gm-card dt { font-family: "Cinzel", serif; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #7884a8; align-self: center; }
 .gm-card dd { margin: 0; font-weight: 600; }
 .gm-card p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; }
+
+/* Rolar: o rótulo vira um botão discreto (2d6 + o valor) */
+.gm-character .gm-roll { cursor: pointer; transition: color .12s, text-shadow .12s; }
+.gm-character .gm-roll:hover { color: var(--gm-sky) !important; text-shadow: 0 0 8px #7db6f188; }
+.gm-character .gm-roll:hover::after { content: " ⚄"; font-size: 10px; letter-spacing: 0; }
+.gm-character .gm-derived a.gm-roll small { cursor: pointer; }
+.gm-character .gm-derived a.gm-roll:hover small { color: var(--gm-sky); }
+.gm-flavor { font-family: "Cormorant Garamond", "Gelasio", serif; font-weight: 700; font-size: 15px; color: #1d3d84; }
+.gm-character .gm-derived > div > a.gm-roll { grid-area: label; line-height: 1; }
+
+/* =====================================================================================================
+   v0.2: herança, pontos da criação, rolagens
+   ===================================================================================================== */
+
+/* Atributo com bônus da herança: o total grande, os pontos distribuídos e o bônus embaixo */
+.gm-character .gm-attr__total { font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--gm-sky-deep); font-variant-numeric: lining-nums; }
+.gm-character .gm-attrs__group--mag .gm-attr__total { color: #4e3a9a; }
+.gm-character .gm-attr__parts { display: flex; align-items: baseline; gap: 3px; font-size: 11px; color: var(--gm-ink-3); }
+.guerreirosmagicos.gm-character .gm-attr__parts input { width: 26px; padding: 0; font-size: 12px; font-weight: 600; color: var(--gm-ink-2); box-shadow: inset 0 -1px 0 var(--gm-hair-2); }
+.gm-character .gm-attr__parts b { padding: 0 5px; border-radius: 8px; background: #3d7fd81f; color: var(--gm-sky-deep); font-size: 10.5px; }
+.gm-character .gm-attr__parts b.is-neg { background: #ec5b7222; color: #a8243b; }
+
+/* Pontos da criação */
+.gm-character .gm-points { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; padding: 3px 10px; border-radius: 8px; background: #ec5b7212; box-shadow: inset 0 0 0 1px #ec5b7240; font-size: 11.5px; color: var(--gm-ink-2); }
+.gm-character .gm-points.is-ok { background: transparent; box-shadow: none; }
+.gm-character .gm-points strong { font-size: 15px; color: var(--gm-ink); }
+.gm-character .gm-points__split i { color: var(--gm-ink-3); }
+.gm-character .gm-points__state { margin-left: auto; font-weight: 600; color: #a8243b; }
+.gm-character .gm-points.is-ok .gm-points__state { color: #2c8a6a; }
+
+/* Herança Sanguínea */
+.gm-character .gm-head__link { margin-left: auto; font-size: 10.5px; color: var(--gm-ink-3); }
+.gm-character .gm-head__link + .gm-head__link { margin-left: 10px; }
+.gm-character .gm-head__link:hover { color: var(--gm-sky); }
+.gm-character .gm-blood { display: flex; flex-direction: column; gap: 4px; }
+.gm-character .gm-blood__row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 5px 6px; border-radius: 8px; }
+.gm-character .gm-blood__row:hover { background: #ffffffc8; }
+.gm-character .gm-blood__row:hover .gm-row-acts { opacity: 1; }
+.gm-character .gm-blood__row .gm-thumb { width: 34px; height: 34px; border-radius: 50%; }
+.gm-character .gm-blood__row--type { margin-left: 18px; }
+.gm-character .gm-blood__main { display: flex; flex-direction: column; min-width: 0; }
+.gm-character .gm-blood__name { font-family: var(--gm-title); font-weight: 700; font-size: 19px; line-height: 1.1; color: var(--gm-ink); }
+.gm-character .gm-blood__row--type .gm-blood__name { font-size: 17px; }
+.gm-character .gm-blood__meta { font-size: 11.5px; color: var(--gm-ink-2); }
+.gm-character .gm-blood__bonus { font-weight: 600; color: var(--gm-sky-deep); }
+.gm-character .gm-blood__noble { display: flex; gap: 16px; margin: 2px 0 0 62px; }
+.gm-character .gm-blood__noble label { display: flex; align-items: baseline; gap: 5px; font-size: 12px; }
+.guerreirosmagicos.gm-character .gm-blood__noble input[type="text"] { width: 130px; font-weight: 600; }
+.guerreirosmagicos.gm-character input.gm-num { width: 32px; font-weight: 700; }
+.gm-character .gm-blood__empty { display: flex; align-items: center; gap: 8px; }
+.gm-character .gm-blood__empty i { color: var(--gm-rose); }
+.gm-character .gm-bonus-line { display: flex; gap: 16px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--gm-hair-2); }
+.gm-character .gm-bonus-line label { display: flex; align-items: baseline; gap: 5px; }
+
+/* Armas: acerto e crítico */
+.gm-character .gm-table--weapons :is(.gm-table__head, .gm-table__row) { grid-template-columns: 28px minmax(110px, 1.2fr) 1fr 62px .9fr .7fr minmax(0, 1.6fr) 38px; }
+.guerreirosmagicos.gm-character .gm-table__row input.gm-hit { font-weight: 600; color: var(--gm-ink); }
+.gm-character .gm-thumb--roll { position: relative; }
+.gm-character .gm-thumb--roll:hover::after { content: "\2684"; position: absolute; inset: 0; display: grid; place-items: center; background: #1d3d84b0; color: #fff; font-size: 15px; }
+
+/* Ficha de item: campos largos, bônus, texto com rolagem */
+.gm-item-sheet .gm-itemsheet { max-height: 80vh; }
+.gm-item-sheet .gm-itemsheet__scroll { overflow-y: auto; }
+.gm-item-sheet .gm-wide { grid-column: 1 / -1; }
+.gm-item-sheet .gm-check { flex-direction: row; align-items: center; gap: 6px; }
+.gm-item-sheet .gm-bonuses > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px 10px; margin-top: 3px; }
+.gm-item-sheet .gm-bonuses label { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11.5px; }
+.guerreirosmagicos.gm-item-sheet .gm-bonuses input { width: 34px; text-align: center; box-shadow: inset 0 -1px 0 var(--gm-hair-2); }
+.gm-item-sheet .gm-itemsheet__desc prose-mirror { display: block; min-height: 200px; padding: 6px 10px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 13px; line-height: 1.45; }
+.gm-item-sheet .gm-itemsheet__desc prose-mirror :is(h3, h4) { margin: 10px 0 4px; font-family: var(--gm-title); font-weight: 700; font-size: 16px; color: var(--gm-sky-deep); border: none; }
+
+/* Diálogo das escolhas da herança */
+.gm-dialog .gm-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; margin-bottom: 8px; }
+.gm-dialog .gm-pick { display: flex; align-items: center; gap: 6px; }
+.gm-dialog select { width: 100%; }
+
+/* Cartão de rolagem */
+.gm-card--roll .gm-roll-line { display: flex; align-items: center; gap: 8px; }
+.gm-card .gm-dice { display: flex; gap: 3px; }
+.gm-card .gm-die { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 5px; background: #eef5fe; box-shadow: inset 0 0 0 1px #3d7fd866; font-weight: 700; font-size: 12px; color: #1d3d84; }
+.gm-card .gm-die.is-match { background: linear-gradient(160deg, #7db6f1, #3d7fd8); color: #fff; box-shadow: 0 0 6px #7db6f1; }
+.gm-card .gm-formula { flex: 1; font-size: 11px; color: #7884a8; }
+.gm-card .gm-total { font-family: "Cormorant Garamond", "Gelasio", serif; font-size: 30px; line-height: 1; color: #1d3d84; }
+.gm-card .gm-crit { margin: 6px 0 2px; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; text-align: center; color: #fff; background: linear-gradient(115deg, #7a5cd0, #b8489c); }
+.gm-card .gm-crit--supreme { background: radial-gradient(circle at 30% 30%, #fffbe8, #e6c063 60%, #b98a24); color: #5a3d00; box-shadow: 0 0 10px #f6d77a; }
+.gm-card .gm-crit--fumble { background: #3a3f4f; }
+.gm-card .gm-reach, .gm-card .gm-facts { margin: 4px 0 0; font-size: 12px; color: #43507c; }
+.gm-card__buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.gm-card__buttons button { flex: 1; min-width: 45%; height: 26px; font-size: 12px; line-height: 24px; }
+.gm-card__text { font-size: 12.5px; line-height: 1.4; max-height: 260px; overflow-y: auto; }
+.gm-card__text :is(h3, h4) { font-size: 14px; margin: 6px 0 2px; border: none; }
+
+/* O tamanho, no céu do cabeçalho */
+.guerreirosmagicos.gm-character .gm-hero select { width: auto; padding: 0 2px; font-size: 13px; color: #fff; background: transparent; cursor: pointer; }
+.guerreirosmagicos.gm-character .gm-hero select option { color: var(--gm-ink); background: #fff; }
+
+/* Texto sem edição (compêndio bloqueado, quem só observa) */
+.guerreirosmagicos .gm-prose { min-height: 120px; padding: 6px 10px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 13px; line-height: 1.45; }
+.guerreirosmagicos .gm-prose :is(h3, h4) { margin: 10px 0 4px; font-family: var(--gm-title); font-weight: 700; font-size: 16px; color: var(--gm-sky-deep); border: none; }
+.guerreirosmagicos .gm-prose h4 { font-size: 14px; color: var(--gm-ink-2); }
+.guerreirosmagicos .gm-prose table { margin: 6px 0; font-size: 12px; }
+.gm-item-sheet .gm-itemsheet__desc prose-mirror h4 { font-size: 14px; color: var(--gm-ink-2); }
+.guerreirosmagicos.gm-item-sheet .gm-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; }

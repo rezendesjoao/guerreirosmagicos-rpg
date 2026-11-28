@@ -1,0 +1,13 @@
+{{!-- One attribute: its name rolls the test; the number is what was distributed, the heritage's bonus shows beside it. --}}
+<div class="gm-attr {{#if bonus}}has-bonus{{/if}}">
+  <a class="gm-attr__label gm-roll" data-action="roll" data-key="{{key}}" data-tooltip="{{localize 'GM.Roll.tip'}}">{{label}}</a>
+  {{#if bonus}}
+  <strong class="gm-attr__total" data-tooltip="{{localize 'GM.Attr.withHeritage'}}">{{total}}</strong>
+  <span class="gm-attr__parts">
+    <input class="gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" max="7" data-tooltip="{{localize 'GM.Attr.base'}}">
+    <b class="{{#if (lt bonus 0)}}is-neg{{/if}}" data-tooltip="{{localize 'GM.Attr.heritageBonus'}}">{{bonusText}}</b>
+  </span>
+  {{else}}
+  <input class="gm-attr__value gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" max="7">
+  {{/if}}
+</div>

@@ -1,0 +1,471 @@
+[
+ {
+  "name": "Morleniano",
+  "chave": "Energia Vital, Mana Máxima",
+  "html": "<h3>Herança Sanguínea dos Sábios: A Essência do Conhecimento e da Adaptação</h3>\n<p>A Herança Sanguínea dos Sábios, também conhecida simplesmente como Herança Morleniana, representa a linhagem dos humanos de Granblue. Eles são os descendentes diretos do Grande Sábio Morlai, a figura lendária que, após a ascensão de Rhomir Odar e seus aliados, presenteou a humanidade com a magia e as armas. O conhecimento do Grande Sábio, e por extensão, de seus herdeiros, é vasto e aparentemente infindável.</p>\n<p>Diferente das outras Heranças Sanguíneas, os Sábios não possuem uma peculiaridade física aparente ou um \"tipo\" definido. Isso significa que um herdeiro Sage pode ser tão grande e musculoso quanto diminuto e ágil, com atributos e capacidades equivalentes. Suas características físicas são tão diversas quanto a própria humanidade: tons de pele que variam do mais escuro ao mais pálido, cabelos de todas as cores (negro, loiro, ruivo) e texturas (encaracolado, crespo ou liso), e olhos que normalmente são castanhos, pretos ou cor de mel, com alguns indivíduos muito especiais possuindo olhos de cores raras e incomuns.</p>\n<p>Essa notável ausência de peculiaridades físicas esconde sua maior força: a adaptabilidade. Os herdeiros Sage são os mais versáteis e ambiciosos de todas as Heranças Sanguíneas, capazes de se ajustar a quase qualquer ambiente ou situação, impulsionados por uma busca inata por conhecimento e progresso. Não é de se admirar que sejam a Herança com o maior número de descendentes em Granblue.</p>\n<h3>Atributos Chave da Herança Morleniana</h3>\n<p>A ligação com o Grande Sábio concedeu aos seus herdeiros capacidades notáveis, tanto no manejo de armas quanto na prática da mágica.</p>\n<ul><li>Energia Vital</li><li>Mana Máximo</li></ul>\n<h3>Habilidade Compartilhada: Vislumbre Estratégico</h3>\n<p>Você pode gastar seus Pontos de Mana para alterar valores nos dados na proporção 2 de Mana para 1 no valor do dado tanto para aumentar quanto para diminuir o valor individual de cada dado.</p>\n<p>Acertos Críticos conseguidos dessa forma não causam dobro de dano ou dobram o valor de acúmulos, porém ainda acertam automaticamente e ignora defesa/redução de dano.</p>\n<h3>Habilidade Compartilhada: Recursos</h3>\n<p>Devido a sua vivência você pode criar recursos básicos usando o que lhe é disponível. A forma de obtenção é diferente para Nobre e Plebeu.</p>\n<p><strong>Tipos de Herança Sage:</strong> Caminhos Moldados pela Vida</p>\n<p>Dentro da Herança Sage, existem variações que refletem as circunstâncias de seu nascimento e crescimento, moldando suas capacidades de forma distinta:</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Plebeu",
+    "html": "<h3>Herança Tipo 1 - Plebeu</h3>\n<p>Você não nasceu em meio à riqueza ou privilégio, mas cresceu nas ruas, independentemente de sua cidade natal. Essa vida de dificuldades, no entanto, forjou uma resistência inabalável às desigualdades e desafios da vida.</p>\n<h4>Atributos Bônus</h4>\n<ul><li>+5 de Energia Vital</li><li>+1 ponto em 3 atributos à sua escolha</li></ul>\n<h3>Habilidade Única: Improvisação</h3>\n<p>Acostumados a sobreviver com poucos recursos, os Morlenianos Plebeus conseguem transformar materiais comuns em ferramentas surpreendentemente eficientes.</p>\n<p><strong>Efeito:</strong> Durante um descanso, você pode criar um Item Improvisado. Um Item Improvisado reproduz parcialmente o efeito de um item mundano de sua escolha, mas possui a característica Improvisado, reduzindo sua eficácia ou durabilidade conforme descrito pelo item.</p>\n<p>Exemplos que você pode criar:</p>\n<table><thead><tr><th>Itens Improvisados</th><th>Materiais Possíveis</th></tr></thead><tbody><tr><td>Corda Improvisada</td><td>Cipós, roupas rasgadas, fios, couro</td></tr><tr><td>Gancho Improvisado</td><td>Barra de ferro, ferramenta quebrada</td></tr><tr><td>Tocha Improvisada</td><td>Galho, pano, óleo ou gordura</td></tr><tr><td>Vara Improvisada</td><td>Galho comprido + corda</td></tr><tr><td>Bandagem Improvisada</td><td>Roupas limpas, lençóis</td></tr><tr><td>Cobertor Improvisado</td><td>Pele, tecidos velhos</td></tr><tr><td>Chave Improvisada</td><td>Arame rígido</td></tr></tbody></table>",
+    "bonus": {
+     "energia": 5
+    },
+    "livres": 3,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Nobre",
+    "html": "<h3>Herança Tipo 2 - Nobre</h3>\n<p>Sua linhagem vem de uma família que alcançou o status de nobreza, seja por mérito, esforço ou tradição hereditária. Ao nascer, cada nobre Sage passa pelo \"Batismo\", um ritual sagrado onde uma gota do Sangue do Grande Sábio é usada, concedendo-lhes grandes capacidades mágicas desde cedo.</p>\n<p>Escolha uma casa para se afiliar:</p>\n<ul><li>Casa Valsatrovão</li><li>Casa Clearnight</li><li>Casa Parval</li><li>Casa Dheguinsa</li><li>Casa Grão d'oro</li></ul>\n<h4>Atributos Bônus</h4>\n<ul><li>+5 de Mana Máximo</li><li>+1 ponto em 3 atributos à sua escolha</li></ul>\n<h3>Habilidade Única: Dinheiro fala!!</h3>\n<p>Os Morlenianos Nobres raramente precisam improvisar. Sua fortuna, influência e rede de contatos garantem acesso rápido a equipamentos e suprimentos onde quer que estejam.</p>\n<p><strong>Efeito:</strong> Você possui uma reserva de Capital. Durante um descanso, pode gastar Capital para declarar que adquiriu um item mundano adequado à situação, desde que ele pertença a uma categoria permitida pela habilidade.</p>\n<p>Capital representa riqueza disponível, crédito, empregados, fornecedores e influência política, não moedas carregadas na bolsa.</p>\n<p>Cada aventura/fase você recupera todo o seu Capital.</p>\n<table><thead><tr><th>Categoria</th><th>Custo</th></tr></thead><tbody><tr><td>Item Comum</td><td>1 Capital</td></tr><tr><td>Item Especializado</td><td>2 Capital</td></tr><tr><td>Item Raro</td><td>3 Capital</td></tr></tbody></table>",
+    "bonus": {
+     "mana": 5
+    },
+    "livres": 3,
+    "tamanho": "",
+    "capital": true,
+    "escolha": {
+     "label": "Casa",
+     "options": [
+      "Casa Valsatrovão",
+      "Casa Clearnight",
+      "Casa Parval",
+      "Casa Dheguinsa",
+      "Casa Grão d'Oro"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "name": "Dracun Squama",
+  "chave": "Força, Resiliência, Potência",
+  "html": "<h3>Herança Sanguínea Dracun Squama: O Legado Dracônico</h3>\n<p>Os herdeiros da Herança Dracun Squama são indivíduos abençoados (ou amaldiçoados, dependendo da perspectiva) com o sangue e a essência dos dragões, refletindo sua proteção por escamas duráveis e a ferocidade elemental dessas criaturas majestosas. Suas aparências podem variar amplamente, desde traços sutis como olhos de pupilas reptilianas ou línguas bifurcadas, até características mais proeminentes.</p>\n<p>Sua pele pode apresentar tons humanos ou exibir as cores vibrantes associadas aos dragões: vermelho, branco, azul, verde, preto e marinho, além de matizes mais exóticos como púrpura e tons metálicos. Cabelos e barbas são comuns, mas alguns podem ter membranas escamadas que imitam essas características, revelando ainda mais sua herança dracônica.</p>\n<h3>Atributos Chave da Herança Dracun Squama</h3>\n<p>A força e a resiliência dos dragões são intrínsecas a esta herança, manifestando-se em:</p>\n<ul><li>Força</li><li>Resiliência</li><li>Potência</li></ul>\n<h3>Habilidade Compartilhada: Armadura de Escamas</h3>\n<p>Todos os Dracun Squama herdam a resistência lendária das escamas dracônicas. Ao nascer, você deve escolher imunidade total a um dos seguintes elementos:</p>\n<p><strong>Sol Imperial:</strong> Imune a Magias do Arcano do Sol.</p>\n<p><strong>Céu Alabama:</strong> Imune a Magias do Arcano do Céu.</p>\n<p><strong>Terra Obelisco:</strong> Imune a Magias do Arcano da Terra.</p>\n<p><strong>Água Preamar:</strong> Imune a Magias do Arcano da Água.</p>\n<p><strong>Lua Cheia Plenilúnio:</strong> Imune a Magias do Arcano da Lua.</p>\n<p><strong>Lua Nova Neomênio:</strong> Imune a Magias do Arcano da Ruína.</p>\n<h3>Habilidade Única: Baforada Elemental</h3>\n<p><strong>Baforada Elemental:</strong> Como uma ação padrão, você pode liberar uma torrente elemental (da propriedade escolhida na criação do personagem, ex: Fogo, Gelo, etc.) em uma área de Cone, causando 2d8+Resiliência e um segundo efeito. Após o uso, a baforada entra em recarga: durante a manutenção, role um d6; se o resultado for 6, ela está pronta para ser usada novamente. Caso contrário, guarde o número rolado e, na próxima rolagem de d6, se a soma dos dados for igual ou superior a 6, a baforada é recarregada</p>\n<p><strong>Imperial:</strong> Inimigos recebem 3 acúmulos de Ofuscado se falharem em um teste de Corpo OU aliados recebem metade do dano como cura.</p>\n<p><strong>Alabama:</strong> Inimigos afetados recebem 3 acúmulos de Choque se falharem em um teste de Mente.</p>\n<p><strong>Obelisco:</strong> Inimigos afetados recebem 3 acúmulos de Queimadura se falharem em um teste de Corpo.</p>\n<p><strong>Preamar:</strong> Inimigos afetados recebem 2 acúmulos de Geladura se falharem em um teste de Mente.</p>\n<p><strong>Plenilúnio:</strong> Inimigos afetados são empurrados 2 espaços para trás e recebem 3 acúmulos de Desorientar se falharem em um teste de Mente.</p>\n<p><strong>Neomênio:</strong> Inimigos afetados recebem 3 acúmulos de Anti-Cura se falharem em um teste de Corpo.</p>\n<p>Tipos de Herança Dracun Squama: A Evolução Dracônica</p>\n<p>A manifestação da herança dracônica varia em intensidade, levando a diferentes \"níveis\" de transformação:</p>\n<p>Dracun Squama (A Escama Dracônica)</p>\n<p>Os Dracun Squama não são uma raça que surgiu de criação divina ou evolução; eles sempre existiram no mundo de Granblue, intrinsecamente conectados à essência primordial e elemental dos dragões. Desde os primeiros mitos e lendas, há registros de sua presença, como uma manifestação menor, porém poderosa, da força dracônica que permeia o próprio tecido da realidade. Eles são, em sua essência, os \"filhos\" primordiais dos dragões-reis, carregando em si uma fração da majestade, da sabedoria ancestral e da força escamosa dessas criaturas lendárias. Sua existência atesta que a presença dracônica em Granblue é tão antiga e fundamental quanto o próprio mundo, independente da intervenção de Ashians ou de quaisquer outras divindades.</p>\n<p>Sua existência perene indica que a presença dracônica em Granblue é tão antiga e fundamental quanto o próprio mundo, não dependendo da intervenção dos Ashians. Eles são uma prova viva da força elemental bruta que sempre habitou o planeta.</p>",
+  "escolha": {
+   "label": "Armadura de Escamas",
+   "options": [
+    "Sol Imperial",
+    "Céu Alabama",
+    "Terra Obelisco",
+    "Água Preamar",
+    "Lua Cheia Plenilúnio",
+    "Lua Nova Neomênio"
+   ]
+  },
+  "tipos": [
+   {
+    "name": "Draco",
+    "html": "<h3>Herança Tipo 1 - Draco, o despertar da escama</h3>\n<p>Representa a manifestação inicial do poder aniquilador e da resistência escamada dos dragões em um herdeiro. Uma mistura entre a herança Sage e Dracun.</p>\n<p><strong>Definição:</strong> A herança Dracun representa a manifestação inicial do poder aniquilador e da resistência escamada dos dragões em um herdeiro que possui tanto o sangue Sage quanto o Dracun Squama. Esta é uma herança mista, que combina a adaptabilidade, o intelecto e o espírito aventureiro dos Sages (humanos) com a força ancestral e a resiliência inerente aos dragões. Indivíduos Dracun são uma ponte entre os dois mundos, exibindo a força dracônica de forma latente, que emerge em momentos de grande necessidade.</p>\n<p><strong>Traços:</strong> Em sua forma base, um Dracun pode parecer predominantemente humano, mas com traços dracônicos sutis como olhos com pupilas verticais, unhas mais fortes ou um temperamento mais intenso. Sob estresse, suas características dracônicas se tornam visíveis.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Resiliência</li><li>+1 de Potência</li></ul>\n<h3>Habilidade Única: Lascas Translúcidas</h3>\n<p>Quando acertado com o seu elemento escolhido em Armadura de Escamas, recebe imediatamente +3 acúmulos de Bravura e Genialidade que decaem com o tempo.</p>\n<p>Funciona uma vez por combate.</p>",
+    "bonus": {
+     "forca": 1,
+     "resiliencia": 1,
+     "potencia": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Sauro",
+    "html": "<h3>Herança Tipo 2 - Sauro, o predador terrestre</h3>\n<p>Neste estágio, o sangue ancestral ferve com mais intensidade, e o corpo começa a sofrer mutações visíveis. Meio-Dracun tipicamente possuem este nível de Herança Sanguínea com sua aparência lembrando muitas vezes a dos antigos dinossauros mescladas a características humanoides.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+2 de Força</li><li>+1 de Resiliência</li><li>+1 de Potência</li><li>−1 de Sabedoria</li></ul>\n<h3>Habilidade Única: Escamas Inflexíveis</h3>\n<p>Sua Armadura de Escamas se torna mais rígida, passivamente conferindo 3 de Redução de Dano de golpes físicos. Sauros podem escolher terem o tamanho Grande se quiserem.</p>",
+    "bonus": {
+     "forca": 2,
+     "resiliencia": 1,
+     "potencia": 1,
+     "sabedoria": -1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Vorme",
+    "html": "<h3>Herança Tipo 3 - Vorme, o sábio ancestral</h3>\n<p>O ápice da Herança Dracun Squama. O herdeiro se transforma/nasce completamente em um dragão, tanto em poder quanto em aparência. Dragões, sejam novos ou antigos, possuem este nível de Herança Sanguínea como padrão.</p>\n<p><strong>Definição:</strong> A vertente Vorme é a manifestação da longevidade, sabedoria e poder latente, mas geralmente menos físico e mais místico ou elemental dos Dracun Squama. Inspirados em dragões serpentinos ou subterrâneos, eles são guardiões de segredos antigos, acumuladores de conhecimento e fonte de poder elemental primordial que se manifesta de forma mais controlada e sutil, porém devastadora.</p>\n<p><strong>Traços:</strong> Podem ter uma aparência mais alongada e fluida, com escamas que brilham com uma luz interna, ou olhos que parecem conter a sabedoria de eras. Seus movimentos são deliberados e poderosos. Possuem uma forte conexão com a magia elemental em sua forma mais pura, capaz de moldar o ambiente ao seu redor.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+2 de Força</li><li>+1 de Resiliência</li><li>+2 de Potência</li><li>−2 de Agilidade</li></ul>\n<h3>Habilidade Única: Compleição do Tirano</h3>\n<p>Seu corpo é diferente e não-antropomórfico, sendo quadrúpede e alado. Por isso você só pode usar armas, roupas, equipamentos, máquinas e veículos projetados especialmente para você. Pertences pessoais escolhidos na criação do personagem são automaticamente feitos sob medida.</p>\n<p>Esta herança pode abrir suas asas com uma ação padrão para se tornar Voador</p>",
+    "bonus": {
+     "forca": 2,
+     "resiliencia": 1,
+     "potencia": 2,
+     "agilidade": -2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Folkas",
+  "chave": "Mana, Agilidade, Potência",
+  "html": "<h3>Herança Sanguínea Folkas: Os Guardiões dos Segredos da Magia</h3>\n<p>Os herdeiros da Herança Folkas são conhecidos por sua grande afinidade com a magia e por sua capacidade de compreender os próprios segredos e teias da magia. São tradicionalmente de corpo esguio e geralmente mais baixos que os indivíduos de outras Heranças.</p>\n<p>Sua pele pode variar de tons comuns de humano a tons mais exóticos como cobre e bronze. Os olhos tendem a ser verdes ou azuis, mas já foram observados em cores como roxo, marrom, vermelho e dourado, refletindo sua conexão com o arcano. Seus cabelos são frequentemente em tons naturais como castanho, loiro, branco ou vermelho, mas o verde é uma cor distintiva que pode aparecer.</p>\n<p>Uma das características mais fascinantes dos Folkas é a fluidez de sua própria natureza. É dito que o sexo de um Folkas não é definido ao nascer. Somente após se apaixonarem pela primeira vez é que o indivíduo desenvolve traços predominantemente masculinos, femininos, ou mesmo ambos, tornando sua identidade uma jornada de autodescoberta e amor.</p>\n<h3>Atributos Chave da Herança Folkas</h3>\n<p>A conexão intrínseca dos Folkas com a magia se manifesta em:</p>\n<ul><li>Mana</li><li>Agilidade</li><li>Potência</li></ul>\n<h3>Habilidade Compartilhada: Asas da Imaginação</h3>\n<p>Herdeiros Folkas podem usar os diversos traços de sua herança para se tornar Voador.</p>\n<p>Enquanto Hadas e Caeporas usam suas asas inerentes para isso, os Leprechaum podem se elevar sem necessidade de asas, impulsionado pela sua natureza leve e alegre, eventualmente liberando um fino pozinho brilhante.</p>\n<h3>Habilidade Compartilhada: Tecelão Prismático</h3>\n<p>Puxa um fio na manutenção aleatório cada fio possui um efeito. Você pode ter apenas um fio.</p>\n<p>Um fio novo só pode ser puxado caso seja gasto ou descartado.</p>\n<ul><li>Efeito 1: Fio de Alabastro - um Fio Especial que varia conforme a herança. Role novamente dentro da tabela.</li><li>Efeito 2: Fio Ametista - Custo reduzido em 1(mínimo 1)</li><li>Efeito 3: Fio Âmbar - Alcance +1</li><li>Efeito 4: Fio Esmeralda - Dificuldade reduzida em 1</li><li>Efeito 5: Fio Carmesim - Mais 1d de dano/cura</li><li>Efeito 6: Fio de Alabastro - um Fio Especial que varia conforme a herança. Role novamente dentro da tabela.</li></ul>\n<p><strong>Tipos de Herança Folkas:</strong> As Manifestações da Essência Feérica</p>\n<p>A Herança Folkas se diversifica em três tipos, cada um aprofundando a conexão com a magia e a natureza de maneiras únicas.</p>\n<p><strong>Folkas e Marebito:</strong> As Contrapartes da Criação Ashian</p>\n<p>Em um ato de equilíbrio e especialização, os Antigos Deuses, os Ashians, conceberam simultaneamente duas raças distintas: os Folkas e os Marebitos. Criadas como contrapartes complementares, cada uma foi dotada de características e propósitos únicos, garantindo que os desígnios dos deuses fossem realizados de maneiras distintas e eficazes. Enquanto os Folkas se voltaram para a harmonia e o apoio à vida, os Marebitos foram forjados com um propósito mais focado na força e na ordem.</p>\n<p><strong>Folkas:</strong> Os Protetores da Harmonia e da Vida</p>\n<p>Os Folkas foram criados pelos Ashians com a finalidade de serem os guardiões da harmonia natural e os sustentadores da vida. Sua essência está ligada ao crescimento, à cura e à conexão com o mundo vivo. Eles são os cultivadores e os cuidadores, buscando sempre o equilíbrio e a prosperidade para os reinos naturais e seus habitantes.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Leprechaum",
+    "html": "<h3>Herança Tipo 1 - Leprechaum, O curador</h3>\n<p>Os Leprechaum são descendentes miscigenados de Folkas e herdeiros Sage. Suas características mistas os diferenciam de seus coirmãos, frequentemente manifestando cabelos imensamente coloridos e olhos de diversas tonalidades. A vida de um Leprechaum pode ser um desafio de adaptação: se viverem entre Sábios, envelhecerão muito mais devagar do que seus amigos e familiares humanos, mantendo a aparência de uma criança por um longo tempo. Se viverem entre os Folkas, envelhecerão muito mais rápido que seus irmãos Folkas, enquanto estes permanecem em sua fase de \"infância\". Atualmente, as sociedades Folkas buscam apenas machos descendentes de Folkas para a reprodução.</p>\n<p>Possuem uma aura de calma e empatia, combinada com a versatilidade humana. Podem ter uma aparência mais humanizada, mas com traços sutis de Folkas, como pele que remete a elementos naturais ou uma conexão intuitiva com o ambiente. Seu toque acalma e cura, e sua mente é ágil para encontrar soluções.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+5 de Mana Máximo</li><li>+1 de Agilidade</li><li>+1 de Potência</li></ul>\n<h3>Habilidade Exclusiva: Tecelão Prismático - Fio Alabastro Lazúli</h3>\n<p>Puxa um fio na manutenção aleatório cada fio possui um efeito. Você pode ter apenas um fio.</p>\n<p>Um fio novo só pode ser puxado caso seja gasto ou descartado.</p>\n<ul><li>Efeito 1: Fio Turquesa - Alvos curados recebem +2 de Fortificar adicional.</li><li>Efeito 2: Fio Verdejante - Alvo de efeito benéfico recebe +1xTrevo adicional.</li><li>Efeito 3: Fio Lilás - Alvos adjacentes ao principal recebem +1 de Mana.</li><li>Efeito 4: Fio Íris - Se a magia iria curar ela causa dano e se for causar dano ela cura.</li></ul>",
+    "bonus": {
+     "mana": 5,
+     "agilidade": 1,
+     "potencia": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Hada",
+    "html": "<h3>Herança Tipo 2 - Hada, O Guardião Insetoide</h3>\n<p>Este tipo de Folkas retém um físico e porte mais próximos de um humano comum, mas com traços mistos de inseto. Podem apresentar olhos compostos e até mesmo uma carapaça ou asas (estas últimas geralmente pouco funcionais). Seus ancestrais feéricos lhes concederam um grande entendimento e facilidade com a magia, além de uma notável capacidade de armazenar Mana. No geral, são muito ágeis e exibem uma personalidade marcante, mas são também muito fracos e de constituição bastante delicada. São os Folkas que se conectam profundamente com os pequenos espíritos e elementais da natureza, agindo como seus protetores e, por vezes, canalizando suas energias para manter o equilíbrio de ambientes específicos, como riachos, pedras sagradas ou brisas. Seus movimentos são graciosos e sua voz, melodiosa. Possuem uma sensibilidade aguçada para a magia ambiente e para as emoções dos seres vivos.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+5 de Mana Máximo</li><li>+1 de Potência</li><li>−2 de Resiliência</li></ul>\n<h3>Habilidade Única: Tecelão Prismático - Fio de Alabastro</h3>\n<p>Puxa um fio na manutenção aleatório cada fio possui um efeito. Você pode ter apenas um fio.</p>\n<p>Um fio novo só pode ser puxado caso seja gasto ou descartado.</p>\n<h3>Apenas Hadas podem rolar nessa tabela</h3>\n<ul><li>Efeito 1: Fio Sépia - Pode reproduzir um efeito reduzido da magia novamente(metade do dano ou cura/metade dos acúmulos)</li><li>Efeito 2: Fio Opalino - Magias de cura aplicam 2xRegeneração ao curar.</li><li>Efeito 3: Fio Violeta - Magias de efeito negativo aplicam 2xVeneno ao acertar.</li><li>Efeito 4: Fio Jade - Magias de efeito benéfico aplicam 2xRetaliar como efeito adicional.</li></ul>",
+    "bonus": {
+     "mana": 5,
+     "potencia": 1,
+     "resiliencia": -2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Caepora",
+    "html": "<h3>Herança Tipo 3 - Caepora, o mestre diminuto</h3>\n<p>O Caepora mantém uma forma humana diminuta, às vezes com pequenos traços insetoides como antenas e olhos diferentes e coloridos, mas ganha um par de asas funcionais para locomoção. Esta vertente dos Folkas possui uma ligação intrínseca e quase telepática com o reino animal. São capazes de compreender e se comunicar com as feras de Granblue, agindo como seus guias, protetores e, por vezes, vivendo em harmonia profunda com elas em ambientes selvagens.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+5 de Mana Máximo</li><li>+2 de Agilidade</li><li>−5 de Energia Vital</li></ul>\n<h3>Habilidade Única: Tecelão Prismático - Fio de Alabastro Púrpura</h3>\n<p>Puxa um fio na manutenção aleatório cada fio possui um efeito. Você pode ter apenas um fio.</p>\n<p>Um fio novo só pode ser puxado caso seja gasto ou descartado.</p>\n<ul><li>Efeito 1: Fio Cereja - Sua próxima magia conjurada irá aumentar em 3 a iniciativa do alvo imediatamente.</li><li>Efeito 2: Fio Girassol - Magias de cura concedem seu valor de Sabedoria como Barreira extra.</li><li>Efeito 3: Fio Jasmim - Alvo abatido recebe 5 de escudo e se torna aliado por 1 rodada.</li><li>Efeito 4: Fio Orquídea - Dificuldade da sua próxima magia conjurada reduzida em 1.</li></ul>",
+    "bonus": {
+     "mana": 5,
+     "agilidade": 2,
+     "energia": -5
+    },
+    "livres": 0,
+    "tamanho": "pequeno",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Deva",
+  "chave": "Precisão, Disciplina, Sabedoria",
+  "html": "<h3>Herança Sanguínea Deva: Os Guardiões do Cosmo</h3>\n<p>Os herdeiros da Herança Deva carregam o esplendor divino do sangue dos guardiões do cosmo e do firmamento. Sua existência é marcada por uma beleza quase etérea e uma quietude misteriosa, distinguindo-os entre as Heranças Sanguíneas de Granblue.</p>\n<p>Fisicamente, os Devas são muito semelhantes aos humanos, mas notavelmente mais altos e esbeltos, com uma graça inata. Sua pele possui tons que variam do claro ao escuro, mas sempre com uma tendência para cores pastéis, conferindo-lhes uma aura suave e quase irreal. Seus olhos são um de seus traços mais distintos, sempre exibindo cores que lembram metais preciosos como bronze, prata, dourado, ou até mesmo um turquesa vibrante, refletindo sua conexão celestial.</p>\n<h3>Atributos Chave da Herança Deva</h3>\n<p>A herança divina dos Devas se manifesta em qualidades que favorecem a ordem e a maestria:</p>\n<ul><li>Precisão</li><li>Disciplina</li><li>Sabedoria</li></ul>\n<h3>Habilidade Compartilhada: Essência Celestial</h3>\n<p>Os Devas são seres cuja alma jamais esteve completamente presa ao mundo material. Seus corpos são leves, seus movimentos parecem desafiar as leis naturais e nenhuma queda é capaz de lhes causar dano.</p>\n<h3>Habilidade Compartilhada: Shanti</h3>\n<p>Os Devas possuem uma notável capacidade de conexão empática. Ao tocar um alvo, você é capaz de saber seus sentimentos naquele momento, estabelecendo uma conexão com uma ação rápida. A partir desse toque,</p>\n<ul><li>Todos os efeitos positivos e negativos que você ou o alvo receberem são compartilhados igualmente entre vocês dois.</li><li>Curas e barreiras têm seus efeitos reduzidos em 50% quando compartilhadas dessa forma.</li><li>A Mana que ambos possuírem é compartilhada. Ou seja, um pode usar a Mana do outro para manobras e conjurar magias e ativar efeitos.</li></ul>\n<p>O efeito acaba quando:</p>\n<ul><li>Caso um dos combatentes deixe a cena(longe demais para manter o elo)</li><li>Pela vontade do usuário</li><li>O usuário tenha seus PEVs reduzidos para -1 ou inferior.</li><li>Caso um dos unidos seja alvo de um efeito de Mente e falhe em seu teste de resistência.</li></ul>\n<p><strong>Tipos de Herança Deva:</strong> Manifestações do Divino</p>\n<p>A herança Deva se desdobra em diferentes tipos, cada um representando uma faceta única de seu legado celestial:</p>\n<p><strong>Os Devas de Granblue:</strong> Os Intendentes dos Deuses Antigos</p>\n<p>Os Devas foram a primeira raça criada pelos Antigos Deuses, os Ashians. Nascidos com um propósito divino, eles eram os Intendentes dos Deuses. Sua função primordial era servir, manter a ordem divina e executar as vontades dos Ashians através de suas habilidades e formas únicas. Cada Herança Deva \"pura\" foi moldada para uma função específica, garantindo que o vasto poder e os desígnios dos deuses fossem manifestados em Granblue.</p>\n<p>Após a queda dos Ashians, os Devas mantiveram grande parte de sua natureza devotada, mas redirecionaram seu serviço. Muitos ainda se veem como guardiões da ordem, protetores de legados antigos ou executores de justiça, embora agora por sua própria vontade e interpretação, não mais sob o jugo direto de seus criadores.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Legna",
+    "html": "<h3>Legna</h3>\n<p>Os Legna são seres verdadeiramente celestiais, dedicados ao bem das outras espécies bondosas. São conhecidos por sua gentileza, simpatia e por colocarem o bem dos outros acima de si mesmos. Eles trabalham ativamente para ajudar o próximo, realizando favores quase divinos, como pequenos milagres e bênçãos. Possuem grandes e lindas asas brancas e brilhantes, e em alguns casos, até um par de asas menores adicionais. Embora sábios e acolhedores, eles desprezam o conhecimento em sua forma bruta, pois vivem para servir diretamente aos deuses.</p>\n<p><strong>Definição:</strong> Distinguidos por suas asas, os Legna foram criados especificamente para servir como os mensageiros dos Deuses. Eles são rápidos, ágeis e capazes de percorrer grandes distâncias em um piscar de olhos, levando palavras, ordens e energia divina por todo Granblue.</p>\n<p><strong>Traços:</strong> Graciosos, velozes e com um senso inato de liberdade e comunicação. Valorizam a informação e a conexão. Suas asas são um símbolo de sua função e de sua capacidade de transcender barreiras.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Mana</li><li>+2 de Precisão</li><li>+1 de Disciplina</li><li>−1 de Sabedoria</li></ul>\n<h3>Habilidade Única: Nirvana</h3>\n<p>Lindas asas emplumadas brotam de suas costas, concedendo o efeito Voador ao Legna. Ao abrir suas asas um Legna remove 1 Efeito Negativo simples numa área Todos Adjacente 2 uma vez por cena.</p>",
+    "bonus": {
+     "mana": 1,
+     "precisao": 2,
+     "disciplina": 1,
+     "sabedoria": -1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Tramudi",
+    "html": "<h3>Tramudi</h3>\n<p>Os Tramudi são Devas que mantêm um contato profundo com o etéreo e a paz interior desde cedo. Dotados de grande disciplina e sabedoria, sua pele pode apresentar cores incomuns como azul, verde e dourado. Sua maior diferença, no entanto, são os membros extras: possuem um par de braços adicionais. Estes braços são inábeis para combate, servindo apenas para manusear instrumentos não-combativos, mas podem conjurar magias enquanto você luta com uma arma em mãos. Isso vem com um custo de Mana aumentado. Apesar de sua grande afinidade com a Mana, você tem dificuldade em acumular grandes quantidades de uma só vez.</p>\n<p><strong>Definição:</strong> Caracterizados por possuírem múltiplos braços, os Tramudi foram concebidos para executar diversas tarefas ao mesmo tempo com uma eficiência incomparável. Eles são os administradores complexos, os artesãos minuciosos e os coordenadores de múltiplas operações divinas.</p>\n<p><strong>Traços:</strong> Extremamente coordenados, focados e dotados de uma capacidade multitarefas excepcional. Podem ser calmos e metódicos, ou surpreendentemente rápidos e versáteis em suas ações.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>−2 de Mana</li><li>+1 de Precisão</li><li>+1 de Disciplina</li><li>+2 de Sabedoria</li></ul>\n<h3>Habilidade Única: Moksha</h3>\n<p>Os Tramudi compreendem que a gravidade é apenas uma convenção do mundo material. Para eles, chão, parede e teto são apenas perspectivas diferentes de um mesmo caminho.</p>\n<p><strong>Efeito:</strong> Você ignora a orientação da gravidade, podendo caminhar por paredes, tetos e qualquer superfície sólida como se fosse um chão normal. Além disso, você nunca sofre dano por queda. Em regras, um Tramudi está sob o efeito Voador até sair dele.</p>",
+    "bonus": {
+     "mana": -2,
+     "precisao": 1,
+     "disciplina": 1,
+     "sabedoria": 2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Titã",
+  "chave": "Resiliência, Precisão, Sabedoria",
+  "html": "<h3>Herança Sanguínea Titã: O Poder da Criação Bruta</h3>\n<p>Os Titãs em Granblue são os herdeiros do lendário sangue dos caminhantes da terra, seres de poder e arte impressionantes. Eles são geralmente altos e musculosos, com uma facilidade notável para ganhar massa muscular e uma aparência mais primitiva. Sua pele pode até mesmo lembrar rocha colorida, e eles possuem uma afinidade nata para o artesanato, capazes de confeccionar ou consertar quase qualquer item com os materiais certos.</p>\n<p>Suas habilidades focam em Resiliência, Precisão e Sabedoria, e a Centelha Divina que flui em suas veias lhes permite aprimorar seus feitos atléticos e artísticos.</p>\n<p>No geral, os Titãs são a personificação da força bruta e da maestria criativa, com a capacidade de moldar o mundo e a si mesmos em algo grandioso.</p>\n<h3>Habilidade Compartilhada: Emanação Titânica</h3>\n<p>É a liberação parcial da forma primordial contida no sangue dos Titãs. Não é magia comum, nem fúria descontrolada: é o retorno temporário da autoridade física do mundo ao portador. Ela acontece quando o corpo selado não consegue mais conter o legado titânico. Gastando uma ação padrão se pode entrar em Emanação Titânica.</p>\n<p>Quando em Emanação Titânica:</p>\n<ul><li>Seu tamanho aumenta em uma categoria.</li></ul>\n<ul><li>Você recebe +2 Resiliência juntamente com os PEVs proporcionais.</li></ul>\n<ul><li>Pode aplicar duas Marcas com a mesma ação rápida.</li></ul>\n<p>O efeito acaba quando:</p>\n<ul><li>Fim da cena(combate ou momento de interpretação)</li><li>O usuário tenha seus PEVs reduzidos para -1 ou inferior.</li><li>Caso o usuário seja alvo de um efeito de Mente e falhe em seu teste de resistência.</li></ul>\n<h3>Habilidade Compartilhada: Artesão Nato</h3>\n<p>O artesanato corre em suas veias, não há ofício que você não consiga passar 24 horas fazendo. Um Titã, saudável e esforçado, pode confeccionar qualquer item, ou consertá-lo com uma certa facilidade. Contanto que tenha os materiais ou ingredientes a mão.</p>\n<p>Usa uma ação rápida para criar uma Marca Artística, uma alteração física, simbólica ou conceitual no mundo.</p>\n<p>As marcas podem ter os efeitos abaixo, um por marca:</p>\n<p><strong>Marca da Montanha:</strong> Aumenta o peso e tamanho do objeto. Efeito semelhante a Bravura ao usuário</p>\n<p><strong>Marca da Brisa:</strong> Diminui o peso e tamanho do objeto. Efeito semelhante a Celeridade ao usuário</p>\n<p><strong>Marca da Fortaleza:</strong> Aumenta a Durabilidade máxima do objeto. Pode conceder 2d8+Precisão como barreira</p>\n<p><strong>Marca da Restauração:</strong> Repara um objeto do cenário restaurando sua durabilidade. Pode \"regenerar\" barreiras</p>\n<p><strong>Marca da Destruição:</strong> Destrói um objeto do cenário danificando sua durabilidade. Causa 2d8+Precisão de dano a barreiras.</p>\n<p>Até três marcas podem estar ativas ao mesmo tempo. Apenas uma marca por objeto.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Kourós",
+    "html": "<h3>Herança Tipo 2 - Kourós (Caminho Ctônico)</h3>\n<p>Os Kourós são a manifestação da força sólida e inabalável da terra. Sua pele se transforma, tornando-se mais parecida com pedra, metal, bronze ou latão, conferindo-lhes uma dureza intrínseca. Eles são os Titãs que personificam a resiliência geológica, os construtores de civilizações e os guardiões de fundações. Sua arte foca na durabilidade e na maestria material, sendo capazes de forjar o Tesouro Lendário, um item perfeito que adiciona 1d4 ao dano. A sua habilidade de fabricação se torna tão instintiva que eles não podem falhar ao confeccionar algo com as próprias mãos.</p>\n<p><strong>Definição:</strong> Esta herança puramente Titã personifica a perfeição física e a maestria na forma, seja ela na arte ou no esporte. São os Titãs que buscam aprimorar seus próprios corpos e criar formas belas e dinâmicas.</p>\n<p><strong>Traços:</strong> Ágeis e esteticamente focados, valorizam a harmonia das proporções e o dinamismo. Seus hobbies se inclinam para os esportes competitivos que exigem técnica e força controlada, e para a escultura de figuras vibrantes e cheias de vida.</p>\n<p><strong>Bônus de Atributo:</strong> +2 de Resiliência, +1 de Sabedoria, −1 Agilidade.</p>\n<h3>Habilidade Única - Preferência Clara – Instinto Primordial</h3>\n<p>Ao realizar um feito atlético ou de criação estrutural em condições extremas (clima hostil, terreno perigoso ou combate bruto), você pode adicionar 1d6 à rolagem. Em ambientes naturais, esse bônus pode refletir adaptação imediata e seus testes de feitos atléticos nunca podem ser menores que 10.</p>",
+    "bonus": {
+     "resiliencia": 2,
+     "sabedoria": 1,
+     "agilidade": -1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Aeterós",
+    "html": "<h3>Herança Tipo 2 - Aeterós (Caminho Urânico)</h3>\n<p>Os Aeterós representam a conexão dos Titãs com os céus, a luz e a grandiosidade imponente do firmamento. Embora ainda robustos, sua forma tende a ser mais esguia e graciosa, com uma aura que pode lembrar mármore polido ou nuvens iluminadas. Seus olhos podem refletir as cores do céu em diferentes estados ou até estrelas distantes. Eles são os Titãs da ordem cósmica, da autoridade celestial e da manipulação de energias mais sutis, embora poderosas. Sua presença é imponente, e sua arte pode focar em manifestações visuais ou sonoras grandiosas.</p>\n<p><strong>Definição:</strong> São os Titãs que voltaram seus olhos para o céu e para a abstração da beleza. Especializados em construções que desafiam a gravidade e em formas de arte que evocam o divino e o etéreo, buscando alcançar alturas e conceitos que transcendem o mundano.</p>\n<p><strong>Traços:</strong> Visionários e um tanto mais contemplativos, focados em leveza, elevação e beleza abstrata. Seus hobbies podem envolver esportes que desafiam limites (como escalada em montanhas altas) ou formas de arte que exploram conceitos filosóficos e espirituais, como a música ou a poesia arquitetônica.</p>\n<p><strong>Bônus de Atributo:</strong> +2 de Potência, +1 de Resiliência e -2 de Força</p>\n<h3>Habilidade Única - Preferência Clara – Estrutura Viva</h3>\n<p>Ao realizar um feito atlético ou de criação estrutural (construção, reparo ou sustentação), você pode adicionar 1d6 à rolagem. Além disso, objetos ou estruturas que você cria ou sustenta recebem estabilidade aumentada em +1d.</p>",
+    "bonus": {
+     "potencia": 2,
+     "resiliencia": 1,
+     "forca": -2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Dvegar",
+    "html": "<h3>Herança Tipo 3 - Dvegar: Os Titãs Encolhidos</h3>\n<p>Os Dvegar são o eco da antiga grandiosidade titânica reduzida à forma compacta. Marcados por uma maldição ancestral, seus corpos perderam a estatura colossal, mas não a densidade, a força e a ligação íntima com a pedra, o metal e a engenharia do mundo.</p>\n<h4>Definição</h4>\n<p>Esta Herança surge dos Titãs que foram amaldiçoados e reduzidos em tamanho, mas não em essência. Condenados a habitar o mundo em escala menor, os Dvegar transformaram sua limitação em domínio absoluto sobre a criação, a forja e a estrutura das coisas.</p>\n<h4>Traços</h4>\n<p>Corpos baixos e extremamente robustos, com musculatura compacta e pesada. Sua aparência carrega sinais de mineralização sutil, como veios de pedra, brilho metálico na pele ou textura áspera semelhante à rocha. São naturalmente associados a forja, engenharia e domesticação de criaturas de carga e guerra.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Resiliência</li><li>+1 de Precisão</li></ul>\n<h3>Preferência Clara – Mão da Montanha</h3>\n<p>Ao realizar feitos envolvendo fabricação, reparo, reforço ou análise de armas, armaduras, ferramentas, mecanismos, construções ou estruturas de pedra e metal, você pode adicionar 1d6 à rolagem.</p>\n<p>Além disso, você possui intuição natural para identificar falhas estruturais e compreender a estabilidade de qualquer obra ou construção.</p>",
+    "bonus": {
+     "forca": 1,
+     "resiliencia": 1,
+     "precisao": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Marebito",
+  "chave": "Força, Agilidade, Resiliência",
+  "html": "<h3>Herança Marebito: Os Visitantes do Além</h3>\n<p>A Herança Marebito concede aos seus herdeiros o sangue de entidades ancestrais vindas de além do mundo humano. Descendentes de espíritos antigos, deuses errantes, ogros sábios e criaturas que atravessaram o véu entre os reinos, os Marebito carregam em suas almas um poder estranho, inquietante e primordial.</p>\n<p>Fisicamente, os Marebito possuem corpos imponentes e traços difíceis de ignorar. São naturalmente mais altos e robustos que outras heranças, exibindo pele pálida ou pouco saturada, frequentemente marcada por tons azulados, avermelhados ou cinzentos. Seus cabelos costumam ser longos, volumosos e indomáveis, variando entre branco, negro, vermelho e tons queimados de laranja. Seus olhos são sempre intensos e incomuns, assumindo cores profundas como vermelho, branco, azul ou preto absoluto.</p>\n<p>Existe algo nos Marebito que parece deslocado da humanidade comum. Sua presença desperta desconforto instintivo, como se parte de sua existência ainda pertencesse a um reino antigo e proibido.</p>\n<h4>Atributos-Chave da Herança Marebito</h4>\n<p>Os herdeiros Marebito destacam-se por sua força sobrenatural, resistência física e percepção aguçada em combate.</p>\n<ul><li>Força</li></ul>\n<ul><li>Agilidade</li></ul>\n<ul><li>Resiliência</li></ul>\n<h3>Habilidade Compartilhada</h3>\n<h3>Telestesia</h3>\n<p>Os Marebito possuem uma percepção espiritual invasiva capaz de tocar os pensamentos mais profundos de outras criaturas.</p>\n<p>Usando uma ação normal, o Marebito invade a mente de um alvo. Caso o alvo falhe em um teste de Mente contra a Disciplina do usuário, o Marebito pode escolher um dos seguintes efeitos:</p>\n<p><strong>Ler Pensamentos:</strong> recebe +2 em testes para obter informações através de Interrogatório, Intimidação ou Lábia.</p>\n<p><strong>Analisar Poder de Combate:</strong> descobre características, vantagens e desvantagens da criatura.</p>\n<p><strong>Revelar Tesouro:</strong> Identifica se o alvo carrega itens valiosos ou objetos importantes.</p>\n<p><strong>Prever Movimentos:</strong> recebe +1x Guarda contra um alvo específico até o fim do combate. Caso ele seja derrotado pode trocar de alvo.</p>\n<h3>Tipos de Herança Marebito</h3>\n<p>A Herança Marebito divide-se em quatro grandes linhagens ancestrais, cada uma refletindo uma faceta distinta das entidades além do véu:</p>\n<p><strong>Folkas e Marebito:</strong> As Contrapartes da Criação Ashian</p>\n<p>Em um ato de equilíbrio e especialização, os Antigos Deuses, os Ashians, conceberam simultaneamente duas raças distintas: os Folkas e os Marebitos. Criadas como contrapartes complementares, cada uma foi dotada de características e propósitos únicos, garantindo que os desígnios dos deuses fossem realizados de maneiras distintas e eficazes. Enquanto os Folkas se voltaram para a harmonia e o apoio à vida, os Marebitos foram forjados com um propósito mais focado na força e na ordem.</p>\n<p><strong>Marebito:</strong> Os Visitantes do Véu Antigo</p>\n<p>Os Marebito foram criados pelos Ashians, os primeiros Vathal, durante a aurora do mundo. Enquanto outras heranças nasceram para servir funções específicas dentro da ordem primordial, os Marebito foram concebidos como receptáculos das forças mais antigas e instáveis da existência: guerra, transcendência, instinto e sobrevivência.</p>\n<p>Os Ashians moldaram os Marebito utilizando fragmentos de entidades além do Véu, seres ancestrais vindos de planos espirituais esquecidos e reinos que existiam antes mesmo da linguagem mortal. Por essa razão, os Marebito jamais foram totalmente humanos. Algo em suas almas permanece conectado ao desconhecido.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Genma",
+    "html": "<h3>Genma, os Iluminados</h3>\n<p>Os Genma são a linhagem Marebito mais próxima da transcendência espiritual. Criados pelos Ashians para compreender os mistérios do Véu e controlar o fluxo da mana primordial, os Genma carregam dentro de si fragmentos de entidades celestiais, sábios antigos e espíritos elevados.</p>\n<p>Fisicamente, possuem beleza incomum e uma serenidade quase perturbadora. Seus corpos raramente demonstram desgaste natural, enquanto olhos luminosos, marcas ritualísticas e manifestações etéreas são comuns entre seus herdeiros. Alguns Genma desenvolvem halos fragmentados, braços espirituais ou vozes que ecoam além do normal.</p>\n<p>Os Genma acreditam que emoções descontroladas são correntes que limitam a evolução da alma. Por isso, muitos tornam-se ascetas, estudiosos ou líderes religiosos. Ainda assim, sua obsessão pela perfeição pode transformá-los em seres frios e distantes da humanidade.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Agilidade</li><li>+1 de Disciplina</li></ul>\n<h3>Habilidade Única - Dádiva</h3>\n<p>Ao receber ou aplicar efeitos positivos:</p>\n<ul><li>Aplicar um efeito positivo= Você recebe metade daqueles acúmulos sobre si.</li></ul>\n<p>Ao receber um efeito positivo= Aliados adjacentes recebem metade dos acúmulos, dividido pelo número de aliados adjacentes mínimo 1.</p>",
+    "bonus": {
+     "forca": 1,
+     "agilidade": 1,
+     "disciplina": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Kishin",
+    "html": "<h3>Kishin, os Conquistadores</h3>\n<p>Os Kishin foram criados pelos Ashians como armas vivas para subjugar calamidades e liderar os povos primitivos durante as guerras da antiguidade. Seu sangue carrega o eco de divindades bélicas, campeões imortais e espíritos forjados no conflito.</p>\n<p>Fisicamente, os Kishin possuem corpos naturalmente preparados para combate. Seus músculos são densos, suas presenças esmagadoras e suas cicatrizes frequentemente surgem mesmo sem ferimentos reais, como marcas espirituais herdadas de ancestrais guerreiros. Durante batalhas intensas, alguns manifestam braços espectrais, armaduras etéreas ou olhos flamejantes.</p>\n<p>Os Kishin enxergam o conflito como uma verdade inevitável do mundo. Para eles, a força não existe apenas para destruir, mas para provar valor, proteger legados e conquistar espaço na história.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+2 de Resiliência</li></ul>\n<h3>Habilidade Única - Adversidade</h3>\n<p>Ao receber ou aplicar efeitos negativos:</p>\n<ul><li>Ao receber efeitos negativos= Ganha 1 acúmulo de Celeridade.</li></ul>\n<p>Aplicar efeitos negativos= Ganha 1 acúmulo de Bravura se for uma Magia e 1 acúmulo de Genialidade se for um ataque Físico.</p>",
+    "bonus": {
+     "forca": 1,
+     "resiliencia": 2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Jirae",
+    "html": "<h3>Jirae, os Profundos</h3>\n<p>Os Jirae descendem das entidades ctônicas utilizadas pelos Ashians para moldar as regiões selvagens do mundo primordial. São ligados às montanhas, cavernas, florestas ancestrais e profundezas esquecidas pela civilização.</p>\n<p>Fisicamente, os Jirae possuem corpos robustos e densos, semelhantes a elementos rochoso ou vegetais da natureza, ossos externos ou características semelhantes a raízes, pedra e lama. Sua presença lembra uma força natural antiga e impossível de mover.</p>\n<p>Os Jirae valorizam sobrevivência acima de ambição. Para eles, o mundo pertence àquilo que resiste ao tempo, à fome e à destruição. Muitos vivem afastados de grandes centros urbanos, mantendo tradições antigas e uma forte ligação territorial.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Resiliência</li><li>+1 de Percepção</li><li>+1 de Sabedoria</li></ul>\n<h3>Habilidade Única - Sedimentação</h3>\n<p>Ao receber um efeito negativo sobre si ou aliados adjacentes, remove 1 acúmulo deles na manutenção e:</p>\n<ul><li>Ao purificar você = Você recebe +2 de Barreira.</li><li>Ao purificar aliado= Você e ele recebem +2 de Barreira.</li></ul>",
+    "bonus": {
+     "resiliencia": 1,
+     "percepcao": 1,
+     "sabedoria": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Yoma",
+    "html": "<h3>Yoma, os Noturnos</h3>\n<p>Os Yoma nasceram das experiências mais perigosas dos Ashians com entidades do Véu. Criados a partir de predadores sobrenaturais, espíritos famintos e criaturas instintivas, os Yoma carregam dentro de si um impulso selvagem difícil de controlar.</p>\n<p>Fisicamente, os Yoma raramente parecem totalmente humanos. Presas, olhos animalescos, garras, sombras vivas, caudas ou alterações corporais sutis tornam-se mais evidentes conforme suas emoções se intensificam. Muitos possuem movimentos silenciosos e expressões inquietantes, como predadores observando uma presa.</p>\n<p>Os Yoma vivem em constante conflito entre humanidade e instinto. Desejos intensos alimentam seus poderes, mas também aproximam seus corpos da monstruosidade ancestral escondida no Véu.</p>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Agilidade</li><li>+1 de Potência</li></ul>\n<h3>Habilidade Única - Devorar</h3>\n<p>Sempre que um efeito de cura ou efeito positivo é realizado sobre um alvo adjacente a você.</p>\n<p>Se efeito positivo= Rouba metade dos acúmulos para si.</p>\n<p>Se cura= Rouba metade do valor da cura para si.</p>",
+    "bonus": {
+     "forca": 1,
+     "agilidade": 1,
+     "potencia": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Eranko",
+  "chave": "Força, Agilidade, Percepção",
+  "html": "<h3>Herança Eranko: A Tenacidade e Velocidade das Bestas</h3>\n<p>Os herdeiros da Herança Eranko possuem a tenacidade e a velocidade das bestas, combinadas com uma percepção infalível. Sua profunda conexão com o reino animal se manifesta em sentidos aguçados e uma aptidão natural para a força física e a agilidade.</p>\n<h3>Atributos Chave da Herança Eranko</h3>\n<p>Erankos se destacam em suas capacidades físicas e sensoriais:</p>\n<ul><li>Força</li><li>Agilidade</li><li>Percepção</li></ul>\n<h3>Habilidade Compartilhada: Sentidos Especiais</h3>\n<p>Você pode aprimorar dois de seus sentidos: Audição Aguçada, Visão Aguçada ou Faro. Sua herança animal aguça esses sentidos em todas as suas formas. No entanto, essa sensibilidade ampliada pode ser uma desvantagem: um cheiro muito forte ou um efeito de cegueira/ofuscamento geram 1 acúmulo a mais.</p>\n<p>Tipos de Herança Eranko:</p>\n<p>A Herança Eranko se divide em duas manifestações distintas, cada uma com suas peculiaridades e forma de expressar sua natureza bestial:</p>\n<p>Erankos e Ta-Ur: Os Pilares da Força e da Sustentação Primal</p>\n<p>Em seu incessante esforço para moldar Granblue, os Antigos Deuses, os Ashians, criaram em um mesmo sopro de poder duas raças complementares, destinadas a serem os pilares da força bruta e da sustentação primal do mundo: os Erankos e os Ta-Ur. Enquanto os Erankos foram forjados para domar e personificar a força selvagem e indomável da natureza, os Ta-Ur foram concebidos para harmonizar a vida, a agricultura e a interação com o mundo orgânico, garantindo a abundância e a vitalidade do planeta. Juntos, eles representavam a dualidade da natureza: a ferocidade indomável e a generosidade nutridora.</p>\n<p><strong>Erankos:</strong> A Força Selvagem de Granblue</p>\n<p>Os Erankos foram criados pelos Ashians para serem a personificação da força selvagem e indomável da natureza. Eles são os guardiões dos ecossistemas mais puros e implacáveis, os predadores e os protetores que garantem que a cadeia alimentar e os ciclos da vida selvagem prossigam sem interferência. Sua essência é a do bruto e do indomado, uma manifestação da natureza em seu estado mais puro e poderoso. Eles são, em muitos aspectos, a própria força da vida selvagem.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Híbrido",
+    "html": "<h3>Herança Tipo 1 - Híbrido, o portador da essência feral</h3>\n<p>Uma variação especial, os Híbridos possuem características animais visíveis, como orelhas, cauda e, ocasionalmente, patas. Geralmente, são associados a gatos ou cachorros, mas podem manifestar traços de grandes felinos (panteras, onças, tigres), coelhos, raposas, cães-selvagens ou lobos.</p>\n<p><strong>Definição:</strong> Os Híbridos representam a manifestação mais comum e versátil da herança Eranko. Eles são uma fusão da força primal Eranko com uma forma que pode se assemelhar mais a outras raças (frequentemente humanos ou outras raças civilizadas), mas que sempre carrega traços animais distintos e a capacidade de invocar o poder de uma \"fera interior\". Eles são a ponte entre a civilização e o selvagem, muitas vezes lutando para equilibrar seus instintos primais com o raciocínio.</p>\n<p><strong>Traços:</strong> Podem ter orelhas, caudas, garras, presas ou olhos que lembram animais específicos, mas sem serem totalmente transformados. Possuem sentidos aguçados (olfato, audição) e uma agilidade surpreendente. Sua força é considerável, e eles tendem a ser protetores de seus \"bandos\" ou círculos próximos.</p>\n<h4>Atributos Bônus</h4>\n<ul><li>+1 de Força</li><li>+1 de Agilidade</li><li>+2 de Percepção</li></ul>\n<h4>Habilidade</h4>\n<p><strong>Senhor da Espécie:</strong> Você pode controlar animais da sua espécie (Canidae ou Felinae). Com um comando, todos os animais à vista incapazes de resistir a um teste de Mente ficarão sob seu controle. Você pode controlar 1 animal para cada Ranque de Guerreiro Mágico que possua.</p>\n<p><strong>A Fera Interior:</strong> O Híbrido reverte às suas raízes mais primitivas aplicando 5xFúria sobre si mesmo. Este efeito pode ser usado apenas 1 vez por capítulo da história, em um momento em que ambos o jogador e o mestre concordem que o Eranko passou por uma experiência traumática ou muito forte.</p>",
+    "bonus": {
+     "forca": 1,
+     "agilidade": 1,
+     "percepcao": 2
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Grande Fera",
+    "html": "<h3>Herança Tipo 2 - Grande Fera, a manifestação pura da natureza</h3>\n<p>Você possui a aparência típica de um canídeo (lobo, cachorro, etc.) ou felino (gato, leão, tigre, etc.). Apesar da forma animal, você é totalmente humano em intelecto e costumes: fala, veste-se, alimenta-se e vive como um humano. Muitos Erankos desse tipo se sentem ofendidos ao serem tratados como meros animais, pois seu comportamento civilizado muitas vezes confunde as distinções entre animais e humanos. Contudo, eles não hesitam em apelar para seu lado mais \"selvagem\" e resolver as coisas com garras e presas quando necessário.</p>\n<p><strong>Definição:</strong> A vertente Grande Fera representa a manifestação mais pura e imponente da herança Eranko. Indivíduos desta vertente se assemelham diretamente a grandes feras míticas ou bestas poderosas, combinando a inteligência com a força animal avassaladora. Eles são os ápices dos ecossistemas que habitam, predadores no topo da cadeia e guardiões ferozes de vastas extensões de natureza intocada.</p>\n<p><strong>Traços:</strong> Adquirem as características mais proeminentes das grandes feras: porte massivo, pelagem densa, garras e presas enormes, rugidos capazes de abalar a terra e uma resiliência física extraordinária. Sua inteligência é astuta, mas seus instintos primais são dominantes.</p>\n<h4>Atributos Bônus</h4>\n<ul><li>+1 de Força</li><li>+1 de Agilidade</li><li>+3 de Percepção</li></ul>\n<h4>Habilidades</h4>\n<p><strong>Armas Ferais:</strong> Diferente de outras realidades, em Granblue, um Eranko tipo 2 pode empunhar armas. Elas flutuam magicamente ao seu lado (efeito visual, tratado como se estivesse empunhando-as). Além disso, você pode atacar com suas armas naturais – garras ou mordidas – causando 2d4 de dano (somado à Força). Ao usar essa forma de ataque, você pode realizar um ataque básico extra por rodada.</p>\n<p>Modelo Especial - Fera: Seu tamanho singular impede o uso de itens (armas, roupas, equipamentos) feitos para raças de porte médio. Você precisará de artigos desenvolvidos especificamente para sua forma.</p>",
+    "bonus": {
+     "forca": 1,
+     "agilidade": 1,
+     "percepcao": 3
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Vathal",
+  "chave": "",
+  "html": "<h3>Herança Vathal: As Tribos Ancestrais e o Coração Verde</h3>\n<p>Os Vathal são uma Herança ancestral e fundamental de Granblue, existente desde tempos imemoriais. Eles não foram criados por deuses, mas surgiram da própria energia viva do mundo — das florestas, dos céus, das águas, das estrelas e do solo que sustenta toda existência.</p>\n<p>Os Vathal são a personificação da vida em estado puro. Eles existem como testemunhas e guardiões do mundo antes mesmo de qualquer civilização ou divindade organizada.</p>\n<p>O que os define não é uma forma única, mas um vínculo comum: o Coração Verde.</p>\n<h3>A DIVISÃO DOS VATHAL</h3>\n<p>Com o tempo, os Vathal se dividiram em dois grandes caminhos evolutivos, representando duas formas de existir dentro da própria natureza:</p>\n<h3>VATHAL</h3>\n<h3>Os Espíritos Primordiais</h3>\n<p>Os Vathal representam a natureza em sua forma mais pura e consciente. São manifestações vivas dos grandes aspectos do mundo, existindo como entidades espirituais ligadas ao Sol, à Lua, às Estrelas e às demais forças fundamentais da criação.</p>\n<p>Seu corpo é refinado, sua essência é profundamente mágica e sua existência se aproxima mais de um espírito ancestral do que de uma criatura comum.</p>\n<p>Os Vathal interpretam a vontade da natureza. Eles não pertencem ao mundo vivo: eles são parte da própria alma do mundo.</p>\n<h3>TALVAR</h3>\n<h3>Os Herdeiros da Natureza</h3>\n<p>Os Talvar também carregam o Coração Verde, mas sua evolução tomou um rumo diferente.</p>\n<p>Ao longo dos milênios, aproximaram-se da vida animal, desenvolvendo corpos físicos robustos, instintos aguçados e características bestiais. Embora descendam da mesma origem ancestral dos Vathal, hoje são uma herança própria, ocupando o espaço entre os espíritos da natureza e os povos mortais.</p>\n<p>Se os Vathal representam a natureza consciente, os Talvar representam a natureza viva.</p>\n<p>Ainda carregam o Coração Verde em seu peito, mas sua ligação com o mundo manifesta-se através da força, dos sentidos e da adaptação, tornando-os mais próximos dos Eranko e dos Ta-Ur do que de seus antigos ancestrais espirituais.</p>\n<h3>Habilidade Compartilhada — Coração Verde</h3>\n<p>O Vathal pode se conectar profundamente com uma criatura viva, permitindo comunicação emocional direta.</p>\n<p>Ao se concentrar, o Vathal pode “entrar” no coração de uma criatura e compreender sua essência emocional, permitindo comunicação direta entre consciências.</p>\n<p>O Coração Verde não traduz palavras — ele traduz intenções.</p>\n<p>Séculos de convivência com todas as formas de vida cravaram nos Vathal uma habilidade única: a capacidade de se conectar emocionalmente com seres vivos.</p>\n<p>A criatura deve possuir alguma forma de comunicação ou expressão (voz, sinais, instinto reconhecível).</p>\n<p>A comunicação é emocional, intuitiva e simbólica.</p>\n<p>Criaturas destituídas de emoção consciente não podem ser compreendidas.</p>\n<p>Ao ativar o Coração Verde:</p>\n<ul><li>Você compreende emoções e intenções do alvo.</li><li>O alvo compreende suas emoções e intenções.</li><li>A comunicação não depende de idioma literal.</li></ul>\n<p>O efeito acaba quando:</p>\n<ul><li>Caso o alvo tenha Sabedoria inferior a 0.</li><li>Pela vontade do usuário</li><li>O usuário tenha seus PEVs reduzidos para -1 ou inferior.</li><li>Caso um dos atrelados seja alvo de um efeito de Mente e falhe em um teste de Resistência.</li></ul>\n<p><strong>Vathal:</strong> Os Andarilhos dos Reinos Elementais</p>\n<p>Os Vathal são uma Herança ancestral e fundamental de Granblue, que sempre existiu desde que há memória. Eles não foram criados por deuses, mas surgiram da própria energia e essência dos elementos e paisagens do mundo. Os Vathal são a personificação viva das Nuvens, Florestas, Ondas, Deserto, Monte e Infinito, e sua existência é a prova da vida e da magia inerente ao próprio Granblue, anterior a qualquer divindade ou civilização. Eles são os elos vivos com as forças fundamentais da natureza, agindo como testemunhas e guardiões de tudo que Granblue é e sempre foi.</p>\n<p>As diferentes vertentes da Herança Vathal refletem sua conexão intrínseca com os domínios elementais e geográficos de Granblue, cada uma com traços e propósitos únicos.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Va Thol",
+    "html": "<h3>Va Thol</h3>\n<h3>Os Portadores da Aurora Viva</h3>\n<p>Os Vathal do Sol são a manifestação da vida em sua forma mais afirmativa. Eles representam autoridade natural, vitalidade e clareza absoluta. Sua presença é impossível de ignorar, como se o próprio mundo abrisse espaço para sua passagem.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Vathal Celestes ligados à luz solar, liderança e força vital. São aqueles que traduzem o Coração Verde em ação direta e inspiradora.</p>\n<h4>Traços</h4>\n<ul><li>Pele escura, rosada ou vermelha como se marcada pelo sol</li><li>Aura quente e intensa</li><li>Presença dominante e inspiradora</li><li>Forte ligação com fogo, luz e vitalidade</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Precisão</li><li>+1 de Potência</li><li>+1 de Disciplina</li></ul>\n<h3>Habilidade Única — Mandato Solar</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<ul><li>O Vathal pode usar uma de suas reações para amplificar magias do Arcano do Sol em um valor igual ao seu nível naquele Arcano.</li><li>Caso haja Acidentes Mágicos com Magias do Arcano do Sol dentro da área do Vathal, diminui o efeito do acidente em um nível.</li></ul>",
+    "bonus": {
+     "precisao": 1,
+     "potencia": 1,
+     "disciplina": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Va Rua",
+    "html": "<h3>Va Rua</h3>\n<h3>Os Sonhadores do Véu Noturno</h3>\n<p>Os Vathal da Lua são a face introspectiva da vida. Eles representam emoção, mistério e profundidade psicológica. São seres que compreendem o invisível e o silencioso.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Vathal Celestes ligados à lua, magia oculta e introspecção emocional.</p>\n<h4>Traços</h4>\n<ul><li>Pele prateada, azulada ou acinzentada como se tocada pela lua.</li><li>Olhos brilhando em tons suaves</li><li>Aura calma e hipnótica</li><li>Presença silenciosa e profunda</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Precisão</li><li>+1 de Sabedoria</li><li>+1 de Disciplina</li></ul>\n<h3>Habilidade Única — Esplendor Lunar</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<ul><li>O Vathal pode usar uma de suas reações para amplificar magias do Arcano da Lua em um valor igual ao seu nível naquele Arcano.</li><li>Caso haja Acidentes Mágicos com Magias do Arcano da Lua dentro da área do Vathal, diminui o efeito do acidente em um nível.</li></ul>",
+    "bonus": {
+     "precisao": 1,
+     "sabedoria": 1,
+     "disciplina": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Va Tars",
+    "html": "<h3>Va Tars</h3>\n<h3>Os Ecos do Todo</h3>\n<p>Os Vathal do Infinito são raros até entre os raros. Eles representam a vida em sua forma total, sem separação entre instinto, magia e consciência.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Vathal Celestes ligados ao conceito do todo universal — a união de todas as formas de vida e existência.</p>\n<h4>Traços</h4>\n<ul><li>Aparência pele negra como um céu noturno cheia de pontos luminosos pela pele.</li><li>Visão fria e precisa</li><li>Olhos com padrões estelares</li><li>Sensação de “infinidade viva”</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+ 5 de Mana Máxima</li><li>+1 de Disciplina</li><li>+1 de Potência</li></ul>\n<h3>Habilidade Única — Constelação Viva</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<ul><li>O Vathal pode usar uma de suas reações para amplificar magias do Arcano das Estrelas em um valor igual ao seu nível naquele Arcano.</li><li>Caso haja Acidentes Mágicos com Magias do Arcano das Estrelas dentro da área do Vathal, diminui o efeito do acidente em um nível.</li></ul>",
+    "bonus": {
+     "mana": 5,
+     "disciplina": 1,
+     "potencia": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Thal Yks",
+    "html": "<h3>Thal Yks</h3>\n<h3>Os Filhos do Vento Vivo</h3>\n<p>Os Talvar do Céu são a manifestação da vida em sua forma livre e veloz. Eles representam instinto de movimento absoluto, liberdade e percepção elevada.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Vathal Talvar ligados ao ar, vento e criaturas aladas.</p>\n<h4>Traços</h4>\n<ul><li>Traços fortes e predominante aviários ou asas naturais</li><li>Corpo leve e aerodinâmico</li><li>Reflexos extremamente rápidos</li><li>Forte percepção espacial</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Precisão</li><li>+1 de Potência</li><li>+1 de Disciplina</li></ul>\n<h3>Habilidade Única — Corrente Aérea</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<p>O Vathal pode usar uma de suas reações para amplificar magias do Arcano do Céu em um valor igual ao seu nível naquele Arcano.</p>\n<p>Caso haja Acidentes Mágicos com Magias do Arcano do Céu dentro da área do Vathal, diminui o efeito do acidente em um nível.</p>\n<p>Esta herança pode abrir suas asas e soprar uma lufada de vento sob si com uma ação padrão para se tornar Voador</p>",
+    "bonus": {
+     "precisao": 1,
+     "potencia": 1,
+     "disciplina": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Thal Eas",
+    "html": "<h3>Thal Eas</h3>\n<h3>Os Filhos do Fluxo Vivo</h3>\n<p>Os Talvar das Correntezas são a manifestação da vida em sua forma fluida e adaptável. Eles representam instinto emocional em movimento, sobrevivência em profundidade e liberdade total de fluxo. Sua presença é como água viva: nunca parada, sempre respondendo ao mundo.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Talvar ligados à água, rios, mares e criaturas anfíbias. São aqueles que traduzem o Coração Verde em adaptação constante e sobrevivência fluida.</p>\n<h4>Traços</h4>\n<ul><li>Pele úmida, iridescente ou escamada</li><li>Traços fortes e marcantes de peixes, anfíbios ou criaturas marinhas</li><li>Movimento fluido e contínuo</li><li>Forte ligação com água, respiração e pressão ambiental</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Resiliência</li><li>+1 de Potência</li></ul>\n<h3>Habilidade Única — Domador das Ondas</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Talvar</p>\n<p>O Talvar pode usar uma de suas reações para amplificar magias do Arcano da Água em um valor igual ao seu nível naquele Arcano.</p>\n<p>Caso haja Acidentes Mágicos com Magias do Arcano da Água dentro da área do Vathal, diminui o efeito do acidente em um nível.</p>\n<p>Possui Respiração Aquática e não sofre penalidades em se deslocar na água.</p>",
+    "bonus": {
+     "forca": 1,
+     "resiliencia": 1,
+     "potencia": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Thal Dowo",
+    "html": "<h3>Thal Dowo</h3>\n<h3>Os Filhos do Crescimento Vivo</h3>\n<p>Os Talvar da Floresta são a manifestação da vida em sua forma múltipla e adaptativa. Eles representam instinto de sobrevivência, crescimento e conexão com o ciclo natural.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Vathal Talvar ligados à floresta, fauna terrestre leve e vida silvestre.</p>\n<h4>Traços</h4>\n<ul><li>Traços fortes e marcantes de pequenos mamíferos (coelhos, esquilos, cervos)</li><li>Agilidade e furtividade naturais</li><li>Forte percepção sensorial</li><li>Ligação com crescimento e ciclo vital</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Precisão</li><li>+1 de Agilidade</li><li>+1 de Percepção</li></ul>\n<h3>Habilidade Única — Crescimento Instintivo</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<p>Caso haja Acidentes Mágicos com Magias do Arcano da Proteção dentro da área do Vathal, diminui o efeito do acidente em um nível.</p>\n<p>O Vathal pode usar uma de suas reações para amplificar magias do Arcano do Céu em um valor igual ao seu nível naquele Arcano.</p>",
+    "bonus": {
+     "precisao": 1,
+     "agilidade": 1,
+     "percepcao": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Thal Gid",
+    "html": "<h3>Thal Gid</h3>\n<h3>Os Filhos da Terra Profunda</h3>\n<p>Os Talvar do Monte são a manifestação da vida em sua forma resistente e estrutural. Eles representam instinto de persistência, construção e força subterrânea.</p>\n<h4>Definição</h4>\n<p>Esta tribo representa Talvar ligados ao subsolo, montanhas e criaturas escavadoras.</p>\n<h4>Traços</h4>\n<ul><li>Traços predominantes de toupeiras, texugos ou castores</li><li>Corpo robusto e resistente</li><li>Grande força física e estabilidade</li><li>Forte conexão com pedra e terra</li></ul>\n<h4>Bônus de Atributo</h4>\n<ul><li>+1 de Resiliência</li><li>+1 de Percepção</li><li>+1 de Sabedoria</li></ul>\n<h3>Habilidade Única — Pressão Telúrica</h3>\n<p>Exibe uma aura em uma área 3 ao redor do Vathal</p>\n<p>O Vathal pode usar uma de suas reações para amplificar magias do Arcano da Terra em um valor igual ao seu nível naquele Arcano.</p>\n<p>Caso haja Acidentes Mágicos com Magias do Arcano da Terra dentro da área do Vathal, diminui o efeito do acidente em um nível.</p>\n<p>Permite se deslocar pelo Subterrâneo usando uma Ação Combinada com deslocamento normal.</p>",
+    "bonus": {
+     "resiliencia": 1,
+     "percepcao": 1,
+     "sabedoria": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ },
+ {
+  "name": "Ta-Ur",
+  "chave": "Força, Resiliência, Sabedoria",
+  "html": "<h3>Herança Ta-Ur: A Confluência do Humano e do Animal</h3>\n<p>A Herança Ta-Ur representa uma linhagem antiga e singular, cujos membros exibem uma fusão notável entre o humano e o animal. Possuindo a parte superior do corpo tipicamente humana (da cintura para cima) e a parte inferior de uma criatura bestial, os Ta-Ur foram outrora estigmatizados como selvagens. No entanto, ao longo do tempo, os herdeiros desse sangue conquistaram ilustre visibilidade e sucesso, especialmente nos círculos de Guerreiros Mágicos. Essa ascensão tem impulsionado sua migração das densas florestas de Vale e das vilas rústicas em Vácuo para o vibrante coração das cidades. Diferentemente dos Erankos, cuja linhagem animal pode ser mais sutil ou variar em intensidade, a manifestação animal nos Ta-Ur é sempre proeminente e define sua própria forma física.</p>\n<h3>Atributos Chave da Herança Ta-Ur</h3>\n<p>Os Ta-Ur se destacam por sua força bruta, sua resistência inabalável e uma sabedoria prática forjada pela dualidade de sua existência:</p>\n<ul><li>Força</li><li>Resiliência</li><li>Sabedoria</li></ul>\n<p><strong>Armas Naturais:</strong> Seus chifres pontiagudos (presentes nos Faunos e Auroques) ou seus cascos robustos (nos Galopalmas) não são meros adornos. Eles podem ser usados como extensões letais de seus corpos, aumentando seu ataque desarmado para 1d6 ao invés do usual 1d4, transformando cada embate em uma demonstração de sua natureza selvagem.</p>\n<p><strong>Movimentação Errática:</strong> Sua movimentação lhe dá oportunidades diferentes. Você ignora penalidades oferecidas por terrenos difíceis.</p>\n<p>Tipos de Herança Ta-Ur:</p>\n<p>A Herança Ta-Ur se manifesta em três tipos distintos, cada um com suas próprias características físicas e habilidades que refletem as diversas facetas da confluência humano-animal:</p>\n<p>Erankos e Ta-Ur: Os Pilares da Força e da Sustentação Primal</p>\n<p>Em seu incessante esforço para moldar Granblue, os Antigos Deuses, os Ashians, criaram em um mesmo sopro de poder duas raças complementares, destinadas a serem os pilares da força bruta e da sustentação primal do mundo: os Erankos e os Ta-Ur. Enquanto os Erankos foram forjados para domar e personificar a força selvagem e indomável da natureza, os Ta-Ur foram concebidos para harmonizar a vida, a agricultura e a interação com o mundo orgânico, garantindo a abundância e a vitalidade do planeta. Juntos, eles representavam a dualidade da natureza: a ferocidade indomável e a generosidade nutridora.</p>\n<p>Ta-Ur: A Conexão com a Vida Orgânica e a Abundância</p>\n<p>Os Ta-Ur foram criados pelos Ashians para serem os intérpretes e harmonizadores da vida orgânica de Granblue, garantindo a abundância e a sustentação dos reinos biológicos. Eles são os cultivadores, os guias dos ciclos de crescimento e os que asseguram que a terra forneça seu sustento. Sua essência é a da fertilidade, da paciência e da interconexão de toda a vida. Eles representam a generosidade e a vitalidade contínua do mundo natural.</p>",
+  "escolha": null,
+  "tipos": [
+   {
+    "name": "Fauno",
+    "html": "<h3>Herança Tipo 1 - Fauno, os espíritos da Terra Fértil</h3>\n<p>Os Faunos personificam a robustez campestre e um fascínio silvestre. Ostentam a parte superior do corpo de um humanoide masculino de constituição vigorosa, enquanto a parte inferior, incluindo as pernas, é coberta por pelagem densa e termina em cascos fendidos, semelhantes aos de uma cabra. Chifres diversos, desde pequenas protuberâncias até grandes espirais onduladas, adornam suas cabeças. É comum vê-los com barba e cabelo crespo e indomável; os Faunos mais jovens tendem a usar o cabelo curto, enquanto os mais velhos o deixam fluir livremente. Uma particularidade dessa linhagem é que ela se manifesta exclusivamente em machos, dependendo da união com outras heranças para sua continuidade, visto que não há registros de fêmeas Fauno nascidas naturalmente.</p>\n<p><strong>Definição:</strong> Os Faunos são a vertente dos Ta-Ur mais conectada à terra cultivada, à flora e aos ciclos de plantio e colheita. Eles são os guardiões das fazendas, dos pomares e dos jardins, incentivando o crescimento e a fertilidade do solo com sua presença. São dotados de uma sabedoria prática sobre a natureza e suas necessidades.</p>\n<p><strong>Traços:</strong> Possuem traços de herbívoros, como pequenos chifres ou galhadas, orelhas pontudas, pernas com cascos e, às vezes, uma pelagem suave. Sua pele pode ter tons terrosos ou de madeira. São pacientes, calmos e têm uma afinidade natural com a agricultura e a fitoterapia.</p>\n<h4>Aprimoramento de Atributo</h4>\n<ul><li>+1 de Agilidade</li><li>+1 de Precisão</li><li>+1 de Sabedoria</li></ul>\n<h4>Habilidade</h4>\n<p><strong>Encantamento de Atração:</strong> Sua natureza selvagem e cativante permite-lhes influenciar o movimento alheio. Ao atingir um oponente com um ataque, o Fauno pode conduzi-lo por até 3 quadrados, embora não consiga forçá-lo a atravessar terrenos acidentados. Alternativamente, essa perícia pode ser empregada em um aliado para impulsionar seu deslocamento. Após a utilização, a habilidade requer um período de recarga: na fase de manutenção subsequente, role um d6; se o resultado for 6, ela estará novamente disponível para um novo movimento estratégico.</p>",
+    "bonus": {
+     "agilidade": 1,
+     "precisao": 1,
+     "sabedoria": 1
+    },
+    "livres": 0,
+    "tamanho": "",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Auroque",
+    "html": "<h3>Herança Tipo 2 - Auroque, os guardiões dos pastos</h3>\n<p>Os Auroques são seres de força colossal e presença imponente, com um tórax amplo e cabeças bovinas que evocam respeito. Dotados de um senso de orientação sobrenaturalmente apurado, são navegadores exímios, capazes de traçar rotas mesmo nos mais complexos labirintos. Alguns exibem longas mechas de cabelo na mandíbula e bochechas, complementando sua aparência rústica. Suas pernas culminam em cascos pesados e fendidos, e possuem caudas longas e com tufos. Os chifres dos Auroques variam drasticamente em dimensão, de meros 30 centímetros a comprimentos que podem triplicar essa medida, sendo frequentemente esculpidos para afiar suas pontas, gravados com símbolos de poder ou revestidos de bronze para prevenir danos em combate. Para um Auroque, seus chifres são um símbolo sagrado e inestimável; cortá-los é considerado a maior afronta e uma desonra profunda, servindo como punição transitória para malfeitores, pois os chifres sempre voltam a crescer. Contudo, a perda de um chifre em batalha é um distintivo de bravura e orgulho, desde que a circunstância da perda seja reconhecida e honrada.</p>\n<p><strong>Definição:</strong> Os Auroques representam a força e a proteção ligadas aos grandes rebanhos e aos vastos pastos. São os cuidadores de animais de criação, os que guiam as manadas e protegem as áreas abertas de Granblue. Sua presença é de solidez, lealdade e uma capacidade inata de liderar e defender grupos.</p>\n<p><strong>Traços:</strong> Exibem um corpo mais robusto e musculoso, com chifres proeminentes (semelhantes aos de touros ou bisões) e uma pelagem densa. Podem ter narizes largos e fortes, e uma resistência impressionante. São teimosos, protetores e possuem uma voz profunda e ressonante.</p>\n<h4>Aprimoramento de Atributo</h4>\n<ul><li>+3 de Força</li></ul>\n<ul><li>+2 de Resiliência</li></ul>\n<ul><li>1 de Agilidade</li></ul>\n<h4>Habilidades</h4>\n<p><strong>Carga Sangrenta:</strong> A potência bruta dos Auroques se manifesta em investidas arrasadoras. Após efetuar uma corrida (movimentar-se duas vezes na mesma ação) e percorrer no mínimo 6 espaços, você pode desferir um ataque básico extra impulsionado pela força de sua investida. Após o uso, a carga necessita de recarga: na fase de manutenção subsequente, role um d6; se o resultado for 6, a habilidade estará pronta para uma nova investida.</p>\n<p><strong>Lógica Labiríntica:</strong> Sua herança concede um senso de direção inato e infalível. Você sempre sabe instintivamente a posição do norte e recebe um bônus de +2d em testes de Sobrevivência para evitar se perder, tornando-o um guia confiável em qualquer terreno.</p>\n<p><strong>Modelo Especial:</strong> Grande: Seu corpo é significativamente maior que o padrão humanoide. Você só pode usar armas, roupas, equipamentos, máquinas e veículos projetados especialmente para você. O inverso também é válido. Pertences pessoais escolhidos na criação do personagem são automaticamente feitos sob medida.</p>",
+    "bonus": {
+     "forca": 3,
+     "resiliencia": 2,
+     "agilidade": -1
+    },
+    "livres": 0,
+    "tamanho": "grande",
+    "capital": false,
+    "escolha": null
+   },
+   {
+    "name": "Galopalma",
+    "html": "<h3>Herança Tipo 3 - Galopalma, os mensageiros da fertilidade</h3>\n<p>Galopalmas são seres vigorosos e de curiosidade insaciável, ágeis na ação e profundos conhecedores do mundo, sempre em busca de vivenciar a amplitude ilimitada da vida. Eles possuem a parte superior do corpo, até a cintura, de humanos musculosos, com toda a variedade de tons de pele e feições. Suas orelhas são ligeiramente pontiagudas, e seus rostos, mais largos e angulares, refletem sua herança. Abaixo da cintura, exibem o corpo elegante e potente de cavalos, com uma vasta gama de pelagens equinas, desde diversos tons de castanho ou louro até padrões malhados ou zebrados. Eles cavalgam contra o vento, seus cascos ressoando como um trovão e suas caudas esvoaçando livremente, impulsionados pela constante busca pela próxima aventura ou pelo próximo destino em sua jornada expansiva pela vida.</p>\n<p><strong>Definição:</strong> A vertente Galopalma está intrinsecamente ligada à mobilidade e à distribuição da abundância da natureza. Eles são os guias das caravanas de comerciantes, os exploradores de novas terras férteis e os que levam a vida a lugares distantes. Sua essência é a da jornada, da partilha e da expansão da vitalidade de Granblue.</p>\n<p><strong>Traços:</strong> Possuem pernas longas e fortes, frequentemente com cascos ou patas adaptadas para viagens rápidas e longas. Podem ter um pescoço alongado ou uma constituição que lembra camelídeos ou girafídeos. Seus sentidos de direção são excelentes. São curiosos, aventureiros e bons em encontrar recursos.</p>\n<h4>Aprimoramento de Atributo</h4>\n<ul><li>+1 de Força</li><li>+1 de Resiliência</li><li>+1 de Percepção</li><li>+1 de Sabedoria</li><li>1 de Agilidade</li></ul>\n<h4>Habilidades</h4>\n<p><strong>Modelo Especial:</strong> Corpo Equino: Sua forma híbrida concede um porte e uma capacidade notáveis. Seu corpo ocupa uma área de 2x2 em vez do 1x1 padrão, e você é considerado de tamanho maior ao determinar sua capacidade de carga e o peso que pode impulsionar ou arrastar. Adicionalmente, devido à sua conformação, você é tratado como Montado a todo instante, concedendo os benefícios de mobilidade e combate como se estivesse sempre sobre um corcel.</p>\n<p><strong>Afinidade com a Natureza:</strong> Sua linhagem e a conexão intrínseca com o reino natural proporcionam uma ligação intuitiva com a vida selvagem e seus animais. Você recebe um bônus de +2d em testes que envolvam Sobrevivência, Animais ou Natureza e Medicina, tornando-o um com o ambiente circundante.</p>",
+    "bonus": {
+     "forca": 1,
+     "resiliencia": 1,
+     "percepcao": 1,
+     "sabedoria": 1,
+     "agilidade": -1
+    },
+    "livres": 0,
+    "tamanho": "grande",
+    "capital": false,
+    "escolha": null
+   }
+  ]
+ }
+]

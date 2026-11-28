@@ -22,7 +22,7 @@
     </div>
     {{#each objects as |o|}}
     <div class="gm-table__row gm-item" data-item-id="{{o.id}}">
-      <a class="gm-thumb" data-action="itemChat" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{o.img}}" alt=""></a>
+      <a class="gm-thumb" data-action="itemUse" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{o.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">
       <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{o.system.descricao}}" placeholder="…">
       <span class="gm-qty">

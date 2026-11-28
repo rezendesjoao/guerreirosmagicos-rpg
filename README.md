@@ -14,13 +14,18 @@ https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/s
 
 A ficha do Guerreiro Mágico, em cinco abas:
 
-1. **Ficha** — alcunha, gênero, idade, altura, peso e legado; Vida, Energia Vital e Mana; atributos físicos
-   (Força, Reação, Precisão, Resiliência, Percepção) e mágicos (Sabedoria, Disciplina, Potência), com os totais e as
-   médias Corpo, Mente e Defesa calculados sozinhos; os dois Destinos e a Herança Sanguínea.
-2. **Boletim** — as vinte disciplinas com nota de F a S (clique sobe, botão direito desce) e as técnicas de cada uma.
-3. **Armas e Magias** — tabelas editáveis na própria linha; a imagem mostra o item no chat.
+1. **Ficha** — alcunha, legado, divindade, gênero, idade, altura, peso e tamanho; Energia Vital e Mana; atributos
+   físicos (Força, Agilidade, Precisão, Resiliência, Percepção) e mágicos (Sabedoria, Disciplina, Potência) com o
+   bônus da herança, os totais e Corpo, Mente e Defesa; a Herança Sanguínea e os dois Destinos.
+2. **Maestria** — as vinte disciplinas com nota de F a S (clique sobe, botão direito desce) e as técnicas de cada uma.
+3. **Armas e Magias** — tabelas editáveis na própria linha; a imagem ataca ou conjura.
 4. **Inventário** — Zodia, espaços (5 + 1 por Força) e os itens com descrição e quantidade.
 5. **História** — história e anotações.
+
+Testes: clique no nome de um atributo (ou em Corpo e Mente) para rolar os dados + o valor. Todos os dados iguais é
+crítico.
+
+Compêndios: **Heranças Sanguíneas** (9 heranças, 29 tipos: arraste o tipo para a ficha), **Regras** e **Tabelas**.
 
 ## Licença
 

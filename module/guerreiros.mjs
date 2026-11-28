@@ -1,32 +1,53 @@
 /**
  * Guerreiros Mágicos RPG — Foundry VTT system.
- * Entry point: data models, the item's chat card and the sheets.
+ * Entry point: data models, rolls, the items' chat cards and the sheets.
  */
 import * as CONFIG_GM from "./config.mjs";
 import { CharacterData, ITEM_MODELS } from "./data.mjs";
 import { CharacterSheet, ItemSheet } from "./sheets.mjs";
+import { castMagic, registerChatButtons, rollAttack, rollTest } from "./rolls.mjs";
 
-const { SYSTEM_ID, DISCIPLINE_NAMES } = CONFIG_GM;
+const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
 const escape = s => foundry.utils.escapeHTML(String(s ?? ""));
 
-/** Items post a card with their name, their numbers and their description. */
+/** The Magical Warrior: every test is Nd6 + an attribute (or Corpo / Mente). */
+class GuerreirosActor extends Actor {
+  /** Roll a test of an attribute (with the heritage) or of Corpo / Mente and post it to the chat. */
+  async rollTest(key) {
+    const label = ATTRIBUTES[key] ? game.i18n.localize(ATTRIBUTES[key]) : (DERIVED[key] ? game.i18n.localize(DERIVED[key].label) : null);
+    if (!label) return null;
+    return rollTest(this, key, label);
+  }
+}
+
+/** Weapons attack, spells are cast, everything else posts a card with its name, numbers and description. */
 class GuerreirosItem extends Item {
+  async use() {
+    if (this.type === "arma") return rollAttack(this);
+    if (this.type === "magia") return castMagic(this);
+    return this.toChat();
+  }
+
   async toChat() {
     const sys = this.system;
     const L = k => game.i18n.localize(k);
     const facts = {
-      arma: [["GM.Weapon.atributo", sys.atributo], ["GM.Weapon.dano", sys.dano], ["GM.Weapon.alcance", sys.alcance]],
-      magia: [["GM.Magic.custo", sys.custo ? `${sys.custo} ${L("GM.Pool.manaShort")}` : ""], ["GM.Magic.efeito", sys.efeito], ["GM.Magic.alcance", sys.alcance]],
+      arma: [["GM.Weapon.acerto", sys.acerto], ["GM.Weapon.dano", sys.dano], ["GM.Weapon.alcance", sys.alcance]],
       objeto: [["GM.Object.quantidade", sys.quantidade]],
-      tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]]]
+      tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]]],
+      heranca: [["GM.Heritage.chave", sys.chave]],
+      linhagem: [["GM.Heritage.label", sys.heranca], ["GM.Heritage.bonus", sys.bonusText]]
     }[this.type] ?? [];
     const rows = facts.filter(([, v]) => (v !== "") && (v !== undefined) && (v !== null))
       .map(([k, v]) => `<dt>${L(k)}</dt><dd>${escape(v)}</dd>`).join("");
+    const html = ["heranca", "linhagem"].includes(this.type);
+    const body = html ? (sys.descricao ? `<div class="gm-card__text">${sys.descricao}</div>` : "")
+      : (sys.descricao ? `<p>${escape(sys.descricao).replace(/\n/g, "<br>")}</p>` : "");
     const content = `<div class="gm-card">
       <header><img src="${escape(this.img)}" alt=""><div><small>${L(`TYPES.Item.${this.type}`)}</small><h3>${escape(this.name)}</h3></div></header>
       ${rows ? `<dl>${rows}</dl>` : ""}
-      ${sys.descricao ? `<p>${escape(sys.descricao).replace(/\n/g, "<br>")}</p>` : ""}
+      ${body}
     </div>`;
     return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), content });
   }
@@ -36,6 +57,7 @@ Hooks.once("init", () => {
   console.log(`${SYSTEM_ID} | Guerreiros Mágicos RPG — inicializando`);
   CONFIG.GM = CONFIG_GM;
 
+  CONFIG.Actor.documentClass = GuerreirosActor;
   CONFIG.Item.documentClass = GuerreirosItem;
   CONFIG.Actor.dataModels.character = CharacterData;
   Object.assign(CONFIG.Item.dataModels, ITEM_MODELS);
@@ -46,7 +68,16 @@ Hooks.once("init", () => {
   Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
   Items.registerSheet(SYSTEM_ID, ItemSheet, { makeDefault: true, label: "GM.Sheet.item" });
 
+  // How many d6 an attribute test rolls
+  game.settings.register(SYSTEM_ID, "testDice", {
+    name: "GM.Settings.testDice", hint: "GM.Settings.testDiceHint",
+    scope: "world", config: true, type: Number, default: 2,
+    choices: { 2: "2d6", 3: "3d6" }
+  });
+
   Handlebars.registerHelper("gm-eq", (a, b) => a === b);
+  foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
+  registerChatButtons();
 
   game[SYSTEM_ID] = { config: CONFIG_GM };
 });
@@ -58,7 +89,9 @@ Hooks.on("preCreateItem", (item, data) => {
     arma: "icons/weapons/swords/sword-guard-blue.webp",
     magia: "icons/magic/symbols/runes-star-blue.webp",
     objeto: "icons/containers/bags/pack-leather-white-tan.webp",
-    tecnica: "icons/magic/light/explosion-star-glow-blue.webp"
+    tecnica: "icons/magic/light/explosion-star-glow-blue.webp",
+    heranca: "icons/magic/life/heart-cross-strong-flame-blue.webp",
+    linhagem: "icons/magic/life/heart-cross-blue.webp"
   }[item.type];
   if (icon) item.updateSource({ img: icon });
 });

@@ -1,7 +1,14 @@
 {
   "TYPES": {
     "Actor": { "character": "Guerreiro Mágico" },
-    "Item": { "arma": "Arma", "magia": "Magia", "objeto": "Objeto", "tecnica": "Técnica" }
+    "Item": {
+      "arma": "Arma",
+      "magia": "Magia",
+      "objeto": "Objeto",
+      "tecnica": "Técnica",
+      "heranca": "Herança Sanguínea",
+      "linhagem": "Tipo de Herança"
+    }
   },
   "GM": {
     "Sheet": {
@@ -10,9 +17,13 @@
       "tabs": "Abas da ficha",
       "namePlaceholder": "Nome do personagem"
     },
+    "Settings": {
+      "testDice": "Dados dos testes de atributo",
+      "testDiceHint": "Quantos d6 um teste de atributo rola (mais o atributo). O crítico acontece quando todos os dados caem com o mesmo número."
+    },
     "Tab": {
       "ficha": "Ficha",
-      "boletim": "Boletim",
+      "maestria": "Maestria",
       "arsenal": "Armas e Magias",
       "inventario": "Inventário",
       "historia": "História"
@@ -25,16 +36,21 @@
       "idade": "Idade",
       "altura": "Altura",
       "peso": "Peso",
-      "legado": "Legado"
+      "legado": "Legado",
+      "divindade": "Divindade",
+      "tamanho": "Tamanho"
     },
     "Pool": {
-      "vida": "Vida",
-      "vidaShort": "HP",
       "energia": "Energia Vital",
-      "energiaShort": "EV",
+      "energiaShort": "PEV",
       "mana": "Mana",
       "manaShort": "MP",
-      "max": "Máximo"
+      "manaMax": "Mana Máxima",
+      "energiaTip": "Energia Vital máxima = {base} + Resiliência × {mult} + bônus da herança",
+      "manaTip": "Mana Máxima = Sabedoria × {mult} + bônus da herança. A Mana começa vazia: cada teste em que você passa dá 1 ponto.",
+      "energiaBonus": "Bônus de Energia Vital",
+      "manaBonus": "Bônus de Mana Máxima",
+      "bonusTip": "Bônus extra (itens, efeitos, recompensas), somado ao que a herança já dá"
     },
     "Attr": {
       "physical": "Atributos Físicos",
@@ -45,32 +61,64 @@
       "totalMagical": "Total Mágico",
       "total": "Total",
       "forca": "Força",
-      "reacao": "Reação",
+      "agilidade": "Agilidade",
       "precisao": "Precisão",
       "resiliencia": "Resiliência",
       "percepcao": "Percepção",
       "sabedoria": "Sabedoria",
       "disciplina": "Disciplina",
-      "potencia": "Potência"
+      "potencia": "Potência",
+      "base": "Pontos distribuídos (máximo 7)",
+      "heritageBonus": "Bônus da herança",
+      "withHeritage": "Valor final, com a herança",
+      "overMax": "{label}: no máximo {max} pontos distribuídos (a herança pode passar disso)."
+    },
+    "Points": {
+      "label": "Pontos",
+      "physical": "físicos",
+      "mental": "mentais",
+      "max": "máx. por atributo",
+      "ok": "distribuição certa",
+      "off": "confira a distribuição",
+      "tip": "Criação: 10 pontos em atributos físicos, 5 em mentais e 5 livres (20 no total), no máximo 7 em cada um. A herança vem depois."
     },
     "Derived": {
       "corpo": "Corpo",
       "mente": "Mente",
       "defesa": "Defesa",
-      "defesaTip": "Defesa = (Reação + Percepção) / 2"
+      "defesaTip": "Defesa = (Agilidade + Percepção) / 2, arredondado para baixo. O ataque precisa igualar ou superar."
     },
     "Destiny": {
       "label": "Destinos",
-      "hint": "Sorteie 3, remova 1: fique com 2 à escolha",
+      "hint": "Sorteie 3 tarôs, descarte 1",
       "name": "Destino",
       "text": "O que este destino diz…"
     },
     "Heritage": {
       "label": "Herança Sanguínea",
-      "hint": "Escolha livre",
-      "tipo": "Tipo de Herança",
-      "passiva": "Passiva",
-      "passivaHint": "O que a herança concede…"
+      "tipo": "Tipo",
+      "chave": "Atributos-chave",
+      "bonus": "Bônus",
+      "picked": "Pontos livres em",
+      "free": "+1 em {n} atributos à escolha",
+      "pickAttrs": "Escolha {n} atributos diferentes para ganhar +1:",
+      "pickExactly": "Escolha exatamente {n} atributos diferentes.",
+      "confirm": "Confirmar",
+      "empty": "Arraste um Tipo de Herança do compêndio Heranças Sanguíneas para a ficha.",
+      "open": "Compêndio",
+      "openTip": "Abrir o compêndio das Heranças Sanguíneas",
+      "rollTip": "Rolar a herança na tabela de frequência (opcional)",
+      "tableName": "Frequência das Heranças",
+      "casa": "Casa",
+      "capital": "Capital",
+      "capitalTip": "Riqueza, crédito e influência da casa. Volta inteiro a cada aventura ou fase.",
+      "capitalFlag": "Usa Casa e Capital",
+      "livres": "Pontos livres",
+      "livresTip": "Quantos atributos diferentes ganham +1 à escolha do jogador",
+      "choiceLabel": "Escolha (nome)",
+      "choiceChosen": "Escolhido",
+      "choiceOptions": "Opções da escolha",
+      "choiceOptionsHint": "separadas por vírgula"
     },
     "Grade": {
       "tip": "Clique para subir a nota · botão direito para baixar",
@@ -86,9 +134,17 @@
     "Weapon": {
       "plural": "Armas",
       "add": "Nova arma",
-      "atributo": "Atributo",
+      "ranque": "Ranque",
+      "acerto": "Acerto",
+      "critico": "Crítico",
+      "criticoUnit": "iguais",
+      "criticoShort": "{n} dados iguais",
+      "criticoTip": "Quantos dados do acerto precisam cair com o mesmo número para ser crítico",
       "dano": "Dano",
       "alcance": "Alcance",
+      "peso": "Peso",
+      "valor": "Valor",
+      "attack": "Atacar",
       "empty": "Nenhuma arma. Use o + para criar ou arraste uma para a ficha."
     },
     "Magic": {
@@ -97,6 +153,11 @@
       "custo": "Custo",
       "efeito": "Dano / Efeito",
       "alcance": "Alcance",
+      "cast": "Conjurar",
+      "payMana": "Pagar {n} de Mana",
+      "payEnergy": "Pagar {n} de Energia Vital",
+      "rollEffect": "Rolar efeito",
+      "noMana": "Mana insuficiente (você tem {n}).",
       "empty": "Nenhuma magia. Use o + para criar ou arraste uma para a ficha."
     },
     "Object": {
@@ -111,7 +172,27 @@
       "delete": "Apagar",
       "deleteConfirm": "Apagar <strong>{name}</strong> da ficha?",
       "chat": "Mostrar no chat",
-      "foot": "A imagem mostra no chat · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
+      "foot": "A imagem usa (ataca, conjura ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
+    },
+    "Roll": {
+      "tip": "Rolar o teste (dados + este valor)",
+      "flavor": "Teste de {label}",
+      "test": "Teste",
+      "attack": "Ataque",
+      "reaches": "Alcança: <strong>{label}</strong> ({value})",
+      "below": "Abaixo de qualquer dificuldade",
+      "passed": "Passou (+1 Mana)",
+      "manaGained": "{name} recebeu 1 de Mana ({value}).",
+      "damage": "Rolar dano",
+      "damageCrit": "Rolar dano (dobrado)",
+      "damageOf": "Dano — {name}",
+      "damageOfCrit": "Dano crítico (dobrado) — {name}",
+      "badFormula": "Fórmula inválida: {formula}"
+    },
+    "Crit": {
+      "hit": "Acerto Crítico! Acerta sempre, dano e acúmulos dobrados",
+      "supreme": "Acerto Crítico Supremo! O melhor resultado possível",
+      "fumble": "Falha Crítica! O pior resultado possível"
     },
     "Zodia": {
       "label": "Zodia",
@@ -130,7 +211,9 @@
       "arma": "Nova arma",
       "magia": "Nova magia",
       "objeto": "Novo item",
-      "tecnica": "Nova técnica"
+      "tecnica": "Nova técnica",
+      "heranca": "Nova herança",
+      "linhagem": "Novo tipo de herança"
     }
   }
 }

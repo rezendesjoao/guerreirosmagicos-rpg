@@ -1,8 +1,8 @@
 {
   "id": "guerreirosmagicos",
   "title": "Guerreiros Mágicos RPG",
-  "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico com atributos físicos e mágicos, destinos, herança sanguínea, boletim das disciplinas, armas, magias e inventário.",
-  "version": "0.1.0",
+  "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e o compêndio das Heranças Sanguíneas.",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -45,18 +45,76 @@
       "arma": {},
       "magia": {},
       "objeto": {},
-      "tecnica": {}
+      "tecnica": {},
+      "heranca": {
+        "htmlFields": [
+          "descricao"
+        ]
+      },
+      "linhagem": {
+        "htmlFields": [
+          "descricao"
+        ]
+      }
     }
   },
+  "packs": [
+    {
+      "name": "herancas",
+      "label": "Heranças Sanguíneas",
+      "path": "packs/herancas",
+      "type": "Item",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "regras",
+      "label": "Regras",
+      "path": "packs/regras",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "tabelas",
+      "label": "Tabelas",
+      "path": "packs/tabelas",
+      "type": "RollTable",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Guerreiros Mágicos",
+      "sorting": "m",
+      "color": "#1d3d84",
+      "packs": [
+        "herancas",
+        "regras",
+        "tabelas"
+      ]
+    }
+  ],
   "grid": {
     "distance": 1.5,
     "units": "m"
   },
-  "primaryTokenAttribute": "vida",
+  "primaryTokenAttribute": "energia",
   "secondaryTokenAttribute": "mana",
   "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
   "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.1.0/guerreirosmagicos.zip",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.2.0/guerreirosmagicos.zip",
   "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
   "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
   "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",

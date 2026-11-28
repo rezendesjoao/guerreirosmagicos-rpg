@@ -4,15 +4,16 @@
   <header class="gm-head"><h3>{{localize "GM.Weapon.plural"}}</h3>
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="arma" data-tooltip="{{localize 'GM.Weapon.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
-  <div class="gm-table gm-table--gear">
+  <div class="gm-table gm-table--weapons">
     <div class="gm-table__head">
-      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Weapon.atributo"}}</span><span>{{localize "GM.Weapon.dano"}}</span><span>{{localize "GM.Weapon.alcance"}}</span><span>{{localize "GM.Item.descricao"}}</span><span></span>
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Weapon.acerto"}}</span><span data-tooltip="{{localize 'GM.Weapon.criticoTip'}}">{{localize "GM.Weapon.critico"}}</span><span>{{localize "GM.Weapon.dano"}}</span><span>{{localize "GM.Weapon.alcance"}}</span><span>{{localize "GM.Item.descricao"}}</span><span></span>
     </div>
     {{#each weapons as |w|}}
     <div class="gm-table__row gm-item" data-item-id="{{w.id}}">
-      <a class="gm-thumb" data-action="itemChat" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{w.img}}" alt=""></a>
+      <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Weapon.attack'}}"><img src="{{w.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{w.name}}">
-      <input type="text" data-item-field="system.atributo" value="{{w.system.atributo}}" placeholder="—">
+      <input class="gm-hit" type="text" data-item-field="system.acerto" value="{{w.system.acerto}}" placeholder="2d6 + Precisão">
+      <span class="gm-cost"><input class="gm-select" type="number" min="1" data-item-field="system.critico" value="{{w.system.critico}}"><small>{{localize "GM.Weapon.criticoUnit"}}</small></span>
       <input class="gm-dmg" type="text" data-item-field="system.dano" value="{{w.system.dano}}" placeholder="—">
       <input type="text" data-item-field="system.alcance" value="{{w.system.alcance}}" placeholder="—">
       <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{w.system.descricao}}" placeholder="…">
@@ -35,7 +36,7 @@
     </div>
     {{#each magics as |m|}}
     <div class="gm-table__row gm-item" data-item-id="{{m.id}}">
-      <a class="gm-thumb" data-action="itemChat" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{m.img}}" alt=""></a>
+      <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Magic.cast'}}"><img src="{{m.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}">
       <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.custo" value="{{m.system.custo}}"><small>{{localize "GM.Pool.manaShort"}}</small></span>
       <input class="gm-dmg" type="text" data-item-field="system.efeito" value="{{m.system.efeito}}" placeholder="—">

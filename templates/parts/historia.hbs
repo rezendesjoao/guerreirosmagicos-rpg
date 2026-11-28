@@ -3,11 +3,11 @@
   <div class="gm-texts">
     <div class="gm-text">
       <header class="gm-head"><h3>{{localize "GM.Bio.historia"}}</h3></header>
-      <prose-mirror name="system.biografia.historia" value="{{source.biografia.historia}}" {{#if editable}}toggled{{/if}} {{#unless editable}}disabled{{/unless}}>{{{bio.historia}}}</prose-mirror>
+      {{#if editable}}<prose-mirror name="system.biografia.historia" value="{{source.biografia.historia}}" toggled>{{{bio.historia}}}</prose-mirror>{{else}}<div class="gm-prose">{{{bio.historia}}}</div>{{/if}}
     </div>
     <div class="gm-text">
       <header class="gm-head"><h3>{{localize "GM.Bio.anotacoes"}}</h3></header>
-      <prose-mirror name="system.biografia.anotacoes" value="{{source.biografia.anotacoes}}" {{#if editable}}toggled{{/if}} {{#unless editable}}disabled{{/unless}}>{{{bio.anotacoes}}}</prose-mirror>
+      {{#if editable}}<prose-mirror name="system.biografia.anotacoes" value="{{source.biografia.anotacoes}}" toggled>{{{bio.anotacoes}}}</prose-mirror>{{else}}<div class="gm-prose">{{{bio.anotacoes}}}</div>{{/if}}
     </div>
   </div>
 </section>

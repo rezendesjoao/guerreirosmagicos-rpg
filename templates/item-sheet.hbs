@@ -7,11 +7,16 @@
       <input type="text" name="name" value="{{item.name}}" spellcheck="false">
     </div>
   </header>
+  <div class="gm-itemsheet__scroll">
   <div class="gm-itemsheet__fields">
     {{#if is.arma}}
-    <label><small>{{localize "GM.Weapon.atributo"}}</small><input type="text" name="system.atributo" value="{{system.atributo}}"></label>
-    <label><small>{{localize "GM.Weapon.dano"}}</small><input type="text" name="system.dano" value="{{system.dano}}"></label>
-    <label><small>{{localize "GM.Weapon.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}"></label>
+    <label><small>{{localize "GM.Weapon.ranque"}}</small><input type="text" name="system.ranque" value="{{system.ranque}}" placeholder="Novato - Peça Comum"></label>
+    <label><small>{{localize "GM.Weapon.acerto"}}</small><input type="text" name="system.acerto" value="{{system.acerto}}" placeholder="5d4 + Precisão"></label>
+    <label data-tooltip="{{localize 'GM.Weapon.criticoTip'}}"><small>{{localize "GM.Weapon.critico"}}</small><input type="number" name="system.critico" value="{{system.critico}}" min="1"></label>
+    <label><small>{{localize "GM.Weapon.dano"}}</small><input type="text" name="system.dano" value="{{system.dano}}" placeholder="1d6 + Força + 2"></label>
+    <label><small>{{localize "GM.Weapon.alcance"}}</small><input type="text" name="system.alcance" value="{{system.alcance}}" placeholder="1-2-3"></label>
+    <label><small>{{localize "GM.Weapon.peso"}}</small><input type="text" name="system.peso" value="{{system.peso}}"></label>
+    <label><small>{{localize "GM.Weapon.valor"}}</small><input type="text" name="system.valor" value="{{system.valor}}" placeholder="300 Zodia"></label>
     {{/if}}
     {{#if is.magia}}
     <label><small>{{localize "GM.Magic.custo"}}</small><input type="number" name="system.custo" value="{{system.custo}}" min="0"></label>
@@ -24,8 +29,35 @@
     {{#if is.tecnica}}
     <label><small>{{localize "GM.Technique.disciplina"}}</small><select name="system.disciplina">{{selectOptions disciplines selected=system.disciplina}}</select></label>
     {{/if}}
+    {{#if is.heranca}}
+    <label class="gm-wide"><small>{{localize "GM.Heritage.chave"}}</small><input type="text" name="system.chave" value="{{system.chave}}"></label>
+    {{/if}}
+    {{#if is.linhagem}}
+    <label><small>{{localize "GM.Heritage.label"}}</small><input type="text" name="system.heranca" value="{{system.heranca}}"></label>
+    <label><small>{{localize "GM.Details.tamanho"}}</small><select name="system.tamanho">{{selectOptions sizes selected=system.tamanho}}</select></label>
+    <label data-tooltip="{{localize 'GM.Heritage.livresTip'}}"><small>{{localize "GM.Heritage.livres"}}</small><input type="number" name="system.livres" value="{{system.livres}}" min="0"></label>
+    <label class="gm-check"><input type="checkbox" name="system.capital" {{checked system.capital}}><small>{{localize "GM.Heritage.capitalFlag"}}</small></label>
+    <div class="gm-wide gm-bonuses">
+      <small>{{localize "GM.Heritage.bonus"}}</small>
+      <div>{{#each bonuses as |b|}}<label><span>{{b.label}}</span><input type="number" name="system.bonus.{{b.key}}" value="{{b.value}}"></label>{{/each}}</div>
+    </div>
+    {{/if}}
+    {{#if (or is.heranca is.linhagem)}}
+    <label><small>{{localize "GM.Heritage.choiceLabel"}}</small><input type="text" name="system.escolha.label" value="{{system.escolha.label}}" placeholder="—"></label>
+    <label><small>{{localize "GM.Heritage.choiceChosen"}}</small><input type="text" name="system.escolha.chosen" value="{{system.escolha.chosen}}" placeholder="—"></label>
+    <label class="gm-wide"><small>{{localize "GM.Heritage.choiceOptions"}}</small><input type="text" name="system.escolha.optionsText" value="{{choiceOptions}}" placeholder="{{localize 'GM.Heritage.choiceOptionsHint'}}"></label>
+    {{/if}}
   </div>
+  {{#if rich}}
+  <div class="gm-itemsheet__desc">
+    <small>{{localize "GM.Item.descricao"}}</small>
+    {{#if editable}}<prose-mirror name="system.descricao" value="{{system.descricao}}" toggled>{{{enriched}}}</prose-mirror>
+    {{else}}<div class="gm-prose">{{{enriched}}}</div>{{/if}}
+  </div>
+  {{else}}
   <label class="gm-itemsheet__desc"><small>{{localize "GM.Item.descricao"}}</small>
     <textarea name="system.descricao" rows="8">{{system.descricao}}</textarea>
   </label>
+  {{/if}}
+  </div>
 </div>

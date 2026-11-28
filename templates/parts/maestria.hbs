@@ -1,14 +1,14 @@
-{{!-- BOLETIM: the twenty disciplines, each with its grade (F to S) and the techniques learned in it. --}}
-<section class="tab gm-tab gm-boletim {{tab.cssClass}}" data-tab="boletim" data-group="primary">
+{{!-- MAESTRIA: the twenty disciplines, each with its grade (F to S) and the techniques learned in it. --}}
+<section class="tab gm-tab gm-maestria {{tab.cssClass}}" data-tab="maestria" data-group="primary">
   <header class="gm-head gm-head--page">
-    <h3>{{localize "GM.Tab.boletim"}}</h3>
+    <h3>{{localize "GM.Tab.maestria"}}</h3>
     <span class="gm-scale" data-tooltip="{{localize 'GM.Grade.hint'}}">
       {{#each grades as |g|}}<b class="gm-grade gm-grade--{{g}}">{{g}}</b>{{#unless @last}}<i class="fa-solid fa-angle-right"></i>{{/unless}}{{/each}}
     </span>
   </header>
 
   <div class="gm-report">
-    {{#each boletim as |row|}}
+    {{#each maestria as |row|}}
     <div class="gm-report__row">
       {{#each row as |d|}}
       <div class="gm-disc {{#if d.level}}is-learned{{/if}}">

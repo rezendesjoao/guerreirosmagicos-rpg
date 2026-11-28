@@ -14,10 +14,12 @@
     </label>
     <div class="gm-hero__facts">
       <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.legado"}}</small><input type="text" name="system.details.legado" value="{{source.details.legado}}" placeholder="—"></label>
+      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.divindade"}}</small><input type="text" name="system.details.divindade" value="{{source.details.divindade}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.genero"}}</small><input type="text" name="system.details.genero" value="{{source.details.genero}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.idade"}}</small><input type="text" name="system.details.idade" value="{{source.details.idade}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.altura"}}</small><input type="text" name="system.details.altura" value="{{source.details.altura}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.peso"}}</small><input type="text" name="system.details.peso" value="{{source.details.peso}}" placeholder="—"></label>
+      <label class="gm-fact"><small>{{localize "GM.Details.tamanho"}}</small><select name="system.details.tamanho">{{selectOptions sizes selected=source.details.tamanho}}</select></label>
     </div>
   </div>
 
@@ -26,7 +28,7 @@
     <div class="gm-pool gm-pool--{{p.key}} {{#if (lte p.value 0)}}is-out{{/if}}">
       <span class="gm-pool__mark" data-tooltip="{{p.label}}">{{p.short}}</span>
       <input class="gm-pool__value gm-select" type="number" name="system.{{p.key}}.value" value="{{p.value}}" step="1">
-      <span class="gm-pool__max">/ <input class="gm-select" type="number" name="system.{{p.key}}.max" value="{{p.max}}" min="0" step="1" data-tooltip="{{localize 'GM.Pool.max'}}"></span>
+      <span class="gm-pool__max" data-tooltip="{{p.tip}}">/ {{p.max}}</span>
       <span class="gm-pool__label">{{p.label}}</span>
       <div class="gm-pool__bar"><span style="width: {{p.pct}}%"></span></div>
     </div>
