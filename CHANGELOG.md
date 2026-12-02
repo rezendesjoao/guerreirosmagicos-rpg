@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — Borda nos tokens do Bestiário
+
+- Toda criatura do Bestiário vem com o token já com borda (o anel dinâmico do próprio Foundry, sem módulo): a imagem é
+  cortada em círculo, o anel ocupa o quadrado inteiro, as altas mostram a cabeça e as transparentes ganham o mesmo fundo branco. O retrato da ficha não muda.
+- As criaturas já importadas, e os tokens delas nas cenas, recebem a borda na primeira vez que o mestre abre o mundo.
+
 ## 1.0.1 — Ajustes do assistente e da ficha
 
 - A lista de divindades do assistente ficou legível (as opções saíam escuras sobre fundo escuro).

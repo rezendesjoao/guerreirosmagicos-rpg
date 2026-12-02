@@ -35,6 +35,11 @@ ortografia corrigida.
   ESCOLHAS MINHAS a confirmar com o mestre: essas quantias iniciais, 1 técnica por ranque, todas as 17 manobras para todos,
   nenhuma magia inicial (só por grimório), Fruto da Maestria = 10 XP.
 
+## Borda dos tokens do Bestiário (1.0.2)
+- `module/token-borda.mjs`: anel dinâmico do Foundry (`prototypeToken.ring`) com subclasses do anel e do shader (bit 0x40)
+  só para `flags.criatura`: corte circular, fundo branco (pedido do usuário), imagem dentro do círculo, altas alinhadas ao topo, anel ocupando o quadrado (`FILL`). O `build.mjs`
+  põe o anel no pack; `dressOldTokens` veste uma vez por mundo (configuração `bordaBestiario`) as já importadas.
+
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
   Percepção (mental desde a 0.3). Criação: 7 físicos, 7 mentais, 7 livres, no máximo 7 por atributo antes da herança;
