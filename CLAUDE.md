@@ -31,7 +31,7 @@ ortografia corrigida.
 - O que cresce a ficha passa `{ gmRule: true }` nas options (objeto novo a cada chamada: o Foundry escreve nele). O mestre é
   livre e destrava a edição na ficha com `flags.livre`. Criaturas e invocações ficam fora (`isRuled`).
 - `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
-- Configurações do mundo: `criacaoExp` (0), `criacaoArmas` (2), `criacaoZodia` (0), `tecnicasPorRanque` (1), `criacaoMestre`.
+- Configurações do mundo: `criacaoExp` (70, decisão do usuário), `criacaoArmas` (2), `criacaoZodia` (0), `tecnicasPorRanque` (1), `criacaoMestre`.
   ESCOLHAS MINHAS a confirmar com o mestre: essas quantias iniciais, 1 técnica por ranque, todas as 17 manobras para todos,
   nenhuma magia inicial (só por grimório), Fruto da Maestria = 10 XP.
 

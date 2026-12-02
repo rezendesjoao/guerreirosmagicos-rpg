@@ -164,7 +164,7 @@
       {{#each destinies as |d|}}
       <div class="gm-entry">
         <span class="gm-entry__num">{{d.num}}</span>
-        {{#if @root.locked}}<b class="gm-entry__name">{{d.nome}}</b><p class="gm-entry__read">{{d.descricao}}</p>{{else}}
+        {{#if @root.locked}}<details class="gm-entry__dest"><summary>{{#if d.nome}}{{d.nome}}{{else}}—{{/if}}</summary><p>{{d.descricao}}</p></details>{{else}}
         <input class="gm-entry__name" type="text" name="system.destinos.{{d.key}}.nome" value="{{d.nome}}" placeholder="{{localize 'GM.Destiny.name'}}">
         <textarea class="gm-entry__text" name="system.destinos.{{d.key}}.descricao" rows="2" placeholder="{{localize 'GM.Destiny.text'}}">{{d.descricao}}</textarea>{{/if}}
       </div>

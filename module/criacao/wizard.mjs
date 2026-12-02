@@ -655,7 +655,7 @@ export function maybeOpenWizard(actor) {
 
 export function registerWizard() {
   const number = (key, def) => game.settings.register(SYSTEM_ID, key, { name: `GM.Wizard.setting.${key}`, hint: `GM.Wizard.setting.${key}Hint`, scope: "world", config: true, type: Number, default: def });
-  number("criacaoExp", 0);
+  number("criacaoExp", 70);
   number("criacaoArmas", 2);
   number("criacaoZodia", 0);
   number("tecnicasPorRanque", 1);

@@ -29,7 +29,7 @@
 .gm-ceu img { border: 0; }
 .gm-ceu :is(input, select, textarea) { background: transparent; border: 0; border-bottom: 1px solid var(--c-fio); border-radius: 0; color: var(--c-claro); font: 16px var(--gm-serif); width: 100%; height: auto; padding: 4px 2px; box-shadow: none; }
 .gm-ceu :is(input, select, textarea):focus { border-bottom-color: var(--c-azul); outline: none; box-shadow: none; }
-.gm-ceu select option { color: #111; }
+.gm-ceu select option { color: #eef3ff; background: #151b45; }
 .gm-ceu button { background: none; border: 0; box-shadow: none; color: inherit; width: auto; height: auto; min-height: 0; line-height: 1.2; font-family: inherit; }
 .gm-ceu button:disabled { cursor: not-allowed; }
 .gm-ceu .vago { color: var(--c-fraco); font-style: italic; }

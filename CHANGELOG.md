@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — Ajustes do assistente e da ficha
+
+- A lista de divindades do assistente ficou legível (as opções saíam escuras sobre fundo escuro).
+- O personagem novo começa com 70 XP de Maestria para gastar no assistente (era 0).
+- Os Destinos ficam recolhidos na ficha: só o título; um clique abre o texto.
+
 ## 1.0.0 — Versão oficial: respostas do mestre, Bestiário, Materiais e Maestrias novas
 
 - **Respostas do mestre (110 itens)**: criação 7/7/7, Defesa = 10 + (Agilidade + Percepção) / 2, Percepção à frente dos
