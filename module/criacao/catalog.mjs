@@ -1,5 +1,5 @@
 /** What the wizard and the technique picker read from the compendiums (kept for the session). */
-import { SYSTEM_ID } from "../config.mjs";
+import { ARCANOS, SYSTEM_ID } from "../config.mjs";
 
 let cache = null;
 export const resetCatalog = () => { cache = null; };
@@ -7,12 +7,12 @@ export const resetCatalog = () => { cache = null; };
 const pack = name => game.packs.get(`${SYSTEM_ID}.${name}`);
 const docsOf = async name => (await pack(name)?.getDocuments()) ?? [];
 
-/** Every document by uuid, the heritages with their types, the legacies, the weapons, the techniques, the maneuvers and the cards. */
+/** Every document by uuid, the heritages with their types, the legacies, the weapons, the techniques, the spells, the maneuvers and the cards. */
 export async function loadCatalog() {
   if (cache) return cache;
-  const [herancas, legados, armas, maestrias, manobras] = await Promise.all(["herancas", "legados", "armas", "maestrias", "manobras"].map(docsOf));
+  const [herancas, legados, armas, maestrias, manobras, magias] = await Promise.all(["herancas", "legados", "armas", "maestrias", "manobras", "magias"].map(docsOf));
   const byUuid = new Map();
-  for (const d of [...herancas, ...legados, ...armas, ...maestrias, ...manobras]) byUuid.set(d.uuid, d);
+  for (const d of [...herancas, ...legados, ...armas, ...maestrias, ...manobras, ...magias]) byUuid.set(d.uuid, d);
   const types = herancas.filter(d => d.type === "linhagem");
   const tables = pack("tabelas");
   const entry = tables && (await tables.getIndex()).find(e => e.name === game.i18n.localize("GM.Destiny.tarotTable"));
@@ -28,10 +28,21 @@ export async function loadCatalog() {
       doc, uuid: doc.uuid, name: doc.name, img: doc.img, chave: doc.system.chave, disciplina: doc.system.disciplina, ranque: doc.system.ranque,
       tipo: doc.system.tipo, custo: doc.system.custo, recurso: doc.system.recurso, descricao: doc.system.descricao
     })).sort((a, b) => a.name.localeCompare(b.name)),
+    magias: magias.filter(d => d.type === "magia").map(doc => ({
+      doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina: ARCANOS[doc.system.arcano]?.disciplina ?? "", ranque: doc.system.ranque,
+      tipo: ARCANOS[doc.system.arcano]?.label ?? "", custo: doc.system.custo, descricao: doc.system.descricao || doc.system.efeito
+    })).sort((a, b) => a.name.localeCompare(b.name)),
     manobras: manobras.filter(d => d.type === "manobra"),
     cartas: (table?.results.contents ?? []).sort((a, b) => a.range[0] - b.range[0]).map(r => ({ id: r.id, name: r.name, text: plain(r.description) }))
   };
   return cache;
+}
+
+/** Item data of a spell picked from a discipline's rank (the flag tells it from the ones of grimoires). */
+export function pickedSpell(spell) {
+  const data = fromPack(spell.doc);
+  data.flags = foundry.utils.mergeObject(data.flags ?? {}, { [SYSTEM_ID]: { escolhida: `${spell.disciplina}.${spell.ranque}` } });
+  return data;
 }
 
 /** Item data of a compendium document, remembering where it came from. */

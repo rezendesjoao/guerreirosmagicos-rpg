@@ -5,6 +5,7 @@
  *   hand; the buttons that grow the character pass `gmRule: true`.
  * - Techniques, heritage, type, legacy and fruits: only from the wizard, the technique picker or the GM; their names and
  *   texts stay as the compendium has them.
+ * - Spells: only from the wizard, the picker, a grimoire or the GM; a picked one is not given back.
  */
 import { MAGICAL, PHYSICAL, SYSTEM_ID } from "../config.mjs";
 import { denyValue, isBlank, isRuled, pointState, poolFor } from "./rules.mjs";
@@ -63,14 +64,15 @@ export function registerLock() {
 
   Hooks.on("preCreateItem", (item, data, options) => {
     const actor = item.parent;
-    if (!(actor instanceof Actor) || free(options) || !isRuled(actor) || !RULED_ITEMS.includes(item.type)) return;
+    if (!(actor instanceof Actor) || free(options) || !isRuled(actor) || ![...RULED_ITEMS, "magia"].includes(item.type)) return;
     if (item.getFlag(SYSTEM_ID, "usoUnico")) return;
     warn(F("GM.Lock.item", { type: L(`TYPES.Item.${item.type}`) }));
     return false;
   });
   Hooks.on("preDeleteItem", (item, options) => {
     const actor = item.parent;
-    if (!(actor instanceof Actor) || free(options) || !isRuled(actor) || !RULED_ITEMS.includes(item.type)) return;
+    if (!(actor instanceof Actor) || free(options) || !isRuled(actor)) return;
+    if (!RULED_ITEMS.includes(item.type) && !item.getFlag(SYSTEM_ID, "escolhida")) return;
     if (item.getFlag(SYSTEM_ID, "usoUnico")) return;
     warn(F("GM.Lock.item", { type: L(`TYPES.Item.${item.type}`) }));
     return false;

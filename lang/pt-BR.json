@@ -150,7 +150,7 @@
     "Grade": {
       "tip": "Mestre: clique sobe, botão direito desce",
       "hint": "A evolução das notas, da mais baixa à mais alta",
-      "foot": "A nota sobe pela seta, com o XP do ranque. Cada ranque abre a escolha das técnicas do compêndio."
+      "foot": "A nota sobe pela seta, com o XP do ranque. Cada ranque abre a escolha das técnicas e, nas Maestrias de magia, das magias do compêndio."
     },
     "Technique": {
       "name": "Técnica",
@@ -1719,7 +1719,9 @@
       "lead": "Escolhas abertas: {n}. As opções são as do compêndio.",
       "learned": "Técnica aprendida",
       "later": "Dá para escolher depois, na aba Maestria.",
-      "confirm": "Aprender"
+      "confirm": "Aprender",
+      "chooseSpell": "Escolher magia",
+      "learnedSpell": "Magia aprendida"
     },
     "Start": {
       "title": "Ficha não iniciada",
@@ -1762,7 +1764,8 @@
         "areia_max": "Areia Divina máxima",
         "pontosGastos": "Pontos gastos"
       },
-      "button": "Use o + do atributo para gastar um ponto."
+      "button": "Use o + do atributo para gastar um ponto.",
+      "spell": "Magia nova só pelos slots da Maestria, por grimório ou pelo mestre."
     },
     "Wizard": {
       "title": "Criação de {name}",
@@ -1838,14 +1841,16 @@
         "armasDemais": "Tire {n} arma(s).",
         "armaRanque": "Há arma acima da sua Maestria.",
         "nome": "Dê um nome.",
-        "sorteio": "A sorte abriu só: {nomes}."
+        "sorteio": "A sorte abriu só: {nomes}.",
+        "magia": "Escolha {n} magia(s) de {disc} {rank}."
       },
       "deny": {
         "livres": "Só {n} atributos.",
         "xp": "Não dá: custa {cost} XP e restam {left}.",
         "tecnica": "Só {n} técnica(s) do ranque {rank}.",
         "linguas": "Só {n} língua(s).",
-        "armas": "Só {n} arma(s)."
+        "armas": "Só {n} arma(s).",
+        "magia": "Só {n} magia(s) do ranque {rank}."
       },
       "setting": {
         "criacaoExp": "Criação: XP de Maestria inicial",
@@ -1858,7 +1863,8 @@
         "tecnicasPorRanqueHint": "Quantas técnicas se escolhe em cada ranque de uma disciplina.",
         "criacaoMestre": "Abrir o assistente sozinho para o mestre",
         "criacaoMestreHint": "Ao abrir uma ficha não iniciada. Para os jogadores abre sempre."
-      }
+      },
+      "spellOf": "Magias de ranque"
     },
     "Border": {
       "ring": "Guerreiros Mágicos",

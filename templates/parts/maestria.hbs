@@ -22,7 +22,7 @@
           <span>{{d.next.grade}} · {{d.next.missing}} XP</span>
           {{#if (and @root.editable d.next.can)}}<a class="gm-disc__up" data-action="raise" data-key="{{d.key}}" data-tooltip="{{localize 'GM.XP.raise'}}"><i class="fa-solid fa-arrow-up"></i></a>{{/if}}
         </div>{{/if}}
-        {{#if @root.editable}}{{#each d.pend as |p|}}<a class="gm-disc__pick" data-action="pickTechnique" data-key="{{d.key}}" data-ranque="{{p.ranque}}"><i class="fa-solid fa-star"></i> {{localize "GM.Pick.choose"}} {{p.ranque}}{{#if (gt p.n 1)}} ×{{p.n}}{{/if}}</a>{{/each}}{{/if}}
+        {{#if @root.editable}}{{#each d.pend as |p|}}<a class="gm-disc__pick" data-action="pickTechnique" data-key="{{d.key}}" data-ranque="{{p.ranque}}"><i class="fa-solid fa-star"></i> {{localize "GM.Pick.choose"}} {{p.ranque}}{{#if (gt p.n 1)}} ×{{p.n}}{{/if}}</a>{{/each}}{{#each d.pendMagias as |p|}}<a class="gm-disc__pick" data-action="pickTechnique" data-magia="1" data-key="{{d.key}}" data-ranque="{{p.ranque}}"><i class="fa-solid fa-wand-sparkles"></i> {{localize "GM.Pick.chooseSpell"}} {{p.ranque}}{{#if (gt p.n 1)}} ×{{p.n}}{{/if}}</a>{{/each}}{{/if}}
         <ul class="gm-disc__list">
           {{#each d.techniques as |t|}}
           <li class="gm-tech gm-item {{#if t.view.armed}}is-armed{{/if}}" data-item-id="{{t.id}}" {{#if t.system.descricao}}data-tooltip="{{t.system.descricao}}"{{/if}}>

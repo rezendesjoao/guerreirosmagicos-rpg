@@ -117,6 +117,32 @@ export function openSlots(techniques, maestria, known, perRank = 1) {
   return out;
 }
 
+/** Ranks of spells, in order. */
+export const SPELL_RANKS = ["E", "D", "C", "B", "A", "S"];
+
+/** Spells of a rank a grade gives: one when the rank is reached and one more at each rank after it (D: 2 of E, 1 of D). */
+export const spellCount = (grade, rank) => Math.max(0, GRADES.indexOf(grade) - GRADES.indexOf(rank) + 1);
+
+/**
+ * The spells a character may still pick: [{ disciplina, ranque, abertas }].
+ * @param {object[]} spells   The compendium's spells ({ name, disciplina, ranque })
+ * @param {object} maestria   Discipline → grade
+ * @param {object} taken      "discipline.rank" → how many were already picked (the ones of grimoires do not count)
+ * @param {Set<string>} known Names of every spell known
+ */
+export function spellSlots(spells, maestria, taken, known) {
+  const out = [];
+  for (const disc of new Set(spells.map(s => s.disciplina).filter(Boolean))) {
+    for (const rank of SPELL_RANKS) {
+      const left = spellCount(maestria[disc] ?? "F", rank) - (taken[`${disc}.${rank}`] ?? 0);
+      const free = spells.filter(s => (s.disciplina === disc) && (s.ranque === rank) && !known.has(s.name)).length;
+      const abertas = Math.min(left, free);
+      if (abertas > 0) out.push({ disciplina: disc, ranque: rank, abertas });
+    }
+  }
+  return out;
+}
+
 /** How many languages: 1, and 1 more every 2 ranks of Conhecimento. */
 export const languageCount = maestria => 1 + Math.floor(GRADES.indexOf(maestria?.conhecimento ?? "F") / 2);
 

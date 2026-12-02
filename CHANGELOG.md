@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 — Magias pela Maestria
+
+- Energia, Criação, Cósmica e Proibida dão slots de magia: cada ranque alcançado dá 1 magia dele e mais 1 de cada ranque
+  abaixo (E: 1 E; D: 2 E e 1 D; C: 3 E, 2 D e 1 C…), das escolas da Maestria. A escolha abre ao subir, fica na aba Maestria
+  e também existe no assistente de criação. Magia de grimório não gasta slot.
+- O jogador só ganha magia por slot, grimório ou pelo mestre, e não apaga a magia escolhida.
+
 ## 1.0.3 — Borda nova e cor da borda
 
 - Os tokens com anel usam a borda do sistema (`assets/tokens/border-token-base.png`), que já vem escolhida nas

@@ -9,13 +9,13 @@
  *   2. Estrelas    the attributes: 7 physical, 7 mental, 7 free, at most 7 each; what does not fit cannot be lit
  *   3. Passado     the legacy
  *   4. Destino     three cards of the Tarôs drawn once (kept on the actor), one discarded
- *   5. Maestria    the experience the GM gives at creation, the techniques of each rank reached, the languages
+ *   5. Maestria    the experience the GM gives at creation, the techniques and the spells of each rank reached, the languages
  *   6. Arsenal     the weapons, of ranks the Maestria allows
  *   7. Nome        who the warrior is
  */
 import { ATTRIBUTES, DISCIPLINES, DISCIPLINE_NAMES, GODS, GRADES, MAGICAL, PHYSICAL, SYSTEM_ID } from "../config.mjs";
-import { fromPack, loadCatalog, resetCatalog } from "./catalog.mjs";
-import { LANGUAGES, denyValue, isBlank, languageCount, nextRank, openSlots, pointState } from "./rules.mjs";
+import { fromPack, loadCatalog, pickedSpell, resetCatalog } from "./catalog.mjs";
+import { LANGUAGES, denyValue, isBlank, languageCount, nextRank, openSlots, pointState, spellCount, spellSlots, SPELL_RANKS } from "./rules.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const DIR = `systems/${SYSTEM_ID}/templates/criacao`;
@@ -68,7 +68,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     this.draft = {
       herancaNome: "", tipo: null, attrs: [], opcaoTipo: "", opcaoHeranca: "", sentidos: [], sorteio: null,
       pts: Object.fromEntries(Object.keys(ATTRIBUTES).map(k => [k, 0])), legado: null, descarte: null,
-      maestria: {}, tecnicas: {}, linguas: [], armas: [], foco: "laminas", filtro: "",
+      maestria: {}, tecnicas: {}, magias: {}, linguas: [], armas: [], foco: "laminas", filtro: "",
       nome: /^(novo|new) /i.test(actor.name) ? "" : actor.name, img: actor.img,
       ident: { alcunha: "", genero: "", idade: "", altura: "", peso: "", divindade: "" }, historia: ""
     };
@@ -84,7 +84,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       opcaoTipo: CreationWizard.#onTypeOption, opcaoHeranca: CreationWizard.#onHeritageOption, sentido: CreationWizard.#onSense, sortear: CreationWizard.#onRollHeritage,
       estrela: CreationWizard.#onStar, limpar: CreationWizard.#onClearPoints, legado: CreationWizard.#onLegacy,
       puxar: CreationWizard.#onDraw, descartar: CreationWizard.#onDiscard, disciplina: CreationWizard.#onDiscipline,
-      subir: CreationWizard.#onRaise, descer: CreationWizard.#onLower, tecnica: CreationWizard.#onTechnique, lingua: CreationWizard.#onLanguage,
+      subir: CreationWizard.#onRaise, descer: CreationWizard.#onLower, tecnica: CreationWizard.#onTechnique, magia: CreationWizard.#onSpell, lingua: CreationWizard.#onLanguage,
       arma: CreationWizard.#onWeapon, tirarArma: CreationWizard.#onDropWeapon, retrato: CreationWizard.#onPortrait, criar: CreationWizard.#onCreate
     }
   };
@@ -122,6 +122,14 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   #known() { return new Set(Object.values(this.draft.tecnicas).flat()); }
   #slots() { return openSlots(this.#cat.tecnicas, this.#grades(), this.#known(), setting("tecnicasPorRanque")); }
+  /** Spells of a discipline's rank the draft may have. */
+  #spells(disc, rank) { return this.#cat.magias.filter(m => (m.disciplina === disc) && (m.ranque === rank)); }
+  #spellMax(disc, rank) { return Math.min(spellCount(this.#grades()[disc], rank), this.#spells(disc, rank).length); }
+  #spellSlots() {
+    const d = this.draft.magias;
+    const names = new Set(Object.values(d).flat().map(uuid => this.#cat.magias.find(m => m.uuid === uuid)?.name));
+    return spellSlots(this.#cat.magias, this.#grades(), Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.length])), names);
+  }
   #languages() { return this.#cat.tecnicas.filter(t => LANGUAGES.includes(t.chave)); }
   #weaponCount() { return setting("criacaoArmas") + (LEGACY_WEAPONS[this.#legacy()?.name] ?? 0); }
   /** Weapons the Maestria of the draft allows (of a rank up to the grade in the weapon's discipline). */
@@ -152,7 +160,9 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (id === "destino") return !this.#cards().length ? W("need.cartas") : ((d.descarte === null) ? W("need.descarte") : null);
     if (id === "maestria") {
       const open = this.#slots();
-      return open.length ? WF("need.tecnica", { disc: DISCIPLINE_NAMES[open[0].disciplina], rank: open[0].ranque }) : null;
+      if (open.length) return WF("need.tecnica", { disc: DISCIPLINE_NAMES[open[0].disciplina], rank: open[0].ranque });
+      const spells = this.#spellSlots();
+      return spells.length ? WF("need.magia", { n: spells[0].abertas, disc: DISCIPLINE_NAMES[spells[0].disciplina], rank: spells[0].ranque }) : null;
     }
     if (id === "arsenal") {
       const n = this.#weaponCount() - d.armas.length;
@@ -306,7 +316,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const d = this.draft;
     const g = this.#grades();
     const xp = this.#xp();
-    const open = this.#slots();
+    const open = [...this.#slots(), ...this.#spellSlots()];
     const focus = d.foco;
     const nr = nextRank(g[focus]);
     const langs = this.#languages();
@@ -320,6 +330,11 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           const mine = d.tecnicas[`${focus}.${r}`] ?? [];
           const max = Math.min(setting("tecnicasPorRanque"), all.length);
           return { r, resta: max - mine.length, vazio: !all.length, lista: all.map(t => ({ chave: t.chave, name: t.name, img: t.img, texto: t.descricao, on: mine.includes(t.chave), off: !mine.includes(t.chave) && (mine.length >= max) })) };
+        }).filter(r => !r.vazio || !this.#cat.magias.some(m => m.disciplina === focus)),
+        magias: SPELL_RANKS.filter(r => this.#spellMax(focus, r)).map(r => {
+          const mine = d.magias[`${focus}.${r}`] ?? [];
+          const max = this.#spellMax(focus, r);
+          return { r, resta: max - mine.length, lista: this.#spells(focus, r).map(m => ({ uuid: m.uuid, name: m.name, tipo: m.tipo, custo: m.custo, texto: m.descricao, on: mine.includes(m.uuid), off: !mine.includes(m.uuid) && (mine.length >= max) })) };
         })
       },
       linguas: { n: nLang, resta: nLang - d.linguas.length, lista: langs.map(t => ({ chave: t.chave, name: t.name, texto: t.descricao, on: d.linguas.includes(t.chave), off: !d.linguas.includes(t.chave) && (d.linguas.length >= nLang) })) }
@@ -524,6 +539,10 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     if (g === "F") return null;
     this.draft.maestria[key] = GRADES[GRADES.indexOf(g) - 1];
     delete this.draft.tecnicas[`${key}.${g}`];
+    for (const r of SPELL_RANKS) {
+      const slot = `${key}.${r}`;
+      if (this.draft.magias[slot]) this.draft.magias[slot] = this.draft.magias[slot].slice(0, this.#spellMax(key, r));
+    }
     this.draft.linguas = this.draft.linguas.slice(0, languageCount(this.#grades()));
     return this.#refresh();
   }
@@ -537,6 +556,18 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       if (setting("tecnicasPorRanque") !== 1) return this.#no(WF("deny.tecnica", { n: setting("tecnicasPorRanque"), rank: ranque }));
       this.draft.tecnicas[slot] = [chave];
     } else this.draft.tecnicas[slot] = [...mine, chave];
+    return this.#refresh();
+  }
+  static #onSpell(event, target) {
+    const { uuid, ranque } = target.dataset;
+    const slot = `${this.draft.foco}.${ranque}`;
+    const max = this.#spellMax(this.draft.foco, ranque);
+    const mine = this.draft.magias[slot] ?? [];
+    if (mine.includes(uuid)) this.draft.magias[slot] = mine.filter(x => x !== uuid);
+    else if (mine.length >= max) {
+      if (max !== 1) return this.#no(WF("deny.magia", { n: max, rank: ranque }));
+      this.draft.magias[slot] = [uuid];
+    } else this.draft.magias[slot] = [...mine, uuid];
     return this.#refresh();
   }
   static #onLanguage(event, target) {
@@ -613,6 +644,10 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const chave of [...this.#known(), ...d.linguas]) {
       const t = this.#cat.tecnicas.find(x => x.chave === chave);
       if (t) items.push(fromPack(t.doc));
+    }
+    for (const uuid of Object.values(d.magias).flat()) {
+      const m = this.#cat.magias.find(x => x.uuid === uuid);
+      if (m) items.push(pickedSpell(m));
     }
     // The Mana maneuvers are everybody's
     for (const m of this.#cat.manobras) items.push(fromPack(m));

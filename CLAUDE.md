@@ -33,7 +33,11 @@ ortografia corrigida.
 - `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
 - Configurações do mundo: `criacaoExp` (70, decisão do usuário), `criacaoArmas` (2), `criacaoZodia` (0), `tecnicasPorRanque` (1), `criacaoMestre`.
   ESCOLHAS MINHAS a confirmar com o mestre: essas quantias iniciais, 1 técnica por ranque, todas as 17 manobras para todos,
-  nenhuma magia inicial (só por grimório), Fruto da Maestria = 10 XP.
+  Fruto da Maestria = 10 XP.
+
+- Magias por Maestria (1.0.4, regra do usuário): `spellCount` = ranque da disciplina − ranque da magia + 1 (cumulativo);
+  `ARCANOS[].disciplina` liga a escola à Maestria; a magia escolhida leva `flags.escolhida` ("energia.E"), a de grimório não.
+  Jogador não cria magia à mão nem apaga a escolhida (lock.mjs).
 
 ## Borda dos tokens do Bestiário (1.0.2)
 - `module/token-borda.mjs`: anel dinâmico do Foundry (`prototypeToken.ring`) com subclasses do anel e do shader (bit 0x40)

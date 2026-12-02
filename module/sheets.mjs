@@ -143,7 +143,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const blank = isBlank(actor);
     // The numbers of creation are typed only by the GM with the sheet unlocked (a creature's, always)
     const locked = ruled && !(game.user.isGM && actor.getFlag(SYSTEM_ID, "livre"));
-    const pend = (ruled && !blank) ? await pendingPicks(actor) : { tecnicas: [], linguas: 0 };
+    const pend = (ruled && !blank) ? await pendingPicks(actor) : { tecnicas: [], magias: [], linguas: 0 };
     const ledger = xpLedger(sys);
     const attr = (key, label) => {
       const a = sys.atributos[key];
@@ -198,7 +198,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const grade = sys.maestria[key];
         const nr = nextRank(grade, sys.exp[key]);
         const open = pend.tecnicas.filter(s => s.disciplina === key);
-        return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
+        return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
       weapons: itemsOf("arma"),
@@ -287,7 +287,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** A heritage dropped on the sheet: the choices it asks for, and it replaces the one the character had. */
   async _onDropItem(event, item) {
     // A player's character is made in the wizard; afterwards only the GM gives blood, legacy, techniques and fruits
-    if (isRuled(this.actor) && !game.user.isGM && ["heranca", "linhagem", "legado", "tecnica", "fruto"].includes(item?.type)) {
+    if (isRuled(this.actor) && !game.user.isGM && ["heranca", "linhagem", "legado", "tecnica", "fruto", "magia"].includes(item?.type)) {
       if (CreationWizard.canCreate(this.actor)) CreationWizard.open(this.actor);
       else ui.notifications.warn(F("GM.Lock.item", { type: L(`TYPES.Item.${item.type}`) }));
       return null;
@@ -365,7 +365,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static #onPickTechnique(event, target) {
-    return TechniquePicker.open(this.actor, { disciplina: target.dataset.key, ranque: target.dataset.ranque });
+    return TechniquePicker.open(this.actor, { disciplina: target.dataset.key, ranque: target.dataset.ranque, magia: !!target.dataset.magia });
   }
 
   static #onSpendPoint(event, target) {
@@ -456,6 +456,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onItemCreate(event, target) {
     const { type, disciplina } = target.dataset;
     if ((type === "tecnica") && isRuled(this.actor) && !this.actor.getFlag(SYSTEM_ID, "livre")) return ui.notifications.warn(L("GM.Lock.technique"));
+    if ((type === "magia") && isRuled(this.actor) && !game.user.isGM) return ui.notifications.warn(L("GM.Lock.spell"));
     const data = { type, name: L(`GM.New.${type}`) };
     if (disciplina) data.system = { disciplina };
     const [item] = await this.actor.createEmbeddedDocuments("Item", [data]);

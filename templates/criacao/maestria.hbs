@@ -13,7 +13,12 @@
     <h4>{{localize "GM.Wizard.techOf"}} {{r.r}} {{#if r.resta}}<b>{{r.resta}}</b>{{/if}}</h4>
     {{#if r.vazio}}<p class="vago">{{localize "GM.Wizard.noTech"}}</p>{{/if}}
     {{#each r.lista as |t|}}<a class="gm-ceu__opcao {{#if t.on}}on{{/if}} {{#if t.off}}off{{/if}}" data-action="tecnica" data-chave="{{t.chave}}" data-ranque="{{r.r}}"><strong>{{t.name}}</strong><span>{{t.texto}}</span></a>{{/each}}
-    {{else}}<p class="vago">{{localize "GM.Wizard.noRank"}}</p>{{/each}}
+    {{/each}}
+    {{#each foco.magias as |r|}}
+    <h4>{{localize "GM.Wizard.spellOf"}} {{r.r}} {{#if r.resta}}<b>{{r.resta}}</b>{{/if}}</h4>
+    {{#each r.lista as |m|}}<a class="gm-ceu__opcao {{#if m.on}}on{{/if}} {{#if m.off}}off{{/if}}" data-action="magia" data-uuid="{{m.uuid}}" data-ranque="{{r.r}}"><strong>{{m.name}} <small>{{m.tipo}}{{#if m.custo}} · {{m.custo}} {{localize "GM.Technique.recursos"}}{{/if}}</small></strong><span>{{m.texto}}</span></a>{{/each}}
+    {{/each}}
+    {{#unless (or foco.ranques.length foco.magias.length)}}<p class="vago">{{localize "GM.Wizard.noRank"}}</p>{{/unless}}
     <h4>{{localize "GM.Wizard.languages"}} {{#if linguas.resta}}<b>{{linguas.resta}}</b>{{/if}}</h4>
     <div class="gm-ceu__pede"><div>{{#each linguas.lista as |l|}}<a class="gm-ceu__sel {{#if l.on}}on{{/if}} {{#if l.off}}off{{/if}}" data-action="lingua" data-chave="{{l.chave}}">{{l.name}}</a>{{/each}}</div></div>
   </div>

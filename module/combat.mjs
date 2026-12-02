@@ -502,7 +502,7 @@ export async function learnGrimoire(actor, item) {
   if (!spell) return ui.notifications.warn(F("GM.Grimoire.missing", { name }));
   const data = spell.toObject();
   delete data._id;
-  await actor.createEmbeddedDocuments("Item", [data]);
+  await actor.createEmbeddedDocuments("Item", [data], { gmRule: true });
   return tell(item.name, [F("GM.Grimoire.learned", { name: who(actor), spell: escape(name) })]);
 }
 export const releaseGrimoire = item => item.setFlag(SYSTEM_ID, "liberado", !item.getFlag(SYSTEM_ID, "liberado"));
