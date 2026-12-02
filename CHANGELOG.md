@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.0 — Versão oficial: respostas do mestre, Bestiário, Materiais e Maestrias novas
+
+- **Respostas do mestre (110 itens)**: criação 7/7/7, Defesa = 10 + (Agilidade + Percepção) / 2, Percepção à frente dos
+  mentais, dificuldade 8 retirada, sem regra de carga, teto de 10 acúmulos, 3 acúmulos quando o texto não diz.
+- **Combate** (`module/combat.mjs`): iniciativa 3d6 + Agilidade com desempate; Limiar da Morte, Atordoado, Quase Morto,
+  Inconsciente, Morto e Exaurido automáticos; contador de ações; Ataque Rápido × Padrão (duas armas); botão de ataque de
+  oportunidade; Agarrar e Ataque Desarmado; Barreira some no fim do combate; tokens neutros fora dos dois lados.
+- **Dano e magia**: bônus de Mana só em testes; dobras no dano final; crítico dobra flanco e efeitos, não ignora RD e
+  passa por qualquer defesa; magia ofensiva precisa vencer a Defesa; resistência = total da rolagem; áreas pegam aliados
+  (Ignorar Alvo pergunta); Novato e Aprendiz saem na falha; diagonal não é adjacente; armas só nas distâncias escritas.
+- **Efeitos**: Sonolento (8 viram Sono), Vagareza, Agarrado refeito, Anti-Cura −5 por acúmulo, Congelado com 8, Choque
+  redireciona, simples × complexos, uma página por efeito com links.
+- **Mesa do mestre** (aba Atores): Descanso, Fim de cena, Marco, Experiência e Queda. XP por disciplina na Maestria.
+- **Assistente de criação** (`module/criacao/`): para fichas não iniciadas, em tela cheia, com sete passos (Sangue,
+  Atributos, Legado, Destino, Maestria, Arsenal, Nome). Nada que não cabe pode ser marcado; tudo é gravado no fim.
+- **Ficha rígida**: atributos, herança, legado, destinos, nota e XP travados para o jogador; o + aparece só onde há ponto
+  (os de fruto só no grupo do fruto); a nota sobe só com o XP do ranque inteiro e abre as técnicas do compêndio para
+  escolher. Ganhos, gastos e livres à vista, e o Histórico na aba História. O mestre destrava no cadeado.
+- **Frutos** ficam no inventário e são comidos ali; novo **Fruto da Maestria** (XP). O Marco entrega o fruto.
+- **Bestiário**: 249 criaturas. **Materiais**: 78, com preço. **Grimórios**: um por magia. **Legados**: 20, com inventário.
+  **Tarôs do Destino**: 21 cartas.
+- **Maestrias atualizadas**: 33 técnicas novas (Subterfúgio, Conhecimento e Movimentação refeitos, Mecanicista, Escriba,
+  Nictante…), 26 antigas saíram do compêndio (as das fichas continuam funcionando).
+- **Armas**: −2 por ranque acima da Maestria, Vajra-mushti, Companheira, Duas Mãos, Munição Mágica, Repulsora, 12 efeitos
+  de forja, performances custam 5, preços; Macabra saiu.
+
 ## 0.7.0 — Armas por ranque de Maestria e propriedades automáticas
 
 - **Compêndio Armas completo**: as 81 armas dos handouts (Lâminas, Hastes, Impacto, Vetorial, Escudos e

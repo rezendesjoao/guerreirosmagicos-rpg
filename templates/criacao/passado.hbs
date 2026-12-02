@@ -1,0 +1,9 @@
+<div class="gm-ceu__duplo">
+  <div class="gm-ceu__lista">
+    {{#each grupos as |g|}}<h4>{{g.nome}}</h4>{{#each g.lista as |l|}}<a class="gm-ceu__linha {{#if l.on}}on{{/if}}" data-action="legado" data-uuid="{{l.uuid}}">{{l.name}}</a>{{/each}}{{/each}}
+  </div>
+  <div class="gm-ceu__leitura">
+    {{#if legado}}<h2>{{legado.name}}</h2>{{#each legado.textos as |t|}}<p>{{t}}</p>{{/each}}<h4>{{localize "GM.Wizard.gear"}}</h4><ul>{{#each legado.itens as |i|}}<li>{{i}}</li>{{/each}}{{#if legado.zodia}}<li>{{legado.zodia}} Zodia</li>{{/if}}</ul>
+    {{else}}<p class="vago">{{localize "GM.Wizard.pickLegacy"}}</p>{{/if}}
+  </div>
+</div>

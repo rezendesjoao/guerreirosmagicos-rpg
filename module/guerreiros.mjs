@@ -13,6 +13,9 @@ import { registerManeuvers } from "./maneuvers.mjs";
 import { registerSpells, spellList } from "./spells.mjs";
 import { masteryList, registerMasteries, useTechnique } from "./masteries.mjs";
 import { registerWeapons } from "./weapons.mjs";
+import { registerCombat } from "./combat.mjs";
+import { registerWizard, CreationWizard } from "./criacao/wizard.mjs";
+import { registerLock } from "./criacao/lock.mjs";
 import { TECHNIQUE_KINDS } from "./data.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
@@ -32,11 +35,24 @@ class GuerreirosActor extends Actor {
 /** Weapons attack, spells are cast, everything else posts a card with its name, numbers and description. */
 class GuerreirosItem extends Item {
   async use() {
+    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "pergaminho")) return this.#useScroll();
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
     if (this.type === "tecnica") return useTechnique(this);
     return this.toChat();
+  }
+
+  /** A scroll of the Escriba: the spell or technique written on it, once, with no test and no cost. */
+  async #useScroll() {
+    const data = this.getFlag(SYSTEM_ID, "pergaminho");
+    const actor = this.actor;
+    const [item] = await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(data, {
+      system: { custo: 0, ...(data.type === "magia" ? { dificuldade: 0 } : {}) }, flags: { [SYSTEM_ID]: { usoUnico: true } }
+    }, { inplace: false })]);
+    if (this.system.quantidade > 1) await this.update({ "system.quantidade": this.system.quantidade - 1 });
+    else await this.delete();
+    return (item.type === "magia") ? castMagic(item, { scroll: true }) : useTechnique(item);
   }
 
   async toChat() {
@@ -70,6 +86,9 @@ Hooks.once("init", () => {
   registerEffects();
   registerEffectHooks();
   registerCombatHooks();
+  registerCombat();
+  registerWizard();
+  registerLock();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();
@@ -93,7 +112,7 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList, criar: actor => CreationWizard.open(actor) };
 });
 
 Hooks.once("ready", () => {
@@ -111,7 +130,8 @@ Hooks.on("preCreateItem", (item, data) => {
     heranca: "icons/magic/life/heart-cross-strong-flame-blue.webp",
     linhagem: "icons/magic/life/heart-cross-blue.webp",
     manobra: "icons/magic/control/buff-flight-wings-runes-blue.webp",
-    fruto: "icons/consumables/fruit/pomegranate-red.webp"
+    fruto: "icons/consumables/fruit/pomegranate-red.webp",
+    legado: "icons/sundries/documents/document-sealed-brown-red.webp"
   }[item.type];
   if (icon) item.updateSource({ img: icon });
 });

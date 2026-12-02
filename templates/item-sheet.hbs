@@ -55,9 +55,16 @@
     {{/if}}
     {{#if is.fruto}}
     <label><small>{{localize "GM.Fruit.ponto"}}</small><select name="system.ponto">{{selectOptions fruits selected=system.ponto}}</select></label>
+    <label data-tooltip="{{localize 'GM.Fruit.quantiaTip'}}"><small>{{localize "GM.Fruit.quantia"}}</small><input type="number" name="system.quantia" value="{{system.quantia}}" min="1"></label>
     {{/if}}
     {{#if is.objeto}}
     <label><small>{{localize "GM.Object.quantidade"}}</small><input type="number" name="system.quantidade" value="{{system.quantidade}}" min="0"></label>
+    <label><small>{{localize "GM.Object.valor"}}</small><input type="text" name="system.valor" value="{{system.valor}}" placeholder="50 Zodia"></label>
+    <label data-tooltip="{{localize 'GM.Grimoire.fieldTip'}}"><small>{{localize "GM.Grimoire.field"}}</small><input type="text" name="system.grimorio" value="{{system.grimorio}}" placeholder="—"></label>
+    {{/if}}
+    {{#if is.legado}}
+    <label><small>{{localize "GM.Legacy.grupo"}}</small><input type="text" name="system.grupo" value="{{system.grupo}}"></label>
+    <label><small>{{localize "GM.Zodia.label"}}</small><input type="number" name="system.zodia" value="{{system.zodia}}"></label>
     {{/if}}
     {{#if is.tecnica}}
     <label><small>{{localize "GM.Technique.disciplina"}}</small><select name="system.disciplina">{{selectOptions disciplines selected=system.disciplina}}</select></label>

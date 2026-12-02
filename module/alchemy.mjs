@@ -36,7 +36,7 @@ const PERFUMES = {
   revigorante: { label: "Fragrância Revigorante", mats: [["Flynx", 2]], good: true, heal: "3d8 + Precisão*2", rounds: 3 },
   furia: { label: "Perfume da Fúria", mats: [["Burnessa", 2]], effect: "furia", n: 3, resist: "mente", rounds: 3 },
   surto: { label: "Essência do Surto Mental", mats: [["Zenoa", 2]], good: true, mana: 3 },
-  entorpecente: { label: "Névoa Entorpecente", mats: [["Zenoa", 2]], effect: "sono", n: 3, resist: "mente", rounds: 2 },
+  entorpecente: { label: "Névoa Entorpecente", mats: [["Zenoa", 2]], effect: "sonolento", n: 3, resist: "mente", rounds: 2 },
   estimulante: { label: "Aroma Estimulante", mats: [["Sarabí", 2]], good: true, effect: "celeridade", n: 3 }
 };
 /** Bombs: 2 reagent fruits; 2×2 thrown up to 3 squares, everyone in the area. */

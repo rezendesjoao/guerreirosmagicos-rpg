@@ -1,4 +1,4 @@
-{{!-- INVENTÁRIO: the Zodia, the spaces (5 + 1 per Força) and the list of things carried. --}}
+{{!-- INVENTÁRIO: the Zodia, the Areia Divina and the list of things carried. --}}
 <section class="tab gm-tab gm-inventario {{tab.cssClass}}" data-tab="inventario" data-group="primary">
   <div class="gm-purse">
     <label class="gm-zodia" data-tooltip="{{localize 'GM.Zodia.hint'}}">
@@ -6,13 +6,18 @@
       <input class="gm-select" type="number" name="system.zodia" value="{{source.zodia}}" step="1">
       <small>{{localize "GM.Zodia.label"}}</small>
     </label>
-    <div class="gm-slots {{#if slots.full}}is-full{{/if}}" data-tooltip="{{localize 'GM.Slots.hint'}}">
-      <small>{{localize "GM.Slots.label"}}</small>
-      <strong>{{slots.usados}}</strong><span>/ {{slots.max}}</span>
-      <label class="gm-slots__extra" data-tooltip="{{localize 'GM.Slots.extraHint'}}">+<input class="gm-select" type="number" name="system.espacosExtra" value="{{source.espacosExtra}}" step="1"></label>
+    <div class="gm-slots" data-tooltip="{{localize 'GM.Areia.hint'}}">
+      <small>{{localize "GM.Areia.label"}}</small>
+      <input class="gm-select" type="number" name="system.areia.value" value="{{source.areia.value}}" min="0" step="1"><span>/</span>
+      <input class="gm-select" type="number" name="system.areia.max" value="{{source.areia.max}}" min="0" step="1">
     </div>
   </div>
 
+  {{#if fruits.length}}
+  <div class="gm-fruits">
+    {{#each fruits as |f|}}<div class="gm-item" data-item-id="{{f.id}}"><img src="{{f.img}}" alt=""><span><strong>{{f.name}}</strong><small>{{f.label}}</small></span>{{#if @root.editable}}<button type="button" data-action="eatFruit">{{localize "GM.Fruit.eat"}}</button>{{/if}}</div>{{/each}}
+  </div>
+  {{/if}}
   <header class="gm-head"><h3>{{localize "GM.Tab.inventario"}}</h3>
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="objeto" data-tooltip="{{localize 'GM.Object.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
@@ -23,7 +28,7 @@
     {{#each objects as |o|}}
     <div class="gm-table__row gm-item" data-item-id="{{o.id}}">
       <a class="gm-thumb" data-action="itemUse" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{o.img}}" alt=""></a>
-      <input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">
+      <span class="gm-objname"><input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">{{#if o.system.valor}}<small class="gm-price">{{o.system.valor}}</small>{{/if}}</span>
       <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{o.system.descricao}}" placeholder="…">
       <span class="gm-qty">
         {{#if @root.editable}}<a data-action="quantity" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
@@ -31,6 +36,7 @@
         {{#if @root.editable}}<a data-action="quantity" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
       </span>
       <span class="gm-row-acts">
+        {{#if o.grimoire}}{{#if @root.isGM}}<a data-action="release" class="{{#if o.released}}is-on{{/if}}" data-tooltip="{{localize 'GM.Grimoire.release'}}"><i class="fa-solid {{#if o.released}}fa-lock-open{{else}}fa-lock{{/if}}"></i></a>{{/if}}<a data-action="learn" data-tooltip="{{localize 'GM.Grimoire.learn'}}"><i class="fa-solid fa-book-open-reader"></i></a>{{/if}}
         <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
         {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
       </span>

@@ -10,4 +10,8 @@
       {{#if editable}}<prose-mirror name="system.biografia.anotacoes" value="{{source.biografia.anotacoes}}" toggled>{{{bio.anotacoes}}}</prose-mirror>{{else}}<div class="gm-prose">{{{bio.anotacoes}}}</div>{{/if}}
     </div>
   </div>
+  {{#if history.length}}
+  <header class="gm-head"><h3>{{localize "GM.Log.title"}}</h3></header>
+  <ul class="gm-log">{{#each history as |l|}}<li><small>{{l.when}} · {{l.user}}</small> {{l.text}}</li>{{/each}}</ul>
+  {{/if}}
 </section>

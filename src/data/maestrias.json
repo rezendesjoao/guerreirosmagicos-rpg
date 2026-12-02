@@ -138,7 +138,7 @@
   "tipo": "especializacao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Ideal para lanças arremessáveis, dardos e outras armas de haste que ameaçam alvos distantes.\nPassiva de Especialização concede o título de Caçador.\nAnti-Fera\nPassiva\nAo atingir um inimigo do tipo Fera, Eranko, Ta-Ur ou Vathal do tipo Talvar, aplica 1d a mais de dano e inflige ×2 Lentidão.\nInterditar\nReação\n1 vez por rodada o Caçador pode arremessar sua haste para bloquear um espaço específico 1x1 impedindo que inimigos passem ou ocupem aquele espaço criando um obstáculo com sua haste de arremesso. Durante uma movimentação que não for a sua, declare o uso desta habilidade.",
+  "descricao": "Ideal para lanças arremessáveis, dardos e outras armas de haste que ameaçam alvos distantes.\nPassiva de Especialização concede o título de Caçador.\nAnti-Fera\nPassiva\nAo atingir um inimigo do tipo Fera, Eranko, Ta-Ur ou Vathal do tipo Talvar, aplica 1d a mais de dano e inflige ×2 Lentidão.\nInterditar\nReação - 2 PEVs\n1 vez por rodada o Caçador pode arremessar sua haste para bloquear um espaço específico 1x1 impedindo que inimigos passem ou ocupem aquele espaço criando um obstáculo com sua haste de arremesso. Durante uma movimentação que não for a sua, declare o uso desta habilidade.",
   "notas": "Faça um ataque contra o Corpo do alvo.\nSucesso: o alvo para imediatamente.\nFalha: o movimento continua normalmente.",
   "chave": "hastes.cacador"
  },
@@ -187,24 +187,13 @@
   "chave": "hastes.passo-obliquo"
  },
  {
-  "name": "Volante",
-  "disciplina": "hastes",
-  "ranque": "C",
-  "tipo": "tecnica",
-  "custo": 3,
-  "recurso": "pev",
-  "descricao": "Técnica • 3 PEVs\nQuando você acerta um ataque de Hastes, mova-se 1 espaço para além do alvo, passando pelo espaço dele.\nO movimento não provoca Ataques de Oportunidade do alvo atingido.",
-  "notas": "",
-  "chave": "hastes.volante"
- },
- {
-  "name": "Carga",
+  "name": "Aríete",
   "disciplina": "hastes",
   "ranque": "D",
   "tipo": "tecnica",
   "custo": 2,
   "recurso": "pev",
-  "descricao": "Técnica - 2PEVs\nSe você se mover pelo menos 2 espaços em linha reta antes de realizar um ataque de Hastes, recebe x3 [Perfuração] no ataque.\nSe acertar, pode empurrar o alvo 1 espaço.",
+  "descricao": "Técnica - 2PEVs\nSe você se mover pelo menos 2 espaços em linha reta, numa corrida (ação de movimento + a padrão trocada por movimento), antes de realizar um ataque de Hastes, recebe ×3 Perfuração no ataque.\nSe acertar, pode empurrar o alvo 1 espaço. Caso usada contra portas ou entradas fechadas, causa 2x dano.",
   "notas": "",
   "chave": "hastes.carga"
  },
@@ -490,7 +479,7 @@
   "tipo": "reacao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Reação\nQuando errar um ataque Vetorial contra um alvo, você pode redirecionar o projétil contra outro inimigo que esteja a até 2 espaços do alvo original.\nFaça um novo ataque com -2.\nVocê só pode usar Ricochete uma vez por ataque.",
+  "descricao": "Reação\nQuando acerta um ataque Vetorial contra um alvo, você pode redirecionar o projétil contra outro inimigo que esteja a até 2 espaços do alvo original.\nFaça um novo ataque com -2.\nVocê só pode usar Ricochete uma vez por ataque.",
   "notas": "",
   "chave": "vetorial.ricochete"
  },
@@ -688,7 +677,7 @@
   "tipo": "especializacao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Ideal para aqueles que desejam utilizar seu escudo para enfrentar ameaças sobrenaturais, enfraquecer magia e romper encantamentos.\nPassiva de Especialização concede o título de Herói.\nCampo de Supressão\nAura de área 3 - Ação Rápida\nAo ligar essa aura Templário interfere na manipulação de energia arcana, dificultando que inimigos próximos conjurem e mantenham seus encantamentos aumentando seus testes de Disciplina em +2.\nDissipação\nReação\nGolpes com seu escudo removem barreiras e 1 efeito positivo(o mais recente) do alvo.",
+  "descricao": "Ideal para aqueles que desejam utilizar seu escudo para enfrentar ameaças sobrenaturais, enfraquecer magia e romper encantamentos.\nPassiva de Especialização concede o título de Templário.\nCampo de Supressão\nAura de área 3 - Ação Rápida\nAo ligar essa aura Templário interfere na manipulação de energia arcana, dificultando que inimigos próximos conjurem e mantenham seus encantamentos aumentando seus testes de Disciplina em +2.\nDissipação\nReação\nGolpes com seu escudo removem barreiras e 1 efeito positivo(o mais recente) do alvo.",
   "notas": "",
   "chave": "escudos.templario"
  },
@@ -924,7 +913,7 @@
   "chave": "busca.instinto-de-perigo"
  },
  {
-  "name": "Rastreador",
+  "name": "Rastro Latente",
   "disciplina": "busca",
   "ranque": "E",
   "tipo": "narrativa",
@@ -946,7 +935,7 @@
   "chave": "subterfugio.gatuno"
  },
  {
-  "name": "Passagem Estreita",
+  "name": "Esgueirar",
   "disciplina": "subterfugio",
   "ranque": "C",
   "tipo": "passiva",
@@ -954,117 +943,183 @@
   "recurso": "",
   "descricao": "Passiva\nPermite passar por espaços ocupados por inimigos da mesma categoria ou maiores que você.",
   "notas": "",
-  "chave": "subterfugio.passagem-estreita"
+  "chave": "subterfugio.esgueirar"
  },
  {
-  "name": "Troca de Identidade",
+  "name": "Imitação",
   "disciplina": "subterfugio",
   "ranque": "C",
-  "tipo": "narrativa",
+  "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Com alguns minutos de preparação, você consegue assumir uma aparência ou comportamento que faça você parecer pertencer ao ambiente: guarda, criado, comerciante, viajante, estudante etc.\nNão é uma transformação perfeita. É uma mentira convincente.",
+  "descricao": "Ação Total\nO personagem observa atentamente a maneira como alguém fala, caminha, gesticula e se comporta, utilizando essas informações para reproduzi-la. Consegue imitar vozes, sotaques, expressões e hábitos característicos. A imitação é mais convincente quando dispõe de tempo para estudar o indivíduo, mas não reproduz automaticamente suas memórias ou conhecimentos.\nChances de sucesso aumentam drasticamente se combinadas com Disfarce",
   "notas": "",
-  "chave": "subterfugio.troca-de-identidade"
+  "chave": "subterfugio.imitacao"
  },
  {
-  "name": "Das Sombras",
+  "name": "Emboscada",
   "disciplina": "subterfugio",
   "ranque": "C",
   "tipo": "reacao",
   "custo": 3,
   "recurso": "pev",
-  "descricao": "Reação - 3 PEVs\nQuando atacar uma criatura com um golpe corpo-a-corpo que não sabe da sua presença, você pode transformar sua vantagem em um golpe decisivo.\nGolpe Decisivo: Se acertar, causa +2d dano e pode se mover 1 espaço imediatamente após o ataque sem provocar Ataques de Oportunidade.",
+  "descricao": "Reação - 3 PEVs\nAssim que todas as iniciativas forem roladas, a cada manutenção. pode atacar o alvo com o menor resultado, o último na iniciativa como desejar contanto que o ataque use nada mais que uma Ação Padrão.",
   "notas": "",
-  "chave": "subterfugio.das-sombras"
+  "chave": "subterfugio.emboscada"
  },
  {
-  "name": "Sem Testemunhas",
-  "disciplina": "subterfugio",
-  "ranque": "D",
-  "tipo": "reacao",
-  "custo": 1,
-  "recurso": "pev",
-  "descricao": "Reação - 1 PEVs\nQuando você realiza uma ação de Subterfúgio fora do combate, pode gastar 1 PEV para garantir que, caso alguém perceba que algo aconteceu, não consiga determinar que foi você.\nA ação ainda pode deixar consequências ou evidências físicas. O que desaparece é a ligação entre você e o acontecimento.",
-  "notas": "",
-  "chave": "subterfugio.sem-testemunhas"
- },
- {
-  "name": "Desaparecer na Multidão",
+  "name": "Disfarce",
   "disciplina": "subterfugio",
   "ranque": "D",
   "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Ação Padrão\nSe houver pessoas, objetos ou elementos suficientes para quebrar sua silhueta, você pode tentar se esconder mesmo depois de ter sido visto, desde que consiga alcançar uma posição adequada.\nEm batalha, não pode ser alvejado por efeitos de alvo único caso tenha >3 outros alvos na área imediata de 2 ao seu redor.",
+  "descricao": "Ação Total\nO personagem sabe utilizar roupas, acessórios, maquiagem e alterações físicas superficiais para mudar sua apresentação. Compreende como adaptar sua aparência a diferentes ambientes e grupos sociais. Permite evitar reconhecimentos casuais, embora não garanta a reprodução convincente de uma identidade específica.",
   "notas": "",
-  "chave": "subterfugio.desaparecer-na-multidao"
+  "chave": "subterfugio.disfarce"
  },
  {
-  "name": "Entrada Clandestina",
+  "name": "Arrombamento",
   "disciplina": "subterfugio",
   "ranque": "D",
-  "tipo": "passiva",
+  "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Passiva\nVocê consegue tentar entrar em locais protegidos usando rotas secundárias, pontos cegos, janelas, telhados, passagens estreitas ou outros caminhos que uma pessoa comum provavelmente ignoraria.\nIsso não te protege do que estiver te esperando lá no entanto.",
+  "descricao": "Ação Padrão\nO personagem conhece os princípios de funcionamento de diferentes sistemas de segurança e sabe manipulá-los sem utilizar suas chaves originais. Consegue abrir fechaduras convencionais, cadeados e mecanismos simples, além de identificar vulnerabilidades em sistemas de fechamento.\n- Mecanismos complexos podem exigir ferramentas apropriadas ou conhecimentos adicionais.",
   "notas": "",
-  "chave": "subterfugio.entrada-clandestina"
+  "chave": "subterfugio.arrombamento"
  },
  {
-  "name": "Passo Silencioso",
+  "name": "Falsificação",
+  "disciplina": "subterfugio",
+  "ranque": "D",
+  "tipo": "acao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Ação Total\nO personagem sabe imitar assinaturas, reproduzir selos, elaborar documentos falsos e copiar padrões de escrita. Também compreende quais detalhes costumam ser observados durante a verificação de registros.\n- A qualidade da falsificação depende dos materiais disponíveis e do conhecimento sobre o documento original.",
+  "notas": "",
+  "chave": "subterfugio.falsificacao"
+ },
+ {
+  "name": "Furtividade",
   "disciplina": "subterfugio",
   "ranque": "E",
   "tipo": "passiva",
   "custo": 0,
   "recurso": "",
-  "descricao": "Passiva\nAo se mover com cuidado, você pode atravessar uma área sem produzir ruídos significativos. Se não houver cobertura ou distração, ainda precisa realizar o teste normalmente.\nA cada 5 pontos em seu teste de Percepção você recebe ×1 Invisível",
+  "descricao": "Passiva\nO personagem sabe aproveitar sombras, coberturas, ruídos ambientes e pontos cegos para passar despercebido. Também compreende como controlar os próprios movimentos e evitar produzir sons que revelem sua posição. É útil para seguir pessoas, esconder-se de perseguidores ou aproximar-se de um alvo sem ser notado.\n- Se não houver cobertura ou distração, ainda precisa realizar o teste de Percepção normalmente.\nA cada 3 pontos em seu teste de Percepção você recebe ×1 Invisível",
   "notas": "",
-  "chave": "subterfugio.passo-silencioso"
+  "chave": "subterfugio.furtividade"
  },
  {
-  "name": "Desengajar",
+  "name": "Prestigitação",
   "disciplina": "subterfugio",
   "ranque": "E",
   "tipo": "reacao",
-  "custo": 2,
+  "custo": 1,
   "recurso": "pev",
-  "descricao": "Reação - 2 PEVs\nDurante o período de manutenção do jogo, pode usar sua reação para imediatamente se mover 1 espaço para longe do alvo.\n\"Ei, o que é aquilo atrás de você?\"",
+  "descricao": "Reação - 1 PEV\nO personagem possui coordenação e destreza suficientes para manipular pequenos objetos sem chamar atenção. Consegue esconder pertences, retirar objetos de bolsos, trocar itens de lugar e realizar truques manuais. Também pode utilizar essa habilidade para distrair alvos que estejam olhando para você, por meio de movimentos aparentemente inocentes aplicando ×1 Desorientar ao alvo que falhar em um teste de Mente.",
   "notas": "",
-  "chave": "subterfugio.desengajar"
+  "chave": "subterfugio.prestigitacao"
  },
  {
-  "name": "Mãos Leves",
+  "name": "Punga",
   "disciplina": "subterfugio",
   "ranque": "E",
-  "tipo": "tecnica",
+  "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Você consegue esconder, retirar ou manipular pequenos objetos sem chamar atenção, desde que tenha uma oportunidade plausível para fazê-lo.\nFaça um teste de Precisão contra a Defesa do alvo, em caso de sucesso terá uma nova adição ao seu inventário dependendo do que o alvo estiver portando.\nEm caso de falha nada acontece, mas se a falha for maior que 3 você é descoberto e pego no ato.",
+  "descricao": "Ação de Movimento\nVocê consegue esconder, retirar ou manipular pequenos objetos sem chamar atenção, desde que tenha uma oportunidade plausível para fazê-lo.\nFaça um teste de Precisão contra a Defesa do alvo, em caso de sucesso terá uma nova adição ao seu inventário dependendo do que o alvo estiver portando.\nEm caso de falha nada acontece, mas se a falha for maior que 3 você é descoberto e pego no ato.",
   "notas": "",
-  "chave": "subterfugio.maos-leves"
- },
- {
-  "name": "Mecânico",
-  "disciplina": "conhecimento",
-  "ranque": "B",
-  "tipo": "vazio",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "",
-  "notas": "",
-  "chave": "conhecimento.mecanico"
+  "chave": "subterfugio.punga"
  },
  {
   "name": "Erudito",
   "disciplina": "conhecimento",
   "ranque": "B",
-  "tipo": "vazio",
+  "tipo": "especializacao",
   "custo": 0,
   "recurso": "",
-  "descricao": "",
+  "descricao": "Ideal para personagens dedicados ao estudo, pesquisa e domínio de diferentes áreas do conhecimento.\nPassiva de Especialização concede o título de Erudito.\nConhecimento Enciclopédico\nPassiva\nEscolha três disciplinas da Maestria de Conhecimento. Você possui domínio especializado nelas e pode reconhecer informações raras ou avançadas que personagens sem essa especialização não conseguiriam identificar sem necessidade de testes.\nCombate Intelectual\nReação - 2 PEVs\nDurante uma manutenção, pode escolher adicionar metade do seu valor de Sabedoria a sua Defesa ou ao seu Acerto com a arma.",
   "notas": "",
   "chave": "conhecimento.erudito"
+ },
+ {
+  "name": "Mecanicista",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "especializacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Ideal para personagens dedicados à construção, manutenção e manipulação de máquinas, mecanismos e dispositivos mecânicos.\nPode utilizar ferramentas e materiais para construir, reparar, modificar e desarmar mecanismos.\nPassiva de Especialização concede o título de Mecanicista.\nMãos Habilidosas\nAção Rápida - 1 PEVs\nVocê pode realizar reparos e modificações em mecanismos e dispositivos mecânicos sem depender de um especialista. Também consegue identificar o funcionamento de máquinas ao examiná-las.\n- Pode reparar até Precisãox3 da durabilidade de um objeto. Não funciona em Barreiras.\nAtivar Autômato\nEspecial\nDurante uma manutenção, ativa um Autômato que tenha projetado em sua oficina.\nAutômato de Combate\nSentinela Mecânica\nEngenho de Guerra",
+  "notas": "",
+  "chave": "conhecimento.mecanicista"
+ },
+ {
+  "name": "Autômato de Combate",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "informacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Tipo: Máquina / Montaria\nPreço: 200 Zodia p/ Reparo.\nHabilidades:\nArsenal integrado\nPossui armas acopladas ao corpo.\nBroca\nAlcance: 1\nAcerto: 3d6+Precisão\nDano: 2d6+Sabedoria*2\nMão Livre\nPode brandir uma arma de uma mão a escolha do Mecanicista.\nAo subir a bordo recebe 10 de Barreira.",
+  "notas": "",
+  "chave": "conhecimento.automato-de-combate"
+ },
+ {
+  "name": "Sentinela Mecânica",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "informacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Tipo: Máquina / Guarda\nPreço: 80 Zodia p/ Reparo\nHabilidades:\nSensores Opticos\nDetecta movimentos e criaturas dentro de 15 espaços.\nModo Torreta\nfixa-se no terreno, aumentando seu alcance e precisão, mas perdendo capacidade de movimentação.\nArma - Torreta\nAlcance: 4 até 7\nAcerto: 3d6+Precisão\nDano: 2d6+Sabedoria\nPossui 10 de durabilidade.",
+  "notas": "",
+  "chave": "conhecimento.sentinela-mecanica"
+ },
+ {
+  "name": "Engenho de Guerra",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "informacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Tipo: Máquina / Guarda\nPreço: 500 Zodia p/ Reparo\nHabilidades:\nEsteira de Avanço\nIgnora redução de movimento de terrenos difíceis.\nCanhão de Cerco\nDispara um projétil pesado que causa dano elevado em uma área.\nArma - Canhão\nAlcance: 5 até 10\nÁrea: Todos Adjacentes ao alvo principal\nAcerto: 2d8+Precisão\nDano: 2d10+Sabedoria\nPossui 20 de durabilidade.",
+  "notas": "",
+  "chave": "conhecimento.engenho-de-guerra"
+ },
+ {
+  "name": "Escriba",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "especializacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Especialista na escrita, interpretação e manipulação de registros arcanos, capaz de transformar o conhecimento escrito em ferramentas mágicas.\nPassiva de Especialização concede o título de Escriba.\nGrimório Desperto\nAção Padrão - 3 PEVs\nEfeito:o personagem possui um grimório mágico vinculado a si, que concede os seguintes benefícios:\n- O personagem pode conjurar suas magias como se estivesse ocupando o espaço do grimório, utilizando-o como ponto de origem para seus efeitos, respeitando o alcance e as limitações da magia.\n- O grimório pode manifestar uma projeção espectral flutuante, capaz de enxergar, ouvir e compartilhar suas percepções telepaticamente com o personagem.\nLimitação:a conjuração remota exige que o grimório esteja dentro de 10 espaços. A projeção espectral não pode atravessar objetos sólidos e desaparece caso o grimório seja destruído ou dispensado.\nPena Viva\nAção Total - 5 PEVs\nAo terminar um descanso, o personagem pode utilizar sua Pena Mágica para produzir um pergaminho contendo uma magia ou técnica que conheça. O pergaminho permite executar o efeito registrado uma única vez, sem precisar utilizar o procedimento habitual de conjuração ou execução usando os atributos do usuário, sejam eles quais forem.\nApós sua utilização, o pergaminho é consumido.\nLimitação:o personagem só pode preparar uma quantidade máxima de pergaminhos igual sua Sabedoria, e os efeitos registrados devem respeitar os limites de Ranque e os requisitos de utilização da habilidade.",
+  "notas": "",
+  "chave": "conhecimento.escriba"
+ },
+ {
+  "name": "Pena Viva",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "informacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Tipo:Mímico / Exclusivo Escriba\nPreço:120 Zodia p/ Reparo.\nHabilidades:\nVer Escriba",
+  "notas": "",
+  "chave": "conhecimento.pena-viva"
+ },
+ {
+  "name": "Grimório Desperto",
+  "disciplina": "conhecimento",
+  "ranque": "B",
+  "tipo": "informacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Tipo:Mímico / Exclusivo Escriba\nPreço:100 Zodia p/ Reparo.\nHabilidades:\nVer Escriba",
+  "notas": "",
+  "chave": "conhecimento.grimorio-desperto"
  },
  {
   "name": "Frase em Diferentes Línguas",
@@ -1144,103 +1199,103 @@
   "chave": "conhecimento.inari"
  },
  {
-  "name": "Mente Preparada",
+  "name": "Geografia",
   "disciplina": "conhecimento",
   "ranque": "C",
   "tipo": "narrativa",
   "custo": 0,
   "recurso": "",
-  "descricao": "Antes de realizar uma tarefa baseada em conhecimento, você pode declarar uma informação que teria estudado anteriormente. Se for plausível que alguém com seu conhecimento pudesse saber disso, o mestre confirma ou ajusta a informação.\nÉ o equivalente intelectual de:\n\"Espera. Eu já li sobre isso.\"",
+  "descricao": "Estudo dos territórios, regiões, formações naturais, ecossistemas, fronteiras e características geográficas.\nO personagem possui conhecimentos sobre a organização espacial do mundo, incluindo características dos territórios, distribuição de recursos naturais, regiões habitadas e fenômenos geográficos.\nEfeito: ao observar mapas, terrenos ou informações sobre determinada região, pode realizar um teste de Sabedoria para interpretar características geográficas e compreender as particularidades do território.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Características naturais e formações geográficas.\n- Localização de rios, montanhas, vales e outros acidentes naturais.\n- Fronteiras territoriais e divisão regional.\n- Clima predominante e características ambientais.\n- Rotas comerciais e conexões geográficas conhecidas.\n- Particularidades de regiões e territórios específicos.\nQuando possuir informações suficientes sobre uma região, o personagem pode reconhecer possíveis caminhos e características relevantes para o deslocamento.\nAplicação: interpretar um mapa de Atária, reconhecer uma cadeia montanhosa ou identificar as características ambientais de uma região desconhecida.\nLimitação: não permite encontrar automaticamente locais escondidos, rastrear pessoas ou determinar a posição exata do personagem. Também não garante que mapas antigos ou informações geográficas estejam atualizados.",
   "notas": "",
-  "chave": "conhecimento.mente-preparada"
+  "chave": "conhecimento.geografia"
  },
  {
-  "name": "Análise Rápida",
+  "name": "Medicina",
   "disciplina": "conhecimento",
   "ranque": "C",
   "tipo": "narrativa",
   "custo": 0,
   "recurso": "",
-  "descricao": "Quando surge um fenômeno, objeto, criatura ou situação desconhecida, você pode realizar imediatamente um teste de Conhecimento para obter uma informação prática sobre aquilo.",
+  "descricao": "Estudo da estrutura corporal, fisiologia, doenças, ferimentos e funcionamento dos organismos vivos.\nO personagem possui conhecimentos sobre o funcionamento dos corpos, incluindo órgãos, sistemas biológicos, processos fisiológicos, enfermidades e condições que afetam a saúde.\nEfeito: após examinar um organismo, pode realizar um teste de Sabedoria para identificar condições físicas, compreender lesões e reconhecer possíveis enfermidades.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Estrutura anatômica e funcionamento dos órgãos.\n- Identificação de ferimentos e lesões.\n- Sintomas e possíveis causas de doenças.\n- Alterações fisiológicas e anomalias corporais.\n- Sinais de intoxicação, infecção ou deterioração.\n- Procedimentos médicos e tratamentos conhecidos.\nQuando examinar organismos de espécies conhecidas, o personagem pode reconhecer particularidades anatômicas e condições que seriam incomuns para aquela espécie.\nAplicação: identificar a gravidade de um ferimento, reconhecer sintomas de envenenamento ou compreender uma anomalia anatômica em uma criatura.\n- Você pode recuperar 1d8+Precisão de 1 alvo ou remover 1 efeito negativo simples caso tenha um kit médico.",
   "notas": "",
-  "chave": "conhecimento.analise-rapida"
- },
- {
-  "name": "Cruciverbista",
-  "disciplina": "conhecimento",
-  "ranque": "C",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Quando possui duas ou mais informações relacionadas a um problema, você pode tentar estabelecer uma conexão entre elas. O mestre revela uma relação que possa ser sustentada pelas evidências disponíveis.\nExemplo:\n\"Aquele símbolo estava na porta da cripta.\"\n\"E o mesmo símbolo apareceu na moeda que encontramos.\"\nConexão Improvável: existe uma relação entre a cripta e quem produziu a moeda.\nNão permite inventar fatos. Permite perceber relações que estavam escondidas.",
-  "notas": "",
-  "chave": "conhecimento.cruciverbista"
- },
- {
-  "name": "Decifrar",
-  "disciplina": "conhecimento",
-  "ranque": "D",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Você pode interpretar códigos, mapas, símbolos, inscrições, documentos ou sistemas que possua conhecimento suficiente para compreender.",
-  "notas": "",
-  "chave": "conhecimento.decifrar"
- },
- {
-  "name": "Solução Improvisada",
-  "disciplina": "conhecimento",
-  "ranque": "D",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Ao compreender como algo funciona, você pode improvisar uma solução usando os materiais e ferramentas disponíveis.",
-  "notas": "",
-  "chave": "conhecimento.solucao-improvisada"
- },
- {
-  "name": "Bestiário",
-  "disciplina": "conhecimento",
-  "ranque": "D",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Ao observar uma criatura que conhece, consegue identificar características relevantes de seu comportamento, habitat, capacidades ou hábitos.",
-  "notas": "",
-  "chave": "conhecimento.bestiario"
- },
- {
-  "name": "Memória Precisa",
-  "disciplina": "conhecimento",
-  "ranque": "E",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Capacidade de memorizar e recuperar informações adquiridas por meio de estudos.\nO personagem possui facilidade para reter conteúdos, organizar informações e recordar aquilo que já aprendeu.\nEfeito: permite recordar com precisão informações estudadas anteriormente, incluindo textos, diagramas, mapas, fórmulas, nomes e sequências de instruções.\nQuando confrontado com um problema relacionado a seus estudos, pode realizar um teste de Sabedoria para recordar uma informação específica que tenha aprendido.\nAplicação: recordar uma passagem de um livro consultado anteriormente, lembrar a localização de uma região em um mapa ou reproduzir uma fórmula alquímica que tenha estudado.\nLimitação: não permite recordar informações que nunca foram estudadas nem compreender automaticamente o funcionamento de algo apenas por ter memorizado sua descrição.\nExtra: Rola 1d10 a mais durante as Provas em Aaasimundia.",
-  "notas": "",
-  "chave": "conhecimento.memoria-precisa"
- },
- {
-  "name": "Cultura Geral",
-  "disciplina": "conhecimento",
-  "ranque": "E",
-  "tipo": "narrativa",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Conhecimento sobre costumes, civilizações, instituições, acontecimentos e particularidades do mundo.\nO personagem possui familiaridade com informações gerais sobre as sociedades e regiões que estudou.\nEfeito: permite reconhecer símbolos, bandeiras, brasões, títulos nobiliárquicos, costumes, tradições e instituições conhecidas. Também permite recordar informações gerais sobre reinos, organizações e figuras históricas importantes.\nAo encontrar uma cultura desconhecida, pode realizar um teste de Sabedoria para identificar semelhanças com conhecimentos que já possui.\nAplicação: reconhecer o brasão de uma família Grão-D'oro, identificar a procedência de um uniforme militar ou compreender o significado de um costume de Wulan.\nLimitação: não permite conhecer segredos políticos, informações confidenciais ou acontecimentos que não tenham sido documentados ou estudados.",
-  "notas": "",
-  "chave": "conhecimento.cultura-geral"
+  "chave": "conhecimento.medicina"
  },
  {
   "name": "Mecânica",
   "disciplina": "conhecimento",
-  "ranque": "E",
+  "ranque": "C",
   "tipo": "narrativa",
   "custo": 0,
   "recurso": "",
   "descricao": "Compreensão dos princípios mecânicos que permitem o funcionamento de máquinas, ferramentas e dispositivos artificiais.\nO personagem possui conhecimentos sobre engrenagens, alavancas, sistemas de transmissão, motores, mecanismos de acionamento e outros componentes mecânicos. Sua familiaridade permite compreender o funcionamento de máquinas convencionais, mesmo quando não está familiarizado com um modelo específico.\nEfeito: ao examinar um dispositivo mecânico, o personagem pode realizar um teste de Sabedoria para compreender sua função, identificar seus componentes principais e reconhecer possíveis defeitos ou irregularidades.\nEm caso de sucesso, o mestre deve fornecer informações pertinentes sobre o funcionamento do mecanismo e indicar como ele pode ser operado, caso isso seja possível a partir de sua estrutura.\nAplicação: descobrir como abrir um mecanismo de engrenagens, identificar a causa de uma máquina defeituosa, compreender o funcionamento de um elevador mecânico ou reconhecer o sistema de acionamento de uma armadilha.\nLimitação: compreender o funcionamento de um mecanismo não significa conseguir repará-lo ou construí-lo. Isso pode exigir ferramentas, materiais e conhecimentos adicionais.",
   "notas": "",
   "chave": "conhecimento.mecanica"
+ },
+ {
+  "name": "Comércio",
+  "disciplina": "conhecimento",
+  "ranque": "D",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo dos mercados, sistemas financeiros, moedas, recursos, produção e relações comerciais.\nO personagem possui conhecimentos sobre atividades econômicas, sistemas monetários e relações comerciais. Compreende os princípios de oferta e demanda, circulação de recursos, rotas comerciais e organização dos mercados.\nEfeito: diante de mercadorias, transações ou informações econômicas, pode realizar um teste de Sabedoria para compreender seu valor comercial, reconhecer características de determinado mercado e interpretar relações econômicas.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Identificação de moedas e sistemas monetários.\n- Valores comerciais e preços praticados em mercados conhecidos.\n- Origem e circulação de mercadorias.\n- Rotas comerciais e principais centros econômicos.\n- Oferta, demanda e escassez de determinados recursos.\n- Relações econômicas entre reinos e organizações.\n- Identificação de monopólios e práticas comerciais conhecidas.\nQuando examinar um mercado estrangeiro, o personagem pode reconhecer diferenças econômicas e compreender o valor relativo de determinados produtos.\nAplicação: identificar uma moeda estrangeira, avaliar o valor comercial de uma carga de minérios ou compreender a importância econômica de uma rota comercial.\n- Pode negociar com mais facilidade vendendo por mais caro e comprando por mais barato.\nLimitação: não garante sucesso em negociações, barganhas ou investimentos. Também não permite determinar preços exatos de mercadorias raras sem informações suficientes sobre o mercado.",
+  "notas": "",
+  "chave": "conhecimento.comercio"
+ },
+ {
+  "name": "História",
+  "disciplina": "conhecimento",
+  "ranque": "D",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo dos acontecimentos históricos, civilizações, guerras, dinastias e transformações sociais ao longo do tempo.\nO personagem possui conhecimentos sobre a história dos povos e reinos, incluindo acontecimentos importantes, figuras históricas, períodos políticos, conflitos e civilizações antigas.\nEfeito: diante de registros, monumentos, documentos ou informações históricas, pode realizar um teste de Sabedoria para reconhecer acontecimentos, identificar personagens históricos e compreender o contexto de determinado período.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Acontecimentos históricos relacionados ao local ou objeto.\n- Figuras importantes, governantes e personalidades do passado.\n- Origem e desenvolvimento de reinos e civilizações.\n- Guerras, revoluções, tratados e conflitos históricos.\n- Contexto e consequências de acontecimentos passados.\nQuando houver registros fragmentados ou informações contraditórias, o personagem pode tentar estabelecer relações entre diferentes fontes históricas.\nAplicação: reconhecer as ruínas de uma antiga civilização, identificar a origem de uma guerra ou descobrir a importância histórica de determinado artefato.\nLimitação: não revela automaticamente acontecimentos desconhecidos, segredos históricos ou informações deliberadamente apagadas dos registros. A disciplina também não substitui a investigação necessária para encontrar documentos ou evidências.",
+  "notas": "",
+  "chave": "conhecimento.historia"
+ },
+ {
+  "name": "Criaturas",
+  "disciplina": "conhecimento",
+  "ranque": "D",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo da anatomia, comportamento, habitat e características biológicas de criaturas.\nO personagem possui conhecimentos sobre organismos e seres vivos, incluindo criaturas mágicas e monstros conhecidos.\nEfeito: após observar uma criatura, pode realizar um teste de Sabedoria para identificar informações sobre sua espécie, anatomia, comportamento, alimentação, habitat e características biológicas.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Características físicas e anatômicas.\n- Comportamento habitual e instintos.\n- Formas conhecidas de reprodução.\n- Habitat e alimentação.\n- Adaptações naturais e características especiais.\nQuando a criatura for conhecida, o personagem pode identificar características adicionais que sejam relevantes para a situação.\nAplicação: estudar um Canis Fenirs, reconhecer os hábitos de uma criatura subterrânea ou descobrir como determinado monstro utiliza seus sentidos.\nLimitação: não revela automaticamente atributos, resistências, imunidades ou fraquezas secretas. Para explorar vulnerabilidades, é necessário obter informações suficientes e realizar uma análise apropriada.",
+  "notas": "",
+  "chave": "conhecimento.criaturas"
+ },
+ {
+  "name": "Arcanologia",
+  "disciplina": "conhecimento",
+  "ranque": "E",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo dos princípios da magia, do mana, das manifestações arcanas e dos fenômenos mágicos.\nO personagem possui conhecimentos teóricos sobre o funcionamento da magia, incluindo suas manifestações, estruturas, aplicações e princípios fundamentais. Compreende conceitos relacionados à manipulação de mana e às diferentes formas de expressão arcana.\nEfeito: após observar uma manifestação mágica, técnica ou fenômeno arcano, pode realizar um teste de Sabedoria para identificar sua natureza e compreender seus princípios de funcionamento.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Identificação de manifestações e fenômenos mágicos.\n- Reconhecimento de padrões e estruturas arcanas.\n- Princípios teóricos relacionados ao mana.\n- Características conhecidas de determinadas técnicas.\n- Possíveis aplicações e finalidades de uma manifestação.\n- Relações entre diferentes tradições e escolas mágicas.\nQuando observar uma manifestação conhecida, o personagem pode identificar particularidades que indiquem sua origem ou método de execução.\nAplicação: reconhecer a natureza de uma barreira mágica, compreender os princípios de uma técnica desconhecida ou identificar padrões arcanos em um artefato.\nLimitação: não permite aprender, reproduzir ou anular automaticamente técnicas mágicas. Também não revela custos, efeitos ocultos ou propriedades desconhecidas sem investigação apropriada.",
+  "notas": "",
+  "chave": "conhecimento.arcanologia"
+ },
+ {
+  "name": "Heráldica",
+  "disciplina": "conhecimento",
+  "ranque": "E",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo dos brasões, símbolos nobiliárquicos, estandartes, insígnias, linhagens e tradições familiares.\nO personagem possui conhecimentos sobre a simbologia utilizada por famílias nobres, casas aristocráticas, ordens militares, instituições e organizações. Compreende as convenções heráldicas e suas relações com a identidade e a história dos grupos.\nEfeito: após observar um brasão, estandarte, insígnia ou símbolo institucional, pode realizar um teste de Sabedoria para identificar sua origem, significado e possíveis associações.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Identidade da família, casa ou organização representada.\n- Significado das cores, figuras e elementos do brasão.\n- Relações de parentesco e linhagens conhecidas.\n- Títulos, posições e tradições associadas ao símbolo.\n- Variações históricas e alterações de determinada insígnia.\nQuando o símbolo pertencer a uma linhagem conhecida, o personagem pode identificar conexões com outras famílias ou organizações.\nAplicação: reconhecer o brasão de uma família nobre, identificar a ordem militar responsável por uma fortaleza ou descobrir a qual reino pertence uma bandeira desconhecida.\nLimitação: não revela automaticamente a identidade de quem utiliza determinado símbolo, especialmente quando há falsificações, apropriações ou símbolos secretos. Também não comprova relações de parentesco sem evidências adicionais.",
+  "notas": "",
+  "chave": "conhecimento.heraldica"
+ },
+ {
+  "name": "Religião",
+  "disciplina": "conhecimento",
+  "ranque": "E",
+  "tipo": "narrativa",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Estudo das divindades, panteões, mitos de criação, doutrinas religiosas e tradições sagradas.\nO personagem possui conhecimentos sobre as religiões, divindades e tradições espirituais dos diferentes povos. Compreende mitos, narrativas sagradas, símbolos religiosos, cultos e registros relacionados ao divino.\nEfeito: diante de símbolos, rituais, textos ou manifestações religiosas, pode realizar um teste de Sabedoria para identificar sua origem e compreender seu significado teológico ou mitológico.\nEm caso de sucesso, o mestre pode revelar informações pertinentes, como:\n- Identidade e atribuições de divindades conhecidas.\n- Mitos de criação e narrativas religiosas.\n- Símbolos, relíquias e representações sagradas.\n- Doutrinas, cultos e tradições religiosas.\n- Relações entre divindades e seus seguidores.\n- Registros de milagres e acontecimentos sagrados.\nQuando examinar uma tradição religiosa conhecida, o personagem pode identificar suas particularidades e diferenças em relação a outras crenças.\nAplicação: reconhecer um símbolo de Leharim, compreender uma lenda sobre Rhomir Odar ou identificar a origem de uma cerimônia religiosa.\nLimitação: conhecer uma religião não significa compartilhar de sua fé. A disciplina não concede milagres, bênçãos, poderes divinos ou capacidade de estabelecer contato com divindades.",
+  "notas": "",
+  "chave": "conhecimento.religiao"
  },
  {
   "name": "Perfurmista",
@@ -1282,7 +1337,7 @@
   "tipo": "tecnica",
   "custo": 0,
   "recurso": "",
-  "descricao": "Técnica - Criar é uma Ação Padrão / Usar é uma ação de movimento\nCombina Flores para criar uma área 3x3 de fumaça cheirosa tendo você como centro, que afeta todos dentro da mesma com uma ou duas propriedade específica dos materiais usados.\nPode ser usada imediatamente ou guardada dentro de um frasco.\n| Receita | Efeito | Materiais |\n|---|---|---|\n| Fragrância Revigorante | Recupera 3d8+Precisão*2 PEVs dos alvos na área. Dura 3 rodadas. | ×2 Flynx |\n| Perfume da Fúria | Aplica ×3 Fúria na área caso falhe em um teste de Mente. Dura 3 rodadas. | ×2 Burnessa |\n| Essência do Surto Mental | Alvos recuperam 3 de Mana imediatamente. Efeito Imediato | ×2 Zenoa |\n| Névoa Entorpecente | Aplica ×3 Sono na área caso falhe em um teste de Mente. Dura 2 rodadas. | ×2 Zenoa |\n| Aroma Estimulante | Concede ×3 Celeridade na área. Efeito Imediato | ×2 Sarabí |",
+  "descricao": "Técnica - Criar é uma Ação Padrão / Usar é uma ação de movimento\nCombina Flores para criar uma área 3x3 de fumaça cheirosa tendo você como centro, que afeta todos dentro da mesma com uma ou duas propriedade específica dos materiais usados.\nPode ser usada imediatamente ou guardada dentro de um frasco.\n| Receita | Efeito | Materiais |\n|---|---|---|\n| Fragrância Revigorante | Recupera 3d8+Precisão*2 PEVs dos alvos na área. Dura 3 rodadas. | ×2 Flynx |\n| Perfume da Fúria | Aplica ×3 Fúria na área caso falhe em um teste de Mente. Dura 3 rodadas. | ×2 Burnessa |\n| Essência do Surto Mental | Alvos recuperam 3 de Mana imediatamente. Efeito Imediato | ×2 Zenoa |\n| Névoa Entorpecente | Aplica ×3 Sonolento na área caso falhe em um teste de Mente. Dura 2 rodadas. | ×2 Zenoa |\n| Aroma Estimulante | Concede ×3 Celeridade na área. Efeito Imediato | ×2 Sarabí |",
   "notas": "",
   "chave": "alquimia.perfume"
  },
@@ -1474,7 +1529,40 @@
   "chave": "influencia.ler-pessoa"
  },
  {
-  "name": "Trabalho de Pernas",
+  "name": "Peregrino",
+  "disciplina": "movimentacao",
+  "ranque": "B",
+  "tipo": "especializacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "O domínio dos céus permite ao personagem atravessar grandes distâncias e campos de batalha utilizando montarias voadoras.\nPassiva de Especialização concede o título de Peregrino.\nCom o Vento...\nPassiva enquanto montado\nEnquanto estiver montado em uma criatura voadora, o personagem recebe os seguintes benefícios assim como descrito no efeito Voador\nLimitação:.\n- Ao desmontar, perde imediatamente todos os benefícios desta especialização.\n- A especialização não concede conhecimento sobre alimentação, saúde, comportamento, treinamento ou domesticação da montaria. Essas atividades exigem a perícia Animais.\nAmigo do Céu\nPassiva\nDiferentes montarias oferecem certos bônus:\nPégaso+1 defesa enquanto montado\nGrifo+2 acerto com armas enquanto montado\nSerpe+2 dano com armas enquanto montado\nOutroPerguntar ao mestre",
+  "notas": "",
+  "chave": "movimentacao.peregrino"
+ },
+ {
+  "name": "Pioneiro",
+  "disciplina": "movimentacao",
+  "ranque": "B",
+  "tipo": "especializacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "O domínio dos terrenos permite ao personagem atravessar ambientes hostis e obstáculos naturais com extraordinária facilidade.\nPassiva de Especialização concede o título de Pioneiro.\nO personagem recebe os seguintes benefícios:\n- Terreno Familiar: terrenos difíceis não aumentam o custo de seu deslocamento.\n- Escalador Experiente: escaladas custam metade do movimento normal, arredondado para cima.\n- Passagem Natural: pode atravessar obstáculos naturais, como raízes, pedras, vegetação densa e pequenos desníveis, sem sofrer penalidades de movimentação.\n- Travessia: recebe vantagem em testes relacionados a superar obstáculos físicos durante deslocamentos.\nLimitação: não ignora obstáculos completamente intransponíveis, superfícies sem apoio ou efeitos sobrenaturais que impeçam a movimentação. Os benefícios não se aplicam a deslocamentos realizados por voo ou montaria.",
+  "notas": "",
+  "chave": "movimentacao.pioneiro"
+ },
+ {
+  "name": "Nictante",
+  "disciplina": "movimentacao",
+  "ranque": "B",
+  "tipo": "especializacao",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "O personagem domina técnicas extraordinárias de deslocamento, utilizando as sombras para desaparecer de um lugar e surgir em outro.\nPassiva de Especialização concede o título de Nictante.\nPasso Sombrio\nAção Rápida - 3 PEVs\nAparece de maneira inexplicável a até 3 espaços para um local desocupado que consiga perceber. Após o deslocamento, pode realizar um Ataque Rápido, dentro da mesma ação.\nSombra Asfixiante\nAção de Movimento - 3 PEVs\nAparece de maneira inexplicável em um espaço a até 3 espaços. Ao chegar, inimigos em até 2 espaços recebem Enraizado caso falhem em um teste de Corpo.",
+  "notas": "",
+  "chave": "movimentacao.nictante"
+ },
+ {
+  "name": "Impulso",
   "disciplina": "movimentacao",
   "ranque": "C",
   "tipo": "passiva",
@@ -1482,43 +1570,43 @@
   "recurso": "",
   "descricao": "Passiva\nSeu deslocamento base a pé é aumentado em +1.",
   "notas": "",
-  "chave": "movimentacao.trabalho-de-pernas"
+  "chave": "movimentacao.impulso"
  },
  {
-  "name": "Movimento Impossível",
-  "disciplina": "movimentacao",
-  "ranque": "C",
-  "tipo": "reacao",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Reação\nDurante seu movimento, você pode realizar uma manobra que normalmente exigiria uma combinação de ações: correr pela parede por um instante, saltar sobre uma criatura, deslizar por uma abertura estreita, mudar de direção no ar ou atravessar o espaço de um inimigo.\n-Normalmente você usaria 2 ações de movimento mas com essa passiva você só usa 1 Ação de Movimento.\nO movimento ainda precisa ser fisicamente plausível.",
-  "notas": "",
-  "chave": "movimentacao.movimento-impossivel"
- },
- {
-  "name": "Giro de Corpo",
+  "name": "Nadador",
   "disciplina": "movimentacao",
   "ranque": "C",
   "tipo": "passiva",
   "custo": 0,
   "recurso": "",
-  "descricao": "Passiva\nConcede +2 de Defesa contra alvos que estejam usando armas Vetoriais ou com alcance maior que 2.",
+  "descricao": "Passiva\nRemove a penalidade de movimentação na água, tempo máximo de natação e trava combates na água sem penalidades.",
   "notas": "",
-  "chave": "movimentacao.giro-de-corpo"
+  "chave": "movimentacao.nadador"
  },
  {
-  "name": "Passo de Combate",
+  "name": "Ler o Vento",
+  "disciplina": "movimentacao",
+  "ranque": "C",
+  "tipo": "passiva",
+  "custo": 0,
+  "recurso": "",
+  "descricao": "Passiva\nConcede +2 de Defesa contra alvos que estejam usando armas Vetoriais ou com alcance maior que 2.\nAlém disso reduz o dano da queda pela metade, se for menor ou igual a 3 anule o dano.",
+  "notas": "",
+  "chave": "movimentacao.ler-o-vento"
+ },
+ {
+  "name": "Predação",
   "disciplina": "movimentacao",
   "ranque": "D",
-  "tipo": "tecnica",
-  "custo": 1,
+  "tipo": "reacao",
+  "custo": 2,
   "recurso": "pev",
-  "descricao": "Técnica • 1 PEV\nDepois de acertar um ataque, mova-se até 2 espaços.\nAinda gera Ataques de Oportunidade.",
+  "descricao": "Reação • 2 PEVs\nDurante a manutenção, caso não haja alvos no alcance 1. Pode se deslocar até 2 espaços.\nAinda gera Ataques de Oportunidade.",
   "notas": "",
-  "chave": "movimentacao.passo-de-combate"
+  "chave": "movimentacao.predacao"
  },
  {
-  "name": "Passo Evasivo",
+  "name": "Rolamento",
   "disciplina": "movimentacao",
   "ranque": "D",
   "tipo": "reacao",
@@ -1526,10 +1614,10 @@
   "recurso": "pev",
   "descricao": "Reação • 1 PEV\nQuando um ataque errar você, mova-se 1 espaço imediatamente sem provocar Ataques de Oportunidade",
   "notas": "",
-  "chave": "movimentacao.passo-evasivo"
+  "chave": "movimentacao.rolamento"
  },
  {
-  "name": "Passo Fantasma",
+  "name": "Esgueirar",
   "disciplina": "movimentacao",
   "ranque": "D",
   "tipo": "passiva",
@@ -1537,7 +1625,7 @@
   "recurso": "pev",
   "descricao": "Passiva • 1 PEV\nDurante a manutenção, pode se mover 1 espaço.\nAinda gera Ataques de Oportunidade.",
   "notas": "",
-  "chave": "movimentacao.passo-fantasma"
+  "chave": "movimentacao.esgueirar"
  },
  {
   "name": "Acrobacia",
@@ -1546,7 +1634,7 @@
   "tipo": "passiva",
   "custo": 0,
   "recurso": "",
-  "descricao": "Passiva - Custo de 1 a 5\nVocê pode atravessar obstáculos, saltar pequenos vãos, passar por baixo de ataques ou alcançar posições elevadas sem interromper seu movimento, desde que a ação seja fisicamente possível.",
+  "descricao": "Passiva - Custo de 1d6 PEVs\nVocê pode atravessar obstáculos, saltar pequenos vãos, passar por baixo de ataques ou alcançar posições elevadas sem interromper seu movimento, desde que a ação seja fisicamente possível.\nAo realizar a manobra role 1d6: o resultado é o custo de ativação.",
   "notas": "",
   "chave": "movimentacao.acrobacia"
  },
@@ -1711,7 +1799,7 @@
   "tipo": "tecnica",
   "custo": 1,
   "recurso": "pev",
-  "descricao": "Técnica • 1 PEV\nVocê e seu animal parceiro podem executar uma ação coordenada sem comunicação verbal.\nExemplo: você olha para a esquerda, o animal entende que deve contornar pela direita. Você avança, ele bloqueia a fuga.\nNa prática, ataca juntamente com seu animal. O animal causa 1d adicional de dano em ataques físicos.",
+  "descricao": "Técnica • 1 PEV\nVocê e seu animal parceiro podem executar uma ação coordenada sem comunicação verbal.\nExemplo: você olha para a esquerda, o animal entende que deve contornar pela direita. Você avança, ele bloqueia a fuga.\nNa prática, ataca juntamente com seu animal. O animal causa 1d adicional de dano em ataques físicos.\nNa prática, você ataca juntamente com seu animal: o animal causa 1d adicional de dano em ataques físicos.",
   "notas": "",
   "chave": "animais.coordenacao-animal-c"
  },
@@ -1727,7 +1815,7 @@
   "chave": "animais.treinamento-especializado"
  },
  {
-  "name": "Coordenação Animal",
+  "name": "Ataque Sincronizado",
   "disciplina": "animais",
   "ranque": "D",
   "tipo": "tecnica",
@@ -1755,7 +1843,7 @@
   "tipo": "tecnica",
   "custo": 1,
   "recurso": "pev",
-  "descricao": "Técnica - 1 PEV\nSe você percorrer pelo menos 3 espaços montado antes de atacar, recebe +1d dano no ataque.\n- O bônus passa para +2d se for uma arma de Haste.",
+  "descricao": "Técnica - 1 PEV\nSe você percorrer pelo menos 3 espaços montado antes de atacar, recebe +1d dano no ataque.\n- O bônus passa para +2d se for uma arma de Haste.\nPrecisa ser uma corrida (a ação de movimento e a padrão trocada por movimento).",
   "notas": "",
   "chave": "animais.investida-montada"
  },
@@ -1822,19 +1910,8 @@
   "custo": 0,
   "recurso": "",
   "descricao": "Ranque E: Escavaruja, Morcego Runado, Anta Cascuda\nRanque D: Coletor do Deserto, Coruja Guardiã, Escavador Dentuço\nRanque C: Saguícora, Jardim Viajante",
-  "notas": "🐦 batedor / 🐺 caçador / 🦌 rastreador / 🐢 guardião / 🦅 mensageiro / 🐍 espião",
+  "notas": "🐦 batedor\n🐺 caçador\n🦌 rastreador\n🐢 guardião\n🦅 mensageiro\n🐍 espião",
   "chave": "invocacoes.familiares"
- },
- {
-  "name": "Cimélio",
-  "disciplina": "invocacoes",
-  "ranque": "",
-  "tipo": "informacao",
-  "custo": 0,
-  "recurso": "",
-  "descricao": "Ranque E: Sapo Engrenagem, Ratinho de Corda\nRanque D: Lâmpada Vulpina, Leão Magnata\nRanque C: *(vazio)*",
-  "notas": "",
-  "chave": "invocacoes.cimelio"
  },
  {
   "name": "Mímicos",
@@ -1931,7 +2008,7 @@
   "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Ação Rápida - 0 PEV\nVocê consegue realizar pequenos rituais religiosos capazes de produzir efeitos narrativos relacionados à sua fé:\n- consagrar um local = mortos vivos não podem adentrar a área.\n- realizar uma cerimônia funerária = almas não podem regressar como mortos vivos.\n- purificar um objeto = remover maldições simples de objetos.\n- pedir orientação espiritual = sua divindade lhe ajuda dando orientação sobre o que fazer.\nNão é magia automática. É uma manifestação da sua relação com o sagrado.",
+  "descricao": "Ação Rápida - 0 PEV\nVocê consegue realizar pequenos rituais religiosos capazes de produzir efeitos narrativos relacionados à sua fé:\n- consagrar um local = mortos vivos não podem adentrar a área.\n- realizar uma cerimônia funerária = almas não podem regressar como mortos vivos.\n- purificar um objeto = remover maldições simples de objetos.\n- pedir orientação espiritual = sua divindade lhe ajuda dando orientação sobre o que fazer.\n- reduz o custo de Areia Divina para Bençãos em 50%.\nNão é magia automática. É uma manifestação da sua relação com o sagrado.",
   "notas": "",
   "chave": "fe.rito"
  },

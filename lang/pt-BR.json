@@ -11,7 +11,8 @@
       "heranca": "Herança Sanguínea",
       "linhagem": "Tipo de Herança",
       "manobra": "Manobra de Mana",
-      "fruto": "Fruto"
+      "fruto": "Fruto",
+      "legado": "Legado"
     }
   },
   "GM": {
@@ -51,7 +52,7 @@
       "manaShort": "MP",
       "manaMax": "Mana Máxima",
       "energiaTip": "Energia Vital máxima = {base} + Resiliência × {mult} + bônus da herança",
-      "manaTip": "Mana Máxima = Sabedoria × {mult} + bônus da herança. Começa em 0 em todo combate: +1 a cada teste em que passa e +1 nas rodadas pares. A cada {step} de Mana, +1 em todas as rolagens.",
+      "manaTip": "Mana Máxima = Sabedoria × {mult} + bônus da herança. Começa em 0 em todo combate: +1 a cada teste em que passa e +1 nas rodadas pares. A cada {step} de Mana, +1 em todos os testes.",
       "energiaBonus": "Bônus de Energia Vital",
       "manaBonus": "Bônus de Mana Máxima",
       "bonusTip": "Bônus extra (itens, efeitos, recompensas), somado ao que a herança já dá",
@@ -59,8 +60,8 @@
       "barreira": "Barreira",
       "barreiraShort": "BAR",
       "barreiraTip": "Barreira: PEVs temporários. O dano sai primeiro dela. Máximo: metade da Energia Vital máxima.",
-      "manaBonusShort": "nas rolagens",
-      "manaBonusTip": "A cada 5 pontos de Mana, +1 em todas as rolagens (já somado nos dados)"
+      "manaBonusShort": "nos testes",
+      "manaBonusTip": "A cada 5 pontos de Mana, +1 em todos os testes: acerto, conjuração, resistência e atributos (já somado nos dados; dano e cura não são testes)"
     },
     "Attr": {
       "physical": "Atributos Físicos",
@@ -91,19 +92,34 @@
       "max": "máx. por atributo",
       "ok": "distribuição certa",
       "off": "confira a distribuição",
-      "tip": "Criação: 5 pontos em atributos físicos, 5 em mentais e 5 livres, no máximo 7 em cada um. Os frutos dos marcos somam pontos aqui. A herança vem depois."
+      "tip": "Criação: 7 pontos em atributos físicos, 7 em mentais e 7 livres, no máximo 7 em cada um. Os frutos dos marcos somam pontos aqui. A herança vem depois.",
+      "gained": "Ganhos:",
+      "spent": "Gastos:",
+      "left": "Para distribuir:",
+      "over": "Passou em",
+      "spend": "Gastar 1 ponto aqui",
+      "confirm": "Subir {attr} de {from} para {to} com 1 ponto de {pool}? Não dá para desfazer.",
+      "pool": {
+        "fisicos": "Físicos",
+        "mentais": "Mentais",
+        "livres": "Livres"
+      }
     },
     "Derived": {
       "corpo": "Corpo",
       "mente": "Mente",
       "defesa": "Defesa",
-      "defesaTip": "Defesa = 10 + Agilidade + Percepção. O ataque precisa igualar ou superar."
+      "defesaTip": "10 + (Agilidade + Percepção) / 2"
     },
     "Destiny": {
       "label": "Destinos",
       "hint": "Sorteie 3 tarôs, descarte 1",
       "name": "Destino",
-      "text": "O que este destino diz…"
+      "text": "O que este destino diz…",
+      "tarotTable": "Tarôs do Destino",
+      "full": "Os dois destinos já estão preenchidos.",
+      "draw": "Tarô",
+      "drawTip": "Tira uma carta dos Tarôs do Destino (só na criação)."
     },
     "Heritage": {
       "label": "Herança Sanguínea",
@@ -132,9 +148,9 @@
       "choiceOptionsHint": "separadas por vírgula"
     },
     "Grade": {
-      "tip": "Clique para subir a nota · botão direito para baixar",
+      "tip": "Mestre: clique sobe, botão direito desce",
       "hint": "A evolução das notas, da mais baixa à mais alta",
-      "foot": "Clique na nota para subir, botão direito para baixar · cada disciplina guarda as técnicas aprendidas nela"
+      "foot": "A nota sobe pela seta, com o XP do ranque. Cada ranque abre a escolha das técnicas do compêndio."
     },
     "Technique": {
       "name": "Técnica",
@@ -211,7 +227,8 @@
     "Object": {
       "add": "Novo item",
       "quantidade": "Quantidade",
-      "empty": "Inventário vazio. Use o + para criar ou arraste itens para a ficha."
+      "empty": "Inventário vazio. Use o + para criar ou arraste itens para a ficha.",
+      "valor": "Valor"
     },
     "Item": {
       "nome": "Nome",
@@ -250,11 +267,6 @@
     "Zodia": {
       "label": "Zodia",
       "hint": "O dinheiro do Guerreiro Mágico"
-    },
-    "Slots": {
-      "label": "Espaços",
-      "hint": "Cada item ocupa um espaço. Iniciais: 5 + 1 por ponto de Força.",
-      "extraHint": "Espaços extras (bolsas, magias, recompensas)"
     },
     "Bio": {
       "historia": "História",
@@ -298,7 +310,8 @@
       "barrier": "Dar barreira",
       "none": "Selecione ou mire os tokens que recebem.",
       "notOwner": "Você não controla {name}.",
-      "damaged": "{name}: {n} de dano ({b} na Barreira)."
+      "damaged": "{name}: {n} de dano ({b} na Barreira).",
+      "spellMissed": "{name}: a magia ({total}) não vence a Defesa ({defesa})."
     },
     "Accident": {
       "dreno": "Dreno de Mana:",
@@ -379,14 +392,21 @@
         "interpor": "Interpor (reação no cartão do ataque)",
         "postura": "Postura Defensiva (+2 de Defesa até a próxima ação)",
         "provocar": "Provocar (alvo a até 6 espaços testa Mente contra 10 + Precisão; 2 rodadas)"
-      }
+      },
+      "askResist": "{name} vai resistir a {effect} (dificuldade {dc}). Gastar {n} de Mana para +2?"
     },
     "Fruit": {
       "ponto": "Ponto",
       "fisico": "1 ponto físico",
       "mental": "1 ponto mental",
       "livre": "1 ponto livre",
-      "eaten": "{name} comeu o fruto e ganhou {point} para distribuir."
+      "eaten": "{name} comeu o fruto e ganhou {point}.",
+      "maestria": "XP de Maestria",
+      "maestriaN": "{n} pontos de maestria",
+      "quantia": "Pontos de maestria",
+      "quantiaTip": "Só para o fruto de Maestria: quanto XP ele dá.",
+      "eat": "Comer",
+      "confirm": "Comer {fruit}? Você ganha {point} e o fruto some."
     },
     "Damage": {
       "label": "Tipo de dano",
@@ -431,7 +451,7 @@
       "woke": "{name} acordou com o dano (Sono).",
       "shockHold": "Choque: {name} passou no teste de Mente ({total} vs 12) e segura o que tem em mãos.",
       "shockDrop": "Choque: {name} falhou no teste de Mente ({total} vs 12) e deixa cair o objeto que segurava!",
-      "shockChain": "Choque atrai a eletricidade: {name} também é atingido (perto de {other}).",
+      "shockChain": "{name} atrai a magia elétrica que ia em {other}.",
       "wetCold": "{name} está Molhado: o Frio aumenta a Geladura em 1.",
       "coralHeal": "Coral: {name} causou dano e é curado em {n}.",
       "coralStone": "Coral: {name} agiu sem causar dano e é Petrificado!",
@@ -479,7 +499,15 @@
         "fluxo": "o Fluxo Hídrico",
         "expurgar": "o Expurgo",
         "derrubado": "ser derrubado"
-      }
+      },
+      "backInFight": "{name} volta ao combate e rola a iniciativa de novo.",
+      "immuneCreature": "{name} é imune a {effect}.",
+      "asleep": "{name} adormece (8 de Sonolento).",
+      "noActDead": "{name} está morto.",
+      "noActDown": "{name} está inconsciente.",
+      "noActAsleep": "{name} está dormindo.",
+      "noActExhausted": "{name} está exaurido (Mana negativa).",
+      "outOfReach": "fora do alcance da arma"
     },
     "Ability": {
       "label": "Habilidades da Herança",
@@ -572,10 +600,10 @@
       },
       "vislumbre": {
         "name": "Vislumbre Estratégico",
-        "text": "Reação nos cartões de teste, ataque e conjuração: 2 de Mana por ponto mudado num dado, para cima ou para baixo. Crítico assim acerta sempre e ignora Defesa e Redução de Dano, sem dobrar dano nem acúmulos.",
+        "text": "Reação nos cartões de teste, ataque e conjuração: 2 de Mana por ponto mudado num dado, para cima ou para baixo. Crítico assim acerta sempre (ignora a Defesa), sem dobrar dano nem acúmulos.",
         "ask": "Escolha o novo valor de cada dado (2 de Mana por ponto mudado). Mana: {mana}.",
         "paid": "{name} gasta {n} de Mana para mudar {moved} ponto(s) nos dados.",
-        "sure": "Acerto garantido pelo Vislumbre: ignora Defesa e Redução de Dano, sem dobrar."
+        "sure": "Acerto garantido pelo Vislumbre: ignora a Defesa, sem dobrar."
       },
       "improvisacao": {
         "name": "Improvisação",
@@ -598,7 +626,7 @@
       },
       "capital": {
         "name": "Recuperar Capital",
-        "text": "Nova aventura ou fase: o Capital volta ao máximo.",
+        "text": "Nova aventura ou fase: o Capital volta ao máximo (no fim de cena volta 1 sozinho).",
         "done": "{name} recupera o Capital ({n})."
       },
       "escamas": {
@@ -625,7 +653,7 @@
       },
       "tirano": {
         "name": "Compleição do Tirano",
-        "text": "Abre as asas (ação padrão) e fica Voador; de novo para pousar."
+        "text": "Abre as asas (ação de movimento) e fica Voador; de novo para pousar."
       },
       "asasFolkas": {
         "name": "Asas da Imaginação",
@@ -658,13 +686,13 @@
       },
       "emanacao": {
         "name": "Emanação Titânica",
-        "text": "Ação padrão: uma categoria de tamanho a mais, +2 Resiliência (com os PEV) e duas Marcas por ação. Acaba no fim da cena, com PEV abaixo de −1 ou falha em teste de Mente.",
+        "text": "Ação padrão, uma vez por combate: uma categoria de tamanho a mais, +10 PEVs (somem no fim) e duas Marcas por ação. Acaba no fim da cena, com PEV abaixo de −1 ou falha em teste de Mente.",
         "start": "{name} entra em Emanação Titânica.",
         "end": "A Emanação Titânica de {name} acabou ({why})."
       },
       "artesao": {
         "name": "Artesão Nato",
-        "text": "Ação rápida: uma Marca nos alvos (ou em si). Montanha: Bravura; Brisa: Celeridade; Fortaleza: 2d8 + Precisão de Barreira; Restauração: 2 Álgido; Destruição: 2d8 + Precisão de dano na Barreira. Até 3 ativas.",
+        "text": "Ação rápida: uma Marca nos alvos (ou em si). Montanha: ×3 Bravura; Brisa: ×3 Celeridade; Fortaleza: 2d8 + Precisão de Barreira; Restauração: 2 Álgido; Destruição: 2d8 + Precisão de dano na Barreira. Até 3 ativas.",
         "ask": "Que Marca criar?",
         "marked": "{name} recebe a {mark}.",
         "barrier": "{name} ganha {n} de Barreira.",
@@ -697,7 +725,7 @@
       },
       "dadiva": {
         "name": "Dádiva",
-        "text": "Ao aplicar um efeito positivo, recebe metade dos acúmulos; ao receber, os aliados adjacentes dividem metade (mínimo 1). Automático.",
+        "text": "Ao aplicar um efeito positivo, recebe metade dos acúmulos; ao receber, os aliados adjacentes dividem metade (mínimo 1). Passado por outro Genma, só quem aplicou recebe. Automático.",
         "gave": "Dádiva: {name} também recebe {effect}.",
         "spread": "Dádiva: os aliados de {name} recebem {effect} ×{n}."
       },
@@ -726,9 +754,10 @@
       },
       "senhor": {
         "name": "Senhor da Espécie",
-        "text": "Ação: os animais mirados testam Mente contra 10 + Disciplina; quem falhar passa para o seu lado (1 por Ranque de Guerreiro Mágico).",
+        "text": "Ação: os animais mirados testam Mente contra 10 + Disciplina; quem falhar passa para o seu lado (limite de 3 animais).",
         "resisted": "{name} resiste ao comando.",
-        "controlled": "{name} passa a obedecer {master}."
+        "controlled": "{name} passa a obedecer {master}.",
+        "full": "Já controla 3 animais (o limite)."
       },
       "fera": {
         "name": "A Fera Interior",
@@ -748,13 +777,13 @@
       },
       "aura": {
         "name": "Aura do Vathal",
-        "text": "Magias do seu arcano a até 3 espaços ganham um botão de reação para amplificar (+ nível no arcano), e os acidentes delas caem um nível. Automático.",
+        "text": "Magias do seu arcano na área 3×3 em volta ganham um botão de reação para amplificar (+ nível no arcano), e os acidentes delas caem um nível. Automático.",
         "button": "Amplificar ({name}, +{n})",
         "amplified": "{name} amplifica a magia em +{n}."
       },
       "asasYks": {
         "name": "Corrente Aérea — Voo",
-        "text": "Abre as asas e sopra o vento: fica Voador (ou pousa)."
+        "text": "Abre as asas e sopra o vento (ação de movimento): fica Voador (ou pousa)."
       },
       "aquatico": {
         "name": "Domador das Ondas — Respiração Aquática",
@@ -782,14 +811,14 @@
       },
       "carga": {
         "name": "Carga Sangrenta",
-        "text": "Depois de correr 6 espaços ou mais no turno, um ataque básico extra. Recarga: 6 no d6 da manutenção.",
-        "short": "Correu só {n} espaços neste turno (precisa de 6).",
+        "text": "Depois de uma corrida (movimento + a padrão trocada por movimento) de 6 espaços ou mais, um ataque básico extra. Recarga: 6 no d6 da manutenção.",
+        "short": "Precisa de uma corrida de 6 espaços ou mais neste turno (andou {n}).",
         "noWeapon": "Nenhuma arma para a investida.",
         "done": "{name} investe após correr {n} espaços!"
       },
       "labirintica": {
         "name": "Lógica Labiríntica",
-        "text": "Nos testes de Sobrevivência para não se perder: +2d."
+        "text": "Sempre sabe o norte e não se perde em labirintos ou calabouços/dungeons."
       },
       "equino": {
         "name": "Corpo Equino",
@@ -1133,7 +1162,10 @@
       "fxMissed": "{name} não é afetado por {effect}",
       "zoneUp": "{zone}: área de {n} quadrados por {r} rodadas",
       "zoneUpOpen": "{zone}: área de {n} quadrados (fora de combate, até ser desfeita)",
-      "nothingToCleanse": "Nenhum efeito negativo para remover."
+      "nothingToCleanse": "Nenhum efeito negativo para remover.",
+      "aimRoll": "Teste de Disciplina para acertar",
+      "missed": "{name}: {total} não vence a Defesa {defesa}",
+      "spareAsk": "Aliados na área: poupar quais? ({n} de Mana cada, até {max})"
     },
     "Mastery": {
       "label": "Maestria",
@@ -1468,11 +1500,53 @@
           "kombucha": "Kombucha pronta. Beba (ação de movimento) ou arremesse num aliado a até 3 espaços."
         }
       },
-      "predatorGaze": "Olhar do Predador: acerto garantido"
+      "predatorGaze": "Olhar do Predador: acerto garantido",
+      "foeNear": "Há um inimigo no alcance 1.",
+      "sleight": "{name} distrai {other}.",
+      "medTest": "Teste de Sabedoria",
+      "medHeal": "Tratar: 1d8 + Precisão",
+      "medClean": "Remover 1 efeito simples",
+      "noKit": "Precisa de um kit médico no inventário.",
+      "medHealed": "{name} recupera {n} PEVs.",
+      "medNone": "Nenhum efeito negativo simples.",
+      "medCleaned": "{name} perde {effect}.",
+      "scholarDef": "+{n} de Defesa (2 PEVs)",
+      "scholarHit": "+{n} de Acerto (2 PEVs)",
+      "scholarInfo": "Ler a especialização",
+      "scholarOn": "{name}: +{n} de {what} até a próxima manutenção.",
+      "mechRepair": "Mãos Habilidosas: reparar (1 PEV)",
+      "mechWhat": "Marque um objeto ou construto.",
+      "mechRepaired": "{name} recupera {n} de durabilidade.",
+      "mechWhere": "Clique onde a máquina aparece (até 2 espaços).",
+      "mechBoard": "Subir a bordo (+10 Barreira)",
+      "mechUp": "{name} ativa {what}.",
+      "scribeOpen": "Grimório Desperto (3 PEVs)",
+      "scribePen": "Pena Viva: pergaminho (5 PEVs)",
+      "scribeBook": "Conjurar a partir do grimório",
+      "scribeSelf": "Conjurar a partir de si",
+      "scribeWhere": "Clique onde o grimório aparece (até 10 espaços).",
+      "scribeBookOn": "As magias de {name} partem do grimório (até 10 espaços).",
+      "scribeBookOff": "As magias de {name} partem de si.",
+      "scribeFull": "Limite de {n} pergaminhos preparados.",
+      "scribeWhat": "Magia ou técnica",
+      "scribeScroll": "Executa {name} uma única vez, sem teste e sem custo.",
+      "scribeWrote": "{name} prepara um pergaminho de {spell}.",
+      "shadowStep": "Passo Sombrio (3 PEVs)",
+      "shadowChoke": "Sombra Asfixiante (3 PEVs)",
+      "shadowChoked": "{name} surge das sombras: {n} inimigo(s) testam Corpo contra Enraizado.",
+      "shadowStepped": "{name} surge das sombras.",
+      "shadowHit": "Ataque Rápido",
+      "offerTec": "Pode usar agora, na manutenção:",
+      "mountOf": {
+        "pegaso": "Pégaso: +1 de Defesa",
+        "grifo": "Grifo: +2 de Acerto",
+        "serpe": "Serpe: +2 de dano",
+        "nenhuma": "Sem montaria voadora"
+      }
     },
     "Arms": {
       "label": "Propriedades da arma",
-      "aboveGrade": "Arma de ranque {rank}: sua Maestria em {disc} é {grade}",
+      "aboveGrade": "Arma de ranque {rank}: sua Maestria em {disc} é {grade} (−{n} de acerto e dano).",
       "acrobatic": "{name} salta para trás de {target} (Acrobática)",
       "agile": "Golpe Ágil",
       "alreadySheathed": "A lâmina já está embainhada.",
@@ -1502,7 +1576,6 @@
       "iaijutsu": "Iaijutsu",
       "intercepted": "{name} perde o movimento restante (Interceptadora)",
       "lacerate": "Lacerante: 2 Frágil em {names}",
-      "macabre": "{foe} foi empurrado para fora do alcance de {name} ({weapon}, Macabra): ataque de oportunidade.",
       "metal": "Metal",
       "modeHint": "Arma híbrida: cada golpe segue as regras de uma categoria só.",
       "modeTitle": "Como golpear com {name}?",
@@ -1536,7 +1609,256 @@
       "unloaded": "{name} está descarregada",
       "used": "Já usado neste cartão.",
       "whichWeapon": "Qual arma?",
-      "whom": "De quem?"
+      "whom": "De quem?",
+      "loaded": "{spell} está na munição de {weapon}.",
+      "twoWeapons": "Duas armas: −2 de acerto",
+      "intelligible": "Inteligível: {name} recebe 3 Deslumbre para a próxima magia.",
+      "echo": "Ecoante: {effect}",
+      "magicShot": "Munição Mágica: {spell}",
+      "fade": "Desvanecente: mover 1",
+      "repel": "Repulsora: {name} empurra",
+      "muffled": "Abafadora: {name} recebe Silêncio.",
+      "forged": "{name}: {what}.",
+      "expelled": "Expurgadora: {name} é empurrado {n}.",
+      "castNormal": "Conjurar normalmente",
+      "castShot": "Pôr na munição de {weapon}",
+      "castShotHint": "Munição Mágica: o efeito sai no próximo disparo.",
+      "fadeWhere": "Clique no espaço (1)."
+    },
+    "Action": {
+      "title": "Ações do turno",
+      "tip": "Ações do seu turno: apagam quando são usadas (clique para acender ou apagar). A padrão também paga rápida e movimento.",
+      "howMany": "Quantas vezes?",
+      "dazed": "{name} está Atordoado: só uma ação neste turno.",
+      "none": "{name} já usou a ação {action} neste turno ({what}). Fazer mesmo assim?",
+      "attackAsk": "Que ataque é este?",
+      "attack": {
+        "padrao": "Ataque Padrão",
+        "rapido": "Ataque Rápido"
+      },
+      "spent": "ação gasta",
+      "secondWeapon": "A outra arma",
+      "secondAsk": "O Ataque Padrão usa duas armas. Com qual arma da outra mão?",
+      "oneWeapon": "Só esta",
+      "leftThreat": "{foe} saiu da sua Área de Ameaça: ataque de oportunidade?"
+    },
+    "Grab": {
+      "title": "Agarrar",
+      "unarmed": "Ataque Desarmado",
+      "already": "Já está agarrando alguém.",
+      "held": "agarrado",
+      "break": "{name}: soltar-se (Corpo)",
+      "drop": "Soltar",
+      "freed": "{name} se solta de {other}.",
+      "stays": "{name} continua agarrado por {other}.",
+      "lightOnly": "{name} está agarrado: só ataca com armas Leves ou desarmado.",
+      "wrongTarget": "agarrão: acertou o outro"
+    },
+    "Table": {
+      "label": "Mesa",
+      "rest": "Descanso",
+      "scene": "Fim de cena",
+      "milestone": "Marco",
+      "xp": "Experiência",
+      "fall": "Queda",
+      "noParty": "Nenhum personagem de jogador no mundo.",
+      "restText": "Recupera todos os PEVs e zera Mana e Barreira.",
+      "sceneText": "Fim de cena, capítulo ou fase: PEVs e Areia Divina voltam, o Nobre recupera 1 de Capital, habilidades e técnicas se renovam.",
+      "restDone": "{names} descansam: PEVs cheios, Mana e Barreira a zero.",
+      "sceneDone": "Fim de cena para {names}: PEVs e Areia Divina recuperados, habilidades e técnicas renovadas.",
+      "fruit": "Fruto",
+      "milestoneText": "Cada marco dá 1 fruto.",
+      "milestoneDone": "Marco! {names} recebem 1 fruto: {point}.",
+      "xpAmount": "Pontos de maestria",
+      "xpDone": "{names} recebem {n} pontos de maestria.",
+      "selectTokens": "Selecione os tokens que caíram.",
+      "fallHow": "Espaços de queda",
+      "fallNone": "{name} não sofre dano de queda.",
+      "fallDone": "{name} cai e sofre {n} de dano ({d}d6)."
+    },
+    "XP": {
+      "free": "XP livre",
+      "freeTip": "Pontos de maestria ainda não gastos: use a seta de uma disciplina para investir.",
+      "tip": "Experiência desta disciplina: chegando ao valor, o ranque sobe sozinho.",
+      "none": "Não há pontos de maestria livres.",
+      "top": "Esta disciplina já está no ranque S.",
+      "ask": "{have} de {cost} XP para o ranque {grade}. Livres: {free}.",
+      "points": "Pontos a investir",
+      "up": "{name} sobe {disc} de {from} para {to}!",
+      "note": "{name}: {disc} {n} XP.",
+      "notAllowed": "O mestre não liberou a edição de experiência pelos jogadores.",
+      "setting": "Jogadores podem mudar a própria experiência",
+      "settingHint": "Libera os campos de XP da aba Maestria para os jogadores; toda mudança sai no chat.",
+      "gained": "Ganhos",
+      "spent": "Gastos",
+      "raise": "Subir de ranque",
+      "short": "{disc} precisa de {missing} XP para o ranque {grade} (livres: {free}).",
+      "confirm": "Subir {disc} de {from} para {to} por {cost} XP? Restam {left}. Não dá para desfazer."
+    },
+    "Grimoire": {
+      "locked": "O mestre ainda não liberou este grimório.",
+      "known": "Já conhece {name}.",
+      "missing": "A magia {name} não está no compêndio.",
+      "learned": "{name} aprende {spell}.",
+      "release": "Liberar ou trancar o aprendizado",
+      "learn": "Aprender a magia",
+      "field": "Ensina a magia",
+      "fieldTip": "Nome da magia do compêndio que este grimório ensina."
+    },
+    "Legacy": {
+      "from": "Inventário inicial do legado {name}.",
+      "grupo": "Grupo"
+    },
+    "Areia": {
+      "label": "Areia Divina",
+      "hint": "Areia Divina atual e máxima: volta no fim de cena."
+    },
+    "Pick": {
+      "linguas": "Línguas",
+      "choose": "Escolher técnica",
+      "lead": "Escolhas abertas: {n}. As opções são as do compêndio.",
+      "learned": "Técnica aprendida",
+      "later": "Dá para escolher depois, na aba Maestria.",
+      "confirm": "Aprender"
+    },
+    "Start": {
+      "title": "Ficha não iniciada",
+      "text": "Os atributos, a herança, o legado, os destinos e o arsenal são escolhidos no assistente.",
+      "button": "Criar personagem"
+    },
+    "Log": {
+      "title": "Histórico da ficha",
+      "point": "{attr} {from} → {to} (1 ponto: {pool})",
+      "rank": "{disc} {from} → {to} ({cost} XP)",
+      "fruit": "Comeu {fruit}: {point}",
+      "learn": "Aprendeu {names} ({disc})",
+      "xp": "Recebeu {n} XP do mestre"
+    },
+    "Lock": {
+      "blank": "Crie o personagem no assistente primeiro.",
+      "down": "Um ponto já gasto não volta. Peça ao mestre.",
+      "low": "Não desce de 0.",
+      "max": "O máximo por atributo é 7 (só frutos liberam passar).",
+      "fisicos": "Não dá: os pontos físicos e os livres acabaram.",
+      "mentais": "Não dá: os pontos mentais e os livres acabaram.",
+      "field": "{field}: só o mestre muda.",
+      "item": "{type}: só pelas escolhas da ficha ou pelo mestre.",
+      "grade": "A nota só sobe com XP, pela seta da disciplina.",
+      "technique": "Técnicas vêm do compêndio: suba de ranque e escolha. O mestre pode destravar a ficha no cadeado.",
+      "unlockTip": "Mestre: travar ou destravar a edição dos números da criação",
+      "name": {
+        "maestria": "Maestria",
+        "exp": "Experiência",
+        "pontosExtra": "Pontos de frutos",
+        "energia_bonus": "Bônus de Energia Vital",
+        "mana_bonus": "Bônus de Mana",
+        "details_tamanho": "Tamanho",
+        "details_legado": "Legado",
+        "details_casa": "Casa",
+        "details_tipo": "Tipo",
+        "deslocamento_base": "Deslocamento",
+        "destinos": "Destinos",
+        "capital_max": "Capital máximo",
+        "areia_max": "Areia Divina máxima",
+        "pontosGastos": "Pontos gastos"
+      },
+      "button": "Use o + do atributo para gastar um ponto."
+    },
+    "Wizard": {
+      "title": "Criação de {name}",
+      "notAllowed": "Só uma ficha não iniciada, sua, pode ser criada aqui.",
+      "unnamed": "Sem nome",
+      "close": "Sair (o que não foi criado se perde)",
+      "ready": "Tudo certo aqui.",
+      "create": "Despertar",
+      "of": "de",
+      "clear": "Recomeçar",
+      "rollHeritage": "Deixar a sorte escolher (d100)",
+      "rollFlavor": "Frequência das Heranças",
+      "freeAttrs": "+1 em {n} atributos à escolha",
+      "pickAttrs": "Escolha os atributos do bônus",
+      "senses": "Escolha dois sentidos",
+      "gear": "Inventário inicial",
+      "pickLegacy": "O legado é o que você fazia antes de se tornar um Guerreiro Mágico.",
+      "discarded": "Descartada",
+      "draw": "Puxar três cartas",
+      "xpTotal": "XP recebidos",
+      "xpSpent": "gastos",
+      "xpLeft": "livres",
+      "techOf": "Técnicas de ranque",
+      "noTech": "Nenhuma técnica para escolher neste ranque.",
+      "noRank": "Sem ranque nesta disciplina ainda.",
+      "languages": "Línguas",
+      "search": "Procurar arma",
+      "portrait": "Escolher retrato",
+      "name": "Nome",
+      "review": "Quem desperta",
+      "final": "Depois de despertar, os números só mudam com frutos e XP.",
+      "created": "Um novo Guerreiro Mágico desperta",
+      "log": "Personagem criado (7 físicos, 7 mentais, 7 livres; {xp} XP de início)",
+      "step": {
+        "sangue": "Sangue",
+        "estrelas": "Atributos",
+        "passado": "Legado",
+        "destino": "Destino",
+        "maestria": "Maestria",
+        "arsenal": "Arsenal",
+        "nome": "Nome"
+      },
+      "heading": {
+        "sangue": "De que sangue você vem?",
+        "estrelas": "Acenda suas estrelas",
+        "passado": "O que você era antes",
+        "destino": "O que as cartas dizem",
+        "maestria": "O que você treinou",
+        "arsenal": "O que você empunha",
+        "nome": "Quem desperta"
+      },
+      "lead": {
+        "sangue": "Escolha a Herança Sanguínea, o tipo dela e o que ela pedir.",
+        "estrelas": "7 pontos físicos, 7 mentais e 7 livres, no máximo 7 em cada atributo. O bônus do sangue vem depois.",
+        "passado": "Seu Legado dá um inventário e um jeito de ver o mundo.",
+        "destino": "Puxe três Tarôs do Destino, uma vez só, e descarte um.",
+        "maestria": "Gaste o XP que o mestre deu no início e escolha as técnicas de cada ranque.",
+        "arsenal": "Só aparecem armas de ranque que a sua Maestria alcança.",
+        "nome": "Nome, rosto e história."
+      },
+      "need": {
+        "heranca": "Escolha uma herança.",
+        "tipo": "Escolha o tipo da herança.",
+        "livres": "Faltam {n} atributo(s) do bônus.",
+        "opcao": "Escolha: {what}.",
+        "sentidos": "Escolha dois sentidos.",
+        "pontos": "Faltam {n} ponto(s) para distribuir.",
+        "legado": "Escolha um legado.",
+        "cartas": "Puxe as três cartas.",
+        "descarte": "Descarte uma das cartas.",
+        "tecnica": "Escolha a técnica de {disc} {rank}.",
+        "armas": "Falta(m) {n} arma(s).",
+        "armasDemais": "Tire {n} arma(s).",
+        "armaRanque": "Há arma acima da sua Maestria.",
+        "nome": "Dê um nome.",
+        "sorteio": "A sorte abriu só: {nomes}."
+      },
+      "deny": {
+        "livres": "Só {n} atributos.",
+        "xp": "Não dá: custa {cost} XP e restam {left}.",
+        "tecnica": "Só {n} técnica(s) do ranque {rank}.",
+        "linguas": "Só {n} língua(s).",
+        "armas": "Só {n} arma(s)."
+      },
+      "setting": {
+        "criacaoExp": "Criação: XP de Maestria inicial",
+        "criacaoExpHint": "Pontos de maestria que um personagem novo tem para gastar no assistente.",
+        "criacaoArmas": "Criação: armas iniciais",
+        "criacaoArmasHint": "Quantas armas o personagem novo escolhe (o Gladiador escolhe mais 2).",
+        "criacaoZodia": "Criação: Zodia inicial",
+        "criacaoZodiaHint": "Somada à do legado.",
+        "tecnicasPorRanque": "Técnicas por ranque",
+        "tecnicasPorRanqueHint": "Quantas técnicas se escolhe em cada ranque de uma disciplina.",
+        "criacaoMestre": "Abrir o assistente sozinho para o mestre",
+        "criacaoMestreHint": "Ao abrir uma ficha não iniciada. Para os jogadores abre sempre."
+      }
     }
   }
 }

@@ -1,0 +1,19 @@
+<div class="gm-ceu__bolsas">
+  {{#each bolsas as |b|}}<div class="{{b.cls}} {{#unless b.resta}}vazia{{/unless}}"><b>{{b.resta}}</b><span>{{b.nome}}<small>{{localize "GM.Wizard.of"}} {{b.total}}</small></span></div>{{/each}}
+  <a data-action="limpar"><i class="fa-solid fa-rotate-left"></i> {{localize "GM.Wizard.clear"}}</a>
+</div>
+<div class="gm-ceu__hastes">
+  {{#each grupos as |g|}}
+  <section class="{{g.cls}}"><h3>{{g.nome}}</h3><div>
+    {{#each g.lista as |a|}}
+    <div class="gm-ceu__haste">
+      <strong>{{a.total}}</strong>{{#if a.bonus}}<em>{{a.base}} {{a.bonus}}</em>{{else}}<em>&nbsp;</em>{{/if}}
+      <a class="mais {{#unless a.mais}}off{{/unless}}" data-action="estrela" data-key="{{a.key}}" data-delta="1">+</a>
+      <span class="fio">{{#each a.stars as |s|}}<a class="astro {{#if s.lit}}on{{/if}} {{#if s.no}}no{{/if}}" data-action="estrela" data-key="{{a.key}}" data-n="{{s.n}}" data-tooltip="{{s.n}}">✦</a>{{/each}}</span>
+      <a class="menos {{#unless a.menos}}off{{/unless}}" data-action="estrela" data-key="{{a.key}}" data-delta="-1">−</a>
+      <span class="nome">{{a.label}}</span>
+    </div>
+    {{/each}}
+  </div></section>
+  {{/each}}
+</div>

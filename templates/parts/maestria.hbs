@@ -2,6 +2,8 @@
 <section class="tab gm-tab gm-maestria {{tab.cssClass}}" data-tab="maestria" data-group="primary">
   <header class="gm-head gm-head--page">
     <h3>{{localize "GM.Tab.maestria"}}</h3>
+    {{#if pendLinguas}}<a class="gm-disc__pick" data-action="pickTechnique" data-key="conhecimento" data-ranque="lingua"><i class="fa-solid fa-language"></i> {{localize "GM.Pick.linguas"}} ({{pendLinguas}})</a>{{/if}}
+    <span class="gm-xp gm-xp--ledger"><small>{{localize "GM.XP.gained"}}</small> <b>{{ledger.ganho}}</b> <small>{{localize "GM.XP.spent"}}</small> <b>{{ledger.gasto}}</b> <small>{{localize "GM.XP.free"}}</small> {{#if freeXp}}<input class="gm-select gm-num" type="number" name="system.exp.livre" value="{{source.exp.livre}}" min="0" step="1">{{else}}<b class="{{#if ledger.livre}}has{{/if}}">{{ledger.livre}}</b>{{/if}}</span>
     <span class="gm-scale" data-tooltip="{{localize 'GM.Grade.hint'}}">
       {{#each grades as |g|}}<b class="gm-grade gm-grade--{{g}}">{{g}}</b>{{#unless @last}}<i class="fa-solid fa-angle-right"></i>{{/unless}}{{/each}}
     </span>
@@ -14,19 +16,24 @@
       <div class="gm-disc {{#if d.level}}is-learned{{/if}}">
         <header class="gm-disc__head">
           <span class="gm-disc__name">{{d.name}}</span>
-          <a class="gm-grade gm-grade--{{d.grade}}" {{#if @root.editable}}data-action="grade" data-key="{{d.key}}"{{/if}} data-tooltip="{{localize 'GM.Grade.tip'}}">{{d.grade}}</a>
+          <a class="gm-grade gm-grade--{{d.grade}}" {{#if (and @root.editable (not @root.locked))}}data-action="grade" data-key="{{d.key}}" data-tooltip="{{localize 'GM.Grade.tip'}}"{{/if}}>{{d.grade}}</a>
         </header>
+        {{#if d.next}}<div class="gm-disc__xp" data-tooltip="{{localize 'GM.XP.tip'}}">
+          <span>{{d.next.grade}} · {{d.next.missing}} XP</span>
+          {{#if (and @root.editable d.next.can)}}<a class="gm-disc__up" data-action="raise" data-key="{{d.key}}" data-tooltip="{{localize 'GM.XP.raise'}}"><i class="fa-solid fa-arrow-up"></i></a>{{/if}}
+        </div>{{/if}}
+        {{#if @root.editable}}{{#each d.pend as |p|}}<a class="gm-disc__pick" data-action="pickTechnique" data-key="{{d.key}}" data-ranque="{{p.ranque}}"><i class="fa-solid fa-star"></i> {{localize "GM.Pick.choose"}} {{p.ranque}}{{#if (gt p.n 1)}} ×{{p.n}}{{/if}}</a>{{/each}}{{/if}}
         <ul class="gm-disc__list">
           {{#each d.techniques as |t|}}
           <li class="gm-tech gm-item {{#if t.view.armed}}is-armed{{/if}}" data-item-id="{{t.id}}" {{#if t.system.descricao}}data-tooltip="{{t.system.descricao}}"{{/if}}>
             {{#if t.system.ranque}}<b class="gm-tech__rank gm-grade--{{t.system.ranque}}">{{t.system.ranque}}</b>{{/if}}
-            <input type="text" data-item-field="name" value="{{t.name}}" placeholder="{{localize 'GM.Technique.name'}}">
+            {{#if @root.locked}}<a class="gm-tech__name" data-action="itemEdit">{{t.name}}</a>{{else}}<input type="text" data-item-field="name" value="{{t.name}}" placeholder="{{localize 'GM.Technique.name'}}">{{/if}}
             {{#if (and t.view.usable @root.editable)}}<a class="gm-tech__use" data-action="itemUse" data-tooltip="{{t.view.kindLabel}}{{#if t.view.costLabel}} · {{t.view.costLabel}}{{/if}}"><i class="fa-solid fa-bolt"></i></a>{{/if}}
-            {{#if @root.editable}}<a class="gm-x" data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+            {{#if (and @root.editable (not @root.locked))}}<a class="gm-x" data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
           </li>
           {{/each}}
         </ul>
-        {{#if @root.editable}}<a class="gm-disc__add" data-action="itemCreate" data-type="tecnica" data-disciplina="{{d.key}}"><i class="fa-solid fa-plus"></i> {{localize "GM.Technique.add"}}</a>{{/if}}
+        {{#if (and @root.editable (not @root.locked))}}<a class="gm-disc__add" data-action="itemCreate" data-type="tecnica" data-disciplina="{{d.key}}"><i class="fa-solid fa-plus"></i> {{localize "GM.Technique.add"}}</a>{{/if}}
       </div>
       {{/each}}
     </div>

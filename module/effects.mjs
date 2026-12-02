@@ -5,7 +5,7 @@
  *
  * Everything that touches a character goes through the pipelines here, so every effect acts by itself:
  * - applyEffect: resistance test, Véu, immunities (Molhado × Queimadura, Voador × Enraizado), Reflexão, the
- *   conversions (9 Geladura → Congelado, 5 Veneno → Peçonha), what happens when it lands (Molhado washes Queimadura,
+ *   conversions (8 Geladura → Congelado, 5 Veneno → Peçonha, 8 Sonolento → Sono), what happens when it lands (Molhado washes Queimadura,
  *   Ignição and Fedorento; Medo and Fedorento push; Pesadelo burns the Mana; Silêncio strips the good effects…) and
  *   Fogo de Bruxa spreading it.
  * - applyDamage: damage types (Molhado, Veneno, Congelado, Peçonha, Bolha Mágica, Desorientar), Redução de Dano
@@ -16,10 +16,10 @@
  * - maintenance: Queimadura, Ignição, Sangramento, Regeneração, Álgido, Karma, Escravo, then every effect loses a stack.
  * A player acting on a character they do not own is relayed to the GM through the system socket.
  */
-import { SYSTEM_ID } from "./config.mjs";
+import { MAX_STACKS, SYSTEM_ID } from "./config.mjs";
 import EFFECT_DATA from "./efeitos-data.mjs";
 import { effectStacks } from "./data.mjs";
-import { adjacent, allies, pushAway, setImpeto, setTorch, squares, stepAwayFrom, tokensOf } from "./grid.mjs";
+import { adjacent, allies, foes as hostiles, pushAway, setImpeto, setTorch, squares, stepAwayFrom, tokensOf } from "./grid.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -61,6 +61,8 @@ export const CHAT_ACTIONS = {};
 export const MANEUVER_RUN = {};
 /** What each spell does when cast: key → { resolve, canCast } (module/spells.mjs). */
 export const SPELL_RUN = {};
+/** What changes the distances a weapon reaches: fn(item, Set of squares) adds to the set. */
+export const REACH_MODS = [];
 /** Per-target attack modifiers the spells add (Bafagem, Agarrado, Aço…): fn(attacker, target, aTok, tTok, item, out). */
 export const ATTACK_TARGET_MODS = [];
 
@@ -150,7 +152,7 @@ export function relay(op, ...args) {
 
 /** Write on a document, by the GM when this user cannot. */
 export const write = (doc, changes, options = {}) => (doc.isOwner ? doc.update(changes, options) : relay("update", doc.uuid, changes, options));
-const remove = doc => (doc.isOwner ? doc.delete() : relay("delete", doc.uuid));
+const remove = doc => (!doc.parent?.effects?.has(doc.id) ? null : (doc.isOwner ? doc.delete() : relay("delete", doc.uuid)));
 export const push = (doc, from, n) => (doc.isOwner ? pushAway(doc, from, n) : relay("push", doc.uuid, from, n));
 
 /** A context sent through the socket carries uuids instead of documents. */
@@ -217,7 +219,7 @@ const who = actor => `<strong>${escape(actor.name)}</strong>`;
  */
 export async function resist(target, kind, dc, id, ctx = {}) {
   const { attributeValue, critOf, applyLuck } = await import("./rolls.mjs");
-  const value = ((id === "molhado") ? 0 : attributeValue(target, kind)) + await filter("resistBonus", 0, target, kind, id, ctx);
+  const value = ((id === "molhado") ? 0 : attributeValue(target, kind)) + await filter("resistBonus", 0, target, kind, id, { ...ctx, dc });
   const mana = target.system.manaBonus ?? 0;
   const roll = await applyLuck(target, await new Roll(`3d6 + ${value}${mana ? ` + ${mana}` : ""}`).evaluate());
   const crit = critOf(roll, 3).crit;
@@ -254,6 +256,12 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
     return applyEffect(source, id, n, { ...ctx, reflected: true, source: target, token: null });
   }
 
+  // What the creature's sheet says it is immune to
+  if ((target.getFlag(SYSTEM_ID, "criatura")?.imunidades ?? []).includes(id) && (source !== target)) {
+    if (!ctx.quiet) await report([F("GM.Auto.immuneCreature", { name: who(target), effect: data.name })]);
+    return false;
+  }
+
   // What the heritages change before it lands (immunities, sharper senses)
   n = await filter("effectIn", n, target, id, ctx);
   if (n <= 0) return false;
@@ -266,7 +274,7 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
     margin = r.margin;
   }
 
-  // Immunities and Véu
+  // Immunities and Véu (which only stops the simple negative effects)
   if ((id === "queimadura") && has(target, "molhado")) {
     if (!ctx.quiet) await report([F("GM.Auto.immuneWet", { name: who(target) })]);
     return false;
@@ -275,7 +283,7 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
     if (!ctx.quiet) await report([F("GM.Auto.immuneFlying", { name: who(target), effect: data.name })]);
     return false;
   }
-  if ((data.kind === "neg") && has(target, "veu")) {
+  if ((data.kind === "neg") && !data.complex && has(target, "veu")) {
     await setStacks(target, "veu", has(target, "veu") - 1);
     await report([F("GM.Auto.veil", { name: who(target), effect: data.name })]);
     return false;
@@ -283,13 +291,21 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
 
   // The stacks: most add up; the non-cumulative ones keep the highest
   const before = has(target, id);
-  let after = (data.stackable === false) ? Math.max(before, n) : before + n;
+  const cap = data.cap ?? MAX_STACKS;
+  let after = Math.min(cap, (data.stackable === false) ? Math.max(before, n) : before + n);
   const flags = { ...(ctx.origin ?? {}) };
   if (source && ["provocar", "escravo", "karma", "medo"].includes(id)) flags.origin = source.uuid;
   if (id === "petrificacao") flags.contador = after = (before || 3);
 
-  // Conversions: 9 Geladura freeze, 5 Veneno turn into Peçonha
-  if ((id === "geladura") && (after >= 9)) {
+  // Conversions: 8 Geladura freeze, 5 Veneno turn into Peçonha, 8 Sonolento fall asleep
+  if ((id === "sonolento") && (after >= 8)) {
+    await setStacks(target, "sonolento", 0);
+    lines.push(F("GM.Auto.asleep", { name: who(target) }));
+    await applyEffect(target, "sono", 3, { ...ctx, resist: null, quiet: true });
+    await report(lines);
+    return true;
+  }
+  if ((id === "geladura") && (after >= 8)) {
     await setStacks(target, "geladura", 0);
     lines.push(F("GM.Auto.frozen", { name: who(target) }));
     await applyEffect(target, "congelado", 1, { ...ctx, resist: null, quiet: true });
@@ -308,13 +324,13 @@ export async function applyEffect(target, id, n = 1, ctx = {}) {
   if (after > before) await fire("effectLanded", target, id, after - before, ctx);
 
   // Fogo de Bruxa: a negative effect jumps, one stack weaker, to an ally of the target next to it
-  if ((data.kind === "neg") && (id !== "fogodebruxa") && has(target, "fogodebruxa") && !ctx.viaWitch && (n > 1)) {
+  if ((data.kind === "neg") && (id !== "fogodebruxa") && has(target, "fogodebruxa") && !ctx.viaWitch) {
     const mine = tokenFor(target, ctx.token);
     const near = mine ? (canvas.scene?.tokens.contents ?? []).filter(t => t.actor && allies(mine, t) && adjacent(mine, t) && (t.actor !== target)) : [];
     const other = near.length ? random(near) : null;
     if (other) {
-      lines.push(F("GM.Auto.witchfire", { name: who(target), other: who(other.actor), effect: data.name, n: n - 1 }));
-      await applyEffect(other.actor, id, n - 1, { ...ctx, viaWitch: true, token: other, resist: null });
+      lines.push(F("GM.Auto.witchfire", { name: who(target), other: who(other.actor), effect: data.name, n: Math.max(1, n - 1) }));
+      await applyEffect(other.actor, id, Math.max(1, n - 1), { ...ctx, viaWitch: true, token: other, resist: null });
     }
   }
   await report(lines);
@@ -385,7 +401,7 @@ async function onLand(target, id, gained, ctx, lines) {
 /** The closest token of the other side (for a Medo with no one named as the cause). */
 function nearestFoe(token) {
   if (!token) return null;
-  const foes = (canvas.scene?.tokens.contents ?? []).filter(t => t.actor && (t !== token) && (t.disposition !== token.disposition));
+  const foes = (canvas.scene?.tokens.contents ?? []).filter(t => t.actor && hostiles(t, token));
   return foes.sort((a, b) => squares(token, a) - squares(token, b))[0] ?? null;
 }
 
@@ -411,31 +427,30 @@ export async function applyDamage(actor, amount, ctx = {}) {
   const lines = [];
 
   // Reflexão
-  if ((ctx.source === "spell") && ctx.spellLevel && REFLECTED_LEVELS.test(ctx.spellLevel) && has(actor, "reflexao") && attacker && (attacker !== actor) && !ctx.reflected) {
+  if ((ctx.source === "spell") && ctx.spellLevel && REFLECTED_LEVELS.test(ctx.spellLevel) && has(actor, "reflexao") && attacker && (attacker !== actor) && !ctx.reflected && !ctx.crit) {
     await report([F("GM.Auto.reflected", { name: who(actor), caster: who(attacker) })]);
     return applyDamage(attacker, amount, { ...ctx, reflected: true, attacker: actor });
+  }
+
+  // Choque draws electric spells: the closest shocked token within 4 squares takes it instead of the target
+  if ((type === "eletrico") && (ctx.source === "spell") && !ctx.chained && !ctx.crit && !ctx.area && !has(actor, "choque")) {
+    const mine = tokenFor(actor, ctx.token);
+    const drawn = mine ? (canvas.scene?.tokens.contents ?? []).filter(o => o.actor && (o.actor !== actor) && (o.actor !== attacker)
+      && (has(o.actor, "choque") || o.actor.getFlag(SYSTEM_ID, "magia")?.armadura) && (squares(mine, o) <= 4)).sort((a, b) => squares(mine, a) - squares(mine, b))[0] : null;
+    if (drawn) {
+      await report([F("GM.Auto.shockChain", { name: who(drawn.actor), other: who(actor) })]);
+      return applyDamage(drawn.actor, amount, { ...ctx, chained: true, token: drawn });
+    }
   }
 
   const s = effectStacks(actor);
   let dmg = Math.round(amount) + (ctx.bonus ?? 0);
   if (type === "eletrico" && s.molhado) dmg += 2 * s.molhado;
   if (type === "calor" && s.molhado) dmg -= 2 * s.molhado;
-  if (type === "fisico" && s.veneno) dmg += 2 * s.veneno;
+  if (direct && type === "fisico" && s.veneno) dmg += 2 * s.veneno;
   if (ctx.opportunity && s.desorientar) dmg += s.desorientar;
   if ((ctx.source === "spell") && s.bolhamagica) dmg -= 2 * s.bolhamagica;
   dmg = Math.max(0, dmg);
-
-  // Congelado doubles physical damage once; Peçonha doubles the next attack
-  if ((type === "fisico") && s.congelado && dmg) {
-    dmg *= 2;
-    lines.push(F("GM.Auto.frozenHit", { name: who(actor) }));
-    if (!frozenLock(actor, "congelado")) await setStacks(actor, "congelado", 0);
-  }
-  if (isAttack && s.peconha && dmg) {
-    dmg *= 2;
-    lines.push(F("GM.Auto.venomHit", { name: who(actor) }));
-    await setStacks(actor, "peconha", 0);
-  }
 
   // The heritages (Armadura de Escamas, Escamas Inflexíveis…)
   dmg = Math.max(0, await filter("damageIn", dmg, actor, { ...ctx, type, direct }));
@@ -446,6 +461,18 @@ export async function applyDamage(actor, amount, ctx = {}) {
     const pen = ctx.penetracao ?? (attacker && (ctx.source === "weapon") ? has(attacker, "penetracao") : 0);
     if ((rd > 0) && pen) rd = Math.max(0, rd - pen);
     dmg = Math.max(0, dmg - rd);
+  }
+
+  // The final damage is what doubles: Congelado (physical, once) and Peçonha (the next attack); never continuous damage
+  if (direct && (type === "fisico") && s.congelado && dmg) {
+    dmg *= 2;
+    lines.push(F("GM.Auto.frozenHit", { name: who(actor) }));
+    if (!frozenLock(actor, "congelado")) await setStacks(actor, "congelado", 0);
+  }
+  if (isAttack && s.peconha && dmg) {
+    dmg *= 2;
+    lines.push(F("GM.Auto.venomHit", { name: who(actor) }));
+    await setStacks(actor, "peconha", 0);
   }
 
   // Barreira first, then the Energia Vital; Gaia keeps the character standing, Graça brings it back
@@ -476,8 +503,9 @@ export async function applyDamage(actor, amount, ctx = {}) {
       await setStacks(actor, "pacificado", 0);
       lines.push(F("GM.Auto.pacifyEnds", { name: who(actor) }));
     }
-    if (direct && s.sono) {
-      await setStacks(actor, "sono", 0);
+    if (direct && (s.sono || s.sonolento)) {
+      if (s.sono) await setStacks(actor, "sono", 0);
+      if (s.sonolento) await setStacks(actor, "sonolento", 0);
       lines.push(F("GM.Auto.woke", { name: who(actor) }));
     }
     if (isAttack && s.choque) await shockTest(actor, lines);
@@ -488,24 +516,14 @@ export async function applyDamage(actor, amount, ctx = {}) {
     if (attacker && (attacker !== actor)) {
       await logDeed(attacker, "harmed");
       if (has(attacker, "coral") && isAttack) {
-        await applyHealing(attacker, dmg, { instant: false, quiet: true });
-        lines.push(F("GM.Auto.coralHeal", { name: who(attacker), n: dmg }));
+        const back = Math.floor(dmg / 2);
+        await applyHealing(attacker, back, { instant: false, quiet: true });
+        lines.push(F("GM.Auto.coralHeal", { name: who(attacker), n: back }));
         await coralSettle(attacker, lines);
       }
     }
   }
 
-  // Choque draws electric spells: every other shocked token within 4 squares takes the same damage
-  if ((type === "eletrico") && (ctx.source === "spell") && !ctx.chained) {
-    const mine = tokenFor(actor, ctx.token);
-    if (mine) {
-      for (const other of canvas.scene?.tokens.contents ?? []) {
-        if (!other.actor || (other.actor === actor) || !(has(other.actor, "choque") || other.actor.getFlag(SYSTEM_ID, "magia")?.armadura) || (squares(mine, other) > 4)) continue;
-        lines.push(F("GM.Auto.shockChain", { name: who(other.actor), other: who(actor) }));
-        await applyDamage(other.actor, amount, { ...ctx, chained: true, token: other });
-      }
-    }
-  }
   await report(lines);
   return { damage: dmg, fromBarrier };
 }
@@ -547,14 +565,12 @@ export async function applyHealing(actor, amount, ctx = {}) {
     return applyHealing(healer, amount, { ...ctx, reflected: true, healer: actor });
   }
   const s = effectStacks(actor);
-  if (s.anticura) {
-    await report([F("GM.Auto.antiHeal", { name: who(actor) })]);
-    return 0;
-  }
   let heal = Math.round(amount);
   if ((ctx.instant !== false) && s.esmero) heal += 2 * s.esmero;
   if ((ctx.source === "spell") && s.bolhamagica) heal -= 2 * s.bolhamagica;
+  if (s.anticura) heal -= 5 * s.anticura;
   heal = Math.max(0, heal);
+  if (s.anticura && !heal) await report([F("GM.Auto.antiHeal", { name: who(actor) })]);
 
   heal = Math.max(0, await filter("healIn", heal, actor, ctx));
   if (!heal && !s.desalmado) return 0;
@@ -650,15 +666,19 @@ export async function beginAction(actor, kind, info = {}) {
   const s = effectStacks(actor);
   const name = actor.name;
   const no = key => { ui.notifications.warn(F(key, { name })); return false; };
+  if (s.morto) return no("GM.Auto.noActDead");
+  if (s.inconsciente) return no("GM.Auto.noActDown");
+  if (s.sono) return no("GM.Auto.noActAsleep");
+  if (s.exaurido && ((kind === "spell") || (kind === "maneuver"))) return no("GM.Auto.noActExhausted");
   if (s.congelado) return no("GM.Auto.noActFrozen");
   if (s.desabilitado) return no("GM.Auto.noActDisabled");
   if (s.transformado && ["attack", "spell", "maneuver"].includes(kind)) return no("GM.Auto.noActTransformed");
   if (s.pacificado && ((kind === "attack") || info.damaging)) return no("GM.Auto.noActPacified");
   if (actor.system.efeitos?.pedra) return no("GM.Auto.noActStone");
   const outOfTurn = !ownTurn(actor);
-  if (s.sono && outOfTurn) return no("GM.Auto.noActSleep");
+  if (s.sonolento && outOfTurn) return no("GM.Auto.noActSleep");
   if ((kind === "attack") && s.plasma) return no("GM.Auto.noActPlasma");
-  if ((kind === "spell") && s.silencio && info.verbal) return no("GM.Auto.noActSilence");
+  if ((kind === "spell") && s.silencio) return no("GM.Auto.noActSilence");
   if ((kind === "attack") && outOfTurn && s.desorientar) return no("GM.Auto.noActDisoriented");
   if ((kind === "attack") && s.voador && (((info.reach ?? 1) <= 1) || outOfTurn)) {
     const leave = await foundry.applications.api.DialogV2.confirm({
@@ -668,10 +688,13 @@ export async function beginAction(actor, kind, info = {}) {
     await setStacks(actor, "voador", 0);
   }
 
+  // The actions of the turn
+  if (!(await filter("spendAction", true, actor, kind, info))) return false;
+
   // What an action sets off
   const lines = [];
   if (actor.getFlag(SYSTEM_ID, "postura")) await write(actor, { [`flags.${SYSTEM_ID}.-=postura`]: null });
-  if (s.invisivel) {
+  if (s.invisivel && !(await filter("keepInvisible", false, actor, kind, info))) {
     await setStacks(actor, "invisivel", 0);
     lines.push(F("GM.Auto.seenActing", { name: who(actor) }));
   }
@@ -730,7 +753,7 @@ export async function maintenance(combat) {
     }
     if (efforts) await actor.unsetFlag(SYSTEM_ID, "esforcos");
     if (stacks.fogoselvagem) {
-      const { damage } = await applyDamage(actor, stacks.fogoselvagem, { source: "dot", type: "calor", quiet: true });
+      const { damage } = await applyDamage(actor, 3 * stacks.fogoselvagem, { source: "dot", type: "calor", quiet: true });
       parts.push(F("GM.Maintenance.wildfire", { n: damage }));
       await wildfireSpread(actor);
     }
@@ -749,7 +772,7 @@ export async function maintenance(combat) {
     // Effects that last lose a stack (states stay until removed)
     for (const effect of actor.effects.contents) {
       const id = [...(effect.statuses ?? [])][0];
-      if (!id || !EFFECTS[id] || (EFFECTS[id].kind === "state") || frozenLock(actor, id)) continue;
+      if (!id || !EFFECTS[id] || ((EFFECTS[id].kind === "state") && !EFFECTS[id].decays) || frozenLock(actor, id)) continue;
       if (await filter("keepStack", false, actor, id)) continue;
       await setStacks(actor, id, stacksOf(effect) - 1);
     }

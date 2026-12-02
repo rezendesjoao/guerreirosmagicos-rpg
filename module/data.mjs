@@ -1,4 +1,5 @@
-import { ARCANOS, ATTRIBUTES, BASE_SLOTS, CREATION, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, WEAPON_CATEGORIES } from "./config.mjs";
+import { pointState } from "./criacao/rules.mjs";
+import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, WEAPON_CATEGORIES } from "./config.mjs";
 
 const { fields } = foundry.data;
 const { NumberField, StringField, HTMLField, SchemaField, ArrayField, BooleanField } = fields;
@@ -37,17 +38,17 @@ export function effectMods(actor) {
   const add = (k, v) => { if (v) mods[k] = (mods[k] ?? 0) + v; };
   const table = CONFIG.GM?.EFFECTS ?? {};
   for (const [id, n] of Object.entries(effectStacks(actor))) {
-    const capped = table[id]?.cap ? Math.min(n, table[id].cap) : n;
+    const capped = Math.min(n, table[id]?.cap ?? 10);
     for (const [key, per] of Object.entries(table[id]?.mods ?? {})) {
       if (key.endsWith("Por2")) add(key.slice(0, -4), per * Math.floor(capped / 2));
-      else if (key === "defesaFixa") add("defesa", per);
+      else if (key.endsWith("Fixa")) add(key.slice(0, -4), per);
       else add(key, per * capped);
     }
   }
   // Postura Defensiva: +2 Defesa until the next action
   if (actor?.getFlag?.("guerreirosmagicos", "postura")) add("defesa", 2);
-  // Emanação Titânica: +2 Resiliência (and the Energia Vital that comes with it)
-  if (actor?.getFlag?.("guerreirosmagicos", "emanacao")) add("resiliencia", 2);
+  // Emanação Titânica: +10 Energia Vital while it lasts
+  if (actor?.getFlag?.("guerreirosmagicos", "emanacao")) add("energia", 10);
   // The stone of Petrificação: no action and +20 Redução de Dano
   const stone = (actor?.effects ?? []).some(e => !e.disabled && e.statuses?.has("petrificacao") && e.getFlag?.("guerreirosmagicos", "pedra"));
   if (stone) {
@@ -120,18 +121,20 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       mana: new SchemaField({ value: int(0), bonus: int(0) }),
       barreira: new SchemaField({ value: int(0, { min: 0 }) }),
       deslocamento: new SchemaField({ base: int(MOVEMENT, { min: 0 }) }),
-      capital: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
+      capital: new SchemaField({ value: int(1, { min: 0 }), max: int(1, { min: 0 }) }),
       fisicos: new SchemaField(Object.fromEntries(Object.keys(PHYSICAL).map(k => [k, int(0, { min: -5, max: 30 })]))),
       magicos: new SchemaField(Object.fromEntries(Object.keys(MAGICAL).map(k => [k, int(0, { min: -5, max: 30 })]))),
       pontosExtra: new SchemaField({ fisicos: int(0, { min: 0 }), mentais: int(0, { min: 0 }), livres: int(0, { min: 0 }) }),
+      pontosGastos: new SchemaField({ fisicos: int(0, { min: 0 }), mentais: int(0, { min: 0 }), livresFisicos: int(0, { min: 0 }), livresMentais: int(0, { min: 0 }) }),
       destinos: new SchemaField({
         a: new SchemaField({ nome: text(), descricao: text() }),
         b: new SchemaField({ nome: text(), descricao: text() })
       }),
       maestria: new SchemaField(Object.fromEntries(Object.keys(DISCIPLINE_NAMES).map(k => [k,
         new StringField({ required: true, blank: false, initial: "F", choices: GRADES })]))),
+      exp: new SchemaField({ livre: int(0, { min: 0 }), ...Object.fromEntries(Object.keys(DISCIPLINE_NAMES).map(k => [k, int(0, { min: 0 })])) }),
+      areia: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
       zodia: int(0),
-      espacosExtra: int(0),
       biografia: new SchemaField({ historia: new HTMLField(), anotacoes: new HTMLField() })
     };
   }
@@ -182,29 +185,18 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       this.derivados[key] = d.base + Math.floor((value(d.from[0]) + value(d.from[1])) / d.div) + (mods[key] ?? 0);
     }
 
-    // The distribution: 5 physical, 5 mental, 5 free (plus what the milestone fruits gave)
-    const extra = this.pontosExtra;
-    const physBase = Object.keys(PHYSICAL).reduce((acc, k) => acc + this.fisicos[k], 0);
-    const mentBase = Object.keys(MAGICAL).reduce((acc, k) => acc + this.magicos[k], 0);
-    const minPhys = CREATION.physical + extra.fisicos;
-    const minMent = CREATION.mental + extra.mentais;
-    const total = minPhys + minMent + CREATION.free + extra.livres;
-    this.pontos = {
-      fisicos: physBase, mentais: mentBase, usados: physBase + mentBase, total, minFisicos: minPhys, minMentais: minMent,
-      ok: (physBase + mentBase === total) && (physBase >= minPhys) && (mentBase >= minMent)
-    };
+    // The distribution: 7 physical, 7 mental, 7 free (plus what the milestone fruits gave)
+    this.pontos = pointState(this.fisicos, this.magicos, this.pontosExtra, this.pontosGastos);
 
     // Pools: Energia Vital, Mana (it may go negative after a magical accident), Barreira (at most half the Energia)
-    this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + this.energia.bonus;
+    this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + (mods.energia ?? 0) + this.energia.bonus;
     this.mana.max = Math.max(0, value("sabedoria") * POOLS.manaPorSabedoria + (bonus.mana ?? 0) + this.mana.bonus);
     this.barreira.max = Math.floor(this.energia.max / 2);
     this.manaBonus = Math.max(0, Math.floor(this.mana.value / MANA_STEP));
     this.deslocamento.value = Math.max(0, (tipo?.system.deslocamento || this.deslocamento.base) + (mods.deslocamento ?? 0));
+    if (actor?.getFlag?.("guerreirosmagicos", "agarrando")) this.deslocamento.value = Math.floor(this.deslocamento.value / 2);
     this.acerto = mods.acerto ?? 0;
     this.reducao = mods.rd ?? 0;
-
-    this.espacos = { max: BASE_SLOTS + value("forca") + this.espacosExtra, usados: 0 };
-    if (actor) this.espacos.usados = actor.items.filter(i => i.type === "objeto").length;
   }
 }
 
@@ -228,7 +220,7 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
       evolucao: text(),
       materiais: new SchemaField(Object.fromEntries(Object.keys(MATERIALS).map(k => [k, int(0, { min: 0 })]))),
       acerto: text("3d6 + Precisão"),
-      critico: int(2, { min: 1 }),
+      critico: int(3, { min: 1 }),
       dano: text(),
       alcance: text(),
       elemento: new StringField({ required: true, blank: false, initial: "fisico", choices: DAMAGE_TYPE_KEYS }),
@@ -293,7 +285,7 @@ export class MagicData extends foundry.abstract.TypeDataModel {
 
 export class ObjectData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    return { quantidade: int(1, { min: 0 }), ...description() };
+    return { quantidade: int(1, { min: 0 }), valor: text(), grimorio: text(), ...description() };
   }
 }
 
@@ -374,17 +366,26 @@ export class ManeuverData extends foundry.abstract.TypeDataModel {
   }
 }
 
-/** A milestone fruit the GM hands out: one more physical, mental or free point. Dropped on a sheet, it is eaten. */
+/** A milestone fruit the GM hands out: one more physical, mental or free point, or experience of the Maestria (`quantia`). It is eaten from the inventory. */
 export class FruitData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       ponto: new StringField({ required: true, blank: false, initial: "livre", choices: FRUITS }),
+      quantia: int(10, { min: 1 }),
       ...description()
     };
   }
 }
 
+/** A legacy: what the character did before becoming a Magical Warrior, its starting inventory and what it allows. */
+export class LegacyData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return { grupo: text(), itens: new ArrayField(new StringField({ required: true, blank: false })), zodia: int(0), ...description() };
+  }
+}
+
 export const ITEM_MODELS = {
+  legado: LegacyData,
   manobra: ManeuverData, fruto: FruitData,
   arma: WeaponData, magia: MagicData, objeto: ObjectData, tecnica: TechniqueData, heranca: HeritageData, linhagem: LineageData
 };

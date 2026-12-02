@@ -39,7 +39,7 @@
   "grupo": "fisica",
   "custo": 7,
   "acumulavel": "Sim",
-  "descricao": "Adiciona +5d ao seu próximo ataque."
+  "descricao": "Adiciona +5d ao dano do seu próximo ataque."
  },
  {
   "name": "Canalizar Mana",
@@ -74,7 +74,7 @@
   "grupo": "defensiva",
   "custo": 0,
   "acumulavel": "Não",
-  "descricao": "Permite receber o dano que seria causado a um aliado adjacente, usando a Defesa dele. Acertos Críticos ignoram esta manobra."
+  "descricao": "Quando um aliado adjacente (a diagonal não conta) é atingido, você se põe na frente: o golpe acerta automaticamente e o dano vai direto para você, sem Defesa. Acertos Críticos ignoram esta manobra."
  },
  {
   "name": "Postura Defensiva",
@@ -88,7 +88,7 @@
   "grupo": "defensiva",
   "custo": 2,
   "acumulavel": "Não",
-  "descricao": "Com uma ação rápida, força um inimigo num alcance de 6 espaços a escolher você como alvo, se ele falhar num teste de Mente contra a sua Precisão. O efeito Provocar dura 2 rodadas.",
+  "descricao": "Com uma ação rápida, força um inimigo num alcance de 6 espaços a escolher você como alvo, se ele falhar num teste de Mente contra a sua Precisão. Aplica 3 acúmulos de Provocar.",
   "efeitos": []
  },
  {

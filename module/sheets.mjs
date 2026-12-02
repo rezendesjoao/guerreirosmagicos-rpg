@@ -1,9 +1,14 @@
-import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
 import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
 import { effectStacks } from "./data.mjs";
+import { actionsView, grapple, learnGrimoire, releaseGrimoire, toggleAction, unarmed } from "./combat.mjs";
+import { CreationWizard, maybeOpenWizard } from "./criacao/wizard.mjs";
+import { TechniquePicker, eatFruit, fruitLabel, pendingPicks, raiseRank } from "./criacao/growth.mjs";
+import { log, spendPoint } from "./criacao/lock.mjs";
+import { isBlank, isRuled, nextRank, xpLedger } from "./criacao/rules.mjs";
 
 import { CASTINGS, MagicData, WEAPON_DISCIPLINES, effectLinesText, parseEffectLines } from "./data.mjs";
 
@@ -81,7 +86,19 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       effectAdd: CharacterSheet.#onEffectAdd,
       rollHeritage: CharacterSheet.#onRollHeritage,
       abilityUse: CharacterSheet.#onAbilityUse,
-      abilityRenew: CharacterSheet.#onAbilityRenew
+      abilityRenew: CharacterSheet.#onAbilityRenew,
+      actionToggle: CharacterSheet.#onActionToggle,
+      unarmed: CharacterSheet.#onUnarmed,
+      grapple: CharacterSheet.#onGrapple,
+      raise: CharacterSheet.#onRaise,
+      pickTechnique: CharacterSheet.#onPickTechnique,
+      spendPoint: CharacterSheet.#onSpendPoint,
+      eatFruit: CharacterSheet.#onEatFruit,
+      createCharacter: CharacterSheet.#onCreateCharacter,
+      unlock: CharacterSheet.#onUnlock,
+      learn: CharacterSheet.#onLearn,
+      release: CharacterSheet.#onRelease,
+      drawTarot: CharacterSheet.#onDrawTarot
     }
   };
 
@@ -122,12 +139,19 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const techniques = itemsOf("tecnica");
     const techView = Object.fromEntries(techniquesView(actor).map(t => [t.id, t]));
     const enrich = html => TextEditor.implementation.enrichHTML(html ?? "", { secrets: actor.isOwner, relativeTo: actor });
+    const ruled = isRuled(actor);
+    const blank = isBlank(actor);
+    // The numbers of creation are typed only by the GM with the sheet unlocked (a creature's, always)
+    const locked = ruled && !(game.user.isGM && actor.getFlag(SYSTEM_ID, "livre"));
+    const pend = (ruled && !blank) ? await pendingPicks(actor) : { tecnicas: [], linguas: 0 };
+    const ledger = xpLedger(sys);
     const attr = (key, label) => {
       const a = sys.atributos[key];
       return {
         key, label: L(label), base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
         bonusTip: [a.heranca && `${L("GM.Attr.heritageBonus")}: ${signed(a.heranca)}`, a.efeito && `${L("GM.Attr.effectBonus")}: ${signed(a.efeito)}`].filter(Boolean).join(" · "),
-        group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max
+        group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max,
+        locked, plus: ruled && !blank && this.isEditable && ((key in PHYSICAL) ? sys.pontos.podeFisico : sys.pontos.podeMental) && (a.base < sys.pontos.max)
       };
     };
     const heritage = itemsOf("heranca")[0] ?? null;
@@ -139,6 +163,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       source: actor._source.system,
       editable: this.isEditable,
       sizes: SIZES,
+      gods: GODS,
+      ruled, blank, locked, unlocked: ruled && !locked, canCreate: CreationWizard.canCreate(actor), ledger,
+      pendLinguas: pend.linguas, history: [...(actor.getFlag(SYSTEM_ID, "historico") ?? [])].reverse().map(h => ({ text: h.text, user: h.user, when: new Date(h.t).toLocaleDateString("pt-BR") })),
+      fruits: itemsOf("fruto").map(f => ({ id: f.id, name: f.name, img: f.img, label: fruitLabel(f) })),
+      freeXp: !locked || (ruled && game.settings.get(SYSTEM_ID, "jogadoresExp")),
+      creature: !!actor.getFlag(SYSTEM_ID, "criatura"),
+      turnActions: actionsView(actor),
       pools: [
         { key: "barreira", label: L("GM.Pool.barreira"), short: L("GM.Pool.barreiraShort"), value: sys.barreira.value, max: sys.barreira.max, pct: pct(sys.barreira),
           tip: L("GM.Pool.barreiraTip") },
@@ -165,7 +196,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       grades: GRADES,
       maestria: DISCIPLINES.map(row => Object.entries(row).map(([key, name]) => {
         const grade = sys.maestria[key];
-        return { key, name, grade, level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
+        const nr = nextRank(grade, sys.exp[key]);
+        const open = pend.tecnicas.filter(s => s.disciplina === key);
+        return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
       weapons: itemsOf("arma"),
@@ -181,8 +214,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
       magics: itemsOf("magia"),
-      objects: itemsOf("objeto"),
-      slots: { ...sys.espacos, full: sys.espacos.usados > sys.espacos.max },
+      objects: itemsOf("objeto").map(o => ({ id: o.id, name: o.name, img: o.img, system: o.system, grimoire: !!o.system.grimorio, released: !!o.getFlag(SYSTEM_ID, "liberado"), scroll: !!o.getFlag(SYSTEM_ID, "pergaminho") })),
       bio: { historia: await enrich(sys.biografia.historia), anotacoes: await enrich(sys.biografia.anotacoes) }
     });
     return context;
@@ -211,6 +243,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   async _onFirstRender(context, options) {
     await super._onFirstRender(context, options);
     const el = this.element;
+    maybeOpenWizard(this.actor);
     // Right click: an item row opens the item's sheet; a grade goes one step down
     el.addEventListener("contextmenu", ev => {
       if (ev.target.closest("input, textarea, select, prose-mirror")) return;
@@ -253,7 +286,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** A heritage dropped on the sheet: the choices it asks for, and it replaces the one the character had. */
   async _onDropItem(event, item) {
-    if (this.actor.isOwner && (item?.type === "fruto")) return this.#eatFruit(item);
+    // A player's character is made in the wizard; afterwards only the GM gives blood, legacy, techniques and fruits
+    if (isRuled(this.actor) && !game.user.isGM && ["heranca", "linhagem", "legado", "tecnica", "fruto"].includes(item?.type)) {
+      if (CreationWizard.canCreate(this.actor)) CreationWizard.open(this.actor);
+      else ui.notifications.warn(F("GM.Lock.item", { type: L(`TYPES.Item.${item.type}`) }));
+      return null;
+    }
+    if (this.actor.isOwner && (item?.type === "legado")) return this.#takeLegacy(item);
     if (!this.actor.isOwner || !["heranca", "linhagem"].includes(item?.type)) return super._onDropItem(event, item);
     const actor = this.actor;
     const data = [];
@@ -298,18 +337,75 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return created;
   }
 
-  /** A milestone fruit: one more point to distribute (physical, mental or free); the fruit is eaten, not kept. */
-  async #eatFruit(item) {
-    const key = { fisico: "fisicos", mental: "mentais", livre: "livres" }[item.system.ponto] ?? "livres";
-    await this.actor.update({ [`system.pontosExtra.${key}`]: this.actor.system.pontosExtra[key] + 1 });
-    ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="gm-card"><header><img src="${item.img}" alt=""><div><small>${L("TYPES.Item.fruto")}</small><h3>${foundry.utils.escapeHTML(item.name)}</h3></div></header><p>${F("GM.Fruit.eaten", { name: foundry.utils.escapeHTML(this.actor.name), point: L(FRUITS[item.system.ponto]) })}</p></div>`
-    });
-    // A fruit from the world's items (not a compendium) is used up
-    if (item.isEmbedded) await item.delete();
-    else if (!item.pack && game.items.has(item.id) && item.isOwner) await item.delete();
-    return null;
+  /** A legacy dropped on the sheet: its name, the starting inventory and the Zodia. */
+  async #takeLegacy(item) {
+    const sys = item.system;
+    await this.actor.update({ "system.details.legado": item.name, "system.zodia": this.actor.system.zodia + (sys.zodia || 0) });
+    const data = item.toObject();
+    delete data._id;
+    const old = this.actor.items.filter(i => i.type === "legado").map(i => i.id);
+    if (old.length) await this.actor.deleteEmbeddedDocuments("Item", old);
+    return this.actor.createEmbeddedDocuments("Item", [data, ...sys.itens.map(name => ({ name, type: "objeto", system: { quantidade: 1, descricao: F("GM.Legacy.from", { name: item.name }) } }))]);
+  }
+
+  static #onActionToggle(event, target) {
+    return toggleAction(this.actor, target.dataset.key);
+  }
+
+  static async #onUnarmed() {
+    return (await unarmed(this.actor))?.use();
+  }
+
+  static #onGrapple() {
+    return grapple(this.actor);
+  }
+
+  static #onRaise(event, target) {
+    return raiseRank(this.actor, target.dataset.key);
+  }
+
+  static #onPickTechnique(event, target) {
+    return TechniquePicker.open(this.actor, { disciplina: target.dataset.key, ranque: target.dataset.ranque });
+  }
+
+  static #onSpendPoint(event, target) {
+    return spendPoint(this.actor, target.dataset.key);
+  }
+
+  static #onEatFruit(event, target) {
+    return eatFruit(this.actor, this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId));
+  }
+
+  static #onCreateCharacter() {
+    return CreationWizard.open(this.actor);
+  }
+
+  /** The GM's switch: the numbers of creation may be typed. */
+  static #onUnlock() {
+    if (!game.user.isGM) return null;
+    return this.actor.setFlag(SYSTEM_ID, "livre", !this.actor.getFlag(SYSTEM_ID, "livre"));
+  }
+
+  static #onLearn(event, target) {
+    return learnGrimoire(this.actor, this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId));
+  }
+
+  static #onRelease(event, target) {
+    return releaseGrimoire(this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId));
+  }
+
+  /** A card of the Tarôs do Destino fills the first empty destiny. */
+  static async #onDrawTarot() {
+    const pack = game.packs.get(`${SYSTEM_ID}.tabelas`);
+    const entry = pack && (await pack.getIndex()).find(e => e.name === L("GM.Destiny.tarotTable"));
+    const table = entry && await pack.getDocument(entry._id);
+    if (!table) return null;
+    const { results } = await table.draw();
+    const card = results?.[0];
+    const free = ["a", "b"].find(k => !this.actor.system.destinos[k].nome);
+    if (!card || !free) return free ? null : ui.notifications.info(L("GM.Destiny.full"));
+    const text = String(card.description ?? "").replace(/<br>|<\/p>/g, "\n").replace(/<[^>]+>/g, "").trim();
+    return this.actor.update({ [`system.destinos.${free}`]: { nome: card.name, descricao: text } });
   }
 
   static #onEffectStep(event, target) {
@@ -333,6 +429,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** A grade one step up (+1) or down (−1). */
   #stepGrade(key, step) {
     if (!this.isEditable || !(key in this.actor.system.maestria)) return;
+    if (isRuled(this.actor) && !(game.user.isGM && this.actor.getFlag(SYSTEM_ID, "livre"))) return ui.notifications.warn(L("GM.Lock.grade"));
     const index = Math.clamp(GRADES.indexOf(this.actor.system.maestria[key]) + step, 0, GRADES.length - 1);
     return this.actor.update({ [`system.maestria.${key}`]: GRADES[index] });
   }
@@ -358,6 +455,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #onItemCreate(event, target) {
     const { type, disciplina } = target.dataset;
+    if ((type === "tecnica") && isRuled(this.actor) && !this.actor.getFlag(SYSTEM_ID, "livre")) return ui.notifications.warn(L("GM.Lock.technique"));
     const data = { type, name: L(`GM.New.${type}`) };
     if (disciplina) data.system = { disciplina };
     const [item] = await this.actor.createEmbeddedDocuments("Item", [data]);

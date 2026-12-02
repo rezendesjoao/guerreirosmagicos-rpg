@@ -1,0 +1,12 @@
+<div class="gm-ceu__maos">
+  {{#each escolhidas as |w|}}<a data-action="tirarArma" data-i="{{w.i}}"><img src="{{w.img}}" alt=""> {{w.name}} <i class="fa-solid fa-xmark"></i></a>{{/each}}
+  <span>{{count}} / {{need}}</span>
+  <input type="text" data-campo="filtro" value="{{filtro}}" placeholder="{{localize 'GM.Wizard.search'}}">
+</div>
+<div class="gm-ceu__lista gm-ceu__lista--armas">
+  {{#each armas as |w|}}
+  <a class="gm-ceu__arma {{#if w.n}}on{{/if}} {{#if ../full}}cheio{{/if}}" data-action="arma" data-uuid="{{w.uuid}}" data-busca="{{w.busca}}">
+    <img src="{{w.img}}" alt=""><strong>{{w.name}}{{#if w.n}} ×{{w.n}}{{/if}}</strong><small>{{w.disc}} {{w.ranque}}</small><span>{{w.dano}}</span><span>{{w.acerto}}</span><span>{{localize "GM.Weapon.alcance"}} {{w.alcance}}</span><em>{{w.props}}</em>
+  </a>
+  {{/each}}
+</div>

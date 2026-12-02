@@ -1,8 +1,8 @@
 /**
- * The Maestria techniques: the handouts transcribed in maestrias.md (Downloads) → src/data/maestrias.json, the text of
- * the compendium Maestrias (tools/build.mjs). Run it again only to recreate the JSON from the handouts:
+ * The Maestria techniques: the GM's handouts (Maestrias-atualizado.txt, next to the repository) → src/data/maestrias.json,
+ * the text of the compendium Maestrias (tools/build.mjs). Run it again only to recreate the JSON from the handouts:
  *
- *   node tools/maestrias.mjs [path/to/maestrias.md]
+ *   node tools/maestrias.mjs [path/to/Maestrias-atualizado.txt]
  *
  * Every technique gets a stable key (`chave`, "laminas.corte-duplo") that module/masteries.mjs automates; the
  * discipline, the rank (E, D, C, B), the kind (passiva, tecnica, reacao, acao, especializacao, narrativa, informacao)
@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = process.argv[2] ?? "C:/Users/Administrador/Downloads/maestrias.md";
+const SOURCE = process.argv[2] ?? path.resolve(ROOT, "..", "Maestrias-atualizado.txt");
 const OUT = path.join(ROOT, "src", "data", "maestrias.json");
 
 const slug = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -27,8 +27,8 @@ const DISCIPLINES = {
 };
 const discOf = heading => DISCIPLINES[slug(heading.split(/[/-]/)[0]).replace(/-/g, "")] ?? null;
 
-/** "Lâminas / B - Especialista" → "B"; "Animais / Efeitos" → "" (no rank). */
-const rankOf = heading => (heading.match(/\/\s*([BCDE])\b/)?.[1] ?? "");
+/** "B - Especialista" → "B". */
+const rankOf = heading => (heading.match(/^([BCDE])\s*-/)?.[1] ?? "");
 
 /** Spelling fixes of the handouts (the text of the game, corrected). */
 const FIXES = [
@@ -38,7 +38,7 @@ const FIXES = [
   [/o alvo alvo/g, "o alvo"], [/Bastião/g, "Bastione"], [/você pode realiza um/g, "você pode realizar um"],
   [/com eu chicote/g, "com seu chicote"], [/Ações de Movimento não pode sem/g, "Ações de Movimento não podem ser"],
   [/Esse movimentação/g, "Essa movimentação"], [/Teste de Mente do alvo/g, "teste de Mente do alvo"],
-  [/Poda atacar/g, "Pode atacar"], [/dependo do que/g, "dependendo do que"], [/enrome/g, "enorme"],
+  [/assim coimo/g, "assim como"], [/caso tenho um/g, "caso tenha um"], [/Role 16 o resultado/g, "role 1d6: o resultado"], [/Poda atacar/g, "Pode atacar"], [/dependo do que/g, "dependendo do que"], [/enrome/g, "enorme"],
   [/Deve ser declaro/g, "Deve ser declarado"], [/uma uma Ação/g, "uma Ação"], [/seus animais \+1/g, "seus animais recebem +1"],
   [/um das rolagens/g, "uma das rolagens"], [/Retêm/g, "retém"], [/retêm/g, "retém"], [/de uma alvo/g, "de um alvo"],
   [/vigia-lo/g, "vigiá-lo"], [/\(alcance 1\) pode utilizar um recurso/g, "(alcance 1), pode gastar o custo"],
@@ -69,7 +69,9 @@ function costOf(lines) {
   return { custo: 0, recurso: "" };
 }
 
-const text = fs.readFileSync(SOURCE, "utf8").replace(/\r/g, "");
+// The bold and italics of the handouts go; the lists stay
+const text = fs.readFileSync(SOURCE, "utf8").replace(/\r/g, "").replace(/\*\*/g, "").replace(/^\s*\*+(?=\S)|(?<=\S)\*+\s*$/gm, "")
+  .replace(/^- +/gm, "- ").replace(/\[([\p{L}][\p{L} -]+)\]/gu, "$1");
 const out = [];
 let section = null;
 let discipline = null;
@@ -103,10 +105,22 @@ for (const raw of text.split("\n")) {
   if (line.startsWith("### ")) {
     flush();
     const heading = line.slice(4).trim();
-    if (!/raiz da pasta/i.test(heading)) discipline = discOf(heading) ?? discipline;
     rank = rankOf(heading);
-    if (/Línguas/i.test(heading)) rank = "lingua";
-    if (/Efeitos/i.test(heading)) rank = "treino";
+    if (/^Línguas/i.test(heading)) rank = "lingua";
+    else if (/^Efeitos/i.test(heading)) rank = "treino";
+    else if (heading === "Criação") discipline = "criacao";
+    // A handout right at the top of the folder (Geral, Sobre Invocações, Familiares…)
+    else if (!rank) current = { name: heading, disciplina: discOf(section) ?? discipline, rank: "", lines: [] };
+    continue;
+  }
+  if (line.startsWith("#### ") && rankOf(line.slice(5).trim())) {
+    flush();
+    rank = rankOf(line.slice(5).trim());
+    continue;
+  }
+  if (line.startsWith("##### ")) {
+    flush();
+    current = { name: line.slice(6).trim(), disciplina: discipline, rank, lines: [] };
     continue;
   }
   if (line.startsWith("#### ")) {
@@ -123,14 +137,21 @@ for (const t of out) if (t.disciplina === "magias" || t.disciplina === "criacao"
 
 // Names that the handouts lost or repeat
 for (const t of out) {
-  if (t.name === "das Sombras") t.name = "Das Sombras";
+  if (t.name === "Carga" && t.disciplina === "hastes") t.name = "Aríete";
+  if (t.name === "Rastreador" && t.ranque === "E") t.name = "Rastro Latente";
+  if (t.name === "Coordenação Animal" && t.ranque === "D") t.name = "Ataque Sincronizado";
+  if (t.name === "Mecânicista") t.name = "Mecanicista";
+  if (/^(Autômato de Combate|Sentinela Mecânica|Engenho de Guerra|Pena Viva|Grimório Desperto)$/.test(t.name)) t.tipo = "informacao";
   if ((t.rank === "lingua") || (t.ranque === "lingua")) t.tipo = "informacao";
   if (t.ranque === "treino") t.tipo = "informacao";
   if (/^(Sobre Invocações|Geral - E - D - C|Familiares|Cimélio|Mímicos|Mesalfo)$/.test(t.name)) t.tipo = "informacao";
 }
 // What the first lines get wrong: the specializations' costs belong to their parts; Cura Clerical heals 10, costs 0
 const OVERRIDES = {
-  "Cura Clerical": { custo: 0, recurso: "" }, "Granadeiro": { custo: 0, recurso: "" }, "Hidromante": { custo: 0, recurso: "" },
+  "Cura Clerical": { custo: 0, recurso: "" }, "Granadeiro": { custo: 0, recurso: "" }, "Escriba": { custo: 0, recurso: "" }, "Nictante": { custo: 0, recurso: "" },
+  "Autômato de Combate": { custo: 0, recurso: "" }, "Acrobacia": { custo: 0, recurso: "" },
+  "Aríete": { descricao: "Técnica - 2PEVs\nSe você se mover pelo menos 2 espaços em linha reta, numa corrida (ação de movimento + a padrão trocada por movimento), antes de realizar um ataque de Hastes, recebe ×3 Perfuração no ataque.\nSe acertar, pode empurrar o alvo 1 espaço. Caso usada contra portas ou entradas fechadas, causa 2x dano." },
+  "Ataque Sincronizado": { custo: 1, recurso: "pev", descricao: "Técnica • 1 PEV\nQuando você e um animal aliado atacarem o mesmo alvo no mesmo turno, o segundo ataque daquela rodada no mesmo alvo recebe +2 de acerto e dano." }, "Hidromante": { custo: 0, recurso: "" },
   "Acupuntura": { tipo: "tecnica" }, "Instinto Protetor": { tipo: "passiva" }, "Neutralização": { tipo: "tecnica" },
   "Mãos Leves": { tipo: "tecnica" }, "Rito": { custo: 0, recurso: "" }, "Golpe Carregado": { tipo: "tecnica" }
 };
@@ -143,11 +164,25 @@ for (const t of out) {
   seen.set(key, true);
   t.chave = key;
 }
-// The first Coordenação Animal (C) also needs its own key, not the plain one
-const coord = out.filter(t => t.name === "Coordenação Animal");
-if (coord.length === 2) {
-  coord[0].chave = "animais.coordenacao-animal-c";
-  coord[1].chave = "animais.coordenacao-animal-d";
+// The renamed techniques keep the keys the automation knows them by
+const KEYS = { "Aríete": "hastes.carga", "Rastro Latente": "busca.rastreador", "Ataque Sincronizado": "animais.coordenacao-animal-d" };
+for (const t of out) {
+  if (KEYS[t.name]) t.chave = KEYS[t.name];
+  if ((t.name === "Coordenação Animal") && (t.ranque === "C")) t.chave = "animais.coordenacao-animal-c";
+}
+
+// A handout whose words did not change keeps the text already in the JSON (its tables and lists read better there)
+const before = fs.existsSync(OUT) ? new Map(JSON.parse(fs.readFileSync(OUT, "utf8")).map(t => [t.chave, t])) : new Map();
+const words = s => String(s ?? "").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+for (const t of out) {
+  const old = before.get(t.chave);
+  if (old && ((words(old.descricao) === words(t.descricao)) || old.descricao.includes("|---|"))) t.descricao = old.descricao;
+}
+for (const t of out) {
+  t.descricao = t.descricao.replace(/\bSono\b/g, "Sonolento");
+  if (t.chave === "animais.coordenacao-animal-c") t.descricao += "\nNa prática, você ataca juntamente com seu animal: o animal causa 1d adicional de dano em ataques físicos.";
+  if (t.chave === "animais.investida-montada") t.descricao += "\nPrecisa ser uma corrida (a ação de movimento e a padrão trocada por movimento).";
+  if (t.chave === "escudos.templario") t.descricao = t.descricao.replace("título de Herói", "título de Templário");
 }
 
 fs.writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);

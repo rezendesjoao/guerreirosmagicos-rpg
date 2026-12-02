@@ -76,11 +76,30 @@ heritages.forEach((h, i) => {
 });
 
 // ---------------------------------------------------------------------------------------------------- Regras
+// The effects have a page each, so that the handouts of the simple and the complex ones can link to them
+const EFFECT_JOURNAL = "Efeitos e Acúmulos";
+const effectData = read("efeitos.json");
+const effectLink = e => `@UUID[Compendium.guerreirosmagicos.regras.JournalEntry.${id(`journal:${EFFECT_JOURNAL}`)}.JournalEntryPage.${id(`page:${EFFECT_JOURNAL}:${e.name}`)}]{${e.name}}`;
+function effectPages() {
+  const list = [...effectData.efeitos].sort((a, b) => a.name.localeCompare(b.name));
+  const of = test => `<ul>${list.filter(test).map(e => `<li>${effectLink(e)}</li>`).join("")}</ul>`;
+  const simple = e => (e.kind === "neg") && !e.complex;
+  return [
+    { name: "Acúmulos", html: `<p>${effectData.acumulos}</p><p>Na ficha, os efeitos aparecem na aba Ficha com o número de acúmulos; no mapa, use o HUD do token. A <strong>manutenção</strong> é o período entre o último e o primeiro da iniciativa: não é a vez de ninguém, os efeitos agem e cada um perde 1 acúmulo.</p>
+      <p><strong>Dificuldade para resistir:</strong> igual ao total da rolagem que trouxe o efeito (o acerto da arma ou o teste de Disciplina da magia). Sem rolagem, 10 + Disciplina de quem aplica.</p>` },
+    { name: "Efeitos Negativos Simples", html: `<p>Os efeitos negativos simples podem ser removidos pelo que fala em "efeito simples" (Véu, Nirvana, Remédio, Medicina, Kombuchas…).</p>${of(simple)}` },
+    { name: "Efeitos Negativos Complexos", html: `<p>São mais difíceis de remover: só o que fala em "efeito complexo", ou no próprio efeito pelo nome, os tira.</p>${of(e => e.complex)}` },
+    { name: "Efeitos Positivos", html: of(e => e.kind === "pos") },
+    { name: "Estados", html: of(e => (e.kind === "state") && !e.complex) },
+    ...list.map(e => ({ name: e.name, html: `<h3>${e.name}</h3><p><em>${e.complex ? "Negativo complexo" : { neg: "Negativo simples", pos: "Positivo", state: "Estado" }[e.kind]}</em></p>${e.html}` }))
+  ];
+}
+const pagesOf = j => ((j.name === "Armas") ? weaponPages() : ((j.name === EFFECT_JOURNAL) ? effectPages() : j.pages));
 const journals = read("regras.json").map((j, i) => {
   const jid = id(`journal:${j.name}`);
   return {
     _id: jid, _key: `!journal!${jid}`, name: j.name, folder: null, sort: (i + 1) * 1000, flags: {},
-    pages: ((j.name === "Armas") ? weaponPages() : j.pages).map((p, k) => {
+    pages: pagesOf(j).map((p, k) => {
       const pid = id(`page:${j.name}:${p.name}`);
       return { _id: pid, _key: `!journal.pages!${jid}.${pid}`, name: p.name, type: "text", sort: (k + 1) * 100,
         title: { show: false, level: 1 }, text: { format: 1, content: p.html }, flags: {} };
@@ -104,6 +123,20 @@ const table = {
     const rid = id(`result:frequencia:${k}`);
     return { _id: rid, _key: `!tables.results!${tid}.${rid}`, type: "text", name, description: desc, img: icon(name.split(" ou ")[0].split(",")[0]),
       range, weight: range[1] - range[0] + 1, drawn: false, flags: {} };
+  })
+};
+
+// Tarôs do Destino: drawn only at the creation of a character
+const taroId = id("table:taros");
+const taros = read("taros.json");
+const tarotTable = {
+  _id: taroId, _key: `!tables!${taroId}`, name: "Tarôs do Destino", img: "icons/svg/card-hand.svg", folder: null, sort: 100,
+  description: "<p>Role apenas na criação do personagem: as cartas servem ao background e à história de introdução.</p>",
+  formula: `1d${taros.length}`, replacement: false, displayRoll: true, flags: {},
+  results: taros.map((c, k) => {
+    const rid = id(`result:taro:${c.name}`);
+    return { _id: rid, _key: `!tables.results!${taroId}.${rid}`, type: "text", name: c.name, description: c.texto.split("\n").map(p => `<p>${p}</p>`).join(""), img: "icons/svg/card-joker.svg",
+      range: [k + 1, k + 1], weight: 1, drawn: false, flags: {} };
   })
 };
 
@@ -267,7 +300,7 @@ ARMAS.armas.forEach((w, i) => {
   armaDocs.push({
     _id: wid, _key: `!items!${wid}`, name: w.name, type: "arma", img: icon, folder: rfid, sort: i * 10,
     system: { ranque: w.ranque, disciplina: w.disciplina, tipo: w.tipo, categoria: w.categoria, propriedades: w.propriedades, evolucao: w.evolucao, materiais: w.materiais,
-      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, elemento: "fisico", efeitos: [], duasMaos: false, peso: "", valor: "", descricao: desc },
+      acerto: w.acerto, critico: w.critico, dano: w.dano, alcance: w.alcance, elemento: "fisico", efeitos: [], duasMaos: false, peso: "", valor: w.valor ?? "", descricao: desc },
     effects: [], flags: {}
   });
 });
@@ -279,7 +312,7 @@ ARMAS["canções"].filter(s => s.partitura).forEach((s, i) => {
   armaDocs.push({
     _id: sid, _key: `!items!${sid}`, name: `Partitura: ${s.name}`, type: "objeto", folder: rfid, sort: i * 10,
     img: exists("icons/sundries/documents/document-sealed-signatures-red.webp") ? "icons/sundries/documents/document-sealed-signatures-red.webp" : "icons/svg/book.svg",
-    system: { quantidade: 1, descricao: `${s.tipo === "danca" ? "Dança" : "Música"} — ${s.subtitulo}. ${s.efeito}${s.alcance ? ` Alcance ${s.alcance}.` : ""} Ler e aprender pede Maestria ${s.partitura} em Performática; depois, performe-a com qualquer foco de Performance.` },
+    system: { quantidade: 1, valor: `${ARMAS.precoPartitura?.[s.partitura] ?? 300} Zodia`, descricao: `${s.tipo === "danca" ? "Dança" : "Música"} — ${s.subtitulo}. ${s.efeito}${s.alcance ? ` Alcance ${s.alcance}.` : ""} Ler e aprender pede Maestria ${s.partitura} em Performática; depois, performe-a com qualquer foco de Performance.` },
     effects: [], flags: {}
   });
 });
@@ -294,7 +327,7 @@ function weaponPages() {
   const pages = [];
   pages.push({ name: "Armas e Maestria", html: `<h3>Ranque da arma = ranque de Maestria</h3>
     <p>Cada arma pertence a uma disciplina da Maestria (Lâminas, Hastes, Impacto, Vetorial, Escudos ou Performática) e tem um <strong>ranque</strong>, de F a S: é a nota de Maestria que o personagem precisa ter naquela disciplina para dominá-la. As tabelas por ranque de cada disciplina estão nas páginas seguintes, e o compêndio <em>Armas</em> traz uma pasta por disciplina e uma subpasta por ranque.</p>
-    <p>Atacar com uma arma acima da sua nota não é proibido, mas o cartão do ataque avisa. As passivas e técnicas de uma disciplina só valem com arma daquela disciplina.</p>
+    <p>Atacar com uma arma acima da sua nota dá <strong>−2 de acerto e de dano por ranque de diferença</strong>. As passivas e técnicas de uma disciplina só valem com arma daquela disciplina.</p>
     <p>A <strong>Evolução</strong> de uma arma diz em quais armas do ranque seguinte ela pode ser transformada.</p>
     <h3>Armas Híbridas</h3>${data.hibridas.map(p => `<p>${esc(p)}</p>`).join("")}
     <p>Na ficha, ao atacar com uma arma de dois tipos (ex.: "Impacto / Lâmina"), o sistema pergunta como o golpe é dado e guarda a escolha; o ranque cobrado e as técnicas que valem são os dessa categoria.</p>
@@ -321,8 +354,7 @@ function weaponPages() {
     <h3>Músicas</h3><ul>${songs.filter(s => s.tipo === "musica").map(songLine).join("")}</ul>
     <h3>Danças</h3><ul>${songs.filter(s => s.tipo === "danca").map(songLine).join("")}</ul>
     <h3>Partituras por ranque de Performática</h3><table><thead><tr><th>Ranque</th><th>Música</th><th>Dança</th></tr></thead><tbody>${["E", "C", "A"].map(r => `<tr><td><strong>${r}</strong></td><td>${byRank(r).filter(s => s.tipo === "musica").map(s => esc(s.name)).join(", ") || "—"}</td><td>${byRank(r).filter(s => s.tipo === "danca").map(s => esc(s.name)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>` });
-  const NARRATIVE = { "Companheira": "narrativa", "Duas Mãos": "narrativa", "Leve": "narrativa", "Média": "narrativa", "Pesada": "narrativa",
-    "Multiuso": "narrativa", "Munição Mágica": "narrativa", "Repulsora": "narrativa", "Canto da Colheita": "a colheita é narrativa", "Canto da Pedra": "a mineração é narrativa",
+  const NARRATIVE = { "Multiuso": "narrativa", "Telepática": "narrativa", "Radiante": "narrativa", "Canto da Colheita": "a colheita é narrativa", "Canto da Pedra": "a mineração é narrativa",
     "Montada": "a empunhadura é narrativa" };
   pages.push({ name: "Propriedades", html: `<p>O que cada propriedade faz. O sistema aplica todas sozinho ao atacar, causar dano, na manutenção e nas manobras, a não ser as marcadas como <em>narrativas</em> (a ficha não sabe em que mão está cada arma).</p><dl>${data.propriedades.map(p => `<dt><strong>${esc(p.name)}</strong>${NARRATIVE[p.name] ? ` <em>(${NARRATIVE[p.name]})</em>` : ""}</dt><dd>${p.texto.map(esc).join("<br>")}${p.notas.length ? `<br><em>Notas do mestre (valem no lugar do texto acima):</em> ${p.notas.map(esc).join(" ")}` : ""}</dd>`).join("")}</dl>` });
   return pages;
@@ -332,12 +364,13 @@ function weaponPages() {
 const FRUITS = [
   ["Fruto do Vigor", "fisico", "icons/consumables/fruit/apple-ripe-red.webp", "Comido num marco da campanha, dá 1 ponto para os atributos físicos."],
   ["Fruto da Mente", "mental", "icons/consumables/fruit/berry-shiny-leaf-blue-teal.webp", "Comido num marco da campanha, dá 1 ponto para os atributos mentais."],
-  ["Fruto Prismático", "livre", "icons/consumables/fruit/apple-glowing-green.webp", "Comido num marco da campanha, dá 1 ponto livre, para atributos físicos ou mentais."]
+  ["Fruto Prismático", "livre", "icons/consumables/fruit/apple-glowing-green.webp", "Comido num marco da campanha, dá 1 ponto livre, para atributos físicos ou mentais."],
+  ["Fruto da Maestria", "maestria", "icons/consumables/fruit/berry-cluster-glow-pink.webp", "Comido num marco da campanha, dá 10 pontos de maestria (XP) para subir disciplinas."]
 ];
 const frutoDocs = FRUITS.map(([name, ponto, img, text]) => {
   const fid = id(`fruto:${ponto}`);
   return { _id: fid, _key: `!items!${fid}`, name, type: "fruto", img: exists(img) ? img : "icons/consumables/fruit/apple-glowing-green.webp", folder: null, sort: 0,
-    system: { ponto, descricao: text }, effects: [], flags: {} };
+    system: { ponto, quantia: 10, descricao: text }, effects: [], flags: {} };
 });
 
 // Maestria techniques: a folder per discipline, a folder per rank inside it
@@ -375,7 +408,7 @@ read("maestrias.json").forEach((t, i) => {
   const dfid = techFolder(`d:${label}`, label, null, (discOrder.indexOf(t.disciplina) + 1) * 1000);
   const rfid = techFolder(`r:${label}:${t.ranque}`, RANK_LABEL[t.ranque] ?? t.ranque, dfid, (RANK_ORDER.indexOf(t.ranque) + 1) * 100);
   const tid = id(`tecnica:${t.chave}`);
-  const desc = [t.descricao, t.notas && `Notas do mestre: ${t.notas}`].filter(Boolean).join("\n\n") || "Texto ainda não escrito no handout.";
+  const desc = t.descricao || "Texto ainda não escrito no handout.";
   maestriaDocs.push({
     _id: tid, _key: `!items!${tid}`, name: t.name, type: "tecnica", img: techIcon(t.disciplina), folder: rfid, sort: i * 10,
     system: { disciplina: t.disciplina, chave: t.chave, ranque: ["B", "C", "D", "E"].includes(t.ranque) ? t.ranque : "", tipo: t.tipo, custo: t.custo, recurso: t.recurso, notas: t.notas, descricao: desc },
@@ -395,10 +428,130 @@ for (const e of efeitos.efeitos) if (!exists(e.icon)) e.icon = "icons/svg/aura.s
 fs.writeFileSync(path.join(ROOT, "module", "efeitos-data.mjs"),
   `// Generated by tools/build.mjs from src/data/efeitos.json: do not edit by hand.\nexport default ${JSON.stringify(efeitos, null, 1)};\n`);
 
+// ---------------------------------------------------------------------------------------------------- Bestiário
+// One character per creature; what the compendiums already have (spells, maneuvers, techniques) goes in as it is there
+const compendium = new Map([...magiaDocs, ...manobraDocs, ...maestriaDocs].filter(d => d.system).map(d => [`${d.type}:${d.name}`, d]));
+const CREATURE_ICONS = {
+  "Dracun Squama": "icons/creatures/reptiles/lizard-iguana-green.webp", "Devas": "icons/magic/holy/angel-wings-gray.webp", "Folkas": "icons/creatures/invertebrates/bee-simple-green.webp",
+  "Vathal": "icons/magic/nature/tree-spirit-green.webp", "Talvar": "icons/creatures/birds/raptor-hawk-flying.webp", "Titã": "icons/magic/earth/strike-fist-stone-gray.webp",
+  "Marebito": "icons/magic/unholy/silhouette-evil-horned-giant.webp", "Eranko": "icons/creatures/mammals/wolf-howl-moon-gray.webp", "Ta-Ur": "icons/creatures/mammals/deer-antlers-blue.webp",
+  "Morto-Vivo": "icons/magic/death/skull-energy-light-purple.webp", "Goblinóides": "icons/creatures/mammals/rodent-rat-green.webp", "Daemon": "icons/magic/unholy/silhouette-light-fire-blue.webp"
+};
+const TECH_KIND_ICON = { passiva: "icons/magic/life/heart-cross-blue.webp", reacao: "icons/magic/defensive/shield-barrier-glowing-blue.webp" };
+const bestiario = read("bestiario.json");
+const bestiarioDocs = [];
+const creatureFolders = new Map();
+const creatureFolder = parts => {
+  let parent = null;
+  parts.forEach((name, k) => {
+    const key = parts.slice(0, k + 1).join("/");
+    if (!creatureFolders.has(key)) {
+      const fid = id(`folder:bestiario:${key}`);
+      creatureFolders.set(key, fid);
+      bestiarioDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Actor", folder: parent, sorting: "a", sort: 0, color: null, flags: {},
+        description: bestiario.pastas[key] ?? bestiario.pastas[`${key}/${name}`] ?? "" });
+    }
+    parent = creatureFolders.get(key);
+  });
+  return parent;
+};
+for (const c of bestiario.criaturas) {
+  const aid = id(`criatura:${[...c.pasta, c.name].join("/")}`);
+  const folderId = creatureFolder(c.pasta);
+  const core = CREATURE_ICONS[c.pasta[0]];
+  const img = c.img || ((core && exists(core)) ? core : "icons/svg/mystery-man.svg");
+  const items = c.items.map((i, k) => {
+    const from = i.ref && compendium.get(`${i.ref.type}:${i.ref.name}`);
+    if (i.ref && !from) { console.warn(`! ${c.name}: ${i.ref.name} não está no compêndio`); return null; }
+    const iid = id(`criatura:${aid}:${i.ref?.name ?? i.name}:${k}`);
+    const type = from?.type ?? i.type;
+    const base = from ? { name: from.name, img: from.img, system: from.system } : {
+      name: i.name, system: i.system,
+      img: type === "arma" ? "icons/creatures/claws/claw-curved-jagged-gray.webp" : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
+    };
+    return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: {} };
+  }).filter(Boolean);
+  bestiarioDocs.push({
+    _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: [],
+    prototypeToken: { name: c.name, actorLink: false, disposition: -1, displayName: 20, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img } },
+    flags: { guerreirosmagicos: { criatura: c.criatura } }
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------- Materiais
+const materiais = read("materiais.json");
+const materialDocs = [];
+const materialFolders = new Map();
+const materialFolder = parts => {
+  let parent = null;
+  parts.forEach((name, k) => {
+    const key = parts.slice(0, k + 1).join("/");
+    if (!materialFolders.has(key)) {
+      const fid = id(`folder:materiais:${key}`);
+      materialFolders.set(key, fid);
+      materialDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "m", sort: materialFolders.size * 100, color: null, flags: {} });
+    }
+    parent = materialFolders.get(key);
+  });
+  return parent;
+};
+materiais.materiais.forEach((m, k) => {
+  const mid = id(`material:${m.name}`);
+  materialDocs.push({
+    _id: mid, _key: `!items!${mid}`, name: m.name, type: "objeto", img: m.img || (exists(m.icon) ? m.icon : "icons/containers/bags/pack-leather-white-tan.webp"), folder: materialFolder(m.pasta), sort: k * 10,
+    system: { quantidade: 1, valor: m.valor, descricao: m.descricao }, effects: [], flags: {}
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------- Grimórios
+// One per spell: the GM drags it to the player's sheet and releases it, the player learns the spell from it
+const GRIMOIRE_PRICE = { E: 200, D: 500, C: 1000, B: 2000, A: 4000, S: 8000 };
+const grimorioDocs = [];
+const grimFolders = new Map();
+for (const m of read("magias.json")) {
+  const [arc] = ARCANOS[m.arcano] ?? ["Sem Arcano"];
+  if (!grimFolders.has(arc)) {
+    const fid = id(`folder:grimorios:${arc}`);
+    grimFolders.set(arc, fid);
+    grimorioDocs.push({ _id: fid, _key: `!folders!${fid}`, name: arc, type: "Item", folder: null, sorting: "a", sort: 0, color: null, flags: {} });
+  }
+  const gid = id(`grimorio:${m.name}`);
+  grimorioDocs.push({
+    _id: gid, _key: `!items!${gid}`, name: `Grimório: ${m.name}`, type: "objeto", folder: grimFolders.get(arc), sort: 0,
+    img: exists("icons/sundries/books/book-embossed-jewel-silver-green.webp") ? "icons/sundries/books/book-embossed-jewel-silver-green.webp" : "icons/svg/book.svg",
+    system: { quantidade: 1, grimorio: m.name, valor: m.dificuldade ? `${GRIMOIRE_PRICE[m.ranque] ?? 200} Zodia` : "50 Zodia",
+      descricao: `Estudado, ensina a magia ${m.name} (${arc}${m.ranque ? `, ranque ${m.ranque}` : ""}). O mestre libera o aprendizado no cadeado do inventário.` },
+    effects: [], flags: {}
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------- Legados
+const legadoDocs = [];
+const legadoFolders = new Map();
+read("legados.json").forEach((l, i) => {
+  if (!legadoFolders.has(l.grupo)) {
+    const fid = id(`folder:legados:${l.grupo}`);
+    legadoFolders.set(l.grupo, fid);
+    legadoDocs.push({ _id: fid, _key: `!folders!${fid}`, name: l.grupo, type: "Item", folder: null, sorting: "m", sort: legadoFolders.size * 100, color: null, flags: {} });
+  }
+  const lid = id(`legado:${l.name}`);
+  legadoDocs.push({
+    _id: lid, _key: `!items!${lid}`, name: l.name, type: "legado", folder: legadoFolders.get(l.grupo), sort: i * 10,
+    img: exists("icons/sundries/documents/document-sealed-brown-red.webp") ? "icons/sundries/documents/document-sealed-brown-red.webp" : "icons/svg/book.svg",
+    system: { grupo: l.grupo, itens: l.itens, zodia: l.zodia ?? 0,
+      descricao: [l.descricao, `Inventário inicial: ${[...l.itens, ...(l.zodia ? [`${l.zodia} Zodia`] : [])].join("; ")}.`, l.extras.length && `Extras: ${l.extras.join(" ")}`, l.notas].filter(Boolean).join("\n\n") },
+    effects: [], flags: {}
+  });
+});
+
 const counts = {
+  bestiario: writePack("bestiario", bestiarioDocs),
+  materiais: writePack("materiais", materialDocs),
   herancas: writePack("herancas", herancaDocs),
   regras: writePack("regras", journals),
-  tabelas: writePack("tabelas", [table]),
+  tabelas: writePack("tabelas", [table, tarotTable]),
+  grimorios: writePack("grimorios", grimorioDocs),
+  legados: writePack("legados", legadoDocs),
   magias: writePack("magias", magiaDocs),
   manobras: writePack("manobras", manobraDocs),
   armas: writePack("armas", armaDocs),

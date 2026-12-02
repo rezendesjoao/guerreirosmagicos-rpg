@@ -1,13 +1,15 @@
-{{!-- One attribute: its name rolls the test; the number is what was distributed, the heritage's bonus shows beside it. --}}
-<div class="gm-attr {{#if bonus}}has-bonus{{/if}}">
+{{!-- One attribute: its name rolls the test; the number is what was distributed, the heritage's bonus shows beside it.
+     Locked, it is read only; with a point left for it, a + appears. --}}
+<div class="gm-attr {{#if bonus}}has-bonus{{/if}} {{#if plus}}has-plus{{/if}}">
   <a class="gm-attr__label gm-roll" data-action="roll" data-key="{{key}}" data-tooltip="{{localize 'GM.Roll.tip'}}">{{label}}</a>
   {{#if bonus}}
   <strong class="gm-attr__total" data-tooltip="{{localize 'GM.Attr.withHeritage'}}">{{total}}</strong>
   <span class="gm-attr__parts">
-    <input class="gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" data-tooltip="{{localize 'GM.Attr.base'}}">
+    {{#if locked}}<i class="gm-attr__base" data-tooltip="{{localize 'GM.Attr.base'}}">{{base}}</i>{{else}}<input class="gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1" data-tooltip="{{localize 'GM.Attr.base'}}">{{/if}}
     <b class="{{#if (lt bonus 0)}}is-neg{{/if}}" data-tooltip="{{bonusTip}}">{{bonusText}}</b>
   </span>
   {{else}}
-  <input class="gm-attr__value gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1">
+  {{#if locked}}<strong class="gm-attr__total">{{base}}</strong>{{else}}<input class="gm-attr__value gm-select" type="number" name="system.{{group}}.{{key}}" value="{{base}}" step="1">{{/if}}
   {{/if}}
+  {{#if plus}}<a class="gm-attr__plus" data-action="spendPoint" data-key="{{key}}" data-tooltip="{{localize 'GM.Points.spend'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
 </div>

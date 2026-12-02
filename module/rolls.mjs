@@ -1,7 +1,7 @@
-import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
+import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SIZE_RULES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
-import { ATTACK_TARGET_MODS, CHAT_ACTIONS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
-import { adjacent, allies, tokensOf } from "./grid.mjs";
+import { ATTACK_TARGET_MODS, CHAT_ACTIONS, REACH_MODS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
+import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -33,7 +33,7 @@ export function resolveFormula(actor, formula) {
   return out.replace(/(\(-?\d+\))\s*\/\s*(\d+)/g, "floor($1/$2)");
 }
 
-/** The +1 per 5 Mana every roll gets, as a formula term. */
+/** The +1 per 5 Mana every test gets, as a formula term (never damage nor healing). */
 const manaTerm = actor => (actor?.system.manaBonus ? ` + ${actor.system.manaBonus}` : "");
 
 /** Trevo raises the lowest die, Azarado lowers the highest one (one per stack). */
@@ -127,9 +127,31 @@ export async function rollTest(actor, key, label, opts = {}) {
 /** A uuid as a key of a flag (a dot would split it into nested objects). */
 export const flagKey = uuid => String(uuid).replaceAll(".", "_");
 
+/**
+ * The distances a weapon reaches: only the ones written ("3-4-5-6" → 3, 4, 5 and 6; "2" → 2). A bigger wielder adds
+ * squares past the longest one, a smaller one takes one (never under 1); techniques add theirs (REACH_MODS).
+ */
+export function reachSet(item) {
+  const text = String(item?.system?.alcance ?? "");
+  const set = new Set((text.match(/\d+/g) ?? ["1"]).map(Number).filter(n => n > 0));
+  if (!set.size) set.add(1);
+  // A cone or an area reaches every square up to its longest one
+  if (/cone|área|area|linha|redor|raio|até|\ba\b/i.test(text)) for (let n = 1; n < Math.max(...set); n++) set.add(n);
+  if (item?.type === "arma") {
+    if (/\blonga\b/i.test(item.system?.propriedades ?? "")) set.add(Math.max(...set) + 1);
+    const extra = SIZE_RULES[item.actor?.system?.details?.tamanho]?.reach ?? 0;
+    for (let i = 0; i < extra; i++) set.add(Math.max(...set) + 1);
+    if ((extra < 0) && (Math.max(...set) > 1)) set.delete(Math.max(...set));
+    if (!set.size) set.add(1);
+    for (const fn of REACH_MODS) {
+      try { fn(item, set); } catch(err) { console.error(`${SYSTEM_ID} | reach`, err); }
+    }
+  }
+  return set;
+}
+
 /** The longest reach of a weapon or spell ("1-2-3" → 3; nothing → 1). */
-export const reachOf = item => Math.max(1, ...(String(item?.system?.alcance ?? "").match(/\d+/g) ?? ["1"]).map(Number))
-  + (((item?.type === "arma") && /\blonga\b/i.test(item.system?.propriedades ?? "")) ? 1 : 0);
+export const reachOf = item => Math.max(1, ...reachSet(item));
 
 /** Does a spell reach an area (it then hits the invisible and needs no aim)? */
 const isArea = item => /área|area|cone|linha|raio|explos|todos/i.test(`${item?.system?.alcance ?? ""} ${item?.system?.descricao ?? ""}`);
@@ -241,7 +263,10 @@ export async function rollAttack(item, opts = {}) {
   const sys = item.system;
   if (actor && (item.type === "arma") && !(await filter("weaponGate", true, actor, item, opts))) return null;
   const reach = reachOf(item);
-  if (actor && !opts.free && !(await beginAction(actor, "attack", { reach, damaging: !!sys.dano, item }))) return null;
+  const distances = reachSet(item);
+  if (actor && !opts.kind) opts.kind = opts.free ? "extra" : await filter("attackKind", "padrao", actor, item, opts);
+  if (!opts.kind) return null;
+  if (actor && !opts.free && !(await beginAction(actor, "attack", { reach, damaging: !!sys.dano, item, kind: opts.kind }))) return null;
   const opportunity = opts.opportunity ?? (actor ? !ownTurn(actor) : false);
   const blankMods = { hit: opts.hitMod ?? 0, hitDice: 0, dmg: 0, dice: 0, pen: 0, notes: [...(opts.notes ?? [])], autoHit: !!opts.autoHit, forceCrit: false, maximize: false, half: !!opts.half };
   const man = actor ? await filter("attackMods", blankMods, actor, item, opts) : blankMods;
@@ -262,12 +287,27 @@ export async function rollAttack(item, opts = {}) {
   for (const tTok of (opts.targets ?? [...game.user.targets].map(t => t.document))) {
     const t = actorOfToken(tTok);
     if (!t) continue;
-    const block = actor ? targetBlock(actor, t, { reach, weapon: true }) : null;
+    let block = actor ? targetBlock(actor, t, { reach, weapon: true }) : null;
+    const gap = aTok ? squares(aTok, tTok) : 0;
+    const thrown = /arremess[aá]vel/i.test(sys.propriedades ?? "") && (gap <= Math.max(reach, 4));
+    if (!block && aTok && (item.type === "arma") && sys.dano && (gap > 0) && !distances.has(gap) && !opts.anyReach && !thrown) block = "alcance";
     if (block) {
       results.push({ name: tTok.name, uuid: t.uuid, blocked: block });
       continue;
     }
     const mods = actor ? attackMods(actor, t, aTok, tTok, item) : { hit: 0, dmg: 0, dice: 0, notes: [] };
+    // A ranged attack on someone in a grapple: half the time it goes for the other one
+    if ((gap > 2) && !opts.grabSwap) {
+      const other = t.getFlag(SYSTEM_ID, "agarrando") ? fromUuidSync(t.getFlag(SYSTEM_ID, "agarrando")) : (effectOf(t, "agarrado")?.getFlag(SYSTEM_ID, "agarrador") ? fromUuidSync(effectOf(t, "agarrado").getFlag(SYSTEM_ID, "agarrador")) : null);
+      const oTok = other && tokensOf(other)[0];
+      if (oTok && (Math.random() < 0.5)) {
+        const omods = attackMods(actor, other, aTok, oTok, item);
+        const def = other.system.derivados?.defesa ?? 10;
+        const ohit = isCritHit(crit.crit) || ((crit.crit !== "fumble") && ((roll.total + omods.hit) >= def));
+        results.push({ name: oTok.name, uuid: other.uuid, actor: other, defesa: def, total: roll.total + omods.hit, hit: ohit, mods: { ...omods, notes: [...omods.notes, L("GM.Grab.wrongTarget")] }, hp: null });
+        continue;
+      }
+    }
     const defesa = t.system.derivados?.defesa ?? 10;
     const total = roll.total + mods.hit;
     const hit = isCritHit(crit.crit) || ((crit.crit !== "fumble") && ((total >= defesa) || man.autoHit || !!mods.autoHit));
@@ -304,11 +344,11 @@ export async function rollAttack(item, opts = {}) {
   if (actor) await fire("attackResolved", actor, item, results, { crit: crit.crit, opportunity, total: roll.total, opts, man }, auto);
 
   const facts = [opts.label && escape(opts.label), man.half && L("GM.Ability.half"), sys.dano && `${L("GM.Weapon.dano")}: ${escape(sys.dano)}`, sys.alcance && `${L("GM.Weapon.alcance")}: ${escape(sys.alcance)}`,
-    `${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}`, opportunity && L("GM.Auto.opportunity")].filter(Boolean).join(" · ");
+    `${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}`, opportunity ? L("GM.Auto.opportunity") : (actor && ["rapido", "padrao"].includes(opts.kind) && game.combat?.started && L(`GM.Action.attack.${opts.kind}`))].filter(Boolean).join(" · ");
   const targetLines = results.length ? `<ul class="gm-targets">${results.map(r => r.blocked
-    ? `<li class="is-miss">${escape(r.name)}: <strong>${F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`
+    ? `<li class="is-miss">${escape(r.name)}: <strong>${(r.blocked === "alcance") ? L("GM.Auto.outOfReach") : F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`
     : `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa}${r.mods.hit ? ` · ${r.total}` : ""}${r.hp ? ` · PEV ${r.hp}` : ""})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong>${r.mods.notes.length ? ` <small class="gm-mods">${escape(r.mods.notes.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : "";
-  const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg, dice: r.mods.dice, mult: r.mods.mult ?? 1 }]));
+  const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg * (isCritHit(crit.crit) ? 2 : 1), dice: r.mods.dice * (isCritHit(crit.crit) ? 2 : 1), mult: r.mods.mult ?? 1 }]));
   const showEffects = !results.length || hits.length;
   let buttons = (sys.dano ? `<button type="button" data-gm-action="damage"><i class="fa-solid fa-burst"></i> ${L(isCritHit(crit.crit) ? "GM.Roll.damageCrit" : "GM.Roll.damage")}</button>` : "")
     + ((!results.length && canGainMana(actor)) ? manaButton() : "")
@@ -318,14 +358,18 @@ export async function rollAttack(item, opts = {}) {
   if (reactions) buttons += reactions;
   if (man.notes.length) auto.unshift(...man.notes);
   const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${auto.length ? `<ul class="gm-auto">${auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}`;
-  return ChatMessage.create({
+  const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
     content: cardHTML({ title: item.name, subtitle: L("GM.Roll.attack"), roll, crit, buttons, extra, reach: !results.length }),
     flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid), manDmg: man.dmg, manDice: man.dice,
-      manPen: man.pen, maximize: man.maximize, half: man.half, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total,
+      manPen: man.pen, maximize: man.maximize, half: man.half, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total, attackKind: opts.kind,
       checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) } }
   });
+  // Ataque Padrão with two weapons: the other one strikes too
+  const second = opts.second ? actor?.items.get(opts.second) : null;
+  if (second) await rollAttack(second, { targets: opts.targets ?? [...game.user.targets].map(t => t.document), free: true, kind: "padrao", pair: item.id, label: L("GM.Action.secondWeapon") });
+  return message;
 }
 
 /** The buttons that apply a weapon's, spell's or maneuver's effects. */
@@ -333,9 +377,13 @@ export function effectButtons(lines) {
   return (lines ?? []).map((l, i) => EFFECTS[l.id] ? `<button type="button" data-gm-action="applyEffect" data-index="${i}"><i class="fa-solid fa-hand-sparkles"></i> ${escape(EFFECTS[l.id].name)}${l.n > 1 ? ` ×${l.n}` : ""}${l.resist ? ` <small>(${escape(L(l.resist === "corpo" ? "GM.Derived.corpo" : "GM.Derived.mente"))})</small>` : ""}${l.self ? ` <small>(${L("GM.Auto.self")})</small>` : ""}</button>` : "").join("");
 }
 
-/** The difficulty of resisting an effect line: a number, 10 + an attribute of the user, or 10 + Disciplina. */
-export function effectDC(actor, line) {
+/**
+ * The difficulty of resisting an effect line: the number it names, else the total of the roll that brought it (the hit
+ * of the weapon, the Disciplina test of the spell), else 10 + an attribute of the user.
+ */
+export function effectDC(actor, line, total = null) {
   if (/^\d+$/.test(line.dc ?? "")) return Number(line.dc);
+  if (Number.isFinite(total)) return total;
   const key = line.dc ? NAME_TO_KEY[String(line.dc).toLocaleLowerCase("pt-BR")] : "disciplina";
   return 10 + attributeValue(actor, key ?? "disciplina");
 }
@@ -369,7 +417,7 @@ export async function rollDamage(item, crit, attack = {}) {
   let dano = wmods.dano;
   if (actor && effectStacks(actor).bencao) dano = blessed(dano);
   if (attack.manDice) dano = moreDice(dano, attack.manDice);
-  const base = resolveFormula(actor, dano) + manaTerm(actor) + (attack.manDmg ? ` + ${attack.manDmg}` : "");
+  const base = resolveFormula(actor, dano) + (attack.manDmg ? ` + ${attack.manDmg}` : "");
   const doubled = isCritHit(crit);
   const faces = Number(String(dano).match(/d(\d+)/i)?.[1] ?? 6);
   let formula = doubled ? `(${base}) * 2` : base;
@@ -377,7 +425,7 @@ export async function rollDamage(item, crit, attack = {}) {
   const pen = (actor ? (effectStacks(actor).penetracao ?? 0) : 0) + (attack.manPen ?? 0) + (wmods.pen ?? 0);
   const tags = [...(wmods.tags ?? []), attack.maximize && L("GM.Mastery.maximized"), attack.half && L("GM.Ability.half"), attack.manPen && `${EFFECTS.penetracao.name} +${attack.manPen}`].filter(Boolean);
   return rollApplied(actor, formula, `${F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) })}${tags.length ? ` (${tags.join(", ")})` : ""}`, "damage", {
-    ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD || !!wmods.ignoreRD, ignoreBarrier: !!attack.ignoreBarrier, crit: doubled, reach: reachOf(item),
+    ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD || !!wmods.ignoreRD, ignoreBarrier: !!attack.ignoreBarrier, crit: doubled, reach: reachOf(item), total: attack.total,
       penetracao: pen || undefined, itemUuid: item.uuid, weaponTipo: item.system.tipo ?? "", ...(wmods.ctx ?? {}) },
     perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}, onlyUuids: attack.onlyUuids ?? null, maximize: !!attack.maximize
   });
@@ -399,10 +447,10 @@ export function accidentOf(missBy, crit) {
  * A spell: its words, the Disciplina test against its difficulty (a success gives 1 Mana, a failure a magical
  * accident), its cost (paid in Mana or in Energia Vital) and a button per roll it makes.
  */
-export async function castMagic(item, { forced = false } = {}) {
+export async function castMagic(item, { forced = false, scroll = false } = {}) {
   const actor = item.actor;
   const sys = item.system;
-  if (actor && (actor.system.mana.value < 0)) return ui.notifications.warn(L("GM.Magic.negativeMana"));
+  if (actor && !scroll && (actor.system.mana.value < 0)) return ui.notifications.warn(L("GM.Magic.negativeMana"));
   const damaging = (sys.rolagens ?? []).some(r => applyKind(r.rotulo) === "damage");
   const auto = SPELL_RUN[spellKey(item)] ?? null;
   if (actor && !forced && auto?.canCast && !(await auto.canCast(actor, item))) return null;
@@ -414,8 +462,8 @@ export async function castMagic(item, { forced = false } = {}) {
   // What the heritages change in this casting (the threads of the Folkas…)
   const blank = { cost: spellCost(item), dificuldade: sys.dificuldade, notes: [], fio: null, bonus: 0, dmgBonus: 0, ignoreBarrier: false };
   const mods = actor ? await filter("castMods", blank, actor, item) : blank;
-  const cost = Math.max(0, mods.cost);
-  const dificuldade = Math.max(0, mods.dificuldade);
+  const cost = scroll ? 0 : Math.max(0, mods.cost);
+  const dificuldade = scroll ? 0 : Math.max(0, mods.dificuldade);
   const arcano = CONFIG.GM.ARCANOS[sys.arcano]?.label ?? "";
 
   // The Disciplina test
@@ -451,11 +499,13 @@ export async function castMagic(item, { forced = false } = {}) {
     [L("GM.Magic.conjuracao"), [sys.conjuracao, sys.reacao ? L("GM.Magic.reacaoShort") : ""].filter(Boolean).join(" · ")],
     [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldade"), dificuldade || L("GM.Magic.noTest")]
   ].filter(([, v]) => (v !== "") && (v !== null) && (v !== undefined)).map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join("");
-  const info = { accident, cost, fio: mods.fio, arcano: sys.arcano, crit: castCrit, roll };
+  // A spell of Novato or Aprendiz still comes out when the test fails; from Experiente on it does not
+  const lost = !!accident && !/novato|aprendiz/i.test(sys.nivel ?? "");
+  const info = { accident: lost ? accident : null, cost, fio: mods.fio, arcano: sys.arcano, crit: castCrit, roll };
   const extraButtons = actor ? (await filter("castButtons", "", actor, item, info)) + (roll ? await filter("rollButtons", "", actor, "magic") : "") : "";
-  const rolls = (auto && actor) ? (accident ? "" : `<button type="button" data-gm-action="spellResolve"><i class="fa-solid fa-wand-magic-sparkles"></i> ${L("GM.Spell.resolve")}</button>`)
+  const rolls = (auto && actor) ? (lost ? "" : `<button type="button" data-gm-action="spellResolve"><i class="fa-solid fa-wand-magic-sparkles"></i> ${L("GM.Spell.resolve")}</button>`)
     : (sys.rolagens ?? []).map((r, i) => `<button type="button" data-gm-action="spellRoll" data-index="${i}"><i class="fa-solid fa-wand-sparkles"></i> ${escape(r.rotulo)}</button>`).join("")
-      + (accident ? "" : effectButtons(sys.efeitos));
+      + (lost ? "" : effectButtons(sys.efeitos));
   const pay = cost ? `<button type="button" data-gm-action="payMana"><i class="fa-solid fa-droplet"></i> ${F("GM.Magic.payMana", { n: cost })}</button>`
     + `<button type="button" data-gm-action="payEnergy"><i class="fa-solid fa-heart"></i> ${F("GM.Magic.payEnergy", { n: cost })}</button>` : "";
   const accidentButton = ["dreno", "queima"].includes(accident) ? `<button type="button" data-gm-action="accident"><i class="fa-solid fa-skull"></i> ${F(`GM.Accident.${accident}Apply`, { n: cost * 2 })}</button>` : "";
@@ -473,11 +523,20 @@ export async function castMagic(item, { forced = false } = {}) {
   </div>`;
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), content, rolls: roll ? [roll] : [],
-    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
+    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, castTotal: roll?.total ?? null, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
   });
   if (actor) await fire("cast", actor, item, message, info);
   // An automated spell resolves itself at once (the button stays for when it still waits on targets)
-  if (auto && actor && !accident) await auto.resolve(item, message);
+  if (mods.load && actor && !lost) {
+    // Munição Mágica: the spell waits in the weapon for the next shot
+    const weapon = actor.items.get(mods.load);
+    if (weapon) {
+      await weapon.setFlag(SYSTEM_ID, "municao", { nome: item.name, nivel: sys.nivel ?? "", total: roll?.total ?? (10 + attributeValue(actor, "disciplina")), efeitos: (sys.efeitos ?? []).filter(e => EFFECTS[e.id]).map(e => ({ id: e.id, n: isCritHit(castCrit) ? e.n * 2 : e.n, resist: e.resist })) });
+      ui.notifications.info(F("GM.Arms.loaded", { spell: item.name, weapon: weapon.name }));
+    }
+    return message;
+  }
+  if (auto && actor && !lost) await auto.resolve(item, message);
   return message;
 }
 
@@ -499,14 +558,14 @@ export function rollSpell(item, index, crit = null, cast = {}) {
   if ((cast.fio === "iris") && ((kind === "damage") || (kind === "heal"))) kind = (kind === "damage") ? "heal" : "damage";
   let base = r.formula;
   if ((cast.fio === "carmesim") && ((kind === "damage") || (kind === "heal"))) base = moreDice(base);
-  let formula = resolveFormula(actor, base) + (kind ? manaTerm(actor) : "") + ((kind && cast.amp) ? ` + ${cast.amp}` : "") + (((kind === "damage") && cast.dmgBonus) ? ` + ${cast.dmgBonus}` : "");
+  let formula = resolveFormula(actor, base) + ((kind && cast.amp) ? ` + ${cast.amp}` : "") + (((kind === "damage") && cast.dmgBonus) ? ` + ${cast.dmgBonus}` : "");
   const doubled = (kind === "damage") && isCritHit(crit);
   if (doubled) formula = `(${formula}) * 2`;
   if (cast.half) formula = `floor((${formula}) / 2)`;
   const tags = [doubled && L("GM.Roll.doubled"), ((kind === "damage") && cast.dmgBonus) && `+${cast.dmgBonus}`, ((kind === "damage") && cast.ignoreBarrier) && L("GM.Maneuver.pastBarrier"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
     cast.fio && (["iris", "carmesim"].includes(cast.fio)) && L(`GM.Ability.fio.${cast.fio}`)].filter(Boolean);
   return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${tags.length ? ` (${tags.join(", ")})` : ""}`, kind, {
-    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier, crit: doubled },
+    ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier, crit: doubled, castTotal: cast.castTotal ?? null },
     ignored: cast.ignored ?? []
   });
 }
@@ -573,6 +632,13 @@ async function applyCard(message, action) {
         continue;
       }
     }
+    if ((action === "applyDamage") && (ctx.source === "spell") && Number.isFinite(ctx.castTotal) && !ctx.crit && (target !== source)) {
+      const defesa = target.system.derivados?.defesa ?? 10;
+      if (ctx.castTotal < defesa) {
+        ui.notifications.info(F("GM.Apply.spellMissed", { name: token.name, total: ctx.castTotal, defesa }));
+        continue;
+      }
+    }
     if (action === "applyDamage") {
       const extra = extraOf ?? {};
       let amount = total;
@@ -606,7 +672,7 @@ async function applyEffectLine(message, index, half = false) {
     if (!line.self && (data.ignored ?? []).includes(target.uuid)) continue;
     await applyEffect(target, line.id, n, {
       source: actor, sourceToken, token,
-      resist: (crit || line.self) ? null : (line.resist || null), dc: effectDC(actor, line),
+      resist: (crit || line.self) ? null : (line.resist || null), dc: effectDC(actor, line, data.total ?? data.castTotal ?? null),
       spellLevel: (item.type === "magia") ? item.system.nivel : "",
       arcano: (item.type === "magia") ? item.system.arcano : "", fio: data.fio ?? null, half: !!half,
       via: (item.type === "magia") ? "spell" : ((item.type === "arma") ? "weapon" : "maneuver")
@@ -653,7 +719,7 @@ export function registerChatButtons() {
           else ui.notifications.warn(L("GM.Roll.manaFull"));
         }
         else if (action === "damage" && item) await rollDamage(item, data.crit, data);
-        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, half: button.dataset.half === "1", dmgBonus: data.dmgBonus, ignoreBarrier: data.ignoreBarrier, ignored: data.ignored });
+        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, castTotal: data.castTotal, half: button.dataset.half === "1", dmgBonus: data.dmgBonus, ignoreBarrier: data.ignoreBarrier, ignored: data.ignored });
         else if (action === "accident") {
           const n = (data.cost ?? 0) * 2;
           if (data.accident === "dreno") await actor.update({ "system.mana.value": sys.mana.value - n });

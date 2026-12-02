@@ -2,6 +2,7 @@
 <section class="tab gm-tab gm-arsenal {{tab.cssClass}}" data-tab="arsenal" data-group="primary">
 
   <header class="gm-head"><h3>{{localize "GM.Weapon.plural"}}</h3>
+    {{#if editable}}<a class="gm-head__link" data-action="unarmed"><i class="fa-solid fa-hand-fist"></i> {{localize "GM.Grab.unarmed"}}</a><a class="gm-head__link" data-action="grapple"><i class="fa-solid fa-hand-back-fist"></i> {{localize "GM.Grab.title"}}</a>{{/if}}
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="arma" data-tooltip="{{localize 'GM.Weapon.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
   <div class="gm-table gm-table--weapons">
@@ -12,7 +13,7 @@
     <div class="gm-table__row gm-item" data-item-id="{{w.id}}">
       <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Weapon.attack'}}"><img src="{{w.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{w.name}}">
-      <input class="gm-hit" type="text" data-item-field="system.acerto" value="{{w.system.acerto}}" placeholder="2d6 + Precisão">
+      <input class="gm-hit" type="text" data-item-field="system.acerto" value="{{w.system.acerto}}" placeholder="3d6 + Precisão">
       <span class="gm-cost"><input class="gm-select" type="number" min="1" data-item-field="system.critico" value="{{w.system.critico}}"><small>{{localize "GM.Weapon.criticoUnit"}}</small></span>
       <input class="gm-dmg" type="text" data-item-field="system.dano" value="{{w.system.dano}}" placeholder="—">
       <input type="text" data-item-field="system.alcance" value="{{w.system.alcance}}" placeholder="—">

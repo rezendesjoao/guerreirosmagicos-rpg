@@ -9,22 +9,23 @@
  *   attackResolved, attackReactions (buttons: Ágil, Embainhar, Desarmar), damageFormula (the damage roll), ignoreRD,
  *   damaged (what a hit does: Afiada, Ancoradora, Ampla, Sísmica, Trespasse…), maintenance (Defensora, Inquieta,
  *   Iaijutsu, reload, the thrown weapons come back), maneuverCost (Acelerada, Retaliadora), resistBonus (Opressora),
- *   combatStart (the blades go back to the sheath) and moveToken (Macabra).
+ *   combatStart (the blades go back to the sheath).
  * - State of a weapon in its flags: `quebrada`, `descarregada`, `arremessada`, `sacada` (Bushido: out of the sheath),
  *   `saque` (the next damage is the draw's); of a character, `flags.armaUso` (Clandestina and Afobada, per combat) and
  *   `flags.semVoo` (Anti-Aéreo).
  * - Performances: a Performática weapon plays its innate songs and the scores ("Partitura: …" objects) the character
  *   carries and has the grade of Performática to read; the effect lands on every ally / foe within 2 squares.
  */
-import { GRADES, SYSTEM_ID } from "./config.mjs";
+import { GRADES, RANK_PENALTY, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import {
   ATTACK_TARGET_MODS, CHAT_ACTIONS, EFFECTS, applyDamage, applyEffect, applyHealing, applyBarrier, beginAction, gainMana, gmOp, onTrigger,
-  registerGMOp, report, resist, setStacks, write
+  push, registerGMOp, report, resist, setStacks, write
 } from "./effects.mjs";
-import { adjacent, squares } from "./grid.mjs";
+import { adjacent, allies, foes, squares } from "./grid.mjs";
+import { spendTurnAction } from "./combat.mjs";
 import { actorOfToken, attributeValue, reachOf, resolveFormula, rollAttack, tokenOfActor } from "./rolls.mjs";
-import { cellOf, cellFree, choose, dirTo, lineCells, pathCells, pickFrom, sceneTokens, tokensOn, askNumber } from "./spell-engine.mjs";
+import { cellOf, cellFree, choose, dirTo, kind, lineCells, pathCells, payResources, pickCell, pickFrom, sceneTokens, squaresToCell, tokensOn, askNumber } from "./spell-engine.mjs";
 import { catOf, knows, walkOf } from "./masteries.mjs";
 import WEAPON_DATA from "./armas-data.mjs";
 
@@ -81,6 +82,11 @@ export function weaponMods(actor) {
   return carries(actor, "defesa +1") ? { defesa: 1 } : {};
 }
 
+/** The category a weapon counts as next to the one in the other hand (Companheira takes its partner's). */
+const handOf = (item, pair) => (hasProp(item, "companheira") && pair ? pair.system.categoria : item.system.categoria);
+/** Can it be held in one hand (not Pesada, not Duas Mãos, not a Versátil held in two)? */
+export const oneHanded = item => isWeapon(item) && (item.system.categoria !== "pesada") && !hasProp(item, "duas maos") && !hasProp(item, "duas-maos") && !item.system.duasMaos;
+
 /** A creature with blood (not a construct, an undead, a plant, an elemental or a spirit). */
 const bleeds = actor => !/construto|mimico|morto|planta|elemental|espirito|golem/.test(plain(actor?.system?.details?.tipo));
 const kindIs = (actor, re) => re.test(plain(actor?.system?.details?.tipo));
@@ -93,7 +99,7 @@ function dieStep(formula, n) {
     return `${k}d${to}`;
   });
 }
-const hostile = (a, b) => !!a && !!b && (a !== b) && (a.disposition !== b.disposition);
+const hostile = foes;
 const owners = actor => game.users.filter(u => actor?.testUserPermission?.(u, "OWNER")).map(u => u.id);
 /** A whispered card to the owners of an actor (and the GM). */
 const whisper = (actor, html, flags = {}) => ChatMessage.create({
@@ -151,6 +157,8 @@ export function repertoireOf(actor, item) {
   return out;
 }
 
+const PERFORM_COST = 5;
+
 /** Perform a song or dance: its stacks on every ally / foe within its reach, or the sound orb of Acorde Perfeito. */
 export async function perform(actor, item) {
   const list = repertoireOf(actor, item);
@@ -163,6 +171,8 @@ export async function perform(actor, item) {
   const song = name ? SONGS[plain(name)] : null;
   if (!song) return null;
   if (!(await beginAction(actor, "perform", { reach: song.raio, damaging: !!song.dano, item }))) return null;
+  // Every performance costs 5 resources (Mana or PEVs)
+  if (!(await payResources(actor, PERFORM_COST, song.name))) return null;
   const me = tokenOfActor(actor);
   const lines = [];
   if (song.dano) {
@@ -180,17 +190,17 @@ export async function perform(actor, item) {
         break;
       }
     }
-    const roll = await new Roll(`${resolveFormula(actor, song.dano)}${actor.system.manaBonus ? ` + ${actor.system.manaBonus}` : ""}`).evaluate();
+    const roll = await new Roll(`${resolveFormula(actor, song.dano)}`).evaluate();
     await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `<span class="gm-flavor">${escape(song.name)} — ${L("GM.Weapon.dano")}</span>` });
     const r = await applyDamage(actorOfToken(hit), roll.total, { type: "magico", source: "ability", attacker: actor, token: hit, quiet: true });
     lines.push(W("orbHit", { name: escape(hit.name), n: r.damage ?? roll.total }));
   } else {
     const friends = song.alvo === "aliados";
-    const reached = me ? sceneTokens().filter(t => actorOfToken(t) && (squares(me, t) <= song.raio) && (friends ? (t === me || t.disposition === me.disposition) : hostile(t, me))) : [];
+    const reached = me ? sceneTokens().filter(t => actorOfToken(t) && (squares(me, t) <= song.raio) && (friends ? (t === me || allies(t, me)) : hostile(t, me))) : [];
     if (!reached.length) lines.push(W("nobody"));
     for (const t of reached) {
       const target = actorOfToken(t);
-      for (const e of song.efeitos) await applyEffect(target, e.id, e.n, { source: actor, sourceToken: me, token: t, quiet: true });
+      for (const e of song.efeitos) await applyEffect(target, e.id, e.n, { source: actor, sourceToken: me, token: t, quiet: true, ...(friends ? {} : { resist: "mente", dc: 10 + attributeValue(actor, "precisao") }) });
       lines.push(`${escape(t.name)}: ${song.efeitos.map(e => `${EFFECTS[e.id]?.name ?? e.id} ×${e.n}`).join(", ")}`);
     }
   }
@@ -271,7 +281,27 @@ export function registerWeapons() {
   onTrigger("attackMods", async (mods, actor, item, opts = {}) => {
     if (!isWeapon(item)) return mods;
     const disc = catOf(item);
-    if (disc && DISC[disc] && !gradeOk(actor, disc, item.system.ranque)) mods.notes.push(W("aboveGrade", { rank: item.system.ranque, disc: DISC[disc], grade: actor.system.maestria?.[disc] ?? "F" }));
+    if (disc && DISC[disc] && !gradeOk(actor, disc, item.system.ranque)) {
+      // −2 to hit and damage for each rank the weapon is above the Maestria
+      const n = RANK_PENALTY * (GRADES.indexOf(item.system.ranque) - GRADES.indexOf(actor.system.maestria?.[disc] ?? "F"));
+      mods.hit -= n;
+      mods.dmg -= n;
+      mods.notes.push(W("aboveGrade", { rank: item.system.ranque, disc: DISC[disc], grade: actor.system.maestria?.[disc] ?? "F", n }));
+    }
+    // Two weapons in the Ataque Padrão: Média with Leve, the Média at −2; two Médias, both at −2 (Companheira takes its partner's category)
+    const pair = opts.pair ? actor.items.get(opts.pair) : null;
+    if (pair && (handOf(item, pair) === "media")) {
+      mods.hit -= 2;
+      mods.notes.push(W("twoWeapons"));
+    }
+    if (hasProp(item, "predadora")) {
+      const prey = (opts.targets ?? [...game.user.targets].map(t => t.document)).map(actorOfToken).filter(Boolean);
+      if (prey.length && prey.every(t => t.system.energia.value < actor.system.energia.value)) {
+        mods.hit += 1;
+        mods.dmg += 1;
+        mods.notes.push("Predadora +1");
+      }
+    }
     if (hasProp(item, "clandestina") && !usageOf(actor, item).clandestina) {
       mods.autoHit = true;
       mods.notes.push(W("clandestine"));
@@ -302,8 +332,8 @@ export function registerWeapons() {
     }
     if (hasProp(item, "intrujona")) {
       const t = effectStacks(target);
-      const flank = t.flanqueado || (aTok && tTok && sceneTokens().some(b => (b !== aTok) && (b !== tTok) && actorOfToken(b) && (b.disposition === aTok.disposition) && adjacent(b, tTok) && adjacent(aTok, tTok)));
-      const base = 10 + attributeValue(target, "agilidade") + attributeValue(target, "percepcao");
+      const flank = t.flanqueado || (aTok && tTok && sceneTokens().some(b => (b !== aTok) && (b !== tTok) && actorOfToken(b) && allies(b, aTok) && adjacent(b, tTok) && adjacent(aTok, tTok)));
+      const base = 10 + Math.floor((attributeValue(target, "agilidade") + attributeValue(target, "percepcao")) / 2);
       const lowered = (target.system.derivados?.defesa ?? base) < base;
       if (flank || lowered) {
         const p = attributeValue(attacker, "precisao");
@@ -342,6 +372,23 @@ export function registerWeapons() {
         auto.push(W("thrown", { weapon: escape(item.name) }));
       }
     }
+    // Inteligível: the next spell gets 3 Deslumbre; Ecoante: the stored element lands with the blow; Munição Mágica: so does the spell
+    if (hasProp(item, "inteligivel") && !has(actor, "deslumbre")) {
+      await applyEffect(actor, "deslumbre", 3, { source: actor, quiet: true });
+      auto.push(W("intelligible", { name: who(actor) }));
+    }
+    const eco = stateOf(item, "eco");
+    if (eco && hits.length && (!game.combat?.started || (game.combat.round <= eco.until))) {
+      for (const r of hits) await applyEffect(r.actor, eco.id, eco.n, { source: actor, quiet: true });
+      auto.push(W("echo", { effect: `${EFFECTS[eco.id].name} ×${eco.n}` }));
+      await setState(item, { eco: null });
+    }
+    const shot = stateOf(item, "municao");
+    if (shot && results.length) {
+      for (const r of hits) for (const e of shot.efeitos) await applyEffect(r.actor, e.id, e.n, { source: actor, quiet: true, via: "spell", resist: allies(me, tokenOfActor(r.actor)) ? null : (e.resist || null), dc: shot.total, spellLevel: shot.nivel });
+      auto.push(W("magicShot", { spell: escape(shot.nome) }));
+      await setState(item, { municao: null });
+    }
     for (const r of hits) {
       if (hasProp(item, "lacerante")) await applyEffect(r.actor, "fragil", 2, { source: actor, quiet: true });
     }
@@ -377,6 +424,11 @@ export function registerWeapons() {
     if (!isWeapon(item)) return html;
     if (hasProp(item, "agil") && !info.opts?.agil && !info.opts?.free) html += button("agil", W("agile"), "fa-angles-right");
     if (hasProp(item, "bushido")) html += button("sheath", W("sheath"), "fa-hand-holding");
+    if (hasProp(item, "desvanecente") && results.some(r => r.actor && (has(r.actor, "desavisado") || has(attacker, "invisivel")))) html += button("fade", W("fade"), "fa-ghost");
+    // Repulsora: a melee blow that missed whoever carries it pushes the attacker back
+    if ((item.system.disciplina !== "vetorial") && (reachOf(item) <= 2)) {
+      for (const r of results) if (!r.hit && !r.blocked && r.actor && carries(r.actor, "repulsora")) html += button("repel", W("repel", { name: r.name }), "fa-hand", { actor: r.actor.uuid, target: attacker.uuid });
+    }
     if (hasProp(item, "desarmar") && results.some(r => r.hit)) html += button("disarm", W("disarm"), "fa-hand-back-fist");
     return html;
   });
@@ -438,7 +490,7 @@ export function registerWeapons() {
     const attacker = ctx.attacker?.documentName === "Actor" ? ctx.attacker : null;
     if (!isWeapon(item) || !attacker || (attacker === victim)) return;
     const lines = [];
-    const dc = 10 + attributeValue(attacker, "precisao");
+    const dc = ctx.total ?? (10 + attributeValue(attacker, "precisao"));
     const tok = ctx.token ?? tokenOfActor(victim);
     const fx = (id, n, extra = {}) => applyEffect(victim, id, n, { source: attacker, token: tok, quiet: true, ...extra });
     if (dmg > 0) {
@@ -466,7 +518,10 @@ export function registerWeapons() {
         await setStacks(victim, "regeneracao", 0);
         lines.push(W("harvest", { name: who(victim) }));
       }
-      if (hasProp(item, "macabra") && (ctx.energia > 0) && (ctx.energia <= (victim.system.energia.max / 2))) await fx("medo", 1, { resist: "mente", dc });
+      if (hasProp(item, "abafadora") && (dmg >= 10)) {
+        await fx("silencio", 1);
+        lines.push(W("muffled", { name: who(victim) }));
+      }
       if (hasProp(item, "quebravel")) {
         await setState(item, { quebrada: true });
         lines.push(W("breaks", { weapon: escape(item.name) }));
@@ -494,6 +549,52 @@ export function registerWeapons() {
     }
     if (ctx.raw && (hasProp(item, "ampla") || hasProp(item, "sismica") || hasProp(item, "trespasse"))) await splash(victim, { ...ctx, token: tok }, item, attacker);
     if (lines.length) await report(lines, W("label"));
+  });
+
+  // Forged metals: falling under half the Energia Vital (once per combat); Expurgadora throws back the profane
+  onTrigger("damaged", async (victim, dmg, ctx = {}) => {
+    if (!dmg) return;
+    const u = victim.getFlag(SYSTEM_ID, "forja");
+    const done = (u && (u.combat === combatKey())) ? u.feito : [];
+    const now = [];
+    if ((ctx.energia ?? 1) * 2 < victim.system.energia.max) {
+      for (const [prop, id, n] of [["intempestiva", "penetracao", 5], ["sobrevivente", "guarda", 3], ["crepuscular", "bencao", 2]]) {
+        if (done.includes(prop) || !carries(victim, prop)) continue;
+        await applyEffect(victim, id, n, { source: victim, quiet: true });
+        now.push(prop);
+      }
+      if (now.length) await write(victim, { [`flags.${SYSTEM_ID}.forja`]: { combat: combatKey(), feito: [...done, ...now] } });
+      if (now.length) await report([W("forged", { name: who(victim), what: now.map(p => p[0].toUpperCase() + p.slice(1)).join(", ") })], W("label"));
+    }
+    const attacker = ctx.attacker?.documentName === "Actor" ? ctx.attacker : null;
+    if (attacker && (attacker !== victim) && carries(victim, "expurgadora") && (kind.undead(attacker) || kind.demon(attacker) || kind.pagan(attacker))) {
+      const key = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : null;
+      if (key && (victim.getFlag(SYSTEM_ID, "expurgou") === key)) return;
+      const vTok = tokenOfActor(victim);
+      const aTok = tokenOfActor(attacker);
+      if (!vTok || !aTok) return;
+      await write(victim, { [`flags.${SYSTEM_ID}.expurgou`]: key });
+      const n = await push(aTok, vTok.object.center, 2);
+      await report([W("expelled", { name: who(attacker), n: n ?? 2 })], W("label"));
+    }
+  });
+  // Soturna: attacking with it does not give the invisible away
+  onTrigger("keepInvisible", (keep, actor, kindOf, info = {}) => keep || ((kindOf === "attack") && hasProp(info.item, "soturna")));
+  // Ecoante keeps the element of the spell cast; Munição Mágica takes a quick spell's effects
+  const ECHO = { calor: ["queimadura", 2], frio: ["geladura", 2], eletrico: ["choque", 2], sol: ["ofuscado", 2], ceu: ["desorientar", 2], agua: ["molhado", 3], terra: ["quebrado", 2], lua: ["azarado", 2], proibida: ["maldicao", 2], ruina: ["anticura", 2], estrela: ["sonolento", 2] };
+  onTrigger("cast", async (actor, item, message, info = {}) => {
+    if (info.accident) return;
+    const e = ECHO[item.system.elemento] ?? ECHO[item.system.arcano];
+    if (!e) return;
+    for (const w of weapons(actor).filter(x => hasProp(x, "ecoante"))) await setState(w, { eco: { id: e[0], n: e[1], until: (game.combat?.started ? game.combat.round : 0) + 3 } });
+  });
+  onTrigger("castMods", async (mods, actor, item) => {
+    if ((item.system.conjuracao !== "Rápida") || !(item.system.efeitos ?? []).length) return mods;
+    const list = weapons(actor).filter(w => hasProp(w, "municao magica"));
+    if (!list.length) return mods;
+    const v = await choose(item.name, [{ value: "", label: W("castNormal") }, ...list.map(w => ({ value: w.id, label: W("castShot", { weapon: w.name }) }))], W("castShotHint"));
+    if (v) mods.load = v;
+    return mods;
   });
 
   /* ---------- Opressora: the Corpo tests it imposes are harder ---------- */
@@ -553,24 +654,6 @@ export function registerWeapons() {
     }
   });
 
-  /* ---------- Macabra: a foe pushed out of reach against its will ---------- */
-  Hooks.on("moveToken", (doc, movement, operation) => {
-    if (!operation?.gmForced || (game.users.activeGM?.isSelf !== true) || !doc.actor) return;
-    const o = movement?.origin ?? {};
-    const from = { x: o.x ?? doc.x, y: o.y ?? doc.y };
-    for (const t of sceneTokens()) {
-      const a = actorOfToken(t);
-      if (!a || (t === doc) || !hostile(t, doc)) continue;
-      const w = weapons(a).find(i => hasProp(i, "macabra"));
-      if (!w) continue;
-      const reach = reachOf(w);
-      if ((squares(t, doc, null, from) <= reach) && (squares(t, doc) > reach)) {
-        whisper(a, `<p>${W("macabre", { name: escape(t.name), foe: escape(doc.name), weapon: escape(w.name) })}</p>
-          <div class="gm-card__buttons">${button("aoo", W("aoo"), "fa-bolt", { actor: a.uuid, target: doc.uuid, item: w.id })}</div>`);
-      }
-    }
-  });
-
   /* ---------- The buttons ---------- */
   CHAT_ACTIONS.weaponAct = {
     allowed: (message, actor, btn) => (btn.dataset.actor ? !!fromUuidSync(btn.dataset.actor)?.isOwner : !!actor?.isOwner),
@@ -590,10 +673,32 @@ export function registerWeapons() {
       }
       if (op === "sheath" && item) {
         if (stateOf(item, "sacada") !== true) return ui.notifications.info(W("alreadySheathed"));
+        if (!(await spendTurnAction(actor, "rapida", W("sheath")))) return null;
         await setState(item, { sacada: false, saque: null });
         await applyHealing(actor, 5, { quiet: true });
         await spend();
         return card(actor, escape(item.name), [W("sheathed", { name: who(actor), weapon: escape(item.name) })]);
+      }
+      if (op === "fade") {
+        const me = tokenOfActor(actor);
+        const cell = me && await pickCell(W("fadeWhere"));
+        if (!cell || (squaresToCell(me, cell) > 1) || !cellFree(cell)) return null;
+        await spend();
+        return write(me, { x: cell.c * canvas.grid.size, y: cell.r * canvas.grid.size }, { gmForced: true });
+      }
+      if (op === "repel") {
+        const me = fromUuidSync(btn.dataset.actor);
+        const foe = fromUuidSync(btn.dataset.target);
+        const mTok = tokenOfActor(me);
+        const fTok = tokenOfActor(foe);
+        if (!mTok || !fTok) return null;
+        await spend();
+        const sizes = Object.keys(CONFIG.GM.SIZES);
+        if (sizes.indexOf(foe.system.details.tamanho) > sizes.indexOf(me.system.details.tamanho)) {
+          const { passed } = await resist(foe, "corpo", 10 + attributeValue(me, "corpo"), null, { source: me, label: "Repulsora" });
+          if (passed) return null;
+        }
+        return push(fTok, mTok.object.center, 1);
       }
       if (op === "disarm" && item) {
         const hit = (data.hitUuids ?? []).map(u => fromUuidSync(u)).filter(Boolean);

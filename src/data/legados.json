@@ -1,0 +1,329 @@
+[
+ {
+  "name": "Gladiador",
+  "grupo": "Heróis",
+  "descricao": "Tanto no ramo do entretenimento quanto qualquer menestrel, um gladiador é treinado na arte de transformar o combate em um espetáculo digno de audiência. Esse recurso pode ser utilizado em locais que possuam combate, como arena de gladiadores ou ringues de luta; e no equipamento recebe 2 armas extras.",
+  "itens": [
+   "Faixas de combate (usadas, mas confiáveis)",
+   "Adorno chamativo (pluma, tinta de guerra, etc.)",
+   "Pequeno espelho (para presença e postura)",
+   "Medalhão ou símbolo de arena"
+  ],
+  "extras": [
+   "2 armas extras (além das iniciais).",
+   "pode usar uma ação menor para “incitar plateia” → 2xBravura se for bem-sucedido"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Cavaleiro Mágico",
+  "grupo": "Heróis",
+  "descricao": "Você recebe apoio de cavaleiros de sua ordem e aqueles que concordam com seus objetivos. Essa ajuda vem na forma de refeições e abrigo, cura conforme apropriado, e o ocasional risco de vida com o povo ajudando um cavaleiro ferido numa briga de rua.",
+  "itens": [
+   "Insígnia da ordem",
+   "Kit de primeiros socorros",
+   "Rações de viagem (2 dias)",
+   "Carta de reconhecimento",
+   "Manto da ordem"
+  ],
+  "extras": [
+   "pode pedir ajuda simples de aliados locais e civis tendem a ajudar em situações críticas"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Caçador",
+  "grupo": "Heróis",
+  "descricao": "Lidar com as mais diversas criaturas hostis lhe fez aprender sobre elas. Permite fazer um teste de sabedoria para saber fraquezas e características de uma criatura.\nTambém é possível discernir inimigos fortes demais para o seu nível apenas de olhar pra eles.",
+  "itens": [
+   "Faca de dissecação",
+   "Kit simples de coleta (frascos, pinça)",
+   "Caderno de bestiário incompleto",
+   "1 armadilha leve",
+   "Amuleto feito de parte de criatura"
+  ],
+  "extras": [
+   "pode “avaliar ameaça” sem teste (forte / médio / fraco)"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Boticário",
+  "grupo": "Exploração",
+  "descricao": "Você consegue identificar plantas, substâncias e ingredientes com facilidade. Sempre que encontrar algo potencialmente útil (ervas, líquidos, pós), pode determinar seu uso básico sem teste. Além disso, pode improvisar preparos simples em condições adequadas.",
+  "itens": [
+   "Kit de boticário (frascos, almofariz, pinça)",
+   "Ingredientes básicos (3 usos)",
+   "1 preparo simples (cura ou efeito leve)",
+   "Faca de coleta",
+   "Caderno de fórmulas"
+  ],
+  "extras": [
+   "identifica propriedades básicas de ervas e substâncias sem teste, pode improvisar preparos simples em descanso ou com tempo adequado."
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Desbravador",
+  "grupo": "Exploração",
+  "descricao": "Você tem uma memória excelente para mapas e geografia, e sempre pode se lembrar de terreno, postos de civilização e outros traços em volta. Você também pode encontrar comida e água para você e até mais cinco pessoas a cada dia, desde que a região os ofereça. Além disso você possui resistência a Calor Natural 1.",
+  "itens": [
+   "Bússola simples ou marcador de direção",
+   "Rações secas (3 dias)",
+   "Cantil resistente",
+   "Manta de viagem",
+   "Corda (10m)"
+  ],
+  "extras": [
+   "pode ignorar penalidade leve de terreno 1x por dia"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Montanhês",
+  "grupo": "Exploração",
+  "descricao": "Nativos desta região sabem se virar no frio ganhando sobrevivência em locais inóspitos e/ou selvagens.  Além disso você possui resistência a Frio Natural 1.",
+  "itens": [
+   "Manto pesado de frio",
+   "Picareta leve ou machadinha",
+   "Corda com ganchos",
+   "Rações densas (2 dias)",
+   "Luvas reforçadas"
+  ],
+  "extras": [
+   "vantagem(+1d) em escalada ou terreno difícil"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Patrício",
+  "grupo": "Riqueza",
+  "descricao": "É costume em Camelard receber um saudável dote quando completar a maior idade. Você começa com 5.000 Zodia extra\nAlém disso quando receber seu salário receberá um extra baseado em seu rank de caçador.",
+  "itens": [
+   "Anel de família",
+   "Roupas nobres",
+   "Documento de herança",
+   "Baú pequeno (ou acesso a um)"
+  ],
+  "extras": [
+   "pode requisitar favores menores de nobres"
+  ],
+  "zodia": 1000,
+  "notas": "O texto fala em 5.000 Zodia extra e o inventário inicial em 1.000: o sistema soma os 1.000 do inventário."
+ },
+ {
+  "name": "Amo",
+  "grupo": "Riqueza",
+  "descricao": "Você possui um servo que lhe segue para todo o lado e pode realizar tarefas mundanas menores por você ao seu comando. O servo é fiel e confia plenamente em seu mestre, mas não foi treinado para o combate e o evitará a todo custo.",
+  "itens": [
+   "Documento de vínculo/contrato do servo",
+   "Pequeno sino ou sinal de comando",
+   "Bolsa com itens básicos (o servo carrega)",
+   "Kit de limpeza pessoal (escova, pano, etc.)"
+  ],
+  "extras": [
+   "O servo pode carregar itens, realiza tarefas simples e não entra em combate.",
+   "Servo pode realizar ações simples fora do turno do jogador (abrir porta, buscar item, etc.)"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Mascate",
+  "grupo": "Riqueza",
+  "descricao": "Em algum momento de sua vida você ganhou um precioso cartão da Guilda dos Mercadores que lhe oferece desconto de 10% para comprar/vender itens. Além disso, alguns mercadores podem ter itens exclusivos para portadores deste cartão.",
+  "itens": [
+   "Cartão da Guilda dos Mercadores",
+   "Amostra de mercadoria variada",
+   "Livro de preços e contatos",
+   "Bolsa organizada",
+   "Mochila com compartimentos ocultos(+2 espaços)"
+  ],
+  "extras": [
+   "pode identificar valor aproximado de itens automaticamente",
+   "acesso ocasional a itens raros simples"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Erudito",
+  "grupo": "Intelectual",
+  "descricao": "Quando fizer um teste de Sabedoria para obter uma informação geográfica, histórica ou cultural e passar, você fica sabendo de uma informação adicional útil.",
+  "itens": [
+   "Caderno de anotações com mapas incompletos",
+   "Kit de escrita (pena + tinta)",
+   "Lupa simples",
+   "1 livro raro (tema à escolha: história, cultura ou geografia)",
+   "2 velas pequenas"
+  ],
+  "extras": [
+   "Pode consultar o caderno 1x por sessão para ganhar +1 em teste de Sabedoria relacionado"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Guardião do Artefato",
+  "grupo": "Intelectual",
+  "descricao": "Em algum momento de sua vida você achou um item mágico menor e este item está sempre com você. Você deve criar este artefato menor juntamente com o mestre.\nEx: algo para sempre saber as horas, ter sempre um mapa que leva para casa, um isqueiro com fogo que não se apaga, etc..",
+  "itens": [
+   "Artefato menor único (criado com o mestre)",
+   "Estojo ou relicário para guardá-lo",
+   "Nota ou pista sobre a origem do item",
+   "Kit de manutenção simples"
+  ],
+  "extras": [
+   "o artefato nunca é perdido permanentemente"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Agente Secreto do Instituto",
+  "grupo": "Intelectual",
+  "descricao": "Você tem acesso a uma rede de operativos e auxiliares que podem lhe ajudar. Você conhece palavras secretas e senhas para acessar casas seguras, pouso grátis ou informação. Outros agentes secretos do Instituto não arriscam vida ou serem descobertos para te ajudar porém.",
+  "itens": [
+   "Código cifrado (lista de senhas)",
+   "Disfarce simples (roupa reversível)",
+   "Chave genérica de casas seguras",
+   "Contato anônimo (nome + símbolo)",
+   "Fundos oculto (pequena reserva)"
+  ],
+  "extras": [
+   "1x por semana pode acessar:",
+   "abrigo seguro",
+   "informação útil",
+   "rota de fuga"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Artista de Rua",
+  "grupo": "Artistas",
+  "descricao": "Você sempre consegue encontrar um lugar para atuar, geralmente em uma taverna ou estalagem, mas possivelmente em um circo, teatro ou na corte de um nobre. Em tais lugares você recebe alimentação e pouso modesto ou confortável (dependendo da qualidade do estabelecimento), desde que atue todas as noites. Adicionalmente sua performance lhe deixa famoso; estranhos que lhe reconhecem em locais onde se apresentou tendem a gostar de você.",
+  "itens": [
+   "Instrumento simples (alaúde, flauta, tambor, etc.)",
+   "Kit de performance (maquiagem simples + panos coloridos)",
+   "Bolsa com moedas (gorjetas antigas)",
+   "Cartaz improvisado com seu nome artístico",
+   "Cantil barato (sempre meio cheio… ou meio vazio)"
+  ],
+  "extras": [
+   "1x por dia pode atrair atenção de uma pequena multidão"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Cozinheiro",
+  "grupo": "Artistas",
+  "descricao": "Quando descansa e/ou partilhar de uma refeição, seus bônus são aumentados em 50%. Além disso você nunca falha em um teste de cozinhar.\nPS: Isso não promete que o sabor da comida será bom...",
+  "itens": [
+   "Faca de cozinha bem cuidada",
+   "Kit de temperos (3 usos)",
+   "Panela pequena",
+   "Ingredientes básicos (2 refeições)",
+   "Kit de fogo (pederneira)"
+  ],
+  "extras": [
+   "ao cozinhar: pode escolher 1 bônus extra com um efeito simples se  usar temperos ou ingredientes avançados."
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Artesão",
+  "grupo": "Artistas",
+  "descricao": "Seja moldando metal, entalhando madeira ou costurando tecidos, o artesão carrega consigo o conhecimento de transformar matéria bruta em algo útil… ou extraordinário. Onde outros veem recursos, ele vê possibilidades — e cada peça criada carrega um pouco de sua história e de seu toque único.",
+  "itens": [
+   "Kit de ferramentas de ofício (à escolha: ferreiro, carpinteiro, ceramista, etc.)",
+   "Materiais básicos de trabalho (2 usos)",
+   "Esboços ou projetos antigos",
+   "Símbolo de sua guilda ou mestre",
+   "Faca utilitária ou ferramenta multiuso"
+  ],
+  "extras": [
+   "É capaz de improvisar ferramentas que o grupo não trouxe dado o tempo necessário(geralmente significativo)."
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Marginal",
+  "grupo": "Crime",
+  "descricao": "Criado nas sombras da sociedade, o marginal aprendeu cedo que regras são apenas obstáculos. Você conhece os caminhos não oficiais. Em áreas urbanas, sempre pode encontrar rotas alternativas, esconderijos improvisados ou contatos de baixo nível. Pequenos crimes e infrações raramente atraem atenção direta sobre você.",
+  "itens": [
+   "Faca escondida",
+   "Roupa discreta ou capa com capuz",
+   "Moedas ocultas (reserva escondida)",
+   "Kit improvisado de arrombamento",
+   "Símbolo ou marca do submundo"
+  ],
+  "extras": [
+   "sempre encontra rotas alternativas ou esconderijos em áreas urbanas, pequenos crimes raramente atraem atenção direta sobre você."
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Infame",
+  "grupo": "Crime",
+  "descricao": "Não importa aonde você vá, as pessoas tem medo de sua reputação. Quando em terras civilizadas você consegue escapar de ofensas menores como não pagar uma bebida na taverna ou uma briga, por que a maioria das pessoas não tem coragem de te entregar para as autoridades.",
+  "itens": [
+   "Traje marcante",
+   "Símbolo ou marca da sua fama",
+   "Cantil forte"
+  ],
+  "extras": [
+   "Uma das suas armas tem história conhecida.",
+   "Moedas \"mal adquiridas\": role 1d8×100 Zodia.",
+   "intimidação superior passiva em civis"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Mafioso",
+  "grupo": "Crime",
+  "descricao": "É possível que em sua viagem você encontre alguém que possua uma tatuagem (dependendo de seu) em alguma parte do corpo. Pessoas assim farão o que puderem para ajuda-lo com informações, itens mundanos menores, ou até mesmo com um lugar pra passar noite.",
+  "itens": [
+   "Faca escondida",
+   "Marca/tatuagem da organização",
+   "Lista de contatos",
+   "Reserva escondida",
+   "Item de estilo (charuto, moeda, etc.)"
+  ],
+  "extras": [
+   "pode encontrar apoio em áreas urbanas com contatos de \"má índole\"."
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Encantado",
+  "grupo": "Fantasia",
+  "descricao": "Você possui um companheiro animal que você conhece desde a infância. Não importa o que aconteça vocês nunca se separam e caso isto venha a acontecer por circunstâncias maiores, ele inevitavelmente lhe reencontrará em 1d6 dias, aparecendo na hora mais oportuna possível muitas vezes para lhe salvar.",
+  "itens": [
+   "Companheiro animal",
+   "Item ligado ao animal (coleira, pena, etc.)",
+   "Rações (2 dias)",
+   "Kit de cuidado animal",
+   "Chamado especial (apito, gesto, etc.)"
+  ],
+  "extras": [
+   "o animal nunca se perde permanentemente",
+   "pode ajudar com:",
+   "rastrear",
+   "alertar",
+   "pequenas ações"
+  ],
+  "zodia": 0
+ },
+ {
+  "name": "Membro de Guilda",
+  "grupo": "Guilda",
+  "descricao": "Como um membro respeitado de guilda você tem benefícios. Seus companheiros de guilda vão lhe providenciar alimentação e hospedagem, e pagar por seus custos funerais, sem necessário. Guildas costumam ter um grande poder político, se você for acusado de um crime a guilda irá lhe dar suporte caso seja inocente ou seu crime justificável.",
+  "itens": [
+   "Insígnia ou anel da guilda",
+   "Bolsa com moedas padrão da guilda",
+   "Registro de contatos (nomes úteis)",
+   "Carta de recomendação",
+   "Traje adequado à guilda"
+  ],
+  "extras": [
+   "pode requisitar ajuda simples da guilda 1x por semana (informação, abrigo, contato)"
+  ],
+  "zodia": 0
+ }
+]

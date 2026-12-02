@@ -1,0 +1,19 @@
+{{!-- The step open on the right, its call and the way on. --}}
+<main class="gm-ceu__painel" data-passo="{{stepId}}">
+  <header class="gm-ceu__topo"><span>{{roman}}</span><div><h1>{{heading}}</h1><p>{{lead}}</p></div></header>
+  <div class="gm-ceu__corpo">
+    {{#if is.sangue}}{{> "systems/guerreirosmagicos/templates/criacao/sangue.hbs"}}{{/if}}
+    {{#if is.estrelas}}{{> "systems/guerreirosmagicos/templates/criacao/estrelas.hbs"}}{{/if}}
+    {{#if is.passado}}{{> "systems/guerreirosmagicos/templates/criacao/passado.hbs"}}{{/if}}
+    {{#if is.destino}}{{> "systems/guerreirosmagicos/templates/criacao/destino.hbs"}}{{/if}}
+    {{#if is.maestria}}{{> "systems/guerreirosmagicos/templates/criacao/maestria.hbs"}}{{/if}}
+    {{#if is.arsenal}}{{> "systems/guerreirosmagicos/templates/criacao/arsenal.hbs"}}{{/if}}
+    {{#if is.nome}}{{> "systems/guerreirosmagicos/templates/criacao/nome.hbs"}}{{/if}}
+  </div>
+  <nav class="gm-ceu__rumo">
+    {{#unless first}}<button type="button" class="gm-ceu__volta" data-action="volta"><i class="fa-solid fa-chevron-left"></i></button>{{/unless}}
+    <p class="gm-ceu__falta {{#unless missing}}ok{{/unless}}">{{#if missing}}{{missing}}{{else}}{{localize "GM.Wizard.ready"}}{{/if}}</p>
+    {{#if last}}<button type="button" class="gm-ceu__vai" data-action="criar" {{#if missing}}disabled{{/if}}>{{localize "GM.Wizard.create"}} <i class="fa-solid fa-star"></i></button>
+    {{else}}<button type="button" class="gm-ceu__vai" data-action="adiante" {{#if missing}}disabled{{/if}}>{{next}} <i class="fa-solid fa-chevron-right"></i></button>{{/if}}
+  </nav>
+</main>

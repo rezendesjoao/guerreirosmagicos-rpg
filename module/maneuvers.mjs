@@ -5,7 +5,7 @@
  *   Explosão de Mana (+5 spell damage), Cascavel (past barriers), Barreira Aprimorada (+2 on the next barrier given),
  *   Película Protetora (−2 on the next damage taken), Vontade Inabalável / Corpo Fechado (+2 on the next test);
  * - Tomar a Iniciativa: +10 of initiative for the next round, one per side;
- * - Postura Defensiva: +2 Defesa until the next action; Provocar: Provocar for 2 rounds on whoever fails Mente;
+ * - Postura Defensiva: +2 Defesa until the next action; Provocar: Provocar ×3 on whoever fails Mente;
  * - reactions on the chat cards: Contra-Ataque and Interpor on an attack, Ignorar Alvo on an area spell; Golpe
  *   Relâmpago attacks again at once.
  * The sheet shows them as a compact strip of chips on the Ficha tab (maneuversView).
@@ -13,6 +13,7 @@
 import { SYSTEM_ID } from "./config.mjs";
 import { CHAT_ACTIONS, EFFECTS, MANEUVER_RUN, applyEffect, filter, onTrigger, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, squares } from "./grid.mjs";
+import { askOwner } from "./combat.mjs";
 import { actorOfToken, attributeValue, maneuverKey, reachOf, rollAttack, tokenOfActor, useManeuver } from "./rolls.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -117,7 +118,7 @@ MANEUVER_RUN.provocar = {
   },
   run: async actor => {
     const target = [...game.user.targets][0]?.document;
-    await applyEffect(actorOfToken(target), "provocar", 2, {
+    await applyEffect(actorOfToken(target), "provocar", 3, {
       source: actor, sourceToken: tokenOfActor(actor), token: target, resist: "mente", dc: 10 + attributeValue(actor, "precisao"), via: "maneuver"
     });
   }
@@ -146,7 +147,7 @@ MANEUVER_RUN.relampago = {
     ctx.weapon = await pickWeapon(actor);
     return !!ctx.weapon;
   },
-  run: (actor, item, ctx) => rollAttack(ctx.weapon)
+  run: (actor, item, ctx) => rollAttack(ctx.weapon, { free: true, kind: "padrao" })
 };
 
 /** Contra-Ataque: strike back, with the weapon in hand, the one who attacked (it must be within reach). */
@@ -170,7 +171,7 @@ MANEUVER_RUN.contra = {
   },
   run: async (actor, item, ctx) => {
     ctx.attackerToken.object?.setTarget(true, { releaseOthers: true });
-    return rollAttack(ctx.weapon);
+    return rollAttack(ctx.weapon, { free: true, kind: "contra" });
   }
 };
 
@@ -271,7 +272,8 @@ export function registerManeuvers() {
   for (const [label, key] of Object.entries(KEYS)) if (MANEUVER_RUN[key]) MANEUVER_RUN[label] = MANEUVER_RUN[key];
 
   // The next attack: Golpe Acurado (+2 to hit), Golpe Poderoso (+2 damage), Golpe Fatal (+5d)
-  onTrigger("attackMods", async (mods, actor) => {
+  onTrigger("attackMods", async (mods, actor, item, opts = {}) => {
+    if (opts.kind === "rapido") return mods;
     const acurado = await take(actor, "acurado");
     const poderoso = await take(actor, "poderoso");
     const fatal = await take(actor, "fatal");
@@ -303,13 +305,21 @@ export function registerManeuvers() {
     return n ? value + (2 * n) : value;
   });
   // Película Protetora: the next damage taken (−2 each)
-  onTrigger("damageIn", async (dmg, actor) => {
-    const n = dmg ? await take(actor, "pelicula") : 0;
+  onTrigger("damageIn", async (dmg, actor, ctx) => {
+    const n = (dmg && !ctx?.crit) ? await take(actor, "pelicula") : 0;
     return n ? Math.max(0, dmg - (2 * n)) : dmg;
   });
   // Vontade Inabalável / Corpo Fechado: the next Mente / Corpo test against an effect
-  onTrigger("resistBonus", async (bonus, actor, kind) => {
-    const n = await take(actor, (kind === "mente") ? "vontade" : "corpo");
+  onTrigger("resistBonus", async (bonus, actor, kind, id, ctx = {}) => {
+    const key = (kind === "mente") ? "vontade" : "corpo";
+    const item = maneuverOf(actor, key);
+    // Asked when the test comes, if there is Mana for it
+    if (item && !armedOf(actor)[key] && (actor.system.mana.value >= item.system.custo)) {
+      const max = Math.floor(actor.system.mana.value / Math.max(1, item.system.custo));
+      const uses = await askOwner(actor, { title: `${item.name} — ${actor.name}`, text: F("GM.Maneuver.askResist", { name: escape(actor.name), effect: EFFECTS[id]?.name ?? ctx.label ?? "—", dc: ctx.dc ?? "—", n: item.system.custo }), max: stacks(item) ? max : 1 });
+      if (uses && await spendMana(actor, item.system.custo * uses)) bonus += 2 * uses;
+    }
+    const n = await take(actor, key);
     return bonus + (2 * n);
   });
   // Contra-Ataque and Interpor answer an attack
@@ -318,7 +328,7 @@ export function registerManeuvers() {
     const crit = (info.crit === "hit") || (info.crit === "supreme");
     for (const r of results) {
       if (r.blocked || !r.actor) continue;
-      if (maneuverOf(r.actor, "contra")) out += `<button type="button" data-gm-action="counter" data-actor="${r.actor.uuid}"><i class="fa-solid fa-reply"></i> ${F("GM.Maneuver.counterButton", { name: escape(r.name) })}</button>`;
+      if (maneuverOf(r.actor, "contra") && (!info.opts?.kind || (info.opts.kind === "padrao"))) out += `<button type="button" data-gm-action="counter" data-actor="${r.actor.uuid}"><i class="fa-solid fa-reply"></i> ${F("GM.Maneuver.counterButton", { name: escape(r.name) })}</button>`;
       if (!r.hit || crit) continue;
       const tTok = tokenOfActor(r.actor);
       if (!tTok) continue;

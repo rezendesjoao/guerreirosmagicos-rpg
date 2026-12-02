@@ -16,12 +16,22 @@
     </div>
   </div>
 
-  <div class="gm-points {{#if points.ok}}is-ok{{/if}}" data-tooltip="{{localize 'GM.Points.tip'}}">
+  {{#if blank}}
+  <div class="gm-start">
+    <strong>{{localize "GM.Start.title"}}</strong><span>{{localize "GM.Start.text"}}</span>
+    {{#if canCreate}}<button type="button" data-action="createCharacter"><i class="fa-solid fa-star"></i> {{localize "GM.Start.button"}}</button>{{/if}}
+  </div>
+  {{else}}
+  {{#if ruled}}
+  <div class="gm-points {{#if points.ok}}is-ok{{/if}}">
     <span class="gm-cap">{{localize "GM.Points.label"}}</span>
     <strong>{{points.usados}}</strong><span>/ {{points.total}}</span>
-    <span class="gm-points__split">{{localize "GM.Points.physical"}} {{points.fisicos}} <i>(mín. {{points.minFisicos}})</i> · {{localize "GM.Points.mental"}} {{points.mentais}} <i>(mín. {{points.minMentais}})</i> · {{localize "GM.Points.max"}} {{creation.max}}</span>
-    <span class="gm-points__state">{{#if points.ok}}<i class="fa-solid fa-check"></i> {{localize "GM.Points.ok"}}{{else}}<i class="fa-solid fa-triangle-exclamation"></i> {{localize "GM.Points.off"}}{{/if}}</span>
+    <span class="gm-points__split">{{localize "GM.Points.gained"}} 21{{#if source.pontosExtra.fisicos}} + {{source.pontosExtra.fisicos}} {{localize "GM.Points.pool.fisicos"}}{{/if}}{{#if source.pontosExtra.mentais}} + {{source.pontosExtra.mentais}} {{localize "GM.Points.pool.mentais"}}{{/if}}{{#if source.pontosExtra.livres}} + {{source.pontosExtra.livres}} {{localize "GM.Points.pool.livres"}}{{/if}} · {{localize "GM.Points.spent"}} {{points.usados}}</span>
+    <span class="gm-points__state">{{#if points.over}}<i class="fa-solid fa-triangle-exclamation"></i> {{localize "GM.Points.over"}} {{points.over}}{{else}}{{#if points.ok}}<i class="fa-solid fa-check"></i> {{localize "GM.Points.ok"}}{{else}}<b class="gm-points__left">{{localize "GM.Points.left"}}{{#if points.left.fisicos}} <i>{{points.left.fisicos}} {{localize "GM.Points.pool.fisicos"}}</i>{{/if}}{{#if points.left.mentais}} <i>{{points.left.mentais}} {{localize "GM.Points.pool.mentais"}}</i>{{/if}}{{#if points.left.livres}} <i>{{points.left.livres}} {{localize "GM.Points.pool.livres"}}</i>{{/if}}</b>{{/if}}{{/if}}</span>
+    {{#if isGM}}<a class="gm-head__link" data-action="unlock" data-tooltip="{{localize 'GM.Lock.unlockTip'}}"><i class="fa-solid {{#if unlocked}}fa-lock-open{{else}}fa-lock{{/if}}"></i></a>{{/if}}
   </div>
+  {{/if}}
+  {{/if}}
 
   <div class="gm-derived">
     <div class="gm-derived__total">
@@ -116,7 +126,7 @@
             {{#if heritage.chave}}<span class="gm-blood__meta"><span class="gm-cap">{{localize "GM.Heritage.chave"}}</span> {{heritage.chave}}</span>{{/if}}
             {{#if heritage.chosen}}<span class="gm-blood__meta"><span class="gm-cap">{{heritage.choiceLabel}}</span> {{heritage.chosen}}</span>{{/if}}
           </div>
-          {{#if @root.editable}}<span class="gm-row-acts"><a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+          {{#if (and @root.editable (not @root.locked))}}<span class="gm-row-acts"><a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
         </div>
         {{/if}}
         {{#if lineage}}
@@ -128,14 +138,14 @@
             {{#if lineage.picked}}<span class="gm-blood__meta"><span class="gm-cap">{{localize "GM.Heritage.picked"}}</span> {{lineage.picked}}</span>{{/if}}
             {{#if (and lineage.chosen (not lineage.capital))}}<span class="gm-blood__meta"><span class="gm-cap">{{lineage.choiceLabel}}</span> {{lineage.chosen}}</span>{{/if}}
           </div>
-          {{#if @root.editable}}<span class="gm-row-acts"><a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
+          {{#if (and @root.editable (not @root.locked))}}<span class="gm-row-acts"><a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/if}}
         </div>
         {{#if lineage.capital}}
         <div class="gm-blood__noble">
-          <label><span class="gm-cap">{{localize "GM.Heritage.casa"}}</span><input type="text" name="system.details.casa" value="{{source.details.casa}}" placeholder="—"></label>
+          <label><span class="gm-cap">{{localize "GM.Heritage.casa"}}</span>{{#if locked}}<b>{{source.details.casa}}</b>{{else}}<input type="text" name="system.details.casa" value="{{source.details.casa}}" placeholder="—">{{/if}}</label>
           <label data-tooltip="{{localize 'GM.Heritage.capitalTip'}}"><span class="gm-cap">{{localize "GM.Heritage.capital"}}</span>
             <input class="gm-select gm-num" type="number" name="system.capital.value" value="{{source.capital.value}}" min="0"> /
-            <input class="gm-select gm-num" type="number" name="system.capital.max" value="{{source.capital.max}}" min="0"></label>
+            {{#if locked}}<b>{{source.capital.max}}</b>{{else}}<input class="gm-select gm-num" type="number" name="system.capital.max" value="{{source.capital.max}}" min="0">{{/if}}</label>
         </div>
         {{/if}}
         {{/if}}
@@ -143,19 +153,20 @@
       {{else}}
       <p class="gm-empty gm-blood__empty"><i class="fa-solid fa-droplet"></i> {{localize "GM.Heritage.empty"}}</p>
       {{/if}}
-      <div class="gm-bonus-line">
+      {{#unless locked}}<div class="gm-bonus-line">
         <label data-tooltip="{{localize 'GM.Pool.bonusTip'}}"><span class="gm-cap">{{localize "GM.Pool.energiaBonus"}}</span><input class="gm-select gm-num" type="number" name="system.energia.bonus" value="{{source.energia.bonus}}"></label>
         <label data-tooltip="{{localize 'GM.Pool.bonusTip'}}"><span class="gm-cap">{{localize "GM.Pool.manaBonus"}}</span><input class="gm-select gm-num" type="number" name="system.mana.bonus" value="{{source.mana.bonus}}"></label>
-      </div>
+      </div>{{/unless}}
     </div>
 
     <div class="gm-lore__col">
-      <header class="gm-head"><h3>{{localize "GM.Destiny.label"}}</h3><span class="gm-head__hint">{{localize "GM.Destiny.hint"}}</span></header>
+      <header class="gm-head"><h3>{{localize "GM.Destiny.label"}}</h3><span class="gm-head__hint">{{localize "GM.Destiny.hint"}}</span>{{#if unlocked}}<a class="gm-head__link" data-action="drawTarot" data-tooltip="{{localize 'GM.Destiny.drawTip'}}"><i class="fa-solid fa-hat-wizard"></i> {{localize "GM.Destiny.draw"}}</a>{{/if}}</header>
       {{#each destinies as |d|}}
       <div class="gm-entry">
         <span class="gm-entry__num">{{d.num}}</span>
+        {{#if @root.locked}}<b class="gm-entry__name">{{d.nome}}</b><p class="gm-entry__read">{{d.descricao}}</p>{{else}}
         <input class="gm-entry__name" type="text" name="system.destinos.{{d.key}}.nome" value="{{d.nome}}" placeholder="{{localize 'GM.Destiny.name'}}">
-        <textarea class="gm-entry__text" name="system.destinos.{{d.key}}.descricao" rows="2" placeholder="{{localize 'GM.Destiny.text'}}">{{d.descricao}}</textarea>
+        <textarea class="gm-entry__text" name="system.destinos.{{d.key}}.descricao" rows="2" placeholder="{{localize 'GM.Destiny.text'}}">{{d.descricao}}</textarea>{{/if}}
       </div>
       {{/each}}
     </div>

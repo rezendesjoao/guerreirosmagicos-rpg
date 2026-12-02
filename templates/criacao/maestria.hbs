@@ -1,0 +1,20 @@
+<div class="gm-ceu__xp"><span><b>{{xp.total}}</b> {{localize "GM.Wizard.xpTotal"}}</span><span><b>{{xp.spent}}</b> {{localize "GM.Wizard.xpSpent"}}</span><span class="{{#if xp.left}}tem{{/if}}"><b>{{xp.left}}</b> {{localize "GM.Wizard.xpLeft"}}</span></div>
+<div class="gm-ceu__duplo">
+  <div class="gm-ceu__lista gm-ceu__lista--disc">
+    {{#each disciplinas as |d|}}<a class="gm-ceu__linha {{#if d.on}}on{{/if}} {{#if d.learned}}sabe{{/if}}" data-action="disciplina" data-key="{{d.key}}"><span>{{d.name}}</span>{{#if d.pend}}<i class="fa-solid fa-circle-exclamation"></i>{{/if}}<b>{{d.grade}}</b></a>{{/each}}
+  </div>
+  <div class="gm-ceu__leitura">
+    <h2>{{foco.name}} <b>{{foco.grade}}</b></h2>
+    <p class="gm-ceu__degrau">
+      {{#if foco.desce}}<button type="button" class="gm-ceu__mini" data-action="descer"><i class="fa-solid fa-arrow-down"></i></button>{{/if}}
+      {{#if foco.prox}}<button type="button" class="gm-ceu__mini" data-action="subir" {{#unless foco.prox.pode}}disabled{{/unless}}><i class="fa-solid fa-arrow-up"></i> {{foco.prox.grade}} · {{foco.prox.cost}} XP</button>{{/if}}
+    </p>
+    {{#each foco.ranques as |r|}}
+    <h4>{{localize "GM.Wizard.techOf"}} {{r.r}} {{#if r.resta}}<b>{{r.resta}}</b>{{/if}}</h4>
+    {{#if r.vazio}}<p class="vago">{{localize "GM.Wizard.noTech"}}</p>{{/if}}
+    {{#each r.lista as |t|}}<a class="gm-ceu__opcao {{#if t.on}}on{{/if}} {{#if t.off}}off{{/if}}" data-action="tecnica" data-chave="{{t.chave}}" data-ranque="{{r.r}}"><strong>{{t.name}}</strong><span>{{t.texto}}</span></a>{{/each}}
+    {{else}}<p class="vago">{{localize "GM.Wizard.noRank"}}</p>{{/each}}
+    <h4>{{localize "GM.Wizard.languages"}} {{#if linguas.resta}}<b>{{linguas.resta}}</b>{{/if}}</h4>
+    <div class="gm-ceu__pede"><div>{{#each linguas.lista as |l|}}<a class="gm-ceu__sel {{#if l.on}}on{{/if}} {{#if l.off}}off{{/if}}" data-action="lingua" data-chave="{{l.chave}}">{{l.name}}</a>{{/each}}</div></div>
+  </div>
+</div>

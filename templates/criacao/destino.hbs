@@ -1,0 +1,9 @@
+<div class="gm-ceu__cartas {{#if drawn}}viradas{{/if}}">
+  {{#each cartas as |c|}}
+  <a class="gm-ceu__carta {{#if c.out}}fora{{/if}} {{#if c.kept}}fica{{/if}}" data-action="{{#if ../drawn}}descartar{{else}}puxar{{/if}}" data-i="{{c.i}}">
+    <span class="verso"><i class="fa-solid fa-sun"></i></span>
+    <span class="frente"><small>{{c.num}}</small><strong>{{c.name}}</strong><span class="txt">{{c.text}}</span>{{#if c.out}}<em>{{localize "GM.Wizard.discarded"}}</em>{{/if}}</span>
+  </a>
+  {{/each}}
+</div>
+{{#unless drawn}}<p class="gm-ceu__chamado"><button type="button" class="gm-ceu__vai" data-action="puxar">{{localize "GM.Wizard.draw"}}</button></p>{{/unless}}

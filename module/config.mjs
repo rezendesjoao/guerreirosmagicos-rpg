@@ -10,12 +10,12 @@ export const PHYSICAL = {
   resiliencia: "GM.Attr.resiliencia"
 };
 
-/** Mental attributes (their sum is the mental total). Percepção moved here in v0.3. */
+/** Mental attributes (their sum is the mental total). Percepção comes first (the GM's answer P3). */
 export const MAGICAL = {
+  percepcao: "GM.Attr.percepcao",
   sabedoria: "GM.Attr.sabedoria",
   disciplina: "GM.Attr.disciplina",
-  potencia: "GM.Attr.potencia",
-  percepcao: "GM.Attr.percepcao"
+  potencia: "GM.Attr.potencia"
 };
 
 export const ATTRIBUTES = { ...PHYSICAL, ...MAGICAL };
@@ -24,7 +24,7 @@ export const ATTRIBUTES = { ...PHYSICAL, ...MAGICAL };
 export const DERIVED = {
   corpo: { label: "GM.Derived.corpo", from: ["resiliencia", "forca"], base: 0, div: 2, formula: "(Res + Fo) / 2" },
   mente: { label: "GM.Derived.mente", from: ["sabedoria", "disciplina"], base: 0, div: 2, formula: "(Sab + Di) / 2" },
-  defesa: { label: "GM.Derived.defesa", from: ["agilidade", "percepcao"], base: 10, div: 1, formula: "10 + Agi + Per" }
+  defesa: { label: "GM.Derived.defesa", from: ["agilidade", "percepcao"], base: 10, div: 2, formula: "10 + (Agi + Per) / 2" }
 };
 
 /** Names an attribute may take inside a formula typed by a player ("5d4 + Precisão", "1d6 + Fo + 2"). */
@@ -42,13 +42,13 @@ export const FORMULA_NAMES = {
   defesa: ["defesa"]
 };
 
-/** Creation: 5 points in physical attributes, 5 in mental ones, 5 free; at most 7 in each (before the heritage). */
-export const CREATION = { physical: 5, mental: 5, free: 5, max: 7 };
+/** Creation: 7 points in physical attributes, 7 in mental ones, 7 free; at most 7 in each (before the heritage). */
+export const CREATION = { physical: 7, mental: 7, free: 7, max: 7 };
 
 /** Movement: 4 spaces (5 quadruped, 6 mounted, 5 flying). */
 export const MOVEMENT = 4;
 
-/** Every 5 points of Mana give +1 to every roll. */
+/** Every 5 points of Mana give +1 to every test (attack, casting, resistance, attribute); never to damage or healing. */
 export const MANA_STEP = 5;
 
 /** Magical accidents: how much the Disciplina test missed by → what happens (the last one also on 1-1-1). */
@@ -78,8 +78,8 @@ export const ARCANOS = {
 export const WEAPON_CATEGORIES = { "": "—", leve: "Leve", media: "Média", pesada: "Pesada" };
 export const MATERIALS = { aurefer: "Aurefer", virideum: "Virídeum", copravel: "Copravel", mitralis: "Mitralis" };
 
-/** Milestone fruits: what point each gives. */
-export const FRUITS = { fisico: "GM.Fruit.fisico", mental: "GM.Fruit.mental", livre: "GM.Fruit.livre" };
+/** Milestone fruits: what each gives (a point to distribute, or experience of the Maestria). */
+export const FRUITS = { fisico: "GM.Fruit.fisico", mental: "GM.Fruit.mental", livre: "GM.Fruit.livre", maestria: "GM.Fruit.maestria" };
 
 /** Mana maneuvers' groups. */
 export const MANEUVER_GROUPS = { fisica: "Física", magica: "Mágica", defensiva: "Defensiva" };
@@ -92,7 +92,6 @@ export const TEST_DICE = 3;
 
 /** Test difficulties. */
 export const DIFFICULTIES = [
-  { value: 8, label: "Muito Fácil" },
   { value: 10, label: "Fácil" },
   { value: 12, label: "Normal" },
   { value: 14, label: "Complicado" },
@@ -104,11 +103,40 @@ export const DIFFICULTIES = [
 /** Sizes. */
 export const SIZES = {
   diminuto: "Diminuto",
+  minusculo: "Minúsculo",
   pequeno: "Pequeno",
   medio: "Médio",
   grande: "Grande",
-  enorme: "Enorme"
+  enorme: "Enorme",
+  gigante: "Gigante"
 };
+
+/** What a size changes: the space the token takes, the reach of its weapons and the Corpo test against a push. */
+export const SIZE_RULES = {
+  diminuto: { space: 0.25, reach: -1, push: -2 },
+  minusculo: { space: 0.5, reach: -1, push: -1 },
+  pequeno: { space: 1, reach: 0, push: 0 },
+  medio: { space: 1, reach: 0, push: 0 },
+  grande: { space: 2, reach: 1, push: 1 },
+  enorme: { space: 3, reach: 2, push: 2 },
+  gigante: { space: 4, reach: 3, push: 3 }
+};
+
+/** The gods of Granblue a character may follow. */
+export const GODS = ["Rhomir Odar", "Benelavera", "Mordecai", "Leharim", "Okagi", "Aaas", "Gloandi"];
+
+/** Experience (pontos de maestria) each rank of a discipline asks for. */
+export const GRADE_XP = { E: 10, D: 20, C: 30, B: 50, A: 75, S: 100 };
+
+/** Stacks an activator, ability or spell applies when the text does not say how many, and the cap of every effect. */
+export const DEFAULT_STACKS = 3;
+export const MAX_STACKS = 10;
+
+/** Each rank a weapon is above the Maestria of who uses it: −2 to hit and damage. */
+export const RANK_PENALTY = 2;
+
+/** The actions of a turn. */
+export const ACTIONS = { padrao: "Padrão", rapida: "Rápida", movimento: "Movimento" };
 
 /** Grades of the mastery (Maestria), from the lowest to the highest. */
 export const GRADES = ["F", "E", "D", "C", "B", "A", "S"];
@@ -123,6 +151,3 @@ export const DISCIPLINES = [
 
 /** Every discipline, key → name. */
 export const DISCIPLINE_NAMES = Object.assign({}, ...DISCIPLINES);
-
-/** Inventory spaces: 5 + 1 per point of Força. */
-export const BASE_SLOTS = 5;

@@ -1,8 +1,8 @@
 {
   "id": "guerreirosmagicos",
   "title": "Guerreiros Mágicos RPG",
-  "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e os compêndios de Heranças, Magias, Maestrias e Armas.",
-  "version": "0.7.0",
+  "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e os compêndios de Heranças, Magias, Maestrias, Armas, Bestiário, Materiais, Grimórios e Legados.",
+  "version": "1.0.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -20,7 +20,8 @@
   "styles": [
     "styles/fonts.css",
     "styles/guerreiros.css",
-    "styles/chat.css"
+    "styles/chat.css",
+    "styles/criacao.css"
   ],
   "languages": [
     {
@@ -59,7 +60,8 @@
         ]
       },
       "manobra": {},
-      "fruto": {}
+      "fruto": {},
+      "legado": {}
     }
   },
   "packs": [
@@ -136,6 +138,30 @@
       "flags": {}
     },
     {
+      "name": "bestiario",
+      "label": "Bestiário",
+      "path": "packs/bestiario",
+      "type": "Actor",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "materiais",
+      "label": "Materiais",
+      "path": "packs/materiais",
+      "type": "Item",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
       "name": "regras",
       "label": "Regras",
       "path": "packs/regras",
@@ -156,6 +182,30 @@
         "ASSISTANT": "OWNER"
       },
       "flags": {}
+    },
+    {
+      "name": "grimorios",
+      "label": "Grimórios",
+      "path": "packs/grimorios",
+      "type": "Item",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "legados",
+      "label": "Legados",
+      "path": "packs/legados",
+      "type": "Item",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -170,8 +220,12 @@
         "maestrias",
         "armas",
         "frutos",
+        "materiais",
+        "bestiario",
         "regras",
-        "tabelas"
+        "tabelas",
+        "grimorios",
+        "legados"
       ]
     }
   ],
@@ -183,7 +237,7 @@
   "secondaryTokenAttribute": "mana",
   "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
   "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v0.7.0/guerreirosmagicos.zip",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v1.0.0/guerreirosmagicos.zip",
   "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
   "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
   "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",

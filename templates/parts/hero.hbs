@@ -13,15 +13,15 @@
       <input type="text" name="system.details.alcunha" value="{{source.details.alcunha}}" placeholder="{{localize 'GM.Details.alcunhaPlaceholder'}}">
     </label>
     <div class="gm-hero__facts">
-      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.legado"}}</small><input type="text" name="system.details.legado" value="{{source.details.legado}}" placeholder="—"></label>
-      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.divindade"}}</small><input type="text" name="system.details.divindade" value="{{source.details.divindade}}" placeholder="—"></label>
-      <label class="gm-fact" data-tooltip="{{localize 'GM.Details.tipoTip'}}"><small>{{localize "GM.Details.tipo"}}</small><input type="text" name="system.details.tipo" value="{{source.details.tipo}}" placeholder="—"></label>
+      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.legado"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{#if source.details.legado}}{{source.details.legado}}{{else}}—{{/if}}</b>{{else}}<input type="text" name="system.details.legado" value="{{source.details.legado}}" placeholder="—">{{/if}}</label>
+      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.divindade"}}</small><input type="text" name="system.details.divindade" value="{{source.details.divindade}}" placeholder="—" list="gm-gods-{{actor.id}}"><datalist id="gm-gods-{{actor.id}}">{{#each gods as |g|}}<option value="{{g}}"></option>{{/each}}</datalist></label>
+      <label class="gm-fact" data-tooltip="{{localize 'GM.Details.tipoTip'}}"><small>{{localize "GM.Details.tipo"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{#if source.details.tipo}}{{source.details.tipo}}{{else}}—{{/if}}</b>{{else}}<input type="text" name="system.details.tipo" value="{{source.details.tipo}}" placeholder="—">{{/if}}</label>
       <label class="gm-fact"><small>{{localize "GM.Details.genero"}}</small><input type="text" name="system.details.genero" value="{{source.details.genero}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.idade"}}</small><input type="text" name="system.details.idade" value="{{source.details.idade}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.altura"}}</small><input type="text" name="system.details.altura" value="{{source.details.altura}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.peso"}}</small><input type="text" name="system.details.peso" value="{{source.details.peso}}" placeholder="—"></label>
-      <label class="gm-fact" data-tooltip="{{localize 'GM.Details.deslocamentoTip'}}"><small>{{localize "GM.Details.deslocamento"}}</small><input class="gm-select" type="number" name="system.deslocamento.base" value="{{source.deslocamento.base}}" min="0" style="width: 30px">{{#if (ne deslocamento.value source.deslocamento.base)}}<b class="gm-fact__final">{{deslocamento.value}}</b>{{/if}}</label>
-      <label class="gm-fact"><small>{{localize "GM.Details.tamanho"}}</small><select name="system.details.tamanho">{{selectOptions sizes selected=source.details.tamanho}}</select></label>
+      <label class="gm-fact" data-tooltip="{{localize 'GM.Details.deslocamentoTip'}}"><small>{{localize "GM.Details.deslocamento"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{source.deslocamento.base}}</b>{{else}}<input class="gm-select" type="number" name="system.deslocamento.base" value="{{source.deslocamento.base}}" min="0" style="width: 30px">{{/if}}{{#if (ne deslocamento.value source.deslocamento.base)}}<b class="gm-fact__final">{{deslocamento.value}}</b>{{/if}}</label>
+      <label class="gm-fact"><small>{{localize "GM.Details.tamanho"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{lookup sizes source.details.tamanho}}</b>{{else}}<select name="system.details.tamanho">{{selectOptions sizes selected=source.details.tamanho}}</select>{{/if}}</label>
     </div>
   </div>
 
@@ -35,6 +35,10 @@
       <div class="gm-pool__bar"><span style="width: {{p.pct}}%"></span></div>
     </div>
     {{/each}}
+  </div>
+
+  <div class="gm-hero__actions" data-tooltip="{{localize 'GM.Action.tip'}}">
+    {{#each turnActions as |a|}}<a class="gm-act {{#if a.used}}is-used{{/if}} {{#unless a.on}}is-idle{{/unless}}" {{#if @root.editable}}data-action="actionToggle" data-key="{{a.key}}"{{/if}}>{{a.label}}</a>{{/each}}
   </div>
 
   <div class="gm-hero__guard">

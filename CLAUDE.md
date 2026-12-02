@@ -6,15 +6,44 @@ cristal, branco, violeta e magenta; dourado só no que brilha). As regras são d
 `../perguntas_respondidas.txt` (fora do repositório); o texto dele pode ir inteiro para os compêndios, com a
 ortografia corrigida.
 
+## Respostas do mestre (2026-12-02, `../respostas_do_mestre.txt`) — valem sobre o que estiver escrito abaixo
+- Aplicadas na 1.0.0; o texto para a mesa está no diário **Regras da Mesa** (`regras.json`). Código em `module/combat.mjs`
+  (iniciativa, estados 0 PEV/Mana, ações, oportunidade, Agarrar, descanso/cena/marco/XP/queda, grimórios) e espalhado em
+  effects/rolls/spell-engine. Bônus de Mana só em testes; dobra no dano final; crítico passa por toda defesa e não ignora
+  RD; magia ofensiva vence a Defesa (`Cast.beats`); dificuldade de efeito = total da rolagem; áreas pegam todos
+  (`Cast.victim`/`spare`); adjacente = distância 1 (diagonal não); arma só nas distâncias do Alcance (`reachSet`,
+  `REACH_MODS`); teto 10; neutro não é aliado nem inimigo (`foes`/`allies` em grid.mjs).
+- Efeitos: `complex` (negativo complexo), `decays` (estado que perde acúmulo); mods com sufixo `Fixa` não multiplicam.
+- Interpretações minhas a confirmar: Fogo Selvagem = 3 de dano por acúmulo; Vagareza = −1 de Movimento por acúmulo; Aríete
+  e Investida Montada pedem corrida; performances resistidas com Mente contra 10 + Precisão; agarrar = ataque desarmado
+  contra a Defesa; XP não é cumulativa entre ranques; preços todos meus; Macabra retirada (A5) embora X2 a confirme;
+  7ª divindade não informada (a lista tem 7 nomes achados nos textos); Patrício soma 1.000 Zodia.
+- Pendentes do mestre: imagem dos cones (M3), ingredientes (A12), textos vazios (T5: Bardabim, Salahmaleko, Mômaro,
+  Gatuno…), X6, G5 (não entendeu), Película contra tique (E12), atributos de Leanan Sidhe e Val Leo.
+- Conteúdo: `tools/bestiario.mjs`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
+  `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
+
+## Criação e crescimento (2026-12-02, pedido do usuário: "bem rígido")
+- `module/criacao/`: `rules.mjs` (puro: `pointState`, `poolFor`, `denyValue`, `openSlots`, `isBlank`, `isRuled`), `wizard.mjs`
+  (motor do Império/Eternia com cara própria: céu em tela cheia, astrolábio; `frame: false`, `styles/criacao.css`,
+  `templates/criacao`), `growth.mjs` (`raiseRank`, `eatFruit`, `TechniquePicker`, `pendingPicks`), `lock.mjs` (hooks que
+  barram o jogador; `log` grava junto o `flags.historico`; `once` evita clique duplo), `catalog.mjs`.
+- O que cresce a ficha passa `{ gmRule: true }` nas options (objeto novo a cada chamada: o Foundry escreve nele). O mestre é
+  livre e destrava a edição na ficha com `flags.livre`. Criaturas e invocações ficam fora (`isRuled`).
+- `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
+- Configurações do mundo: `criacaoExp` (0), `criacaoArmas` (2), `criacaoZodia` (0), `tecnicasPorRanque` (1), `criacaoMestre`.
+  ESCOLHAS MINHAS a confirmar com o mestre: essas quantias iniciais, 1 técnica por ranque, todas as 17 manobras para todos,
+  nenhuma magia inicial (só por grimório), Fruto da Maestria = 10 XP.
+
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
-  Percepção (mental desde a 0.3). Criação: 5 físicos, 5 mentais, 5 livres, no máximo 7 por atributo antes da herança;
+  Percepção (mental desde a 0.3). Criação: 7 físicos, 7 mentais, 7 livres, no máximo 7 por atributo antes da herança;
   os frutos dos marcos (`pontosExtra`) somam pontos e liberam passar de 7.
 - Energia Vital (é a vida; PEVs) = 25 + Resiliência × 3; Mana Máxima = Sabedoria × 2; Barreira máxima = metade da
   Energia. A Mana zera no início do combate, ganha 1 por teste em que se passa (automático no ataque contra a Defesa
-  dos alvos e na conjuração; botão nos testes) e 1 nas rodadas pares; pode ficar negativa; a cada 5, +1 em todas as
-  rolagens (`manaBonus`). Manobra de Mana nunca dá Mana.
-- Corpo e Mente = média de dois atributos, para baixo. Defesa = 10 + Agilidade + Percepção.
+  dos alvos e na conjuração; botão nos testes) e 1 nas rodadas pares; pode ficar negativa; a cada 5, +1 em todos os
+  testes (`manaBonus`). Manobra de Mana nunca dá Mana.
+- Corpo e Mente = média de dois atributos, para baixo. Defesa = 10 + (Agilidade + Percepção) / 2.
 - Testes: sempre 3d6 + atributo (`TEST_DICE`, decisão dele em 2026-11-27); crítico = os três dados iguais.
   Crítico = todos os dados iguais; arma tem a linha Crítico. Falha Crítica e Supremo só com TODOS os dados da rolagem em 1 (ou no maior número), em qualquer rolagem. Crítico dobra o dano.
 - Conjurar: Disciplina contra a dificuldade (0 = sem teste); falha = acidente mágico pela diferença (`ACCIDENTS`).

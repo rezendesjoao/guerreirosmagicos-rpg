@@ -1,0 +1,883 @@
+{
+ "materiais": [
+  {
+   "name": "Opala da Lua",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Safira do Céu",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Rubi do Fogo",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Esmeralda da Terra",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Água-Marinha",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Diamante Quasar",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Ônix Abissal",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Jade Vital",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Ametista Guardiã",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Obsidiana Fúnebre",
+   "pasta": [
+    "Pedras dos Arcanos"
+   ],
+   "img": "",
+   "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
+   "valor": "500 Zodia",
+   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+  },
+  {
+   "name": "Ovo de Podorna",
+   "pasta": [
+    "Ovos"
+   ],
+   "img": "https://files.d20.io/images/494812333/B5pew7QC7Prnm_wB5MU7Rw/max.webp",
+   "icon": "icons/consumables/eggs/egg-cracked-white.webp",
+   "valor": "8 Zodia",
+   "descricao": "“Pequeno ovo de casca pintalgada, muito apreciado em entradas e pratos delicados. Sua gema possui sabor intenso e textura cremosa.”\nPode ser obtido de Podornas.\nValor: 8 Zodia."
+  },
+  {
+   "name": "Ovo Sáurico",
+   "pasta": [
+    "Ovos"
+   ],
+   "img": "https://files.d20.io/images/494813184/Ttw3YvmmbyVRjzn_BvqzeQ/max.webp",
+   "icon": "icons/consumables/eggs/egg-cracked-white.webp",
+   "valor": "40 Zodia",
+   "descricao": "“Posto por grandes répteis herbívoros das planícies. Sua clara é firme e sua gema abundante, sendo suficiente para alimentar diversas pessoas.”\nValor: 40 Zodia."
+  },
+  {
+   "name": "Ovo de Basilisco",
+   "pasta": [
+    "Ovos"
+   ],
+   "img": "https://files.d20.io/images/494813193/7ujYL0MgimDfy2qTYsA55A/max.webp",
+   "icon": "icons/consumables/eggs/egg-cracked-white.webp",
+   "valor": "250 Zodia",
+   "descricao": "“Casca espessa coberta por pequenos cristais acinzentados. Quando bem preparado, possui sabor intenso e mineral, sendo considerado uma iguaria exótica.”\nValor: 250 Zodia."
+  },
+  {
+   "name": "Ovo de Grifo",
+   "pasta": [
+    "Ovos"
+   ],
+   "img": "https://files.d20.io/images/494812340/CgGrxsofNRd5DDsMDOhs4w/max.webp",
+   "icon": "icons/consumables/eggs/egg-cracked-white.webp",
+   "valor": "400 Zodia",
+   "descricao": "“Encontrado apenas em ninhos situados nos picos mais altos. Sua gema dourada é extremamente nutritiva e ingrediente de diversas receitas nobres.”\nValor: 400 Zodia."
+  },
+  {
+   "name": "Leite Fresco",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494809910/YJLoQkjkFISSdZg5zoUc-Q/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "5 Zodia",
+   "descricao": "- Obtido diariamente de rebanhos sadios.\n- Leite recém-ordenhado de Bactídeas comuns. Base de inúmeras receitas.\nValor: 5 Zodia."
+  },
+  {
+   "name": "Leite Caprino",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494809870/kkzvlBe9QOIy0mSaMTDddw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "- Leite proveniente dos enormes Ta-Ur, bovinos mágicos conhecidos por sua força e resistência. É mais espesso e rico em gordura que o leite comum.\n- Mais espesso e levemente adocicado. Muito usado em queijos artesanais.\nValor: 10 Zodia."
+  },
+  {
+   "name": "Creme Fresco",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494809873/i16OWTFK5ZPG5Iji4GnPwg/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "12 Zodia",
+   "descricao": "- A camada mais rica e gordurosa do leite, separada cuidadosamente após a ordenha.\n- Muito utilizado em molhos e sobremesas refinadas.\nValor: 12 Zodia."
+  },
+  {
+   "name": "Coalhada",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494809879/foIY6DNM5RYc0APAQfbh4Q/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "8 Zodia",
+   "descricao": "- Produto obtido pela coagulação natural do leite.\n- Muito apreciada em regiões quentes por seu frescor.\n- Acalma o estômago e melhora a digestão.\nValor: 8 Zodia."
+  },
+  {
+   "name": "Manteiga Artesanal",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494811427/7HqABj-vZm6sDvBnXB4joQ/med.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "12 Zodia",
+   "descricao": "“Produzida do leite fresco. Essencial para inúmeras receitas.”\nValor: 12 Zodia."
+  },
+  {
+   "name": "Queijo Branco",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494810610/mQKYpGEL1eEza0tih5v-rg/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "15 Zodia",
+   "descricao": "- Queijo fresco de massa macia e umidade elevada.\n- Harmoniza facilmente com frutas, ervas e mel.\nValor: 15 Zodia."
+  },
+  {
+   "name": "Queijo Grão D'oro",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494810963/wQZGkHy5KpCU7CdYDeGpZA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "90 Zodia",
+   "descricao": "“Queijo curado por meses com uma tecnologia desenvolvida pela Casa Grão d'oro. Aroma intenso e inesquecível.”\nValor: 90 Zodia."
+  },
+  {
+   "name": "Iogurte Artesanal",
+   "pasta": [
+    "Laticínios"
+   ],
+   "img": "https://files.d20.io/images/494809890/ChVPhv_icSu2_x9rkcYPIA/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "- Leite fermentado por culturas naturais, resultando em uma textura aveludada e sabor refrescante.\nValor: 10 Zodia."
+  },
+  {
+   "name": "Couve Selvagem",
+   "pasta": [
+    "Vegetais"
+   ],
+   "img": "https://files.d20.io/images/494808931/H1tlXanjtEx7ze7oYozBPw/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "4 Zodia",
+   "descricao": "“Folhas resistentes ao frio das montanhas.”\n- Folhas robustas que crescem espontaneamente nas florestas temperadas.\n- Conserva sua textura mesmo após longos cozimentos.\n- Muito usada em caldos.\nValor: 4 Zodia."
+  },
+  {
+   "name": "Repolho Imperial",
+   "pasta": [
+    "Vegetais"
+   ],
+   "img": "https://files.d20.io/images/494807972/MrRxU66Ze1QaCKpL3FhVcw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "“Folhas espessas protegem seu coração como uma armadura.”\nConhecido por suas folhas espessas e extremamente macias. Muito apreciado por soldados em campanha.\nValor: 10 Zodia."
+  },
+  {
+   "name": "Sal em Pedra",
+   "pasta": [
+    "Condimentos"
+   ],
+   "img": "https://files.d20.io/images/494813205/Hdc2v2AFZ50RvYWH-g5zxQ/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "“Cristais minerais extraídos das profundezas de antigas montanhas ou das cavernas salinas do continente. Essencial tanto na culinária quanto na preservação de alimentos.”\nEfeito: Torna o alimento altamente palatável para aqueles que apreciam sabor salgado.\nValor: 10 Zodia."
+  },
+  {
+   "name": "Cana de Açúcar",
+   "pasta": [
+    "Condimentos"
+   ],
+   "img": "https://files.d20.io/images/494814071/yANQl_CM7HH01uqKguGyxQ/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "6 Zodia",
+   "descricao": "“Gramínea alta de colmos adocicados, utilizada na produção de açúcar, melados e bebidas fermentadas. Seu caldo é refrescante quando consumido fresco.”\nEfeito: Torna o alimento perfeito para os fãs do sabor Doce.\nValor: 6 Zodia."
+  },
+  {
+   "name": "Pimenta Rubra",
+   "pasta": [
+    "Condimentos"
+   ],
+   "img": "https://files.d20.io/images/494813209/J_FbHuXSq1FVj1JoaUCagA/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "15 Zodia",
+   "descricao": "“Uma pimenta escarlate cultivada em regiões áridas. Seu ardor cresce gradualmente, aquecendo o corpo sem mascarar o sabor dos alimentos.”\nEfeito: Torna o alimento picante como se estivesse em brasas. Ideal para quem gosta do sabor Picante.\nValor: 15 Zodia."
+  },
+  {
+   "name": "Alho Perolado",
+   "pasta": [
+    "Condimentos"
+   ],
+   "img": "https://files.d20.io/images/494807652/fUkBlkpdwqBpIb9NVema3g/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "6 Zodia",
+   "descricao": "“Os bulbos absorvem o orvalho antes do amanhecer.”\nVariedade de alho cujos bulbos apresentam coloração branca cintilante. Seu aroma é marcante, mas menos agressivo após o cozimento.\nSeu aroma é suave e suas propriedades conservantes são excepcionais.\nValor: 6 Zodia."
+  },
+  {
+   "name": "Cebola de Prata",
+   "pasta": [
+    "Condimentos"
+   ],
+   "img": "https://files.d20.io/images/494807661/to_JU4D4NuQzZZASS8XHTQ/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "8 Zodia",
+   "descricao": "“Camadas extremamente finas refletem discretamente a luz.”\n- Uma cebola de casca clara e brilho metálico.\n- Produz um caldo extremamente aromático.\n- Quando caramelizada revela uma doçura delicada.\nValor: 8 Zodia."
+  },
+  {
+   "name": "Cenoura-do-Campo",
+   "pasta": [
+    "Tubérculos"
+   ],
+   "img": "https://files.d20.io/images/494809133/EFnbFpNlfyVnOVaGPfW8PQ/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "3 Zodia",
+   "descricao": "“Doce e resistente, cresce em praticamente todo o continente.”\nUma cenoura comum cultivada em toda Granblue. Rica em nutrientes e muito usada em ensopados.\nValor: 3 Zodia."
+  },
+  {
+   "name": "Raiz de Mandrágora",
+   "pasta": [
+    "Tubérculos"
+   ],
+   "img": "https://files.d20.io/images/494807650/WtPqkQexsz57DRrK7sR_qg/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "350 Zodia",
+   "descricao": "“Dizem que raízes muito antigas lembram vagamente uma figura humana.”\nPlanta extremamente rara utilizada por alquimistas e sacerdotes. Diferente das lendas, não grita, mas acumula enorme quantidade de mana em suas raízes.\nValor: 350 Zodia."
+  },
+  {
+   "name": "Beterraba Celeste",
+   "pasta": [
+    "Tubérculos"
+   ],
+   "img": "https://files.d20.io/images/494807657/Jx02k8RK_GcXH-mW4rR11g/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "“Raiz arroxeada rica em açúcares naturais. Sua seiva adquire um tom azulado quando cozida sob magia aquática.”\nValor: 10 Zodia."
+  },
+  {
+   "name": "Nabo Escamado",
+   "pasta": [
+    "Tubérculos"
+   ],
+   "img": "https://files.d20.io/images/494807640/iRKHdVcBW3vCRfemIhEOTw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "5 Zodia",
+   "descricao": "“Possui sabor intenso e refrescante.”\n- Nabo de casca irregular que lembra pequenas escamas.\n- Muito resistente ao frio e comum em sopas.\n- Excelente para conservas.\nValor: 5 Zodia."
+  },
+  {
+   "name": "Gengibre Bronze",
+   "pasta": [
+    "Tubérculos"
+   ],
+   "img": "https://files.d20.io/images/494808761/g2i7ZOtuhrnjbE0oBqLJnA/med.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "8 Zodia",
+   "descricao": "“Seu aroma aquece até os dias mais frios.”\n- Rizoma aromático de casca acobreada.\n- Seu calor agradável desperta o paladar e auxilia na digestão.\n- Muito usado em carnes.\nValor: 8 Zodia."
+  },
+  {
+   "name": "Erva de Sangue",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/458892839/6qsP0_fSFyTxlO6tOAoUiA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "20 Zodia",
+   "descricao": "Conhecida entre os boticários como Folha-de-Fogo ou, mais comumente, Erva de Sangue, esta planta é facilmente identificada pelo seu intenso tom vermelho carmesim, que parece absorver a luz ambiente.\nEsta não é uma erva de cura por si só, mas sim um catalisador vital. A Erva de Sangue contém uma alta concentração de Essência do Sol, o que a torna inestimável na alquimia de poções.\nValor: 20 Zodia."
+  },
+  {
+   "name": "Erva Vital",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/458894685/dtzz88pKdRaeDHI1VgTGZg/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "15 Zodia",
+   "descricao": "Planta herbácea de folhas finamente segmentadas, de um verde esmeralda calmo e fresco. Sua aparência evoca o crescimento contínuo e a resiliência da natureza. É o tipo de erva mais comum, encontrada em solos úmidos e com boa vitalidade natural.\nA Erva Vital é o pilar da alquimia de sobrevivência, sendo o primeiro ingrediente que todo aventureiro deve aprender a reconhecer e coletar.\nValor: 15 Zodia."
+  },
+  {
+   "name": "Erva Tenebra",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/458894684/d_geIshkI4QWixIQ5YWOUw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "30 Zodia",
+   "descricao": "Planta de folhas largas e escuras, em um púrpura profundo e quase negro. Sua aparência sombria e seu leve brilho na escuridão revelam sua natureza etérea. É encontrada em locais de mácula mágica, como ruínas esquecidas e pântanos onde a doença se instala.\nValor: 30 Zodia."
+  },
+  {
+   "name": "Lírio Escarlate",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506411433/XvTnIU3Xj2uwhuoC79ZKiw/max.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "60 Zodia",
+   "descricao": "A flor que enfraquece a coragem...\nConhecido entre os boticários como Lírio-da-Morte, esta flor de pétalas carmesins apresenta manchas escuras que lembram sangue coagulado. Sua seiva possui um odor metálico e penetrante, sendo considerada extremamente desagradável até mesmo para criaturas acostumadas a substâncias tóxicas.\nSeu extrato ataca o vigor e a disposição do organismo, provocando uma sensação de fraqueza que se manifesta tanto no corpo quanto na vontade de lutar. É empregado na fabricação de venenos mióticos, capazes de enfraquecer adversários e reduzir sua agressividade.\nValor: 60 Zodia."
+  },
+  {
+   "name": "Névria",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506409420/PobPAlb2fED7cJwSZmYVgw/max.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "60 Zodia",
+   "descricao": "A planta que turva a mente...\nEsta planta de flores pendentes e coloração violeta-escura é conhecida pelo aroma adocicado que exala durante a noite. Suas pétalas liberam um pólen extremamente tóxico, que se dispersa com facilidade e permanece suspenso no ar por longos períodos.\nQuando absorvidas pelo organismo, suas substâncias comprometem a atividade mental, provocando confusão, dificuldade de concentração e perda de clareza no pensamento. Seu extrato é muito procurado por Toxicologistas interessados em prejudicar a capacidade mágica de seus adversários.\nValor: 60 Zodia."
+  },
+  {
+   "name": "Nóxium",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506409721/0CUEHCDl3IHp49tV8Z599Q/max.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "90 Zodia",
+   "descricao": "As bagas de venenos necrosantes...\nSeus frutos arroxeados crescem em cachos densos, protegidos por espinhos rígidos e pequenas glândulas que exalam uma secreção verde-amarelada. Quando maduros, os frutos adquirem uma aparência úmida e inchada, como se estivessem prestes a apodrecer ainda presos aos galhos.\nSua polpa concentra uma toxina devastadora, que se espalha pelo organismo e provoca uma deterioração progressiva dos tecidos. Mesmo depois de processada, a substância conserva sua natureza agressiva, tornando as Bagas-da-Agonia um dos ingredientes mais temidos pelos fabricantes de venenos.\nValor: 90 Zodia."
+  },
+  {
+   "name": "Delirium",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506410877/oJPx4Exjq9chmA-crqOKNA/med.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "70 Zodia",
+   "descricao": "A flor que distorce a percepção...\nDelirium é uma flor de aparência exótica, marcada por pétalas azuladas e violetas que terminam em pequenas gotas de uma secreção brilhante. Seu pólen possui um odor adocicado e quase hipnótico, mas basta uma exposição prolongada para que seus efeitos comecem a se manifestar.\nA toxina interfere na interpretação dos estímulos sensoriais, fazendo com que suas vítimas confundam movimentos, distâncias e formas. Em estágios mais avançados, a percepção da realidade torna-se tão comprometida que até os sentidos mais aguçados deixam de ser confiáveis. Seu extrato é utilizado na fabricação de compostos alucinógenos capazes de transformar qualquer combate em uma sucessão de erros e falsas percepções.\nValor: 70 Zodia."
+  },
+  {
+   "name": "Sifória",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506412201/t-pKIlWSaTGUT-2p5mS_MA/max.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "100 Zodia",
+   "descricao": "A planta devoradora de Mana...\nEsta espécie apresenta cápsulas verdes recobertas por espinhos finos e translúcidos, em cujo interior se acumula uma seiva luminosa. A planta parece reagir à presença de energia mágica, inclinando suas cápsulas na direção de criaturas que manifestam grandes concentrações de Mana.\nSeu extrato conserva essa propriedade mesmo após o processamento alquímico, permitindo que a toxina absorva parte da energia mágica de organismos vivos. Por essa razão, é considerado um ingrediente extremamente valioso na fabricação de compostos manafágicos, especialmente entre alquimistas que desejam enfraquecer conjuradores e Guerreiros Mágicos.\nValor: 100 Zodia."
+  },
+  {
+   "name": "Baba de Cadáver",
+   "pasta": [
+    "Ervas"
+   ],
+   "img": "https://files.d20.io/images/506412005/Z1X8dF1b74LPhCM0glixmw/max.png",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "80 Zodia",
+   "descricao": "Frutos dourados catalisadores....\nSeus frutos dourados possuem uma casca ressecada que abriga uma resina espessa, de coloração semelhante ao âmbar envelhecido. Quando rompidos, liberam um líquido escuro que escorre lentamente pela superfície das cápsulas, lembrando lágrimas de uma criatura morta.\nEmbora não apresente toxicidade própria, sua resina possui uma afinidade incomum com substâncias venenosas. Quando incorporada a fórmulas alquímicas, ajuda a preservar a estabilidade dos compostos e impede que suas propriedades se dissipem prematuramente. É especialmente valorizada na preparação de venenos concentrados e revestimentos químicos.\nValor: 80 Zodia."
+  },
+  {
+   "name": "Quellcrista",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/506306299/6V2CVldINhSp8xYBrMU9fg/max.jpg",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "80 Zodia",
+   "descricao": "Uma flor rara de pétalas macias e volumosas. Apesar de sua aparência refinada, a flor possui um temperamento peculiar: quando exposta a vibrações bruscas ou perturbada, suas pétalas se eriçam e liberam uma descarga de energia que agita o solo.\n“Dizem que quanto mais delicada sua aparência, maior deve ser o cuidado ao manuseá-la. Quellcrist ostentava uma aparência afável e carinhosa por fora, mas havia um vulcão de sentimentos pronto para entrar em erupção por dentro.”\nValor: 80 Zodia."
+  },
+  {
+   "name": "Algodão Azul",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458900996/Y9qSv46Nc_WSUyzwLxKhBA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "60 Zodia",
+   "descricao": "O Algodão Azul não é apenas uma flor; é a manifestação física da pureza e da paz de Benelavera, a Mãe.\nA flor contém a Essência da Serenidade, que floresce em locais abençoados, especialmente perto de mananciais e rios que Benelavera favorece. Sua floração em massa é o prenúncio do Festival da Primavera Anil, época máxima de celebração do amor e da vida em Granblue.\nValor: 60 Zodia."
+  },
+  {
+   "name": "Sarabí",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458905236/BlOurRohj_9iSCnkVqECIw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "50 Zodia",
+   "descricao": "Uma flor que representa pertencimento. Suas pétalas dizem que florescem em campos de batalha onde amigos de longa data se enfrentaram.\n“A heroína Sarabí plantava estas flores em todos os locais onde selava um juramento de amizade. Esta flor, que lembra uma trombeta de guerra, infunde a coragem e a justiça que impulsionam os aliados à vitória.”\nValor: 50 Zodia."
+  },
+  {
+   "name": "Burnessa",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458904212/Qb4Rqe_FCIxahrL1s2qwiQ/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "60 Zodia",
+   "descricao": "Ela concede a força e a determinação que permitem ao guerreiro resistir à dor e ao desespero. Simboliza a perseverança e a força de vontade.\n“Burnessa foi uma cruzada que, por amor e dever, precisou enfrentar o próprio filho corrompido. Esta flor simboliza a coroa da liderança e a determinação absoluta de um líder que faz tudo pelo bem maior, mesmo que isso custe a sua própria alma.”\nValor: 60 Zodia."
+  },
+  {
+   "name": "Flynx",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458905228/oM3GFSBGbGTBhr-vzi3omA/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "50 Zodia",
+   "descricao": "Uma doce e delicada flor usada para criar papel perfumado para marcar livros de biblioteca. Significa esmero, dedicação e zelo.\n“Flynx, uma Eranko de alma pura fascinada por conhecimento, plantava estas flores para purificar o ar de grandes bibliotecas. A flor contém a pureza de sua alma e o foco de um leitor, sendo fatalmente sensível a qualquer calor ou fogo”\nValor: 50 Zodia."
+  },
+  {
+   "name": "Verônica",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458905229/Wl7XcKwdCG8ueX3wjnShAw/max.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "45 Zodia",
+   "descricao": "Uma flor abobadada com uma fragrância doce. Comumente usada para criar deliciosos coquetéis. Seu cheiro é inebriante se usado em altas doses.\n“Verônica era uma garota gentil que viajava pelo mundo em busca de seu irmão. Esta flor, que cresceu nos pubs onde ela buscava conforto, é a doce e forte bebida que a mantinha com energia e determinação em sua busca.”\nValor: 45 Zodia."
+  },
+  {
+   "name": "Zenoa",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458915075/fOYvV_ttT65ZidUI9usi8g/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "80 Zodia",
+   "descricao": "Flor de beleza rara, com pétalas que brilham suavemente. Por elas crescem no alto de colinas a beira de vales sempre vigiando de cima.\n“Zenoa, após sua derrota para o mal supremo, infundiu seu poder místico nesta flor. Ela representa o Poder Inigualável da Invocadora, concedendo auxilio para que seus aliados possam lutar com força máxima, mesmo que ela os ajude de longe.\nValor: 80 Zodia."
+  },
+  {
+   "name": "Mussurana",
+   "pasta": [
+    "Flores"
+   ],
+   "img": "https://files.d20.io/images/458905197/Zqt1k5x6rY_B97tbRIoecg/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "70 Zodia",
+   "descricao": "Uma flor que cresce em meio ao terreno adverso não importa o quão duro seja. É a memória de um amor entre o belo e a fera.\n“Mussurana era uma górgona de coração puro que amava o Sumo Invocador, mas foi traída pela inveja. Esta flor, que brotou de suas lágrimas, concede a concentração inabalável que ela usava para resistir à sua maldição.”\nValor: 70 Zodia."
+  },
+  {
+   "name": "Maçã",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461946773/zSY4d-70V8Rq0r2twzcA4w/med.jpg",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "3 Zodia",
+   "descricao": "Estação: 🍂 Outono\nDescrição: Fruto de cor vermelha intensa, com casca lustrosa e aroma doce que se espalha pelo ar antes mesmo da colheita. As macieiras florescem no fim do verão e dão frutos durante o outono, quando as folhas caem em tons dourados e o vento carrega o perfume das colheitas. A polpa é firme e suculenta, de um sabor que equilibra o doce e o ácido com perfeição.\nSabor: Doce com leve acidez, revigorante.\nLenda:\nDiz-se que as primeiras maçãs nasceram das lágrimas de uma deusa da colheita, derramadas por amor à humanidade. Outras histórias, porém, a chamam de “Fruta da Escolha”, símbolo de desejo e curiosidade — capaz de conceder sabedoria a quem a come, mas também de revelar verdades que talvez devessem permanecer ocultas.\nValor: 3 Zodia."
+  },
+  {
+   "name": "Pêzura",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461906299/rYJlaRnVq-AWqDcAvI98Xw/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "8 Zodia",
+   "descricao": "Estação: 🌼 Primavera Final / Verão Início\nDescrição: Fruta dourada e aveludada com aroma adocicado e polpa brilhante. Cresce em ramos altos, banhada pela luz do amanhecer.\nSabor: De polpa dourada e macia, a Pezura é doce e suculenta, com um toque amanteigado que lembra azeite fresco.\nSabor semelhante a: Pêssego + damasco + leve toque de azeite\nLenda: Em templos antigos, Pezuras eram plantadas nos altares dos anjos como símbolo de renovação espiritual.\nValor: 8 Zodia."
+  },
+  {
+   "name": "Sangaurora",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461905519/ltZlrifeood_CsmkDdVr6w/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "40 Zodia",
+   "descricao": "Estação: 🩸 Primavera Tardia / Início do Verão\nDescrição: Uma flor carnuda de pétalas rubras que pulsa como um coração vivo. Quando cortada, exala um perfume quente e terroso.\nSabor: (Picante)Tem sabor intenso e apaixonado. Seu suco é usado em vinhos, molhos e poções que despertam a coragem.\nSabor semelhante a: Framboesa + pimenta rosa + mel\nLenda: Chamam-na de “sangue da aurora” — acredita-se que nasce onde heróis tombaram em batalha, nutrida por suas almas ardentes.\nValor: 40 Zodia."
+  },
+  {
+   "name": "Romavinha",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461905791/XpXUic02pjLrsxvbAp_UNw/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "10 Zodia",
+   "descricao": "Estação: 🌷 Primavera\nDescrição: Uma baga rosada que cresce em arbustos envoltos por névoa matinal. Seu aroma é doce e envolvente, e sua casca macia parece feita de cera.\nSabor: (Doce)A Romavinha é pequena e perfumada, com sabor que mistura frutas vermelhas e um toque floral.\nSeu aroma doce é usado em perfumes e encantos do amor.\nSabor semelhante a: Morango + romã + pétalas de rosa\nLenda: Dizem que as primeiras Romavinhas floresceram do beijo entre o espírito do vento e o espírito das flores.\nValor: 10 Zodia."
+  },
+  {
+   "name": "Gramosela",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/458890422/M-Z2xtVUpk5yxYflAzlKMg/med.jpg",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "12 Zodia",
+   "descricao": "Estação: 🌼 Primavera e Verão\nDescrição:\nEncontrada em seu esplendor durante as estações mais quentes, a Gramosela encanta à primeira vista com sua casca dourada e superfície cintilante que parece refletir a própria luz do sol. Seu formato elegante, repleto de gomos, lembra o equilíbrio perfeito entre o brilho celestial e a fertilidade da terra. Quando madura, exala um perfume doce e leve, como o ar das manhãs ensolaradas após a chuva. Seu gosto perdura na boca.\nSabor: (Azeda)Uma verdadeira sinfonia tropical — aveludada e suculenta, unindo o doce solar do mel com uma acidez vívida e revigorante que desperta o corpo e a mente em um estouro dourado de frescor. Irresistível...\nSabor semelhante a: Maracujá + manga + caju\nLenda:\nDiz-se que cada Gramosela nasce onde um raio de sol toca o orvalho da madrugada. Antigas tradições afirmam que quem come uma ao nascer do sol ganha um “coração radiante”, capaz de afastar a melancolia e reacender a esperança até nos dias mais sombrios.\nValor: 12 Zodia."
+  },
+  {
+   "name": "Solpluma",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461905367/4IB1hXglOu6U5iTwGZvbFA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "30 Zodia",
+   "descricao": "Estação: ☀️ Verão\nDescrição: Um fruto luminoso que brilha com tons dourados e rosados, suas pétalas dançam ao vento como se flutuassem. As flores atraem criaturas aladas, Hadas e Caeporas.\nSabor: (Doce)Bem docinho, cítrico e melífluo — lembra mel de laranjeira e néctar de sol. Sua textura aveludada e perfume floral fazem dela um dos frutos mais desejados nos 3 Reinos no sul.\nSabor semelhante a: Manga madura + pêssego + toque de laranja\nLenda: Nasce apenas sob o sol do solstício; dizem que sua luz interior é um fragmento da chama do sol primordial.\nValor: 30 Zodia."
+  },
+  {
+   "name": "Laranília",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461944522/T2WG4G3PBL9-svY1OsfAlQ/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "12 Zodia",
+   "descricao": "Estação: ☀️ Verão (Solstício)\nDescrição:\nFruta de casca alaranjada e polpa dourada translúcida, que brilha sob o sol como se tivesse sido banhada em luz líquida. Cresce em árvores altas que só florescem durante o auge do verão, quando o calor é intenso e o ar vibra de energia solar.\nSabor: (Azeda)Azedinha e efervescente, com notas cítricas e um toque de mel quente, energizante e alegre — como morder um raio de sol. É usada em bebidas festivas e poções de vigor solar.\nSabor semelhante a: Mexirica+ maracujá + toque de melão\nLenda: Diz-se que nasceu do beijo entre o Sol e a Terra no primeiro dia do verão. Seu suco guarda a alegria dos dias longos — por isso, é chamada de “Fruta do Sorriso Dourado”.\nValor: 12 Zodia."
+  },
+  {
+   "name": "Aretana",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461901290/to0TJnQjytXtg4gHEiCnkg/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "30 Zodia",
+   "descricao": "Estação: 🍂 Outono\nDescrição: Uma noz coberta por folhas vivas que mantêm sua cor verde mesmo após cair do galho. Seu interior contém um creme suave e esverdeado, usado em banquetes e unguentos.\nSabor: (Refinado) Amanteigado, herbal e levemente amargo usado para fazer chocolates. É apreciada em cremes, pães e unguentos mágicos, e dá energia estável a viajantes e guerreiros.\nSabor semelhante a: Castanha-de-caju + pistache\nLenda: Diz-se que, ao cair, a Arethana sussurra segredos da terra. Druidas de Leharim afirmam que ouvir seu som é ouvir o próprio coração do mundo.\nValor: 30 Zodia."
+  },
+  {
+   "name": "Nevrana",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461950049/1HAz3si8thbbju-B7nNovw/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "35 Zodia",
+   "descricao": "Estação: Inverno\nDescrição: De casca fina e translúcida, a Nevrana guarda uma polpa clara e brilhante, com sabor refrescante e etéreo.\nSabor: (Refinado) Seu sabor combina a cremosidade do leite de coco, a doçura suave da pera madura e um sutil toque de baunilha, resultando em um paladar delicado e reconfortante, sem excesso de açúcar ou acidez.\nSabor semelhante a: Leite de coco + pera + toque de baunilha\nLenda: Acredita-se que seus frutos absorvem a névoa das manhãs de inverno. Por isso, os alquimistas dizem que uma Nevrana madura”carrega a tranquilidade da neve\", sendo um símbolo de paz, descanso e serenidade.\nValor: 35 Zodia."
+  },
+  {
+   "name": "Hidroperla",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461944171/zhym-Vx7YXovJZC5nqTVJA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "35 Zodia",
+   "descricao": "Estação: 🌦️ Inverno (período chuvoso)\nDescrição: Fruta arredondada de tom azul-clarinho e superfície translúcida, lembrando uma gota d’água sólida. Quando cortada, libera um líquido puro que nunca seca, mesmo fora do fruto. Suas árvores crescem às margens de rios calmos e fontes sagradas, alimentadas por brumas suaves.\nSabor: (Neutro) Suave e refrescante, a Hidroperla é suculenta e leve, com doçura suave e notas aquáticas.\nÉ usada em rituais de purificação e bebidas refrescantes. A sensação é de como beber um gole de chuva recém-caída.\nSabor semelhante a: Lichia + água de coco + melão verde\nLenda: A tradição conta que cada Hidroperla nasce de uma lágrima de Benelavera, a Senhora das Águas. Por isso, oferecer uma Hidroperla é considerado um gesto de amor sincero e proteção.\nValor: 35 Zodia."
+  },
+  {
+   "name": "Garraselva",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461905900/NZkhxJq_rmQUEbiXs8blmQ/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "35 Zodia",
+   "descricao": "Estação: 🌕 Outono / Lua Cheia\nDescrição: Uma baga espinhosa de cor roxa profunda, que emite um leve brilho sob o luar. Cresce em bosques guardados por lobos e espíritos da noite.\nSabor: (Amarga)Amargo, terroso, mas com um toque adocicado no final. Caçadores o usam em elixires de vigor e resistência.\nSabor semelhante a: Amora + groselha preta + cacau amargo\nLenda: Os Oráculos de Okagi consagram os filhotes com suco de Garraselva durante a lua cheia, acreditando que ela lhes concedem instinto e visões.\nValor: 35 Zodia."
+  },
+  {
+   "name": "Melonana",
+   "pasta": [
+    "Frutas"
+   ],
+   "img": "https://files.d20.io/images/461905675/epTddRu1GGyltazsxK6s0w/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "25 Zodia",
+   "descricao": "Estação: 🌙 Inverno\nDescrição: Fruta lisa e translúcida, de cor lilás cintilante. Emite um brilho suave à noite e seu aroma acalma a mente.\nSabor: (Doce) Floral, levemente gelado e muito refrescante — É a favorita dos Vathal e Titãs que buscam serenidade.\nSabor semelhante a: Uva + melão +banana\nLenda: Xamãs de Gloandi dizem que a Melonana nasce do orvalho das estrelas ao tocar o gelo da madrugada.\nValor: 25 Zodia."
+  },
+  {
+   "name": "Luzimbar",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459926758/QdZdOiSE6699ov-8XX1DJw/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "900 Zodia",
+   "descricao": "Uma resina dourada translúcida que aprisiona pequenos fragmentos de luz antiga. O Luzimbar parece conter dentro de si o pôr do sol eterno — quente, puro e gentil. Quando purificado em fogo sagrado, exala fragrância doce semelhante à canela.\nPropriedades mágicas:\n- Amplifica magias de Luz, Cura e Purificação.\n- Dissolve maldições e miasmas.\n- Reage à proximidade de mortos-vivos ou energia profana, tornando-se opaco.\nCuriosidades:\n- Considerado um “fragmento da aurora”, o Luzimbar é usado em templos de Rhomir Odar.\n- É também ingrediente essencial em incensos de reencarnação.\n- Alguns sacerdotes afirmam que, se queimado ao nascer do sol, ele revela a voz dos Devas antigos.\nNa forja: Radiante A arma produz uma luz fraca quando há uma criatura invisível ou oculta próxima. Expurgadora Quando uma criatura Morto-Vivo, Marebito, Folkas ou Daemon acerta o portador, ela é empurrada 2 espaços. 1 vez por rodada. Crepuscular Quando o portador cair abaixo da metade de seus PEV, a arma começa a emitir luz intensa e recebe 2xBenção.\nValor: 900 Zodia."
+  },
+  {
+   "name": "Véu de Naur",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459925252/DZFteqXHEKzrvDfe8rBuwg/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "1200 Zodia",
+   "descricao": "Uma gema negra profunda, tão escura que parece devorar a luz. O Véu de Naur é encontrado apenas em fendas subterrâneas onde a luz jamais entrou. Seu brilho é interno, semelhante a brasas sufocadas sob cinzas — um lampejo fugaz de algo antigo e perigoso.\n- Amplifica magias de Sombra, Ilusão e Silêncio.\n- Dissipa encantamentos de luz e revelação.\n- Permite armazenar memórias ou emoções em forma mineral — um uso proibido entre magos éticos.\nCuriosidades:\n- “Naur” é o nome do antigo espírito do esquecimento, banido pelos deuses da memória.\n- Alguns dizem que o Véu sussurra para seus portadores, oferecendo-lhes poder em troca de lembranças.\n- É usado em anéis e máscaras de assassinos arcanos.\nNa forja: Soturna Ataques realizados com ela não denunciam automaticamente a posição do usuário. Desvanecente Após atacar uma criatura sem que ela perceba o usuário, pode mover 1 espaço sem ataques de oportunidade. Abafadora Se seu golpe com essa arma causar +10 de dano ao alvo, aplica 1xSilêncio\nValor: 1200 Zodia."
+  },
+  {
+   "name": "Gildar Dourado",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459928885/emFSvQAeb5DDNiW6PcQeAQ/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "2500 Zodia",
+   "descricao": "Um metal dourado vivo, que brilha com tons quentes de ouro, mas cuja luz carrega uma intensidade quase intimidante. O Gildar não é apenas precioso: é temido. Encontrado nas minas secretas dos reinos antigos e nas cavernas onde monstros ancestrais dormem, o metal parece reagir à presença de seres poderosos, amplificando tanto a força quanto a fúria.\nPropriedades Mágicas:\n- Amplifica magias de Luz, Realeza, Dominação e Proteção.\n- Permite forjar armas e armaduras que aumentam status e carisma, impondo respeito e temor.\n- Pode influenciar monstros e criaturas mágicas, atraindo-os ou repelindo-os conforme a vontade do portador.\n- Em excesso ou em mãos indignas, o Gildar pode induzir arrogância, megalomania ou despertar a ferocidade latente da peça.\nCuriosidades:\n- Gildar é extremamente raro, e muitos acreditam que ele se forma apenas onde a realeza humana e a essência de monstros ancestrais coexistem, mesmo que por pouco tempo.\n- Joias feitas com Gildar são usadas em coroas, cetros e armaduras de elite; lendas contam que os reis que o possuíam eram capazes de inspirar lealdade ou medo absoluto.\n- Guerreiros e monstros antigos acreditavam que o metal “guardava” a alma de reis e bestas lendárias, tornando cada peça única e quase consciente.\nValor: 2500 Zodia."
+  },
+  {
+   "name": "Gildar Branco",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459929477/DDggxGKiqb2TC1GfGBbxow/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "2500 Zodia",
+   "descricao": "Um metal raro e luminoso, quase prateado, com reflexos que lembram pérolas e neve ao amanhecer. Diferente do Gildar dourado, sua luz é suave, calma e pura, transmitindo serenidade e impondo respeito silencioso. Dizem que o Gildar Branco só se forma em locais tocados pela magia antiga ou onde o poder de seres divinos ou ancestrais deixou sua marca.\nPropriedades Mágicas:\n- Amplifica magias de Cura, Proteção, Sabedoria e Divindade.\n- Permite criar armas, joias ou armaduras que irradiam luz pura, purificando maldições e energias corrompidas.\n- Pode servir como catalisador para rituais antigos, comunicação com espíritos ou entidades celestiais.\nCuriosidades:\n- É encontrado apenas em minas sagradas, templos abandonados ou locais de grande energia mágica.\n- Joias e armaduras feitas com Gildar Branco são símbolo de pureza, liderança justa ou sacerdócio elevado.\n- Guerreiros que o empunharam relatam sensação de proteção quase consciente, como se o metal escolhesse lutar ao lado deles.\nValor: 2500 Zodia."
+  },
+  {
+   "name": "Sangrith",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/449640015/6Hc9IiATY8xAdsx005VVog/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "900 Zodia",
+   "descricao": "Um cristal vermelho vivo, pulsante como carne quente. O Sangrith vibra ao toque, emitindo uma frequência grave que ressoa com o coração do portador. Seu núcleo parece conter fogo líquido — e dizem que ele “se alimenta” do vigor de quem o empunha.\nPropriedades mágicas:\n- Amplifica magias de Força, Ira e Coragem.\n- Reforça o corpo físico, concedendo vigor temporário em combate.\n- Quando em excesso, pode provocar febre de batalha e sede de sangue.\nCuriosidades:\n- Forjado nos campos de guerra de Darnor, o Sangrith é considerado uma bênção e uma maldição.\n- O uso ritualístico envolve banhá-lo em sangue de oponente vencido.\n- Guerreiros lendários acreditavam que ele guardava as almas dos que tombaram em seu raio.\nNa forja: Aumenta a Energia Vital Máxima em +5. Intempestiva Enquanto estiver com seus PEVs em seu valor máximo recebe +5 Penetração Sobrevivente A primeira vez que cair abaixo de metade dos PEV, recebe +3 Guarda até o próximo turno. Predadora Atacar alvos que tenham menos PEVs atuais que você concede +1 de acerto e dano.\nValor: 900 Zodia."
+  },
+  {
+   "name": "Miranthia",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/449639960/oM0YrZBIenGi1kR9AvENQw/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "900 Zodia",
+   "descricao": "A Miranthia é um cristal translúcido que muda de cor conforme o ciclo lunar — de azul prateado em luas cheias a violeta profundo em noites novas. Quando mergulhada em água pura, emite uma luz suave e melodiosa, como um canto distante.\nPropriedades mágicas:\n- Amplifica magias de Sonho, Água e Serenidade.\n- Favorece a clarividência e a harmonia entre mente e espírito.\n- Protege contra pesadelos e perturbações mentais.\nCuriosidades:\n- Os monges de Mistral afirmam que cada Miranthia contém uma “gota do céu noturno” em repouso.\n- Era usada como moeda entre sacerdotisas lunares e videntes.\n- Quando duas Miranthias são aproximadas, podem refletir imagens do futuro próximo.\nNa forja: Maré Mágica Depois de gastar Mana recebe +1Deslumbramento. Hipnagogia A primeira vez que cair abaixo de metade dos PEV, recebe +3 Mana. Reservatório A arma pode armazenar até 3Mana do portador. Essa Mana pode ser recuperada posteriormente.\nValor: 900 Zodia."
+  },
+  {
+   "name": "Manazú",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459927358/QTheiQr5ht2EK3LI12CTFQ/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "1000 Zodia",
+   "descricao": "O Manazú é um cristal azul celeste que vibra com energia etérea pura. Suas faces internas giram lentamente, como se contivessem um pequeno redemoinho de mana. Quando tocado, causa uma leve dormência nas mãos — sinal de sua ligação direta com o plano espiritual.\nPropriedades mágicas:\n- Amplifica magias de Foco, Mente e Comunicação Astral.\n- Melhora o controle de energia mágica e estabiliza portais.\n- Pode ser usado para “ouvir” pensamentos ou emoções em forma de eco mágico.\nCuriosidades:\n- Magos dizem que o som de um Manazú sendo quebrado é o mesmo som que se ouve quando uma alma deixa o corpo.\n- É usado em coroas e cajados de magos-arcanistas.\n- Os oráculos de Okagi o chamam de “Olho Azul do Silêncio”, símbolo de sabedoria transcendental.\nNa forja: Inteligível Ao ativar, a próxima magia concede +3Deslumbramento Ecoante Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores. Telepática Enquanto empunhada, permite comunicação mental simples com um aliado próximo. Se ele também portar uma arma com esse efeito ambos\nValor: 1000 Zodia."
+  },
+  {
+   "name": "Liga Vulcânica",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459916746/c8VhZdDteOsM_ln-zJffLQ/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "700 Zodia",
+   "descricao": "A Liga Vulcânica não é encontrada — ela nasce. Formada nas profundezas de fendas magmáticas, quando diferentes minérios entram em colapso sob calor e pressão sobrenaturais, ela surge como uma massa metálica viva, pulsante e irregular.\nCanaliza e estabiliza magias de fogo, terra e destruição, permitindo que energia bruta seja convertida em forma controlada. Em mãos experientes, a Liga Vulcânica torna-se um condutor ideal para armas de poder explosivo ou catalisadores de rituais de erupção.\nOs artesãos dizem que, se você pressionar o ouvido contra uma Liga Vulcânica recém fundida, ouvirá o som de um coração batendo — o eco do vulcão que lhe deu vida.\nValor: 700 Zodia."
+  },
+  {
+   "name": "Mistralita",
+   "pasta": [
+    "Mineração",
+    "Criação"
+   ],
+   "img": "https://files.d20.io/images/459922648/T4_XXBjQDbAFOqttzEXf6Q/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "800 Zodia",
+   "descricao": "A Mistralita é um dos minerais mais enigmáticos do norte, encontrada apenas dentro de geodos gigantescos ocultos nas montanhas eternamente cobertas de neve de Mistral.\nA Mistralita é uma condensação perfeita do sopro glacial do vento e da essência do frio absoluto. Canaliza magias de vento, gelo e contenção, podendo ser usada tanto para dissipar calor quanto para aprisionar energia mágica.\nAntigos monges de Mistral acreditavam que a Mistralita é o “sopro cristalizado dos deuses dos ventos”. Reza a lenda que, quando dois geodos de Mistralita são quebrados simultaneamente, o ar entre eles se congela e forma uma ponte de gelo sólido — usada por antigos magos para cruzar abismos.\nValor: 800 Zodia."
+  },
+  {
+   "name": "Aurefer",
+   "pasta": [
+    "Mineração",
+    "Promoção"
+   ],
+   "img": "https://files.d20.io/images/459923061/UfxB4PJSDX8SQbINGG14PA/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "60 Zodia",
+   "descricao": "Extraído das entranhas de Cavernas na Floresta de Rhomboro e das Montanhas Cinzentas o o Aurefer é um minério de aparência austera — sua superfície é acinzentada e irregular, pontilhada por pequenas manchas metálicas que lembram orvalho petrificado.\n- Traços\nFácil reparo\nForja Fácil\nPoucos Slots de Runa\nValor: 60 Zodia."
+  },
+  {
+   "name": "Virídeum",
+   "pasta": [
+    "Mineração",
+    "Promoção"
+   ],
+   "img": "https://files.d20.io/images/459924183/UXr53IOLVx9Yc-WIaDqVaQ/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "150 Zodia",
+   "descricao": "Brilha em tons esverdeados e metálicos, como se tivesse absorvido o reflexo das florestas ao redor. Suas veias minerais se entrelaçam com traços esbranquiçados, lembrando raízes petrificadas. Quando exposto à luz natural, emite um leve aroma terroso e um vapor sutil — sinal de sua ligação com o ciclo vital da natureza.\nSintonizado com a energia da Vida e Cura, o Virídeum canaliza e distribui mana de forma equilibrada. É considerado um metal “vivo”, reagindo à presença de criaturas e plantas próximas.\nOs druidas afirmam que, se enterrado em solo fértil, um fragmento de Virídeum brota pequenas hastes cristalinas — “sementes de metal”, usadas em feitiços de renascimento.\nValor: 150 Zodia."
+  },
+  {
+   "name": "Copravel",
+   "pasta": [
+    "Mineração",
+    "Promoção"
+   ],
+   "img": "https://files.d20.io/images/472809189/byhnMwkWzWcUes8uRPAdLw/med.webp",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "100 Zodia",
+   "descricao": "Valor: 100 Zodia."
+  },
+  {
+   "name": "Mitralis",
+   "pasta": [
+    "Mineração",
+    "Promoção"
+   ],
+   "img": "https://files.d20.io/images/474307980/Ao6kEWO38iEkzbnjGT1K2g/med.png",
+   "icon": "icons/commodities/stone/ore-pile-grey.webp",
+   "valor": "300 Zodia",
+   "descricao": "Valor: 300 Zodia."
+  },
+  {
+   "name": "Pergaminho de Pacto - Mímico",
+   "pasta": [
+    "Papéis"
+   ],
+   "img": "https://files.d20.io/images/463883393/RGq8lly9Rr_Yizn0_LdKBg/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "1500 Zodia",
+   "descricao": "“O símbolo não diz muito sobre o pacto em si. Apenas faz questão de lembrar o contratante sobre sua existência.”\nValor: 1500 Zodia."
+  },
+  {
+   "name": "Cogumelo Dourado",
+   "pasta": [
+    "Fungos"
+   ],
+   "img": "https://files.d20.io/images/457798735/bOJx7e3RoHGCrXxPCmkbRA/med.webp",
+   "icon": "icons/commodities/materials/bowl-powder-teal.webp",
+   "valor": "60 Zodia",
+   "descricao": "Cogumelo Dourado\nUm fungo nutritivo e raro, com aroma terroso e sabor marcante. Frequentemente usado em poções de vitalidade e pratos requintados.\nValor: 60 Zodia."
+  }
+ ],
+ "forja": [
+  {
+   "nome": "Inteligível",
+   "texto": "Ao atacar com a arma, a próxima magia recebe 3xDeslumbramento",
+   "fonte": "Armas forjadas com Manazú"
+  },
+  {
+   "nome": "Ecoante",
+   "texto": "Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores.\nFogo = Próximo golpe aplica 2xQueimadura\nLuz= Próximo golpe aplica 2xOfuscado\nVento= Próximo golpe aplica 2xDesorientar\nEletricidade= Próximo golpe aplica 2xChoque\nFrio= Aplica 2xGeladura\nÁgua= Aplica 3xMolhado\nPlantas= 2xEnraizado\nFlores= 2xEspirro\nTerra e Pedra= 2xQuebra\nArcana= 2xAnti-Cura\nMental= 2xSono\nMagia Lunar= 2xAzarado\nProibida= 2xMaldição",
+   "fonte": "Armas forjadas com Manazú"
+  },
+  {
+   "nome": "Telepática",
+   "texto": "Enquanto empunhada, permite comunicação mental simples com um aliado próximo. Se ele também portar uma arma com esse efeito ambos.",
+   "fonte": "Armas forjadas com Manazú"
+  },
+  {
+   "nome": "Intempestiva",
+   "texto": "A primeira vez que cair abaixo de metade dos PEVs recebe +5 Penetração",
+   "fonte": "Armas forjadas com Sangrith"
+  },
+  {
+   "nome": "Sobrevivente",
+   "texto": "A primeira vez que cair abaixo de metade dos PEV, recebe +3 Guarda.",
+   "fonte": "Armas forjadas com Sangrith"
+  },
+  {
+   "nome": "Predadora",
+   "texto": "Atacar alvos que tenham menos PEVs atuais que você concede +1 de acerto e dano.",
+   "fonte": "Armas forjadas com Sangrith"
+  },
+  {
+   "nome": "Abafadora",
+   "texto": "Se seu golpe com essa arma causar +10 de dano ao alvo, aplica 1xSilêncio",
+   "fonte": "Armas feitas de Véu de Naur"
+  },
+  {
+   "nome": "Soturna",
+   "texto": "Ataques realizados com ela não denunciam automaticamente a posição do usuário.",
+   "fonte": "Armas feitas de Véu de Naur"
+  },
+  {
+   "nome": "Desvanecente",
+   "texto": "Após atacar uma criatura sem que ela perceba o usuário, pode mover 1 espaço sem ataques de oportunidade.",
+   "fonte": "Armas feitas de Véu de Naur"
+  },
+  {
+   "nome": "Radiante",
+   "texto": "A arma produz uma luz fraca quando há uma criatura invisível ou oculta próxima.",
+   "fonte": "Armas forjadas com Luzimbar"
+  },
+  {
+   "nome": "Expurgadora",
+   "texto": "Quando uma criatura Morto-Vivo, Marebito, Folkas ou Daemon acerta o portador, ela é empurrada 2 espaços. 1 vez por rodada.",
+   "fonte": "Armas forjadas com Luzimbar"
+  },
+  {
+   "nome": "Crepuscular",
+   "texto": "Quando o portador cair abaixo da metade de seus PEV, a arma começa a emitir luz intensa e recebe 2xBenção.",
+   "fonte": "Armas forjadas com Luzimbar"
+  },
+  {
+   "nome": "Maré Mágica",
+   "texto": "Depois de gastar Mana recebe +1 Deslumbramento.",
+   "fonte": "Armas forjadas com Miranthia",
+   "notaGM": true
+  },
+  {
+   "nome": "Hipnagogia",
+   "texto": "A primeira vez que cair abaixo de metade dos PEVs, recebe +3 Mana.",
+   "fonte": "Armas forjadas com Miranthia",
+   "notaGM": true
+  },
+  {
+   "nome": "Reservatório",
+   "texto": "A arma pode armazenar até 3 Mana do portador. Essa Mana pode ser recuperada posteriormente.",
+   "fonte": "Armas forjadas com Miranthia",
+   "notaGM": true
+  }
+ ],
+ "notas": [
+  "Quantidade de Aurefer aplicada.\nGeralmente usada para armas que precisam de materiais maiores e mais pesados.",
+  "Quantidade de Virídeum aplicada.\nComumente usada para armas para um design mais robusto e de maior integridade estrutural.",
+  "Quantidade de Copravel aplicada.\nBastante usada para armas mais leves e com certa aerodinâmica.",
+  "Quantidade de Mitralis aplicada.\nÉ costume usar sempre uma porção deste material em armas exóticas e estrangeiras."
+ ]
+}

@@ -1,0 +1,12 @@
+<div class="gm-ceu__duplo gm-ceu__duplo--nome">
+  <div class="gm-ceu__ficha">
+    <a class="gm-ceu__retrato" data-action="retrato"><img src="{{img}}" alt=""><span>{{localize "GM.Wizard.portrait"}}</span></a>
+    <label class="grande"><small>{{localize "GM.Wizard.name"}}</small><input type="text" data-campo="nome" value="{{nome}}" autocomplete="off"></label>
+    <div class="campos">
+      {{#each campos as |c|}}<label><small>{{c.label}}</small><input type="text" data-campo="ident.{{c.k}}" value="{{c.v}}"></label>{{/each}}
+      <label><small>{{localize "GM.Details.divindade"}}</small><select data-campo="ident.divindade"><option value="">—</option>{{#each gods as |g|}}<option value="{{g}}" {{#if (eq g ../ident.divindade)}}selected{{/if}}>{{g}}</option>{{/each}}</select></label>
+    </div>
+    <label><small>{{localize "GM.Bio.historia"}}</small><textarea rows="6" data-campo="historia">{{historia}}</textarea></label>
+  </div>
+  <div class="gm-ceu__leitura"><h2>{{localize "GM.Wizard.review"}}</h2><dl>{{#each resumo as |r|}}<dt>{{r.label}}</dt><dd>{{#if r.value}}{{r.value}}{{else}}—{{/if}}</dd>{{/each}}</dl><p class="vago">{{localize "GM.Wizard.final"}}</p></div>
+</div>

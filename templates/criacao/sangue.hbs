@@ -1,0 +1,18 @@
+<div class="gm-ceu__sangue">
+  <ul class="gm-ceu__linhagens">
+    {{#each herancas as |h|}}<li><a class="{{#if h.on}}on{{/if}} {{#if h.off}}off{{/if}}" data-action="heranca" data-nome="{{h.name}}"><img src="{{h.img}}" alt=""><span>{{h.name}}</span></a></li>{{/each}}
+  </ul>
+  <p class="gm-ceu__sorte">{{#if sorteio}}<i class="fa-solid fa-dice-d20"></i> {{sorteio.total}}: {{sorteio.nomes}}{{else}}<a data-action="sortear"><i class="fa-solid fa-dice-d20"></i> {{localize "GM.Wizard.rollHeritage"}}</a>{{/if}}</p>
+  {{#if heranca}}
+  <div class="gm-ceu__tipos">
+    {{#each heranca.tipos as |t|}}
+    <a class="gm-ceu__tipo {{#if t.on}}on{{/if}}" data-action="tipo" data-uuid="{{t.uuid}}"><strong>{{t.name}}</strong><span>{{#each t.bonus as |b|}}<i class="{{#if b.neg}}neg{{/if}}">{{b.txt}}</i>{{/each}}</span></a>
+    {{/each}}
+  </div>
+  {{#if livres}}<div class="gm-ceu__pede"><h4>{{localize "GM.Wizard.pickAttrs"}} <b>{{livres.resta}}</b></h4><div>{{#each livres.lista as |a|}}<a class="gm-ceu__sel {{#if a.on}}on{{/if}} {{#if a.off}}off{{/if}}" data-action="atributoLivre" data-k="{{a.k}}">{{a.label}}</a>{{/each}}</div></div>{{/if}}
+  {{#if opcaoTipo}}<div class="gm-ceu__pede"><h4>{{opcaoTipo.label}}</h4><div>{{#each opcaoTipo.lista as |o|}}<a class="gm-ceu__sel {{#if o.on}}on{{/if}}" data-action="opcaoTipo" data-o="{{o.o}}">{{o.o}}</a>{{/each}}</div></div>{{/if}}
+  {{#if opcaoHeranca}}<div class="gm-ceu__pede"><h4>{{opcaoHeranca.label}}</h4><div>{{#each opcaoHeranca.lista as |o|}}<a class="gm-ceu__sel {{#if o.on}}on{{/if}}" data-action="opcaoHeranca" data-o="{{o.o}}">{{o.o}}</a>{{/each}}</div></div>{{/if}}
+  {{#if sentidos}}<div class="gm-ceu__pede"><h4>{{localize "GM.Wizard.senses"}}</h4><div>{{#each sentidos as |s|}}<a class="gm-ceu__sel {{#if s.on}}on{{/if}} {{#if s.off}}off{{/if}}" data-action="sentido" data-k="{{s.k}}">{{s.label}}</a>{{/each}}</div></div>{{/if}}
+  <div class="gm-ceu__leitura">{{#if tipo}}{{{tipo.html}}}<hr>{{/if}}{{{heranca.html}}}</div>
+  {{/if}}
+</div>

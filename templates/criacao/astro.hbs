@@ -1,0 +1,28 @@
+{{!-- The astrolabe: the steps as stars on the ring, the eight attributes as rays, the portrait at the heart. --}}
+<aside class="gm-ceu__astro">
+  <a class="gm-ceu__sair" data-action="fechar"><i class="fa-solid fa-moon"></i> {{localize "GM.Wizard.close"}}</a>
+  <div class="gm-ceu__disco">
+    <svg viewBox="-20 -20 640 640" aria-hidden="true">
+      <circle class="anel anel--fora" cx="300" cy="300" r="290"/>
+      <circle class="anel anel--tracos" cx="300" cy="300" r="301"/>
+      <circle class="anel" cx="300" cy="300" r="206"/>
+      <circle class="anel anel--fino" cx="300" cy="300" r="151"/>
+      <circle class="anel" cx="300" cy="300" r="96"/>
+      {{#each rays as |r|}}<line class="raio {{#if r.phys}}fis{{else}}men{{/if}}" x1="{{r.from.x}}" y1="{{r.from.y}}" x2="{{r.to.x}}" y2="{{r.to.y}}"/>{{/each}}
+      <polygon class="figura" points="{{polygon}}"/>
+      {{#each rays as |r|}}
+      <circle class="ponto {{#if r.phys}}fis{{else}}men{{/if}}" cx="{{r.dot.x}}" cy="{{r.dot.y}}" r="6"/>
+      <text class="rotulo" x="{{r.lx}}" y="{{r.ly}}">{{r.label}} <tspan>{{r.total}}</tspan></text>
+      {{/each}}
+    </svg>
+    <img class="gm-ceu__rosto" src="{{img}}" alt="">
+    {{#each stars as |s|}}
+    <a class="gm-ceu__estrela {{#if s.done}}acesa{{/if}} {{#if s.current}}atual{{/if}} {{#unless s.open}}fechada{{/unless}}" style="left:{{s.px}}%;top:{{s.py}}%" data-action="passo" data-passo="{{s.id}}"><i class="fa-solid {{s.icon}}"></i><span>{{s.label}}</span></a>
+    {{/each}}
+  </div>
+  <div class="gm-ceu__quem">
+    <strong>{{name}}</strong>
+    {{#if blood}}<span>{{blood}}</span>{{/if}}{{#if legacy}}<em>{{legacy}}</em>{{/if}}
+    <ul>{{#each facts as |f|}}<li><b>{{f.value}}</b><small>{{f.label}}</small></li>{{/each}}</ul>
+  </div>
+</aside>

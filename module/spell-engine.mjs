@@ -15,7 +15,7 @@ import { SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import { EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, gmOp, push, registerGMOp, report, setStacks, spendMana, write } from "./effects.mjs";
 import { actorOfToken, attributeValue, isCritHit, moreDice, reachOf, resolveFormula, targetBlock, tokenOfActor } from "./rolls.mjs";
-import { cellsOf, pushAway, squares, tokensOf } from "./grid.mjs";
+import { allies, cellsOf, foes, pushAway, squares, tokensOf } from "./grid.mjs";
 
 export const L = key => game.i18n.localize(key);
 export const F = (key, data) => game.i18n.format(key, data);
@@ -30,7 +30,14 @@ export const has = (actor, id) => effectStacks(actor)[id] ?? 0;
 /*  Who a creature is                           */
 /* -------------------------------------------- */
 
-const heritageOf = actor => plain(actor?.items?.find(i => i.type === "heranca")?.name ?? actor?.items?.find(i => i.type === "linhagem")?.system.heranca ?? "");
+const HERITAGES = ["morleniano", "dracun squama", "folkas", "deva", "tita", "marebito", "eranko", "vathal", "ta-ur"];
+/** The heritage: its item, or (a creature) the one its type names. */
+const heritageOf = actor => {
+  const own = plain(actor?.items?.find(i => i.type === "heranca")?.name ?? actor?.items?.find(i => i.type === "linhagem")?.system.heranca ?? "");
+  if (own) return own;
+  const tipo = typeText(actor);
+  return HERITAGES.find(h => tipo.includes(h)) ?? "";
+};
 const typeText = actor => plain(actor?.system?.details?.tipo ?? "");
 
 /** The kinds of creature the spells care about, from the "Tipo" of the sheet and the heritage. */
@@ -38,11 +45,12 @@ export const kind = {
   undead: a => /morto/.test(typeText(a)) || !!a?.getFlag?.(SYSTEM_ID, "magia")?.zumbi,
   construct: a => /construto|golem|autômato|automato/.test(typeText(a)),
   beast: a => /besta|fera|animal/.test(typeText(a)),
-  demon: a => /demonio|demon/.test(typeText(a)),
+  demon: a => /demonio|demon|daemon/.test(typeText(a)),
   spirit: a => /espirito|etere|fantasma/.test(typeText(a)),
   reptile: a => /reptil|dragao/.test(typeText(a)) || (heritageOf(a) === "dracun squama"),
-  holy: a => /sagrad|celestial/.test(typeText(a)) || ["folkas", "deva"].includes(heritageOf(a)),
+  holy: a => /sagrad|celestial/.test(typeText(a)) || (heritageOf(a) === "deva"),
   furred: a => /pel[oa]|pelagem|\bla\b|plum/.test(typeText(a)) || ["eranko", "ta-ur"].includes(heritageOf(a)) || /talvar/.test(typeText(a)),
+  pagan: a => ["folkas", "marebito"].includes(heritageOf(a)),
   marebito: a => heritageOf(a) === "marebito",
   morleniano: a => heritageOf(a) === "morleniano",
   dracun: a => heritageOf(a) === "dracun squama",
@@ -297,6 +305,14 @@ export function categoryOf(item) {
   return "manipulacao";
 }
 
+/** Where a spell leaves from: the caster, or the awakened grimoire of an Escriba within 10 squares. */
+function originOf(caster) {
+  const mine = tokenOfActor(caster);
+  if (!mine || !caster?.getFlag?.(SYSTEM_ID, "grimorioOrigem")) return mine;
+  const book = summons("grimorio", caster.uuid)[0];
+  return (book && (squares(mine, book) <= 10)) ? book : mine;
+}
+
 /**
  * One resolution of a spell. `data` carries what the casting card knows (critical, thread, amplification, damage
  * bonus, ignored targets) and what a follow-up button stored.
@@ -309,13 +325,14 @@ export class Cast {
     this.message = message;
     this.data = { ...(message?.flags?.[SYSTEM_ID] ?? {}), ...extra };
     this.crit = isCritHit(this.data.crit);
-    this.token = tokenOfActor(this.caster);
+    this.token = originOf(this.caster);
     this.level = this.sys.nivel || "";
     this.arcano = this.sys.arcano || "";
     this.elem = this.sys.elemento || "magico";
     this.castTotal = message?.rolls?.[0]?.total ?? null;
     this.lines = [];
     this.rolls = [];
+    this.checked = new Map();
     this.buttons = [];
     this.store = {};
   }
@@ -324,8 +341,54 @@ export class Cast {
   get pot() { return this.attr("potencia"); }
   get sab() { return this.attr("sabedoria"); }
   get forca() { return this.attr("forca"); }
-  /** The difficulty to resist this spell's effects: 10 + Disciplina of the caster. */
-  get dc() { return 10 + this.attr("disciplina"); }
+  /** The difficulty to resist this spell's effects: the total of its Disciplina test (10 + Disciplina with no test). */
+  get dc() { return this.castTotal ?? (this.data.castTotal ?? (10 + this.attr("disciplina"))); }
+
+  /** The roll an offensive spell hits with: its Disciplina test; a spell with no test rolls 3d6 + Disciplina once. */
+  async accuracy() {
+    if (Number.isFinite(this.castTotal)) return this.castTotal;
+    if (Number.isFinite(this.data.castTotal)) return (this.castTotal = this.data.castTotal);
+    const roll = await new Roll(`3d6 + ${this.attr("disciplina")}${this.caster.system.manaBonus ? ` + ${this.caster.system.manaBonus}` : ""}`).evaluate();
+    this.rolls.push(roll);
+    this.lines.push(`${L("GM.Spell.aimRoll")}: <strong>${roll.total}</strong>`);
+    return (this.castTotal = roll.total);
+  }
+
+  /** Does the spell overcome the Defesa of a token? A critical always does. */
+  async beats(tok) {
+    const target = actorOfToken(tok);
+    if (this.crit || !target || (target === this.caster)) return true;
+    const id = tok.uuid ?? tok.id;
+    if (this.checked.has(id)) return this.checked.get(id);
+    const total = await this.accuracy();
+    const defesa = target.system.derivados?.defesa ?? 10;
+    const ok = total >= defesa;
+    this.checked.set(id, ok);
+    if (!ok) this.lines.push(F("GM.Spell.missed", { name: escape(tok.name), total, defesa }));
+    return ok;
+  }
+
+  /** Who an offensive area catches: everyone in it, friends too, but the ones left out with Ignorar Alvo. */
+  victim(tok) { return !!tok && !(this.data.ignored ?? []).includes(actorOfToken(tok)?.uuid); }
+
+  /** Ignorar Alvo: before an offensive area acts, the caster may pay 2 Mana for each ally to be left out of it. */
+  async spare(list) {
+    const item = this.caster.items.find(i => (i.type === "manobra") && (plain(i.name) === "ignorar alvo"));
+    const friends = list.filter(t => this.friend(t) && actorOfToken(t));
+    if (!item || !friends.length) return list;
+    const each = item.system.custo || 2;
+    const max = Math.floor(Math.max(0, this.caster.system.mana.value) / each);
+    if (max < 1) return list;
+    const picked = await DialogV2.prompt({
+      window: { title: item.name }, classes: ["guerreirosmagicos", "gm-dialog"],
+      content: `<p>${F("GM.Spell.spareAsk", { n: each, max })}</p><div class="gm-picks">${friends.map((t, i) => `<label class="gm-pick"><input type="checkbox" name="t" value="${i}"> ${escape(t.name)}</label>`).join("")}</div>`,
+      ok: { label: L("GM.Spell.ok"), callback: (ev, button) => [...button.form.querySelectorAll("input[name=t]:checked")].map(i => Number(i.value)) }, rejectClose: false
+    }).catch(() => null);
+    const out = (picked ?? []).slice(0, max).map(i => friends[i]);
+    if (!out.length || !(await spendMana(this.caster, each * out.length))) return list;
+    this.lines.push(F("GM.Maneuver.ignored", { names: escape(out.map(t => t.name).join(", ")), n: each * out.length }));
+    return list.filter(t => !out.includes(t));
+  }
   get reach() { return reachOf(this.item); }
   get name() { return this.item.name; }
 
@@ -333,9 +396,9 @@ export class Cast {
   fixed(formula) { return resolveFormula(this.caster, formula); }
 
   /** Is this token on the other side? */
-  foe(tok) { return !!tok && (!this.token || (tok.disposition !== this.token.disposition)) && (actorOfToken(tok) !== this.caster); }
+  foe(tok) { return !!tok && (!this.token || foes(tok, this.token)) && (actorOfToken(tok) !== this.caster); }
   /** Is this token on the caster's side (the caster included)? */
-  friend(tok) { return !!tok && ((actorOfToken(tok) === this.caster) || (!!this.token && (tok.disposition === this.token.disposition))); }
+  friend(tok) { return !!tok && ((actorOfToken(tok) === this.caster) || (!!this.token && allies(tok, this.token))); }
 
   /** The tokens the user aims at (targets), the ignored ones left out. */
   targets() {
@@ -385,7 +448,6 @@ export class Cast {
     const powered = ["damage", "heal", "barrier"].includes(rollKind);
     if ((this.data.fio === "carmesim") && ["damage", "heal"].includes(rollKind)) f = moreDice(f);
     let expr = resolveFormula(this.caster, f);
-    if (powered && this.caster.system.manaBonus) expr += ` + ${this.caster.system.manaBonus}`;
     if (powered && this.data.amp) expr += ` + ${this.data.amp}`;
     if ((rollKind === "damage") && this.data.dmgBonus) expr += ` + ${this.data.dmgBonus}`;
     const doubled = (rollKind === "damage") && this.crit;
@@ -413,6 +475,7 @@ export class Cast {
       this.lines.push(F("GM.Spell.untargetable", { name: escape(tok.name), effect: EFFECTS[block]?.name ?? block }));
       return { damage: 0, blocked: true };
     }
+    if (!opts.sure && !(await this.beats(tok))) return { damage: 0, missed: true };
     const before = target.system.energia.value;
     const r = await applyDamage(target, amount, {
       type: opts.type ?? this.elem, source: opts.source ?? "spell", spellLevel: this.level, arcano: this.arcano, attacker: this.caster, token: tok,
@@ -429,6 +492,8 @@ export class Cast {
   async fx(tok, id, n, resist = null, opts = {}) {
     const target = tok ? actorOfToken(tok) : this.caster;
     if (!target || !EFFECTS[id] || n <= 0) return false;
+    // What rides on a blow that missed the Defesa does not land (an effect with its own Corpo or Mente test does)
+    if (tok && !resist && (EFFECTS[id].kind === "neg") && (this.checked.get(tok.uuid ?? tok.id) === false)) return false;
     const stacks = (this.crit && !opts.noCrit) ? n * 2 : n;
     const landed = await applyEffect(target, id, stacks, {
       source: this.caster, sourceToken: this.token, token: tok ?? this.token,

@@ -1,0 +1,86 @@
+[
+ {
+  "name": "O Tolo",
+  "texto": "Seu objetivo é almejar algo que parece impossível. Se tornar um Lich, um dragão-rei, o soberano de toda Atária ou até mesmo se tornar o melhor cozinheiro ou o melhor músico que o mundo já viu. Todos caçoam de você pelo seu sonho, mas você nunca desiste.\nQuando tudo estiver dando errado, sua persistência permite que você continue. Em situações extremas, você é capaz de realizar um último feito heroico antes de cair."
+ },
+ {
+  "name": "O Mágico",
+  "texto": "Algumas pessoas estudam a magia. Você nasceu para ela. Desde cedo, o Mana revelou sua presença aos seus sentidos, permitindo que você percebesse até os mais discretos vestígios de energia arcana espalhados pelo mundo.\nEssa ligação profunda, contudo, transforma grandes concentrações de Mana em experiências quase insuportáveis, capazes de provocar intenso mal-estar."
+ },
+ {
+  "name": "A Sacerdotisa",
+  "texto": "Desde criança você foi doutrinado sobre religião e ao longo de sua vida você sempre seguiu os deveres e recebeu os favores dos deuses de Granblue. Eles te protegem, te dão força e sabedoria para encarar os problemas, te guiam a noite e de dia, você até acredita que seus poderes advém deles.\nTamanho é seu gosto pelas 7 divindades de Granblue, que uma delas em especial gosta de você, tanto que você se tornou um de seus favoritos, de forma que ela poderá e irá intervir em uma situação de necessidade, contanto que este se mantenha fervoroso em sua crença."
+ },
+ {
+  "name": "A Imperatriz",
+  "texto": "Seu destino está ligado a uma mulher poderosa, uma parente, amiga ou pessoa que você conheceu de forma inusitada. Uma princesa, sumo sacerdotisa, a filha do chefe da vila, a sua tia ou até mesmo uma rainha má, podem ser fortes candidatas a serem a sua Imperatriz. Por mais que você se distancie dela, o destino sempre a colocará na sua vida novamente, e quando você menos esperar ela irá aparecer para sacudir a sua vida. \nEsse relacionamento não necessariamente precisa ser afetivo, mas nada o impede de ser também. A Imperatriz deve ser sempre um NPC."
+ },
+ {
+  "name": "O Imperador",
+  "texto": "Seu destino está ligado a um homem poderoso, um parente, amigo ou pessoa que você conheceu de forma inusitada. Um príncipe, um líder religioso, o filho do chefe da vila, o seu tio ou até mesmo um rei louco podem ser fortes candidatos a serem o seu Imperador. Por mais que você se distancie dele, o destino sempre o colocará na sua vida novamente, e quando você menos esperar ele irá aparecer para sacudir a sua vida. \nEsse relacionamento não necessariamente precisa ser afetivo, mas nada o impede de ser também.  O Imperador deve ser sempre um NPC."
+ },
+ {
+  "name": "O Hierofante",
+  "texto": "Em algum momento de sua vida, você escolheu ou foi escolhido por alguém como um guia para vida. Mestre, tutor, professor ou treinador, não importa como lhe chamem, essa tarefa é sua para a vida, guiar e instruir um jovem para que logo ele possa se tornar quem ele almejou durante toda sua curta vida.\nEsse seu pupilo deve ser protegido de qualquer maneira. Caso seu Protegido esteja em perigo, prisioneiro ou muito ferido; haverá um redutor grave em suas capacidades mentais e mágicas.\nSe caso este venha a morrer ou desaparecer para sempre, a punição é ainda mais severa. \nEle/a não é sem função no entanto, você pode escolher uma área que ele esteja desenvolvendo e sempre te ajudará quando a tarefa permitir. \nCaso escolha ser pupilo de alguém estas ajuda será ainda mais eficaz, porém com menor frequência."
+ },
+ {
+  "name": "Os Enamorados",
+  "texto": "Essa carta do destino está atrelado a duas pessoas que estão sintonizadas de forma sólida e concreta no mais perfeito romance. Em algum momento da sua vida, você conheceu alguém que fez seu coração bater mais forte e permanecer parado ao mesmo tempo, alguém que te faz  ter borboletas no estômago. Sua relação com esta pessoa é certamente correspondida. Longas viagens, desencontros, missões e deveres,  os eventos da vida muitas vezes os impedem de estarem juntos para sempre, estes percalços externos sempre surgem para atrasar o inevitável, pois ambos sabem que o futuro deles é ficarem juntos. Dia após dia você apenas sonha e imagina quando este dia chegará."
+ },
+ {
+  "name": "O Carro",
+  "texto": "Feitos um para o outro vocês caminham, juntos como um só. Desde pequeno um elo foi formado, um laço verdadeiro e legítimo, similar a aqueles que lemos nos mais formidáveis contos de fada. Essa ligação no entanto não é com homem ou mulher, mas sim com uma criatura. Um cavalo caramelo, um cabrito montês, uma embarcação, pode ter asas ou não, velejar ou não, ser apenas seu companheiro inanimado sem dizer uma só palavra, este não é apenas um meio de transporte é algo importante para você, implicando grande dor e remorso caso seja perdida, e bons momentos caso mantida."
+ },
+ {
+  "name": "A Justiça",
+  "texto": "Com uma infinidade de interpretações, a justiça nem sempre é a mesma para o outro. Sua causa é uma só sua, há sim aqueles que se simpatizam por ela mas, certamente há aqueles que serão claramente contra. Libertar o seu povo, saquear e dividir um grande tesouro, uma sangrenta vendeta, todos estes parecem motivos para fazer a Justiça prevalecer, seu objetivo pode diferir destes citados aqui, mas há uma coisa que você almeja com cada fibra do seu corpo, Justiça."
+ },
+ {
+  "name": "O Eremita",
+  "texto": "Há algo que você busca...\nA fórmula secreta de uma poção capaz de curar qualquer doença, um espelho capaz de te levar a uma outra dimensão paralela, o relógio perdido do seu avô, a moeda da sorte do seu vizinho, a entrada da tumba de um rei dragão, destroços da aeronave de um grande pirata dos céus, muitos objetos e lugares podem ser a razão de sua jornada, encontrar o alvo de sua caçada pode ser muito jubiloso nas primeiras horas, mas logo será assombrada por um grande vazio, preenchido somente por uma nova busca. A sede do desconhecido é algo difícil de saciar."
+ },
+ {
+  "name": "A Força",
+  "texto": "Em algum momento de sua vida você descobriu que apenas o mais forte sobrevive e essa se tornou sua obsessão. Ficar mais forte te traz mais próximo dos seus outros objetivos, torna suas palavras incontestáveis e sua lâmina absoluta. Se te torna mais forte é válido. Uma aventura para recuperar uma arma lendária que você sabe usar? Com certeza! Uma viagem ao um mosteiro que possui um técnica secreta após treinar com um eremita? Totalmente válido. Explorar o covil de um dragão para usar seus dentes mágicos como um colar? Bem, aí já é vaidade, mas te faz parecer mais durão, que já é uma boa."
+ },
+ {
+  "name": "A Morte",
+  "texto": "É sempre doloroso quando perdemos alguém, mais difícil ainda quando é alguém que nos importamos e gostamos. Esse trágico incidente foi exageradamente marcante para você, uma noite tempestuosa, bem na frente dos seus olhos, a arma coberta de sangue, você dificilmente irá esquecer, apenas a menção do nome desse ente querido é o suficiente para fazer seu corpo se paralisar e se recolher em angústia. Querer se vingar não está atrelado a este destino, mas é uma possibilidade."
+ },
+ {
+  "name": "O Enforcado",
+  "texto": "Algo não saiu bem como você queria e agora você está, bem, com a corda no pescoço...\nUma dívida não paga, uma promessa não cumprida, a fuga no dia do seu casamento com alguém que você não queria. Esse destino lhe segue e lhe assombra, te caça e te embosca, quando você menos espera. Se você liga ou não, aí já são outros quinhentos(valor sugestivo para a dívida)"
+ },
+ {
+  "name": "O Diabo",
+  "texto": "Um ser de outro mundo está atrás de você e as coisas não são boas.\nEste ser é poderoso, inescrupuloso, extremamente vaidoso ou todos essas características juntas e mais algumas, uma coisa é certa, ele usa todos os seus recursos para poder chegar até você e não poupará esforços para alcançar você sendo capaz de formar alianças e preparar armadilhas apenas para lhe receber da forma que você merece."
+ },
+ {
+  "name": "O Relâmpago",
+  "texto": "Efeitos climáticos e catástrofe o seguem. Você já presenciou inúmeros eventos onde um terremoto, uma tempestade ou até mesmo um ataque de monstros devastaram diversos inocentes e deixaram incontáveis lágrimas em seu caminho. Mas em algum momento você já parou para pensar, por que estes eventos parece sempre acontecer quando você está por perto? Em momentos inesperados um destes eventos podem acontecer, ele chega e não fala nada, leva vidas e não fala nada, mas você parece sempre emergir com vida, não importa o quão tenebroso e impiedoso ele seja."
+ },
+ {
+  "name": "O Anjo",
+  "texto": "Durante a sua vida você foi salvo por alguém. Um dia chuvoso de tempestade, um incêndio que matou toda a sua família, uma doença mortal. Essa pessoa apareceu em sua vida, como um ser capaz de te libertar, curar ou resgatar de seu terrível destino. Tão certeiro quanto sua salvação é que esta pessoa não está mais ao seu lado, no entanto, uma coisa é certa, você ouviu rumores que de que ela ainda está viva, sendo vista até que recentemente. O paradeiro desta gentil alma agora é desconhecido e você almeja reencontrá-la. Mas, como?\nApenas a jornada  ao desconhecido pode trazer as respostas que precisamos saber."
+ },
+ {
+  "name": "O Sol",
+  "texto": "Sua alma e sua presença acalentam as pessoas. Seu magnetismo pessoal é notável e onde quer que você passa as pessoas simplesmente se juntam ao seu redor. Pode ser o seu sorriso, o seu jeito de andar ou até mesmo o cheiro que você inconscientemente produz, o certo é que seu brilho é tão belo que até mesmo os seres menos favorecidos de intelecto o percebem."
+ },
+ {
+  "name": "A Lua",
+  "texto": "Atraído por um corpo celeste maior a lua apenas rodeia ao seu redor, não possui luz própria mas é capaz de refleti-la com uma luz gentil e serena. Você escolheu alguém, este alguém possui um brilho próprio e é famoso e reconhecido por isso. Sua devoção é notável e incomparável e você se orgulha disso, seu astro rei é alguém que lhe honra e lhe quer bem."
+ },
+ {
+  "name": "A Estrela",
+  "texto": "Sua fama o precede. Não importa para onde você vá, as pessoas te conhecem, você é famoso, por algo bom ou ruim. Seja por sua família ou o que você faz, ou fez pelo povo. Qualquer um que não conhecê-lo é considerado estranho ou desatualizado. Muitos tentaram roubar o seu brilho, e alguns até apagá-lo mas enquanto sua estrela brilhar, todos serão encantados por ela."
+ },
+ {
+  "name": "O Mundo",
+  "texto": "Seu desejo é insanamente ambicioso, conquistar um país inteiro, ser o maior padeiro do mundo, quem sabe dominar o mundo? Diferente do efeito do Tolo, as pessoas ao seu redor ACREDITAM que você irá conseguir, e muitos adultos consideram que se alguém pode fazê-lo esse alguém é você. Isso não impede que eles não vão muito com a sua cara."
+ },
+ {
+  "name": "As Tecelãs",
+  "texto": "Esta carta demonstra três figuras femininas tecendo em uma roca juntas. Atreladas ao destino diferentes pessoas regem e influenciam seu destino de forma nem sempre uniforme. De toda maneira e sorte essas entidades brincam com seu destino o tornando uma verdadeira reviravolta girando o seu fio da vida na roda da eternidade. De tempos em tempos sua vida tomará um rumo totalmente imprevisto e inesperado, um novo vilão aparecerá ou você receberá o auxílio de um grande aliado, você perderá tudo ou ganhará tudo na mesma proporção. A vida é uma roda, um momento você está por cima e outro por baixo, cabe a você fazer bom proveito de ambas."
+ }
+]

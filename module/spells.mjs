@@ -26,6 +26,7 @@ const def = (name, spec) => { SPELLS[plain(name)] = spec; };
 const MUNDANE = ["voador", "montado", "desavisado", "flanqueado", "subterraneo", "submergido"];
 const isMagic = id => EFFECTS[id] && !MUNDANE.includes(id);
 const statusOf = e => [...(e.statuses ?? [])][0];
+const simple = e => { const d = EFFECTS[statusOf(e)]; return (d?.kind === "neg") && !d.complex; };
 const negatives = actor => actor.effects.contents.filter(e => EFFECTS[statusOf(e)]?.kind === "neg").sort((a, b) => (b._stats?.createdTime ?? 0) - (a._stats?.createdTime ?? 0));
 const positives = actor => actor.effects.contents.filter(e => { const s = statusOf(e); return EFFECTS[s] && ((EFFECTS[s].kind === "pos") || ["gaia", "graca", "veu", "invisivel", "reflexao"].includes(s)); });
 const actorOf = tok => actorOfToken(tok);
@@ -34,6 +35,7 @@ const gridDistance = () => canvas?.scene?.grid?.distance ?? 1.5;
 const untilIn = n => (round() ? round() + n : null);
 /** A foe of the caster's side within some squares of the caster. */
 const foesNear = (C, n) => sceneTokens().filter(t => C.foe(t) && C.token && (squares(C.token, t) <= n));
+const victimsNear = (C, n) => sceneTokens().filter(t => (t !== C.token) && C.victim(t) && C.token && (squares(C.token, t) <= n));
 const friendsNear = (C, n) => sceneTokens().filter(t => C.friend(t) && C.token && (squares(C.token, t) <= n));
 /** One target (warns when there is none). */
 const one = (C, opts = {}) => C.aim({ ...opts, max: 1 })?.[0] ?? null;
@@ -78,7 +80,7 @@ const whisperCaster = (C, html) => ChatMessage.create({
 
 def("Pequena Chama", {
   async run(C) {
-    await C.fx(null, "tocha", 1, null, { noCrit: true });
+    await C.fx(null, "tocha", 3, null, { noCrit: true });
     C.note(F("GM.Spell.torchOn", { name: who(C.caster) }));
     C.button("arremessar", L("GM.Spell.act.throwFlame"), "fa-fire");
   },
@@ -101,7 +103,7 @@ def("Brilho Focado", {
     if (!t) return void C.note(L("GM.Spell.nothingOnPath"));
     await C.hit(t, await C.roll("1d6+Pot", L("GM.Spell.dmg")), { ignoreBarrier: true });
     C.note(L("GM.Spell.pastBarrier"));
-    if (charged) await C.fx(t, "ofuscado", 1, "mente");
+    if (charged) await C.fx(t, "ofuscado", 3, "mente");
   }
 });
 
@@ -191,7 +193,7 @@ def("Criar Água", {
     if (!list) return false;
     for (const t of list) {
       if (["enorme", "gigante", "colossal"].includes(actorOf(t).system.details?.tamanho)) { C.note(F("GM.Spell.tooBig", { name: escape(t.name) })); continue; }
-      await C.fx(t, "molhado", 1, null, { noCrit: true });
+      await C.fx(t, "molhado", 3, null, { noCrit: true });
     }
     C.note(F("GM.Spell.water", { n: C.sab }));
   }
@@ -201,7 +203,7 @@ def("Rajada de Bolhas", { async run(C) { const t = one(C, { range: 4 }); if (!t)
 
 def("Comunhão Espiritual", {
   async run(C) {
-    await C.fx(null, "visao", 1, null, { noCrit: true });
+    await C.fx(null, "visao", 3, null, { noCrit: true });
     const spirits = sceneTokens().filter(t => kind.spirit(actorOf(t)) || has(actorOf(t), "desalmado"));
     await whisperCaster(C, `<p>${spirits.length ? `${L("GM.Spell.spirits")}: ${spirits.map(t => escape(t.name)).join(", ")}` : L("GM.Spell.noSpirits")}</p>`);
     C.note(L("GM.Spell.communion"));
@@ -267,7 +269,7 @@ def("Remédio", {
   async run(C) {
     const t = one(C, { range: 4, defaultSelf: true });
     if (!t) return false;
-    const last = negatives(actorOf(t))[0];
+    const last = negatives(actorOf(t)).filter(simple)[0];
     if (!last) return void C.note(F("GM.Spell.noNegative", { name: escape(t.name) }));
     await setStacks(actorOf(t), statusOf(last), 0);
     C.note(F("GM.Spell.cleansed", { name: escape(t.name), effects: EFFECTS[statusOf(last)].name }));
@@ -350,12 +352,12 @@ async function unveil(actor) {
 /** Luz Resplandecente / Descarga Elétrica: the foes next to the caster and the foes next to those. */
 function burstTargets(C) {
   if (!C.token) return [];
-  const primary = sceneTokens().filter(t => C.foe(t) && adjacent(C.token, t));
-  const second = sceneTokens().filter(t => C.foe(t) && !primary.includes(t) && primary.some(p => adjacent(p, t)));
+  const primary = sceneTokens().filter(t => (t !== C.token) && C.victim(t) && adjacent(C.token, t));
+  const second = sceneTokens().filter(t => (t !== C.token) && C.victim(t) && !primary.includes(t) && primary.some(p => adjacent(p, t)));
   return [...primary, ...second];
 }
 async function radiantBurst(C, formula, label) {
-  const list = burstTargets(C);
+  const list = await C.spare(burstTargets(C));
   if (!list.length) return void C.note(L("GM.Spell.noFoesNear"));
   const dmg = await C.roll(formula, label);
   for (const t of list) {
@@ -428,7 +430,7 @@ def("Infusão Primavera", {
         await C.fx(t, "geladura", n, null, { noCrit: true });
         C.note(L("GM.Spell.winter"));
       }
-      for (const x of tokensOn(rectCells(boxAround(t, 2)), x => (x === t) || C.foe(x))) await C.hit(x, dmg, { area: true });
+      for (const x of await C.spare(tokensOn(rectCells(boxAround(t, 2)), x => (x === t) || C.victim(x)))) await C.hit(x, dmg, { area: true });
       await setStacks(target, "primavera", 0);
       await clearMark(target, "primavera");
     }
@@ -439,7 +441,7 @@ def("Sopro Gelado", {
   async run(C) {
     const dir = await aimDir(C);
     if (!dir || !C.token) return false;
-    const list = tokensOn(coneCells(cellOf(C.token), dir, [1, 3]), t => C.foe(t));
+    const list = await C.spare(tokensOn(coneCells(cellOf(C.token), dir, [1, 3]), t => C.victim(t)));
     if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
     const dmg = await C.roll("2d6+Res", L("GM.Spell.dmg"));
     for (const t of list) {
@@ -526,7 +528,7 @@ def("Míssil Aquático", {
     const t = C.firstOnPath(aimed, range);
     if (!t) return void C.note(L("GM.Spell.nothingOnPath"));
     await C.hit(t, await C.roll(water ? "3d6+Pot*2" : "2d6+Pot*2", L(water ? "GM.Spell.dmgWater" : "GM.Spell.dmg")));
-    await C.fx(t, "molhado", 1, null, { noCrit: true });
+    await C.fx(t, "molhado", 3, null, { noCrit: true });
   }
 });
 
@@ -534,7 +536,7 @@ def("Faxina das Ondinas", {
   async run(C) {
     const list = C.aim({ range: 1, defaultSelf: true });
     if (!list) return false;
-    for (const t of list) await C.cleanse(t, ["queimadura", "geladura", "sono", "fedorento"]);
+    for (const t of list) await C.cleanse(t, ["queimadura", "geladura", "sonolento", "sono", "fedorento"]);
     C.note(F("GM.Spell.bubbles", { n: C.pot * 3 }));
   }
 });
@@ -553,7 +555,7 @@ def("Voz do Mar", {
   async run(C) {
     const t = one(C, { range: 4 });
     if (!t) return false;
-    await C.fx(t, "sono", 2, "mente");
+    await C.fx(t, "sonolento", 2, "mente");
     if (game.combat?.started) {
       await setMark(C.caster, "vozdomar", { target: t.uuid, dc: C.dc, round: round(), item: C.item.id });
       C.note(L("GM.Spell.seaEcho"));
@@ -611,7 +613,7 @@ def("Surto Mental", {
     if (!t) return false;
     const a = actorOf(t);
     await C.fx(t, "genialidade", 3);
-    if (a.system.energia.value < (a.system.energia.max / 2) && await gainMana(a)) C.note(F("GM.Spell.manaGain", { name: escape(t.name) }));
+    if (a.system.energia.value <= (a.system.energia.max / 2) && await gainMana(a)) C.note(F("GM.Spell.manaGain", { name: escape(t.name) }));
   }
 });
 
@@ -673,7 +675,7 @@ def("Lamento de Asta", {
     const t = one(C, { range: 5 });
     if (!t) return false;
     const rect = boxAround(t, 2);
-    const list = tokensOn(rectCells(rect), x => (x === t) || C.foe(x));
+    const list = await C.spare(tokensOn(rectCells(rect), x => (x === t) || C.victim(x)));
     let normal = null;
     let strong = null;
     for (const x of list) {
@@ -706,7 +708,7 @@ def("Patientia", {
     if (!list) return false;
     for (const t of list) {
       await C.cleanse(t, ["covardia", "tolice", "desorientar", "medo", "furia"]);
-      if (C.foe(t)) await C.fx(t, "pacificado", 1, "mente");
+      if (C.foe(t)) await C.fx(t, "pacificado", 3, "mente");
       if (kind.dracun(actorOf(t))) await C.fx(t, "selo", 2, "mente");
     }
   }
@@ -806,7 +808,7 @@ def("Incêndio", {
     if (!t) return false;
     const rect = acrossCells(C, cellOf(t), 1);
     const dc = C.castTotal ?? C.dc;
-    for (const x of tokensOn(rectCells(rect), x => C.foe(x))) await C.fx(x, "queimadura", 3, "corpo", { dc });
+    for (const x of await C.spare(tokensOn(rectCells(rect), x => C.victim(x)))) await C.fx(x, "queimadura", 3, "corpo", { dc });
     await createZone(C, { kind: "fogo", label: C.name, rect, until: untilIn(3), data: { dc, n: 3 } });
     C.note(L("GM.Spell.fireFence"));
   }
@@ -858,7 +860,7 @@ def("Frente Fria", {
     const axis = await askAxis(C.name);
     if (!axis) return false;
     await C.hit(t, await C.roll("2d6+Pot*2", L("GM.Spell.dmgPrimary")), { type: "frio", bonus: has(actorOf(t), "geladura") ? 2 : 0 });
-    const others = tokensOn(axisLine(t, axis, 3), x => (x !== t) && C.foe(x));
+    const others = await C.spare(tokensOn(axisLine(t, axis, 3), x => (x !== t) && C.victim(x)));
     if (others.length) {
       const dmg = await C.roll("2d6+Pot", L("GM.Spell.dmgSecondary"));
       for (const x of others) await C.hit(x, dmg, { type: "frio", area: true, bonus: has(actorOf(x), "geladura") ? 2 : 0 });
@@ -879,7 +881,7 @@ def("Alabarda Arenosa", {
     await C.hit(t, await C.roll("1d4+Pot", L("GM.Spell.dmgPiercing")), { ignoreRD: true });
     if (glass) {
       C.note(L("GM.Spell.glass"));
-      const list = tokensOn(rectCells(boxAround(t, 2)), x => (x !== t) && C.foe(x));
+      const list = await C.spare(tokensOn(rectCells(boxAround(t, 2)), x => (x !== t) && C.victim(x)));
       if (list.length) {
         const dmg = await C.roll("1d4+Pot", L("GM.Spell.dmgGlass"));
         for (const x of list) await C.hit(x, dmg, { ignoreRD: true, area: true });
@@ -939,7 +941,7 @@ def("Eclipse de Moroi", {
     const a = actorOf(t);
     const formula = C.crit ? `(${C.fixed("2d10+Pot*2")}) * 2` : C.fixed("2d10+Pot*2");
     await setMark(a, "eclipse", { by: C.caster.uuid, formula, round: round(), level: C.level, arcano: C.arcano });
-    if (kind.beast(a) && !kind.elite(a)) await C.fx(t, "furia", 1, null, { noCrit: true });
+    if (kind.beast(a) && !kind.elite(a)) await C.fx(t, "furia", 3, null, { noCrit: true });
     C.note(F("GM.Spell.glyph", { name: escape(t.name) }));
     C.button("detonar", L("GM.Spell.act.detonate"), "fa-moon", { target: t.uuid });
   },
@@ -1034,7 +1036,7 @@ def("Roda Gravitacional", {
   async run(C) {
     const cell = await cellFor(C, 4);
     if (!cell) return false;
-    for (const x of tokensOn(rectCells(boxAt(cell, 2)), x => C.foe(x))) await C.fx(x, "derrubado", 1, "corpo");
+    for (const x of await C.spare(tokensOn(rectCells(boxAt(cell, 2)), x => C.victim(x)))) await C.fx(x, "derrubado", 1, "corpo");
   }
 });
 
@@ -1077,7 +1079,7 @@ def("Tentáculos Nefastos", {
   async run(C) {
     const t = one(C, { range: 4 });
     if (!t) return false;
-    const list = [t, ...sceneTokens().filter(x => (x !== t) && C.foe(x) && (squares(t, x) === 1))];
+    const list = [t, ...await C.spare(sceneTokens().filter(x => (x !== t) && C.victim(x) && (squares(t, x) === 1)))];
     for (const x of list) {
       await C.fx(x, "agarrado", 2, null, { noCrit: true });
       await setMark(actorOf(x), "tentaculos", { by: C.caster.uuid, until: untilIn(2), heal: C.fixed("1d4+Sab/3") });
@@ -1095,8 +1097,8 @@ def("Peste Ígnea", {
       const n = has(a, "queimadura") * 2;
       await applyDamage(a, n, { source: "dot", type: "calor", quiet: true });
       await setStacks(a, "queimadura", 0);
-      await setStacks(a, "fogoselvagem", has(a, "fogoselvagem") + n, { flags: { magia: C.name, nivel: C.level, categoria: "dano" } });
-      await applyDamage(a, n, { source: "dot", type: "calor", quiet: true });
+      await setStacks(a, "fogoselvagem", Math.min(10, has(a, "fogoselvagem") + n), { flags: { magia: C.name, nivel: C.level, categoria: "dano" } });
+      await applyDamage(a, 3 * has(a, "fogoselvagem"), { source: "dot", type: "calor", quiet: true });
       await wildfireSpread(a);
       C.note(F("GM.Spell.wildfire", { name: escape(t.name), n }));
     }
@@ -1178,7 +1180,7 @@ async function purge(C, ids) {
 def("Bálsamo", { run: C => purge(C, ["veneno", "peconha", "sangramento", "choque"]) });
 def("Remanso", { run: C => purge(C, ["sangramento", "desorientar", "enraizado", "ofuscado"]) });
 
-def("Véu Protetor", { async run(C) { const t = one(C, { range: 4, defaultSelf: true }); if (!t) return false; await C.fx(t, "veu", 1); } });
+def("Véu Protetor", { async run(C) { const t = one(C, { range: 4, defaultSelf: true }); if (!t) return false; await C.fx(t, "veu", 3); } });
 
 async function wardBarrier(C, formula, mark) {
   const t = one(C, { range: 4, defaultSelf: true });
@@ -1204,6 +1206,7 @@ def("Mordida do Wendigo", {
     const t = one(C, { range: 1 });
     if (!t) return false;
     if (kind.undead(actorOf(t))) return void C.note(F("GM.Spell.undeadFeeds", { name: escape(t.name) }));
+    await C.hit(t, await C.roll("2d6+Pot", L("GM.Spell.dmg")));
     await C.fx(t, "anticura", 2);
   }
 });
@@ -1277,7 +1280,7 @@ def("Explosão de Fogo", {
     if (!t) return false;
     await C.hit(t, await C.roll("2d8+Pot*2", L("GM.Spell.dmgPrimary")), { type: "calor" });
     await C.fx(t, "queimadura", 3, "corpo");
-    const others = tokensOn(rectCells(boxAround(t, 3)), x => (x !== t) && C.foe(x));
+    const others = await C.spare(tokensOn(rectCells(boxAround(t, 3)), x => (x !== t) && C.victim(x)));
     if (others.length) {
       const dmg = await C.roll("1d8+Pot*2", L("GM.Spell.dmgSecondary"));
       for (const x of others) { await C.hit(x, dmg, { type: "calor", area: true }); await C.fx(x, "queimadura", 3, "corpo"); }
@@ -1335,13 +1338,13 @@ def("Lança Silenciosa de Zéfiro", {
     const t = one(C, { range: 4 });
     if (!t) return false;
     await C.hit(t, await C.roll("2d6+Pot*2", L("GM.Spell.dmg")));
-    await C.fx(t, "silencio", 1, "corpo");
+    await C.fx(t, "silencio", 3, "corpo");
   }
 });
 
 def("Descarga Elétrica", {
   async run(C) {
-    const list = burstTargets(C);
+    const list = await C.spare(burstTargets(C));
     if (!list.length) return void C.note(L("GM.Spell.noFoesNear"));
     const dmg = await C.roll("1d6+Força*2", L("GM.Spell.dmg"));
     const shocked = has(C.caster, "choque") > 0;
@@ -1436,7 +1439,7 @@ def("Farpas Mandrágora", {
   async run(C) {
     const dir = await aimDir(C);
     if (!dir || !C.token) return false;
-    const list = tokensOn(lineCells(cellOf(C.token), dir, 5), t => C.foe(t));
+    const list = await C.spare(tokensOn(lineCells(cellOf(C.token), dir, 5), t => C.victim(t)));
     if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
     for (let i = 1; i <= 3; i++) {
       const dmg = await C.roll("1d4+Pot/2", F("GM.Spell.leaf", { n: i }));
@@ -1451,9 +1454,10 @@ def("Farpas Mandrágora", {
 
 def("Super Derretimento", {
   async run(C) {
-    if (!C.token) return false;
+    const cell = await cellFor(C, 4);
+    if (!cell) return false;
     const dmg = C.crit ? `(${C.fixed("2d12+Pot*2")}) * 2` : C.fixed("2d12+Pot*2");
-    await createZone(C, { kind: "derretimento", label: C.name, rect: boxAround(C.token, 3), until: untilIn(3), data: { dmg } });
+    await createZone(C, { kind: "derretimento", label: C.name, rect: boxAt(cell, 3), until: untilIn(3), data: { dmg } });
     C.note(L("GM.Spell.melt"));
   }
 });
@@ -1475,7 +1479,7 @@ def("Totem do Dao", {
     const spot = cellFree(cell) ? cell : freeCellsAround(cell, 1)[0];
     if (!spot) return void C.note(L("GM.Spell.noRoom"));
     await summon(C, { name: L("GM.Spell.totem"), img: "icons/svg/obelisk.svg", cell: spot, energia: 10 + (C.sab * 2), object: true, kind: "totem", tint: "#7fd6a0" });
-    for (const t of sceneTokens().filter(t => C.friend(t) && !kind.object(actorOf(t)) && (squaresToCell(t, spot) <= 2) && !has(actorOf(t), "gaia"))) await C.fx(t, "gaia", 1, null, { noCrit: true });
+    for (const t of sceneTokens().filter(t => C.friend(t) && !kind.object(actorOf(t)) && (squaresToCell(t, spot) <= 2) && !has(actorOf(t), "gaia"))) await C.fx(t, "gaia", 3, null, { noCrit: true });
     C.note(L("GM.Spell.totemUp"));
   }
 });
@@ -1508,15 +1512,15 @@ def("Névoa Misteriosa", {
 def("Cólera do Mar", {
   async run(C) {
     if (!C.token) return false;
-    const list = tokensOn(rectCells(boxAround(C.token, 2)), t => C.foe(t));
+    const list = await C.spare(tokensOn(rectCells(boxAround(C.token, 2)), t => (t !== C.token) && C.victim(t)));
     if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
     const dmg = await C.roll("2d8+Pot*2", L("GM.Spell.dmg"));
     for (const t of list) {
       const a = actorOf(t);
-      const low = a.system.energia.value < (a.system.energia.max / 2);
+      const low = a.system.energia.value <= (a.system.energia.max / 2);
       const extra = low ? await C.roll(C.crit ? "1d8*2" : "1d8", F("GM.Spell.extraDie", { name: t.name }), "other") : 0;
       await C.hit(t, dmg + extra, { area: true });
-      await C.fx(t, "molhado", 1, null, { noCrit: true });
+      await C.fx(t, "molhado", 3, null, { noCrit: true });
     }
   }
 });
@@ -1525,7 +1529,7 @@ def("Pó de Diamante", {
   async run(C) {
     const dir = await aimDir(C);
     if (!dir || !C.token) return false;
-    const list = tokensOn(coneCells(cellOf(C.token), dir, [1, 3, 5]), t => C.foe(t));
+    const list = await C.spare(tokensOn(coneCells(cellOf(C.token), dir, [1, 3, 5]), t => C.victim(t)));
     if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
     const dmg = await C.roll("2d8+Pot*2", L("GM.Spell.dmg"));
     for (const t of list) {
@@ -1607,11 +1611,11 @@ def("Miragem Estática", {
 
 def("Explosão Mental", {
   async run(C) {
-    const list = foesNear(C, 2);
+    const list = await C.spare(victimsNear(C, 2));
     if (!list.length) return void C.note(L("GM.Spell.noFoesNear"));
     const dmg = await C.roll("1d10+Pot*2", L("GM.Spell.dmg"));
     for (const t of list) {
-      const asleep = has(actorOf(t), "sono") > 0;
+      const asleep = (has(actorOf(t), "sono") + has(actorOf(t), "sonolento")) > 0;
       await C.hit(t, dmg, { area: true });
       if (asleep) await C.fx(t, "pesadelo", 1, null, { noCrit: true });
       await C.fx(t, "desorientar", 2, "mente");
@@ -1635,7 +1639,7 @@ def("Gume Espartano", {
   async run(C) {
     const dir = await aimDir(C);
     if (!dir || !C.token) return false;
-    const list = tokensOn(coneCells(cellOf(C.token), dir, [1, 3, 5]), t => C.foe(t));
+    const list = await C.spare(tokensOn(coneCells(cellOf(C.token), dir, [1, 3, 5]), t => C.victim(t)));
     if (list.length) {
       const dmg = await C.roll("2d8+Força*2", L("GM.Spell.dmg"));
       let kills = 0;
@@ -1670,7 +1674,7 @@ def("Colisão Planetária", {
   async run(C) {
     const used = markOf(C.caster, "colisao")?.n ?? 0;
     const extra = Math.min(3, used);
-    const list = foesNear(C, 2);
+    const list = await C.spare(victimsNear(C, 2));
     if (list.length) {
       const dmg = await C.roll(moreDice("2d12+Pot*2", extra), extra ? F("GM.Spell.dmgMore", { n: extra }) : L("GM.Spell.dmg"));
       for (const t of list) await C.hit(t, dmg, { area: true });
@@ -1749,7 +1753,7 @@ def("Flama Infernal", {
     if (!t) return false;
     const axis = await askAxis(C.name);
     if (!axis) return false;
-    const list = [t, ...tokensOn(axisLine(t, axis, 3), x => (x !== t) && C.foe(x))];
+    const list = [t, ...await C.spare(tokensOn(axisLine(t, axis, 3), x => (x !== t) && C.victim(x)))];
     const dmg = await C.roll("2d8+Pot", L("GM.Spell.dmg"));
     for (const x of list) {
       await C.hit(x, dmg, { type: "calor", area: x !== t });
@@ -1795,7 +1799,7 @@ def("Toque Fantasmagórico", {
 });
 async function ghostTouch(C, t) {
   const a = actorOf(t);
-  if (has(a, "sono")) await C.fx(t, "pesadelo", 1, null, { noCrit: true });
+  if (has(a, "sono") || has(a, "sonolento")) await C.fx(t, "pesadelo", 1, null, { noCrit: true });
   const living = !kind.construct(a) && !kind.object(a);
   await C.fx(t, "geladura", 1, living ? "mente" : null);
   if (has(a, "geladura") >= 5) {
@@ -1932,7 +1936,7 @@ def("Xale Sedoso de Éos", {
   }
 });
 
-def("Veneno Escarlate", { async run(C) { const t = one(C, { range: 4 }); if (!t) return false; await C.fx(t, "sangramento", 1, "corpo"); } });
+def("Veneno Escarlate", { async run(C) { const t = one(C, { range: 4 }); if (!t) return false; await C.fx(t, "sangramento", 3, "corpo"); } });
 
 def("Anel Devorador", {
   async run(C) {
@@ -1962,7 +1966,7 @@ def("Feitiço de Circe", {
 /* ==================================================================================================== Zones */
 
 const zoneOwner = z => (z.owner ? fromUuidSync(z.owner) : null);
-const zoneFoe = (z, t) => t.disposition !== z.disposition;
+const zoneFoe = (z, t) => (t.disposition !== z.disposition) && t.disposition && z.disposition;
 const inZone = z => tokensOn(zoneCells(z));
 const rollZone = async (formula, z, label) => {
   const roll = await new Roll(formula).evaluate();
@@ -2023,7 +2027,6 @@ Object.assign(ZONES, {
     async tick(z) {
       const n = await rollZone(z.data.dmg, z, L("GM.Spell.dmg"));
       for (const t of inZone(z)) {
-        if (actorOf(t)?.uuid === z.owner) continue;
         await zoneHit(z, t, kind.object(actorOf(t)) ? n * 3 : n, { type: "calor" });
       }
     }
@@ -2226,7 +2229,7 @@ async function turnStart(combat) {
   if (!center) return;
   const me = tokenOfActor(a);
   for (const t of sceneTokens().filter(t => (t !== center) && me && (t.disposition !== me.disposition) && (squares(center, t) <= 2))) {
-    await applyEffect(actorOf(t), "sono", 2, { source: a, token: t, resist: "mente", dc: m.dc, via: "spell" });
+    await applyEffect(actorOf(t), "sonolento", 2, { source: a, token: t, resist: "mente", dc: m.dc, via: "spell" });
   }
 }
 
@@ -2342,19 +2345,19 @@ export function registerSpells() {
   // Damage taken: Kyrie, the pyramid halves spells, the steel shrugs off criticals
   onTrigger("damageIn", async (dmg, actor, ctx) => {
     const k = markOf(actor, "kyrie");
-    if (k && dmg > 0 && (ctx.source !== "dot")) {
+    if (k && dmg > 0 && (ctx.source !== "dot") && !ctx.crit) {
       await clearMark(actor, "kyrie");
       const roll = await new Roll("1d4").evaluate();
       const cut = Math.min(dmg, roll.total);
       const lines = [F("GM.Spell.kyrieCut", { name: who(actor), n: cut })];
       if ((k.kind === "profanum") && ctx.attacker && (ctx.attacker !== actor)) {
-        await applyDamage(ctx.attacker, roll.total, { source: "other", reflected: true, quiet: true });
+        await applyDamage(ctx.attacker, roll.total, { source: "other", reflected: true, ignoreRD: true, quiet: true });
         lines.push(F("GM.Spell.kyrieBack", { name: who(ctx.attacker), n: roll.total }));
       }
       await report(lines, "Kyrie");
       dmg -= cut;
     }
-    if (markOf(actor, "esfinge") && (ctx.source === "spell")) dmg = Math.floor(dmg / 2);
+    if (markOf(actor, "esfinge") && (ctx.source === "spell") && !ctx.crit) dmg = Math.floor(dmg / 2);
     if (markOf(actor, "aco") && ctx.crit) dmg = Math.ceil(dmg / 2);
     return dmg;
   });
@@ -2449,13 +2452,12 @@ export function registerSpells() {
     }
   });
 
-  // Attacks against: Bafagem (Vetorial −1d), Tapume (Haste −1d), Agarrado (no evading), the steel (−3 Defesa), through a wall of fire
+  // Attacks against: Bafagem (Vetorial −1d), Tapume (Haste −1d), the steel (−3 Defesa), through a wall of fire
   ATTACK_TARGET_MODS.push((attacker, target, aTok, tTok, item, out) => {
     const tipo = plain(item?.system?.tipo ?? "");
     const d6 = () => 1 + Math.floor(Math.random() * 6);
     if (markOf(target, "bafagem") && /vetorial/.test(tipo)) { const n = d6(); out.hit -= n; out.notes.push(`Bafagem Protetora −${n}`); }
     if (markOf(target, "tapume") && /haste/.test(tipo)) { const n = d6(); out.hit -= n; out.notes.push(`Tapume de Kelpie −${n}`); }
-    if (has(target, "agarrado")) { const n = attributeValue(target, "agilidade"); if (n > 0) { out.hit += n; out.notes.push(`${EFFECTS.agarrado.name} +${n}`); } }
     if (markOf(target, "aco")) { out.hit += 3; out.notes.push("Aço Hecatonquíro +3"); }
     if (aTok && tTok && (squares(aTok, tTok) > 1)) {
       const path = pathCells(cellOf(aTok), cellOf(tTok)).slice(1, -1);

@@ -3,7 +3,7 @@
  * pushes of Medo / Fedorento (doubled by Leveza), the movement that Fedorento, Enraizado, Congelado and the stone of
  * Petrificação forbid, the light of Tocha and the second turn of Ímpeto.
  */
-import { SYSTEM_ID } from "./config.mjs";
+import { SIZE_RULES, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -34,18 +34,20 @@ export function squares(a, b, posA = null, posB = null) {
   return dc + dr;
 }
 
-/** Touching on a side or a corner (the usual "adjacent"). */
+/** Adjacent: side by side. A diagonal counts as 2 squares, so a corner is NOT adjacent (the GM's answer G1). */
 export function adjacent(a, b) {
-  const A = cellsOf(a);
-  const B = cellsOf(b);
-  return (a !== b) && (gap(A.c0, A.c1, B.c0, B.c1) === 0) && (gap(A.r0, A.r1, B.r0, B.r1) === 0);
+  return (a !== b) && (squares(a, b) <= 1);
 }
 
 /** The tokens of the scene (documents) of an actor. */
 export const tokensOf = actor => ((canvas?.scene && actor?.getActiveTokens) ? actor.getActiveTokens(false, true) : []);
 
+/** A neutral token is on nobody's side: neither an ally nor a foe (the GM's answer C18). */
+export const isNeutral = t => t?.disposition === CONST.TOKEN_DISPOSITIONS.NEUTRAL;
 /** Two tokens on the same side (both friendly, both hostile…). */
-export const allies = (a, b) => (a !== b) && (a.disposition === b.disposition);
+export const allies = (a, b) => !!a && !!b && (a !== b) && (a.disposition === b.disposition) && !isNeutral(a);
+/** Two tokens on opposite sides. */
+export const foes = (a, b) => !!a && !!b && (a !== b) && (a.disposition !== b.disposition) && !isNeutral(a) && !isNeutral(b);
 
 /** Every token of the scene. */
 const sceneTokens = () => canvas?.scene?.tokens?.contents ?? [];
@@ -70,6 +72,9 @@ export function moveBlock(actor) {
   if (stacks.enraizado) return "enraizado";
   if (stacks.congelado) return "congelado";
   if (stacks.agarrado) return "agarrado";
+  if (stacks.morto) return "morto";
+  if (stacks.inconsciente) return "inconsciente";
+  if (stacks.sono) return "sono";
   if (stacks.desabilitado) return "desabilitado";
   if (actor.system?.efeitos?.pedra) return "petrificacao";
   return null;
@@ -91,6 +96,8 @@ function cellFree(doc, x, y) {
 export async function pushAway(doc, from, n) {
   if (!doc?.object || !n) return 0;
   if (effectStacks(doc.actor).leveza) n *= 2;
+  n -= SIZE_RULES[doc.actor?.system?.details?.tamanho]?.push ?? 0;
+  if (n <= 0) return 0;
   const size = canvas.grid.size;
   const me = doc.object.center;
   const dx = Math.sign(Math.round((me.x - from.x) / size));

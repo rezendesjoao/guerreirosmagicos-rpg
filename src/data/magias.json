@@ -15,7 +15,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.",
+  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "1d6+Pot",
   "ranque": "E",
   "arcano": "sol",
@@ -71,7 +71,7 @@
   "nivel": "Novato",
   "rolagens": [],
   "reacao": false,
-  "descricao": "Conduzindo o ar com suas mãos, faz com que sopre uma lufada de vento que transporta alvos para qualquer direção caso falhem em um teste de Corpo.\n- Alvos devem ter 1 espaço de tamanho para serem transportados. Alvos com mais de 1 espaço de tamanho são automaticamente imunes a este efeito.\n- Caso este efeito seja usado duplamente na mesma rodada sobre o mesmo alvo, ele receberá 3xFuror.\n- Gases e cheiros são desfeitos sem resistência.",
+  "descricao": "Conduzindo o ar com suas mãos, faz com que sopre uma lufada de vento que transporta alvos para qualquer direção caso falhem em um teste de Corpo.\n- Alvos devem ter 1 espaço de tamanho para serem transportados. Alvos com mais de 1 espaço de tamanho são automaticamente imunes a este efeito.\n- Caso este efeito seja usado duplamente na mesma rodada sobre o mesmo alvo, ele receberá 3xFuror.\n- Gases e cheiros são desfeitos sem resistência.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "",
   "ranque": "E",
   "arcano": "ceu",
@@ -129,7 +129,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos.",
+  "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "1d6+Pot",
   "ranque": "E",
   "arcano": "terra",
@@ -158,7 +158,7 @@
   "custo": 0,
   "alcance": "4",
   "conjuracao": "Rápida",
-  "dificuldade": 10,
+  "dificuldade": 0,
   "nivel": "Novato",
   "rolagens": [
    {
@@ -168,7 +168,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Despeja uma quantidade de água sobre um alvo, encharcando-o e infligindo Molhado\n- Se ingerida, essa água traz uma certa sensação de saciedade.\n- Esta água pode ser usada para lavar sujeira e maus odores, como o efeito Fedorento.\n- Inimigos de tamanho enorme ou gigante não são afetados por Molhado.",
+  "descricao": "Despeja uma quantidade de água sobre um alvo, encharcando-o e infligindo Molhado\n- Se ingerida, essa água traz uma certa sensação de saciedade.\n- Esta água pode ser usada para lavar sujeira e maus odores, como o efeito Fedorento.\n- Inimigos de tamanho enorme ou gigante não são afetados por Molhado.\n- Magia inata: não tem custo nem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
   "efeito": "Sab*1 litros",
   "ranque": "E",
   "arcano": "agua",
@@ -349,7 +349,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Energia positiva se agrega ao redor do alvo em forma de pequenas luzes que gentilmente restaura 1d4+Sab de um alvo.\nNão pode ser usada em si mesmo.",
+  "descricao": "Energia positiva se agrega ao redor do alvo em forma de pequenas luzes que gentilmente restaura 1d4+Sab de um alvo.\nNão pode ser usada em si mesmo.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "1d4+Sab",
   "ranque": "E",
   "arcano": "cura",
@@ -392,7 +392,7 @@
    }
   ],
   "reacao": true,
-  "descricao": "Ergue uma parede de luz protetora transparente que absorve danos. Pode preservar produtos perecíveis para que não estraguem. Concede um valor de Barreira ao alvo.",
+  "descricao": "Ergue uma parede de luz protetora transparente que absorve danos. Pode preservar produtos perecíveis para que não estraguem. Concede um valor de Barreira ao alvo.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
   "efeito": "1d4+Sab",
   "ranque": "E",
   "arcano": "protecao",
@@ -414,7 +414,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Um raio tortuoso de energia sombria atinge o alvo e percorre suas aflições como um predador farejando sangue.\n- Esse dardo regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento.",
+  "descricao": "Um raio tortuoso de energia sombria atinge o alvo e percorre suas aflições como um predador farejando sangue.\n- Esse dardo regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
   "efeito": "1d4+Potência",
   "ranque": "E",
   "arcano": "ruina",
@@ -426,11 +426,11 @@
   "custo": 0,
   "alcance": "4",
   "conjuracao": "Rápida",
-  "dificuldade": 10,
+  "dificuldade": 0,
   "nivel": "Novato",
   "rolagens": [],
   "reacao": false,
-  "descricao": "Cria uma área de 3x3 ao redor do alvo; o ar torna-se pesado e imóvel, impedindo que seu corpo alivie as próprias aflições e fazendo condições negativas se agravarem rapidamente.\n- Enquanto dentro da área os efeitos negativos do alvo não podem ser diminuídos na manutenção.",
+  "descricao": "Cria uma área de 3x3 ao redor do alvo; o ar torna-se pesado e imóvel, impedindo que seu corpo alivie as próprias aflições e fazendo condições negativas se agravarem rapidamente.\n- Enquanto dentro da área os efeitos negativos do alvo não podem ser diminuídos na manutenção.\n- Magia inata: não tem custo nem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
   "efeito": "",
   "ranque": "E",
   "arcano": "ruina",
@@ -815,7 +815,7 @@
   "ranque": "D",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "Remove Queimadura, Geladura, Sono e Fedorento",
+  "efeito": "Remove Queimadura, Geladura, Sonolento e Fedorento",
   "rolagens": [
    {
     "rotulo": "Bolhas",
@@ -824,7 +824,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Cria bolhas transparentes e translúcidas em quantidade igual à sua Potência × 3; você pode regular o número de bolhas até seu máximo como preferir. Estas bolhas explodem ao toque e em grande quantidade criam uma sensação de limpeza e bem-estar; podem remover sujeira de objetos ou roupas, servindo também para lavar o rosto de manhã.\n- Esta magia retira os efeitos de Queimadura, Geladura, Sono e Fedorento."
+  "descricao": "Cria bolhas transparentes e translúcidas em quantidade igual à sua Potência × 3; você pode regular o número de bolhas até seu máximo como preferir. Estas bolhas explodem ao toque e em grande quantidade criam uma sensação de limpeza e bem-estar; podem remover sujeira de objetos ou roupas, servindo também para lavar o rosto de manhã.\n- Esta magia retira os efeitos de Queimadura, Geladura, Sonolento e Fedorento."
  },
  {
   "name": "Beijo da Sereia",
@@ -863,11 +863,11 @@
   "ranque": "D",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "2 Sono; ecoa em área 2 no seu turno",
+  "efeito": "2 Sonolento; ecoa em área 2 no seu turno",
   "rolagens": [],
   "efeitos": [
    {
-    "id": "sono",
+    "id": "sonolento",
     "n": 2,
     "resist": "mente",
     "dc": "",
@@ -1051,7 +1051,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Concentra energia feérica em um espaço, fazendo-o explodir em pétalas, ar comprimido e algumas joaninhas, removendo 1 Efeito Benéfico de um alvo.\n- Causa mais dano a Répteis e Herdeiros Dracun Squama e remove todos os seus efeitos benéficos."
+  "descricao": "Concentra energia feérica em um espaço, fazendo-o explodir em pétalas, ar comprimido e algumas joaninhas, removendo 1 Efeito Benéfico de um alvo.\n- Dano: 2d4 + Pot×2; contra Répteis e Herdeiros Dracun Squama, 4d4 + Pot×2 e remove todos os seus efeitos benéficos."
  },
  {
   "name": "Troca",
@@ -2166,7 +2166,7 @@
   "efeito": "Dobra a Queimadura e vira Fogo Selvagem",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Chamas doentias e pegajosas explodem a partir de pequenas centelhas, espalhando-se e queimando tudo à sua volta. Alcance: todos os alvos com Queimadura a até 4 espaços. Um alvo sob o efeito de Queimadura tem os acúmulos dobrados e então transformados em Fogo Selvagem. Essa magia ativa os efeitos de Queimadura nos alvos afetados e depois ativa o Fogo Selvagem ao final da conjuração."
+  "descricao": "Chamas doentias e pegajosas explodem a partir de pequenas centelhas, espalhando-se e queimando tudo à sua volta. Alcance: todos os alvos com Queimadura a até 4 espaços. Um alvo sob o efeito de Queimadura tem os acúmulos dobrados e então transformados em Fogo Selvagem (3 de dano por acúmulo na manutenção). Essa magia ativa os efeitos de Queimadura nos alvos afetados e depois ativa o Fogo Selvagem ao final da conjuração."
  },
  {
   "name": "Vazio Congelante",
@@ -2197,7 +2197,7 @@
     "self": false
    }
   ],
-  "descricao": "Um gelo sepulcral começa a se formar a partir de pequenos fractais frígidos, congelando até mesmo o imaterial. Aplica no alvo 1 acúmulo de Gelo Negro; alvos sob o efeito de Gelo Negro perdem sua resistência a frio e imunidade a Geladura."
+  "descricao": "Um gelo sepulcral começa a se formar a partir de pequenos fractais frígidos, congelando até mesmo o imaterial. Aplica no alvo 1 acúmulo de Gelo Negro; enquanto durar, o Gelo Negro impede que Geladura e Congelado sejam removidos."
  },
  {
   "name": "Sacrifício",
@@ -2438,7 +2438,7 @@
   "efeito": "Reduz o próximo dano em 1d4 e devolve",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Pode ser usada como Reação. Você envolve um alvo em uma luz pálida e instável. Na próxima vez que a criatura sofrer dano, role 1d4 e reduza o dano pelo resultado; o mesmo valor é causado de dano a quem a feriu."
+  "descricao": "Pode ser usada como Reação. Você envolve um alvo em uma luz pálida e instável. Na próxima vez que a criatura sofrer dano, role 1d4 e reduza o dano pelo resultado; o mesmo valor é causado de dano penetrante (dano real: ignora Redução de Dano) a quem a feriu."
  },
  {
   "name": "Mordida do Wendigo",
@@ -2453,7 +2453,13 @@
   "arcano": "ruina",
   "elemento": "magico",
   "efeito": "2 Anti-Cura",
-  "rolagens": [],
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "2d6+Pot",
+    "unidade": ""
+   }
+  ],
   "efeitos": [
    {
     "id": "anticura",
@@ -2463,7 +2469,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjura uma grande mandíbula de fera que desfere uma mordida gigante diversas vezes sobre o alvo; o ferimento empesteia o alvo, dificultando que seja curado e aplicando 2xAnti-Cura.\n- Essa magia regenera PEVs de inimigos do tipo Morto-Vivo."
+  "descricao": "Conjura uma grande mandíbula de fera que desfere uma mordida gigante diversas vezes sobre o alvo, causando 2d6 + Potência de dano; o ferimento empesteia o alvo, dificultando que seja curado e aplicando 2xAnti-Cura.\n- Essa magia regenera PEVs de inimigos do tipo Morto-Vivo."
  },
  {
   "name": "Cobra",
@@ -2896,7 +2902,7 @@
   "name": "Super Derretimento",
   "frase": "Das profundezas da terra o senhor do fogo se ergue, liquefaça este solo impuro e manifeste a sua destruição!",
   "custo": 10,
-  "alcance": "0",
+  "alcance": "4",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -2913,7 +2919,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Magia aperfeiçoada por Ptá, o Herdeiro do Grito. Efeito de Terreno. Causa a uma área de 3x3 um poderoso e intenso calor, capaz de derreter objetos e tudo que esteja nessa área, transformando-a em um poço de líquido derretido escaldante.\n- Objetos que possuam durabilidade sofrem o triplo do dano.\n- A poça seca em 3 rodadas, transformando-se em terreno sólido e atravessável."
+  "descricao": "Magia aperfeiçoada por Ptá, o Herdeiro do Grito. Efeito de Terreno. Causa a uma área de 3x3, criada a até 4 espaços do conjurador (que também se queima se estiver nela), um poderoso e intenso calor, capaz de derreter objetos e tudo que esteja nessa área, transformando-a em um poço de líquido derretido escaldante.\n- Objetos que possuam durabilidade sofrem o triplo do dano.\n- A poça seca em 3 rodadas, transformando-se em terreno sólido e atravessável."
  },
  {
   "name": "Borrasca de Areia",
@@ -3222,7 +3228,7 @@
     "self": false
    }
   ],
-  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.\nNotas do GM: caso o alvo esteja sob efeito de Sono, ativa um novo efeito, Pesadelo."
+  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.\nNotas do GM: caso o alvo esteja sob efeito de Sonolento, ativa um novo efeito, Pesadelo."
  },
  {
   "name": "Fragmentação da Alma-Eco",
@@ -3484,7 +3490,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjuração Rápida e depois Contínua. Convence os espíritos da água em um riacho, rio ou lago a expulsar todo o fogo de sua presença, fazendo com que a água congele instantaneamente. A área é congelada aos poucos, como se sofresse Geladura a cada ação em que o conjurador permanece em contato com a superfície; o custo deve ser pago novamente a cada ação, resultando em mais acúmulos, e o alvo recebe Congelado quando os acúmulos chegam a 5.\n- Caso o conjurador faça isso a um ser vivo, este tem direito a um teste de Mente a cada rodada em que estiver exposto ao feitiço.\n- Caso o alvo esteja dormindo (Sono), receberá Pesadelo."
+  "descricao": "Conjuração Rápida e depois Contínua. Convence os espíritos da água em um riacho, rio ou lago a expulsar todo o fogo de sua presença, fazendo com que a água congele instantaneamente. A área é congelada aos poucos, como se sofresse Geladura a cada ação em que o conjurador permanece em contato com a superfície; o custo deve ser pago novamente a cada ação, resultando em mais acúmulos, e o alvo recebe Congelado quando os acúmulos chegam a 5.\n- Caso o conjurador faça isso a um ser vivo, este tem direito a um teste de Mente a cada rodada em que estiver exposto ao feitiço.\n- Caso o alvo esteja dormindo ou Sonolento, receberá Pesadelo."
  },
  {
   "name": "Buraco Negro",

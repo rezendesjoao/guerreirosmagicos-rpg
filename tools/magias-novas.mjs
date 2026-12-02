@@ -141,17 +141,17 @@ S("D", "agua", "Míssil Aquático", {
   - Se conjurada sobre superfície de água ou sob chuva, o dano é 3d6+Pot×2.`
 });
 S("D", "agua", "Faxina das Ondinas", {
-  f: "Como asseadas empregadas...", c: 1, al: 1, cj: "Rápida", d: 9, n: "Novato", sum: "Remove Queimadura, Geladura, Sono e Fedorento",
+  f: "Como asseadas empregadas...", c: 1, al: 1, cj: "Rápida", d: 9, n: "Novato", sum: "Remove Queimadura, Geladura, Sonolento e Fedorento",
   rol: ["Bolhas = Pot*3"],
   desc: `Cria bolhas transparentes e translúcidas em quantidade igual à sua Potência × 3; você pode regular o número de bolhas até seu máximo como preferir. Estas bolhas explodem ao toque e em grande quantidade criam uma sensação de limpeza e bem-estar; podem remover sujeira de objetos ou roupas, servindo também para lavar o rosto de manhã.
-  - Esta magia retira os efeitos de Queimadura, Geladura, Sono e Fedorento.`
+  - Esta magia retira os efeitos de Queimadura, Geladura, Sonolento e Fedorento.`
 });
 S("D", "agua", "Beijo da Sereia", {
   f: "Donzela dos mares, conceda sua carícia...", c: 3, al: 1, cj: "Rápida", d: 13, n: "Aprendiz", sum: "1 Guarda e respiração aquática", ef: ["guarda 1"],
   desc: `Ao se aproximar de um alvo, o conjurador entoa palavras mágicas e em seguida aproxima seus lábios, tocando-os suavemente. O alvo beijado não sente nada diferente (talvez uma leve excitação), mas começa a desfrutar de respiração aquática e sente que suas capacidades de previsão e pontaria foram aumentadas, recebendo 1xGuarda.`
 });
 S("D", "agua", "Voz do Mar", {
-  f: "Murmúrio oceânico, que a cantiga abissal acalme e entorpeça!", c: 4, al: 4, d: 14, n: "Aprendiz", sum: "2 Sono; ecoa em área 2 no seu turno", ef: ["sono 2 mente"],
+  f: "Murmúrio oceânico, que a cantiga abissal acalme e entorpeça!", c: 4, al: 4, d: 14, n: "Aprendiz", sum: "2 Sonolento; ecoa em área 2 no seu turno", ef: ["sonolento 2 mente"],
   desc: `Invoca o poder sereno e, ao mesmo tempo, avassalador das profundezas oceânicas. Ao proferir o encantamento, o conjurador tece uma melodia etérea e hipnótica, uma ressonância das marés e dos sussurros das correntes submarinas. Essa canção mística, quase um lamento distante, envolve o alvo com uma calma irrefreável, preenchendo sua mente com paz e letargia e aplicando 2xSono caso falhe em um teste de Mente.
   - Caso você termine sua ação executando essa magia, no começo de seu próximo turno os alvos em uma área de 2 ao redor do alvo devem fazer outro teste ou receberão 2xSono também.`
 });
@@ -711,7 +711,7 @@ S("B", "lua", "Explosão Mental", {
   f: "", c: 3, al: 0, d: 14, n: "Aprendiz", sum: "1d10+Pot×2 a 2 de você; 2 Desorientar; Pesadelo em quem dorme",
   rol: ["Potência da Explosão = 1d10+Pot*2"], ef: ["desorientar 2 mente"],
   desc: `Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.
-  Notas do GM: caso o alvo esteja sob efeito de Sono, ativa um novo efeito, Pesadelo.`
+  Notas do GM: caso o alvo esteja sob efeito de Sonolento, ativa um novo efeito, Pesadelo.`
 });
 S("B", "lua", "Fragmentação da Alma-Eco", {
   f: "Na dualidade do ser, a essência se quebra.", c: 6, al: 4, d: 15, n: "Experiente", sum: "3d8+Pot (dobro em espíritos) e Desalmado",
@@ -782,7 +782,7 @@ S("B", "proibida", "Toque Fantasmagórico", {
   ef: ["geladura 1 mente"],
   desc: `Conjuração Rápida e depois Contínua. Convence os espíritos da água em um riacho, rio ou lago a expulsar todo o fogo de sua presença, fazendo com que a água congele instantaneamente. A área é congelada aos poucos, como se sofresse Geladura a cada ação em que o conjurador permanece em contato com a superfície; o custo deve ser pago novamente a cada ação, resultando em mais acúmulos, e o alvo recebe Congelado quando os acúmulos chegam a 5.
   - Caso o conjurador faça isso a um ser vivo, este tem direito a um teste de Mente a cada rodada em que estiver exposto ao feitiço.
-  - Caso o alvo esteja dormindo (Sono), receberá Pesadelo.`
+  - Caso o alvo esteja dormindo ou Sonolento, receberá Pesadelo.`
 });
 S("B", "proibida", "Buraco Negro", {
   f: "Espaço se curva, o tempo se encolhe, no abraço do nada, a realidade recolhe!", c: 12, al: 6, cj: "Total", d: 17, n: "Mestre", sum: "Puxa 2 em área 5 e 3d10+Pot×2 por 3 rodadas",

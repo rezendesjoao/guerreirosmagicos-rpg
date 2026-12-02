@@ -22,7 +22,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "50 Zodia"
   },
   {
    "name": "Foice Curta",
@@ -46,7 +47,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "50 Zodia"
   },
   {
    "name": "Espada Curta",
@@ -70,7 +72,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Sabre",
@@ -94,7 +97,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Espada Longa",
@@ -118,7 +122,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Shuriken",
@@ -144,7 +149,8 @@
    ],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "140 Zodia"
   },
   {
    "name": "Kodachi",
@@ -168,7 +174,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Baselarda",
@@ -192,7 +199,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "360 Zodia"
   },
   {
    "name": "Florete",
@@ -216,7 +224,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Cimitarra",
@@ -240,7 +249,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Kusarigama",
@@ -264,7 +274,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Espada Bastarda",
@@ -288,7 +299,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Chokuto",
@@ -312,7 +324,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Garra",
@@ -336,7 +349,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "360 Zodia"
   },
   {
    "name": "Gládio",
@@ -360,7 +374,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "810 Zodia"
   },
   {
    "name": "Foice Grande",
@@ -373,7 +388,7 @@
    "alcance": "1-2",
    "categoria": "pesada",
    "ranque": "C",
-   "propriedades": "Duas Mãos, Canto da Colheita e Macabra",
+   "propriedades": "Duas Mãos e Canto da Colheita",
    "evolucao": "",
    "materiais": {
     "aurefer": 2,
@@ -384,7 +399,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Wakizashi",
@@ -408,7 +424,8 @@
    "notas": [],
    "exclusiva": "Executores Wugenji",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Chakram",
@@ -432,7 +449,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "810 Zodia"
   },
   {
    "name": "Katar",
@@ -456,7 +474,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "1620 Zodia"
   },
   {
    "name": "Alfange",
@@ -480,7 +499,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "1800 Zodia"
   },
   {
    "name": "Falcione",
@@ -504,7 +524,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "1800 Zodia"
   },
   {
    "name": "Zweihander",
@@ -528,7 +549,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Claymore",
@@ -552,7 +574,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Catana",
@@ -576,7 +599,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Vara",
@@ -605,7 +629,8 @@
      "ranque": "F"
     }
    ],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "70 Zodia"
   },
   {
    "name": "Lança",
@@ -629,7 +654,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Azagaia",
@@ -653,7 +679,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Tridente",
@@ -677,7 +704,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Bordão",
@@ -706,7 +734,8 @@
      "ranque": "D"
     }
    ],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Bisarma",
@@ -730,7 +759,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Bidente",
@@ -754,7 +784,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Lucerne",
@@ -783,7 +814,8 @@
      "ranque": "C"
     }
    ],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Partisan",
@@ -807,7 +839,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Trishula",
@@ -831,7 +864,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "900 Zodia"
   },
   {
    "name": "San Jie Gun",
@@ -860,7 +894,8 @@
      "ranque": "B"
     }
    ],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Alabarda",
@@ -884,7 +919,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Naginata",
@@ -908,7 +944,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Sarissa",
@@ -932,7 +969,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Quindente",
@@ -943,7 +981,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "2",
-   "categoria": "",
+   "categoria": "pesada",
    "ranque": "B",
    "propriedades": "Versátil e Ancoradora e Arremessável",
    "evolucao": "",
@@ -956,7 +994,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Porrete",
@@ -980,7 +1019,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "50 Zodia"
   },
   {
    "name": "Clava",
@@ -1004,7 +1044,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Machado",
@@ -1033,7 +1074,8 @@
      "ranque": "E"
     }
    ],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Soqueira",
@@ -1057,7 +1099,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "140 Zodia"
   },
   {
    "name": "Maça",
@@ -1081,7 +1124,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Picareta",
@@ -1092,7 +1136,7 @@
    "critico": 2,
    "criticoTexto": "2d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "D",
    "propriedades": "Canto da Pedra e Penetrante",
    "evolucao": "",
@@ -1105,7 +1149,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Machadinha",
@@ -1134,7 +1179,8 @@
      "ranque": "D"
     }
    ],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Machado Duplo",
@@ -1163,7 +1209,8 @@
      "ranque": "D"
     }
    ],
-   "ranqueFicha": ""
+   "ranqueFicha": "",
+   "valor": "460 Zodia"
   },
   {
    "name": "Cestus",
@@ -1187,7 +1234,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": ""
+   "ranqueFicha": "",
+   "valor": "360 Zodia"
   },
   {
    "name": "Marreta",
@@ -1211,7 +1259,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Tonfa",
@@ -1235,7 +1284,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "810 Zodia"
   },
   {
    "name": "Mangual",
@@ -1246,7 +1296,7 @@
    "critico": 1,
    "criticoTexto": "Tirar 12 do D12",
    "alcance": "1-2",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "B",
    "propriedades": "Penetrante e Cruel",
    "evolucao": "",
@@ -1259,7 +1309,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "1800 Zodia"
   },
   {
    "name": "Machado Grande",
@@ -1288,7 +1339,8 @@
      "ranque": "B"
     }
    ],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Tekkõ",
@@ -1312,7 +1364,33 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": ""
+   "ranqueFicha": "",
+   "valor": "1620 Zodia"
+  },
+  {
+   "name": "Vajra-mushti",
+   "disciplina": "impacto",
+   "tipo": "Impacto",
+   "dano": "1d8 + Força / 1d8 + Percepção / 1d8 + Potência / 1d8 + Disciplina",
+   "acerto": "4d4 + Precisão",
+   "critico": 3,
+   "criticoTexto": "3d4 Iguais",
+   "alcance": "1",
+   "categoria": "leve",
+   "ranque": "A",
+   "propriedades": "Ágil, Seladora e Penetrante",
+   "evolucao": "",
+   "materiais": {
+    "aurefer": 1,
+    "virideum": 1,
+    "copravel": 2,
+    "mitralis": 2
+   },
+   "notas": [],
+   "exclusiva": "",
+   "tambem": [],
+   "ranqueFicha": "",
+   "valor": "3150 Zodia"
   },
   {
    "name": "Estilingue",
@@ -1336,7 +1414,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "70 Zodia"
   },
   {
    "name": "Arco Curto",
@@ -1360,7 +1439,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Pistola",
@@ -1388,7 +1468,8 @@
    ],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Chicote",
@@ -1412,7 +1493,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "170 Zodia"
   },
   {
    "name": "Arco Longo",
@@ -1436,7 +1518,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Besta",
@@ -1460,7 +1543,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Corrente",
@@ -1484,7 +1568,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "460 Zodia"
   },
   {
    "name": "Yumi",
@@ -1508,7 +1593,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Rifle",
@@ -1532,7 +1618,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Flagrum",
@@ -1556,7 +1643,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "1040 Zodia"
   },
   {
    "name": "Arbalesta",
@@ -1580,7 +1668,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Canhão",
@@ -1604,7 +1693,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Rondel",
@@ -1615,7 +1705,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "F",
    "propriedades": "Defensora",
    "evolucao": "Broquel ou Áspis",
@@ -1628,7 +1718,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "60 Zodia"
   },
   {
    "name": "Broquel",
@@ -1639,7 +1730,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "E",
    "propriedades": "Defesa +1",
    "evolucao": "Pelta ou Parma",
@@ -1652,7 +1743,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Áspis",
@@ -1663,7 +1755,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "E",
    "propriedades": "Defensora e Arremessável",
    "evolucao": "Parma ou Tacho",
@@ -1676,7 +1768,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "150 Zodia"
   },
   {
    "name": "Pelta",
@@ -1687,7 +1780,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "D",
    "propriedades": "Defensora e Anti-Vetorial",
    "evolucao": "Scutum",
@@ -1700,7 +1793,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Parma",
@@ -1711,7 +1805,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "D",
    "propriedades": "Defensora e Arremessável",
    "evolucao": "Rondache",
@@ -1724,7 +1818,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Rondache",
@@ -1735,7 +1830,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "C",
    "propriedades": "Defensora, Arremessável e Defesa +1",
    "evolucao": "",
@@ -1748,7 +1843,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "900 Zodia"
   },
   {
    "name": "Scutum",
@@ -1759,7 +1855,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "C",
    "propriedades": "Defensora e Anti-Vetorial e Anti-Haste",
    "evolucao": "",
@@ -1772,7 +1868,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "900 Zodia"
   },
   {
    "name": "Tacho",
@@ -1783,7 +1880,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "1",
-   "categoria": "",
+   "categoria": "media",
    "ranque": "D",
    "propriedades": "Defensora e Multiuso",
    "evolucao": "Scutum",
@@ -1796,7 +1893,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Alaúde",
@@ -1820,7 +1918,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "70 Zodia"
   },
   {
    "name": "Flauta",
@@ -1844,7 +1943,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "70 Zodia"
   },
   {
    "name": "Lira",
@@ -1868,7 +1968,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "70 Zodia"
   },
   {
    "name": "Violino",
@@ -1892,7 +1993,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "B"
+   "ranqueFicha": "B",
+   "valor": "2070 Zodia"
   },
   {
    "name": "Castanholas",
@@ -1916,7 +2018,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "F"
+   "ranqueFicha": "F",
+   "valor": "50 Zodia"
   },
   {
    "name": "Faixa de Dança",
@@ -1928,7 +2031,7 @@
    "criticoTexto": "Não se Aplica",
    "alcance": "0",
    "categoria": "leve",
-   "ranque": "F",
+   "ranque": "E",
    "propriedades": "Dança da Tolice e Dança do Ímpeto",
    "evolucao": "",
    "materiais": {
@@ -1940,7 +2043,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "E"
+   "ranqueFicha": "E",
+   "valor": "140 Zodia"
   },
   {
    "name": "Leque Laminado",
@@ -1969,7 +2073,8 @@
      "ranque": "D"
     }
    ],
-   "ranqueFicha": "D"
+   "ranqueFicha": "D",
+   "valor": "400 Zodia"
   },
   {
    "name": "Leques Gêmeos",
@@ -1993,7 +2098,8 @@
    "notas": [],
    "exclusiva": "",
    "tambem": [],
-   "ranqueFicha": "C"
+   "ranqueFicha": "C",
+   "valor": "2070 Zodia"
   }
  ],
  "tabelas": {
@@ -2098,7 +2204,9 @@
     "San Jie Gun",
     "Tekkõ"
    ],
-   "A": [],
+   "A": [
+    "Vajra-mushti"
+   ],
    "S": []
   },
   "vetorial": {
@@ -2153,10 +2261,11 @@
     "Flauta",
     "Alaúde",
     "Lira",
-    "Castanholas",
+    "Castanholas"
+   ],
+   "E": [
     "Faixa de Dança"
    ],
-   "E": [],
    "D": [
     "Leque Laminado"
    ],
@@ -2169,14 +2278,7 @@
    "S": []
   }
  },
- "semFicha": {
-  "impacto": [
-   {
-    "name": "Vajra-mushti",
-    "ranque": "A"
-   }
-  ]
- },
+ "semFicha": {},
  "canções": [
   {
    "name": "Tarantela das Brasas",
@@ -2694,8 +2796,7 @@
   {
    "name": "Companheira",
    "texto": [
-    "Ao ser utilizada juntamente com outra arma, ela se torna da mesma Categoria de sua companheira.",
-    "Ex: Se torna leve caso a outra arma na outra mão também seja."
+    "Ao ser utilizada juntamente com outra arma, ela se torna da mesma Categoria de sua companheira. Ex.: se torna leve caso a outra arma na outra mão também seja."
    ],
    "notas": []
   },
@@ -2820,14 +2921,6 @@
    "notas": []
   },
   {
-   "name": "Macabra",
-   "texto": [
-    "Caso o inimigo esteja no Limiar da Morte(50% ou menos de Energia Vital) seu ataque causa Medo caso falhe em um teste de mente.",
-    "Além disso pode causar ataques de oportunidade a alvos que sejam movidos para fora de sua área de ameaça contra a vontade."
-   ],
-   "notas": []
-  },
-  {
    "name": "Montada",
    "texto": [
     "Pode ser usada com uma só mão quando sobre uma montaria.",
@@ -2838,17 +2931,15 @@
   {
    "name": "Multiuso",
    "texto": [
-    "Usada para diversas tarefas menores como sobrevivência, cozinha, artesanato, cortar cordas e muitas outras.",
-    "Um teste de ofício feito com uma arma Multiuso, caso o mestre julgar pertinente, recebem +2 em seu resultado."
+    "Usada para diversas tarefas menores como sobrevivência, cozinha, artesanato, cortar cordas e muitas outras. Um teste de ofício feito com uma arma Multiuso, caso o mestre julgue pertinente, recebe +2 em seu resultado."
    ],
    "notas": []
   },
   {
    "name": "Munição Mágica",
    "texto": [
-    "Magias de efeitos rápidas podem ser adicionadas aos projéteis disparados por essa arma.",
-    "-Você faz a conjuração normal e em um sucesso o efeito passa para sua flecha.",
-    "-Caso você use sua flecha com um efeito positivo em um aliado ela não causa dano."
+    "Magias de conjuração Rápida podem ser adicionadas aos projéteis disparados por essa arma: você faz a conjuração normal e, num sucesso, o efeito passa para o projétil.",
+    "Caso você use o projétil com um efeito positivo em um aliado, ele não causa dano."
    ],
    "notas": []
   },
@@ -2917,7 +3008,7 @@
    "name": "Repulsora",
    "texto": [
     "Se bloquear um ataque corpo a corpo, pode empurrar o alvo 1 espaço na direção desejada.",
-    "-Inimigos com uma categoria de tamanho superior devem falhar em um teste de Corpo contra o Corpo do usuário ou não são movidas."
+    "Inimigos com uma categoria de tamanho superior devem falhar em um teste de Corpo contra o Corpo do usuário ou não são movidos."
    ],
    "notas": []
   },
@@ -2974,6 +3065,102 @@
     "Uma arma Ágil pode atacar 2 vezes durante ação de ataque."
    ],
    "notas": []
+  },
+  {
+   "name": "Inteligível",
+   "texto": [
+    "Ao atacar com a arma, a próxima magia recebe 3xDeslumbramento",
+    "Armas forjadas com Manazú"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Ecoante",
+   "texto": [
+    "Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores. Fogo = Próximo golpe aplica 2xQueimadura Luz= Próximo golpe aplica 2xOfuscado Vento= Próximo golpe aplica 2xDesorientar Eletricidade= Próximo golpe aplica 2xChoque Frio= Aplica 2xGeladura Água= Aplica 3xMolhado Plantas= 2xEnraizado Flores= 2xEspirro Terra e Pedra= 2xQuebra Arcana= 2xAnti-Cura Mental= 2xSono Magia Lunar= 2xAzarado Proibida= 2xMaldição",
+    "Armas forjadas com Manazú"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Telepática",
+   "texto": [
+    "Enquanto empunhada, permite comunicação mental simples com um aliado próximo. Se ele também portar uma arma com esse efeito ambos.",
+    "Armas forjadas com Manazú"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Intempestiva",
+   "texto": [
+    "A primeira vez que cair abaixo de metade dos PEVs recebe +5 Penetração",
+    "Armas forjadas com Sangrith"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Sobrevivente",
+   "texto": [
+    "A primeira vez que cair abaixo de metade dos PEV, recebe +3 Guarda.",
+    "Armas forjadas com Sangrith"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Predadora",
+   "texto": [
+    "Atacar alvos que tenham menos PEVs atuais que você concede +1 de acerto e dano.",
+    "Armas forjadas com Sangrith"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Abafadora",
+   "texto": [
+    "Se seu golpe com essa arma causar +10 de dano ao alvo, aplica 1xSilêncio",
+    "Armas feitas de Véu de Naur"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Soturna",
+   "texto": [
+    "Ataques realizados com ela não denunciam automaticamente a posição do usuário.",
+    "Armas feitas de Véu de Naur"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Desvanecente",
+   "texto": [
+    "Após atacar uma criatura sem que ela perceba o usuário, pode mover 1 espaço sem ataques de oportunidade.",
+    "Armas feitas de Véu de Naur"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Radiante",
+   "texto": [
+    "A arma produz uma luz fraca quando há uma criatura invisível ou oculta próxima.",
+    "Armas forjadas com Luzimbar"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Expurgadora",
+   "texto": [
+    "Quando uma criatura Morto-Vivo, Marebito, Folkas ou Daemon acerta o portador, ela é empurrada 2 espaços. 1 vez por rodada.",
+    "Armas forjadas com Luzimbar"
+   ],
+   "notas": []
+  },
+  {
+   "name": "Crepuscular",
+   "texto": [
+    "Quando o portador cair abaixo da metade de seus PEV, a arma começa a emitir luz intensa e recebe 2xBenção.",
+    "Armas forjadas com Luzimbar"
+   ],
+   "notas": []
   }
  ],
  "hibridas": [
@@ -2986,9 +3173,10 @@
   "Armas performática permitem tocar certas músicas inatas, no entanto partituras devem ser recolhidas para que novas músicas sejam performadas. A partir do momento que obtém uma partitura ela pode ser performada com qualquer foco de Performance.",
   "A capacidade de ler e aprender uma nova partitura depende exclusivamente de seu Ranque em Performáticas."
  ],
- "divergencias": [
-  "Canhão: ficha C, tabela B",
-  "Faixa de Dança: ficha E, tabela F",
-  "Leques Gêmeos: ficha C, tabela B"
- ]
+ "divergencias": [],
+ "precoPartitura": {
+  "E": 120,
+  "C": 500,
+  "A": 1500
+ }
 }
