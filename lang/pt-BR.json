@@ -498,7 +498,8 @@
         "performatica": "a música",
         "fluxo": "o Fluxo Hídrico",
         "expurgar": "o Expurgo",
-        "derrubado": "ser derrubado"
+        "derrubado": "ser derrubado",
+        "influencia": "uma influência"
       },
       "backInFight": "{name} volta ao combate e rola a iniciativa de novo.",
       "immuneCreature": "{name} é imune a {effect}.",
@@ -649,7 +650,7 @@
       },
       "inflexiveis": {
         "name": "Escamas Inflexíveis",
-        "text": "3 de Redução de Dano contra dano físico (automático)."
+        "text": "Passiva: −3 do dano físico direto. Clique: assumir (ou largar) o tamanho Grande."
       },
       "tirano": {
         "name": "Compleição do Tirano",
@@ -700,7 +701,7 @@
       },
       "instinto": {
         "name": "Instinto Primordial",
-        "text": "Nos testes: +1d6 em feitos atléticos ou de criação em condições extremas; em ambiente natural o feito atlético nunca fica abaixo de 10."
+        "text": "Nos testes: um botão soma +1d6 em feitos atléticos ou de criação em condições extremas, e o total nunca fica abaixo de 10."
       },
       "estrutura": {
         "name": "Estrutura Viva",
@@ -712,7 +713,7 @@
       },
       "telestesia": {
         "name": "Telestesia",
-        "text": "Ação: o alvo testa Mente contra 10 + Disciplina; se falhar, escolha ler pensamentos, analisar o poder de combate, revelar tesouros ou prever movimentos (+1 Guarda contra ele).",
+        "text": "Ação padrão: o alvo testa Mente contra 10 + Disciplina; se falhar, escolha ler pensamentos (+2 nos testes com ele mirado), analisar o poder de combate, revelar tesouros ou prever movimentos (−1 para ele acertar você, até ele cair).",
         "ask": "{name} falhou. O que ler?",
         "ler": "Ler Pensamentos",
         "analisar": "Analisar Poder de Combate",
@@ -754,7 +755,7 @@
       },
       "senhor": {
         "name": "Senhor da Espécie",
-        "text": "Ação: os animais mirados testam Mente contra 10 + Disciplina; quem falhar passa para o seu lado (limite de 3 animais).",
+        "text": "Ação: os animais mirados testam Mente contra 10 + Disciplina; quem falhar passa para o seu lado (limite de 3), até o fim da cena.",
         "resisted": "{name} resiste ao comando.",
         "controlled": "{name} passa a obedecer {master}.",
         "full": "Já controla 3 animais (o limite)."
@@ -818,7 +819,7 @@
       },
       "labirintica": {
         "name": "Lógica Labiríntica",
-        "text": "Sempre sabe o norte e não se perde em labirintos ou calabouços/dungeons."
+        "text": "Passiva: sempre sabe o norte e não se perde em labirintos ou calabouços/dungeons."
       },
       "equino": {
         "name": "Corpo Equino",
@@ -827,6 +828,10 @@
       "afinidade": {
         "name": "Afinidade com a Natureza",
         "text": "Nos testes de Sobrevivência, Animais, Natureza e Medicina: +2d."
+      },
+      "tesouro": {
+        "name": "Tesouro Lendário",
+        "text": "Ação: escolhe uma arma como o Tesouro Lendário (uma por vez): +1d4 no dano dela. Os feitos de criação do Kourós não falham."
       }
     },
     "Spell": {
@@ -1165,7 +1170,10 @@
       "nothingToCleanse": "Nenhum efeito negativo para remover.",
       "aimRoll": "Teste de Disciplina para acertar",
       "missed": "{name}: {total} não vence a Defesa {defesa}",
-      "spareAsk": "Aliados na área: poupar quais? ({n} de Mana cada, até {max})"
+      "spareAsk": "Aliados na área: poupar quais? ({n} de Mana cada, até {max})",
+      "riftWhere": "Que lugar a fenda mostra?",
+      "riftAsk": "{name} abre a Sutura Espiã para ver {scene}. Liberar a imagem?",
+      "riftDenied": "O mestre não liberou a imagem do lugar."
     },
     "Mastery": {
       "label": "Maestria",
@@ -1873,6 +1881,111 @@
       "sheet": "Usar também nos próximos tokens desta ficha",
       "use": "Usar esta cor",
       "auto": "Cor da imagem"
+    },
+    "Class": {
+      "tooFar": "{name} andou {n} (o máximo com corrida é {max}).",
+      "restOnly": "Só durante um descanso (fora do combate).",
+      "sauroBig": "Assumir o tamanho Grande (2×2)?",
+      "sauroMedium": "Voltar ao tamanho Médio?",
+      "scalesHeal": "Armadura de Escamas: {name} não recebe a cura do próprio arcano.",
+      "touch": "Shanti pede um toque: o alvo precisa estar adjacente.",
+      "objectMended": "{name} tem a durabilidade restaurada (+{n}).",
+      "objectBroke": "{name} sofre {n} de dano na durabilidade.",
+      "objectStronger": "{name} ganha +{n} de durabilidade máxima.",
+      "treasureAsk": "Qual arma vira o Tesouro Lendário (+1d4 de dano)? Só uma por vez.",
+      "treasureDone": "{item} é o Tesouro Lendário de {name}: +1d4 de dano.",
+      "feraAsk": "{name} quer liberar A Fera Interior (5 Fúria). O momento foi traumático ou muito forte o bastante?",
+      "feraNo": "O mestre não liberou A Fera Interior agora.",
+      "foreseeEnds": "{name}: o alvo previsto caiu; Prever Movimentos pode escolher outro.",
+      "feralExtra": "Armas Ferais: ataque básico extra",
+      "madeFor": "{name} tem um corpo especial (Modelo Especial). Esta arma foi feita sob medida para ele?",
+      "notMade": "{item} não foi feita para o corpo de {name} (Modelo Especial).",
+      "repairPoor": "O reparo custa {n} Zodia.",
+      "repairPay": "Pagar {n} Zodia pelo reparo",
+      "scholarPick": "Escolher as 3 áreas de domínio",
+      "fieldsAsk": "Escolha três disciplinas de Conhecimento em que você tem domínio (sem teste).",
+      "fieldsThree": "Escolha exatamente três.",
+      "fieldsDone": "{name} domina: {list}.",
+      "fieldKnown": "Conhecimento Enciclopédico: {name} sabe, sem teste.",
+      "field": {
+        "geografia": "Geografia",
+        "medicina": "Medicina",
+        "mecanica": "Mecânica",
+        "comercio": "Comércio",
+        "historia": "História",
+        "criaturas": "Criaturas",
+        "arcanologia": "Arcanologia",
+        "heraldica": "Heráldica",
+        "religiao": "Religião"
+      },
+      "speakAsk": "O que diz?",
+      "speakHeard": "{name} fala em {lang}.",
+      "moodSet": "{name} fica {mood} com {other} até o fim da cena.",
+      "moodResisted": "{name} resiste (Mente).",
+      "mood": {
+        "convencido": "convencido",
+        "curioso": "curioso",
+        "favoravel": "Favorável",
+        "redimido": "aberto à redenção",
+        "provocar": "provocado",
+        "acalmar": "calmo",
+        "culpa": "culpado",
+        "ambicao": "ambicioso",
+        "duvida": "em dúvida",
+        "confianca": "confiante"
+      },
+      "mounted": "{name} monta.",
+      "dismounted": "{name} desmonta.",
+      "train": {
+        "prospector": "{name} fareja minérios e gemas (a Busca do animal).",
+        "forrageador": "{name} procura frutos, ervas e raízes (a Busca do animal).",
+        "provedor": "{name} caça pequenas presas para o grupo.",
+        "carga": "{name} leva as provisões e o equipamento do grupo."
+      },
+      "guardOn": "{name} vigia: ninguém a até 2 espaços dele é pego Desavisado.",
+      "guardOff": "{name} deixa de vigiar.",
+      "messageWho": "Para quem levar a mensagem?",
+      "messageText": "A mensagem",
+      "steed": "Ímpeto do Corcel (2 PEVs)",
+      "pillionOn": "Garupa: levar um aliado",
+      "pillionOff": "Garupa: deixar o aliado",
+      "pillion": "{other} vai na garupa de {name}: anda junto com a montaria.",
+      "pillionEnds": "{name} deixa o aliado da garupa.",
+      "pillionWho": "Mire um aliado a até 2 espaços.",
+      "summonWhere": "Clique onde a invocação aparece (até 3 espaços).",
+      "summonNone": "Nenhuma invocação até o ranque {grade}.",
+      "summonPick": "Invocação",
+      "summoned": "{name} invoca {what}.",
+      "shapeGod": "A Forma Selvagem depende da divindade (Okagi, Leharin ou Gloandi) escolhida na ficha.",
+      "shapeNone": "Nenhuma criatura do Bestiário dessa categoria no ranque {grade}.",
+      "shapePick": "Forma",
+      "shapeWeapon": "{name} está em Forma Selvagem: só ataca com as armas naturais da forma.",
+      "holyGround": "{name} não entra em solo consagrado.",
+      "danger": "Instinto de Perigo: {name} sente um perigo oculto por perto.",
+      "trail": "Rastro: {name} está a {n} espaços, para {dir}.",
+      "needsMechanist": "Pede a especialização Mecanicista.",
+      "needsScribe": "Pede a especialização Escriba.",
+      "sensors": "Sensores Ópticos detectam: {names}.",
+      "rhythmWho": "Quem trabalha no ritmo (+2 no próximo teste)?",
+      "rhythm": "Ritmo do Trabalho: {names} recebem +2 no próximo teste.",
+      "rhythmName": "Ritmo do Trabalho",
+      "signal": {
+        "perigo": "Perigo",
+        "recuo": "Recuar",
+        "livre": "Caminho livre",
+        "reuniao": "Reunir",
+        "intrusos": "Intrusos"
+      },
+      "signalHeard": "{name} toca o sinal combinado: <strong>{what}</strong>.",
+      "advantage": "Vantagem: 4d6, ficam os 3 maiores",
+      "birdEyes": "Visão Compartilhada",
+      "feintRoll": "Finta: rolamento (+2 espaços)",
+      "feintVault": "Finta: saltar por cima de",
+      "feintRolled": "{name} rola 2 espaços (ainda provoca ataques de oportunidade).",
+      "feintVaulted": "{name} salta por cima de {other}.",
+      "otherSide": "Escolha um espaço do outro lado do alvo.",
+      "pierceWho": "Perfurar: atingir também quem está no caminho?",
+      "twinWho": "Flechas Gêmeas: o segundo alvo"
     }
   }
 }

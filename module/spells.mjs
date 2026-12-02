@@ -45,8 +45,8 @@ async function cellFor(C, range, hint = L("GM.Spell.pickCell")) {
   if (t && C.within(t, range)) return cellOf(t);
   const cell = await pickCell(hint);
   if (!cell) return null;
-  if (C.token && (squaresToCell(C.token, cell) > range)) {
-    ui.notifications.warn(F("GM.Spell.cellTooFar", { n: range }));
+  if (C.token && (squaresToCell(C.token, cell) > C.far(range))) {
+    ui.notifications.warn(F("GM.Spell.cellTooFar", { n: C.far(range) }));
     return null;
   }
   return cell;
@@ -212,9 +212,22 @@ def("Comunhão Espiritual", {
 
 def("Dama da Noite", { async run(C) { const t = one(C, { range: 1 }); if (!t) return false; await C.fx(t, "lentidao", 3, "mente"); C.note(L("GM.Spell.aroma")); } });
 
+/** Sutura Espiã: the caster picks a place it knows (a scene); with the GM's yes, the image of it opens (no sound). */
+async function peek(C) {
+  const list = game.scenes.filter(s => s.background?.src || s.thumb);
+  const id = await pickFrom(C.name, L("GM.Spell.riftWhere"), list.map(s => ({ value: s.id, label: s.navName || s.name })));
+  const scene = id && game.scenes.get(id);
+  if (!scene) return;
+  const gm = game.users.activeGM;
+  if (gm && !gm.isSelf) {
+    const ok = Number(await gm.query(`${SYSTEM_ID}.ask`, { title: C.name, text: F("GM.Spell.riftAsk", { name: escape(C.caster.name), scene: escape(scene.name) }) }, { timeout: 60000 }).catch(() => 0));
+    if (!ok) return void C.note(L("GM.Spell.riftDenied"));
+  }
+  new foundry.applications.apps.ImagePopout({ src: scene.background?.src || scene.thumb, window: { title: scene.navName || scene.name } }).render(true);
+}
 def("Sutura Espiã", {
-  async run(C) { C.note(L("GM.Spell.rift")); C.button("estender", L("GM.Spell.act.extend"), "fa-eye"); },
-  acts: { async estender(C) { if (!(await payResources(C.caster, C.item.system.custo, C.name))) return false; C.note(L("GM.Spell.riftMore")); } }
+  async run(C) { C.note(L("GM.Spell.rift")); await peek(C); C.button("estender", L("GM.Spell.act.extend"), "fa-eye"); },
+  acts: { async estender(C) { if (!(await payResources(C.caster, C.item.system.custo, C.name))) return false; C.note(L("GM.Spell.riftMore")); await peek(C); } }
 });
 
 def("Embolsar", {

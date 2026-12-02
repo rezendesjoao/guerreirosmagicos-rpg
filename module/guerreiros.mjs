@@ -13,6 +13,7 @@ import { registerManeuvers } from "./maneuvers.mjs";
 import { registerSpells, spellList } from "./spells.mjs";
 import { masteryList, registerMasteries, useTechnique } from "./masteries.mjs";
 import { registerWeapons } from "./weapons.mjs";
+import { registerClasses } from "./classes.mjs";
 import { registerCombat } from "./combat.mjs";
 import { registerWizard, CreationWizard } from "./criacao/wizard.mjs";
 import { registerLock } from "./criacao/lock.mjs";
@@ -37,6 +38,7 @@ class GuerreirosActor extends Actor {
 class GuerreirosItem extends Item {
   async use() {
     if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "pergaminho")) return this.#useScroll();
+    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "improvisado")) return this.#useImprovised();
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
@@ -54,6 +56,15 @@ class GuerreirosItem extends Item {
     if (this.system.quantidade > 1) await this.update({ "system.quantidade": this.system.quantidade - 1 });
     else await this.delete();
     return (item.type === "magia") ? castMagic(item, { scroll: true }) : useTechnique(item);
+  }
+
+  /** An Item Improvisado breaks after its use (the torch burns half as long). */
+  async #useImprovised() {
+    const message = await this.toChat();
+    if (/^tocha/i.test(this.name)) await applyEffect(this.actor, "tocha", 1, { source: this.actor, quiet: true });
+    if (this.system.quantidade > 1) await this.update({ "system.quantidade": this.system.quantidade - 1 });
+    else await this.delete();
+    return message;
   }
 
   async toChat() {
@@ -96,6 +107,7 @@ Hooks.once("init", () => {
   registerManeuvers();
   registerSpells();
   registerMasteries();
+  registerClasses();
   registerWeapons();
 
   CONFIG.Actor.documentClass = GuerreirosActor;

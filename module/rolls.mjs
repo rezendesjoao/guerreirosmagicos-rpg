@@ -112,7 +112,7 @@ const applyButtons = kind => ({
 export async function rollTest(actor, key, label, opts = {}) {
   const dice = testDice();
   const mods = await filter("testMods", { bonus: opts.bonus ?? 0, notes: [...(opts.notes ?? [])] }, actor, key, opts);
-  const roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}${mods.bonus ? ` + ${mods.bonus}` : ""}`, { valor: attributeValue(actor, key) }).evaluate());
+  const roll = await applyLuck(actor, await new Roll(`${mods.advantage ? `${dice + 1}d6kh${dice}` : `${dice}d6`} + @valor${manaTerm(actor)}${mods.bonus ? ` + ${mods.bonus}` : ""}`, { valor: attributeValue(actor, key) }).evaluate());
   const crit = critOf(roll, dice);
   const extra = await filter("rollButtons", "", actor, "test");
   const notes = mods.notes.length ? `<ul class="gm-auto">${mods.notes.map(n => `<li>${n}</li>`).join("")}</ul>` : "";
@@ -268,6 +268,9 @@ export async function rollAttack(item, opts = {}) {
   if (!opts.kind) return null;
   if (actor && !opts.free && !(await beginAction(actor, "attack", { reach, damaging: !!sys.dano, item, kind: opts.kind }))) return null;
   const opportunity = opts.opportunity ?? (actor ? !ownTurn(actor) : false);
+  // Techniques that take one more target in (Perfurar, Flechas Gêmeas)
+  const aimed = opts.targets ?? [...game.user.targets].map(t => t.document);
+  const targets = actor ? await filter("attackTargets", [...aimed], actor, item, opts) : aimed;
   const blankMods = { hit: opts.hitMod ?? 0, hitDice: 0, dmg: 0, dice: 0, pen: 0, notes: [...(opts.notes ?? [])], autoHit: !!opts.autoHit, forceCrit: false, maximize: false, half: !!opts.half };
   const man = actor ? await filter("attackMods", blankMods, actor, item, opts) : blankMods;
   const acerto = ((actor?.system.acerto ?? 0) + man.hit) ? ` + ${(actor?.system.acerto ?? 0) + man.hit}` : "";
@@ -284,13 +287,13 @@ export async function rollAttack(item, opts = {}) {
   const aTok = tokenOfActor(actor);
   const sees = actor ? !!effectStacks(actor).visao : false;
   const results = [];
-  for (const tTok of (opts.targets ?? [...game.user.targets].map(t => t.document))) {
+  for (const tTok of targets) {
     const t = actorOfToken(tTok);
     if (!t) continue;
     let block = actor ? targetBlock(actor, t, { reach, weapon: true }) : null;
     const gap = aTok ? squares(aTok, tTok) : 0;
     const thrown = /arremess[aá]vel/i.test(sys.propriedades ?? "") && (gap <= Math.max(reach, 4));
-    if (!block && aTok && (item.type === "arma") && sys.dano && (gap > 0) && !distances.has(gap) && !opts.anyReach && !thrown) block = "alcance";
+    if (!block && aTok && (item.type === "arma") && sys.dano && (gap > 0) && !distances.has(gap) && !opts.anyReach && !opts.through?.includes(tTok.uuid) && !thrown) block = "alcance";
     if (block) {
       results.push({ name: tTok.name, uuid: t.uuid, blocked: block });
       continue;
@@ -368,7 +371,7 @@ export async function rollAttack(item, opts = {}) {
   });
   // Ataque Padrão with two weapons: the other one strikes too
   const second = opts.second ? actor?.items.get(opts.second) : null;
-  if (second) await rollAttack(second, { targets: opts.targets ?? [...game.user.targets].map(t => t.document), free: true, kind: "padrao", pair: item.id, label: L("GM.Action.secondWeapon") });
+  if (second) await rollAttack(second, { targets: aimed, free: true, kind: "padrao", pair: item.id, label: L("GM.Action.secondWeapon") });
   return message;
 }
 

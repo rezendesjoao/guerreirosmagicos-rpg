@@ -10,12 +10,12 @@
 import { ACCIDENTS, ARCANOS, GRADES, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import {
-  CHAT_ACTIONS, EFFECTS, applyBarrier, applyEffect, applyHealing, beginAction, effectOf, gainMana, onTrigger, push, resist, setStacks,
+  CHAT_ACTIONS, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, effectOf, gainMana, onTrigger, push, resist, setStacks,
   spendMana, write
 } from "./effects.mjs";
-import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
+import { adjacent, allies, difficultAt, foes, squares, tokensOf } from "./grid.mjs";
 import { ran } from "./combat.mjs";
-import { chebyshev } from "./spell-engine.mjs";
+import { chebyshev, kind } from "./spell-engine.mjs";
 import {
   accidentOf, actorOfToken, attributeValue, cardHTML, critOf, effectButtons, effectDC, flagKey, isCritHit, receivers, rollApplied, rollAttack,
   tokenOfActor
@@ -93,7 +93,7 @@ export const ABILITIES = [
   { id: "escamas", heranca: "Dracun Squama", kind: "passiva" },
   { id: "baforada", heranca: "Dracun Squama", kind: "acao", recarga: "acc", use: breath },
   { id: "lascas", heranca: "Dracun Squama", tipo: "Draco", kind: "passiva", uso: "combate" },
-  { id: "inflexiveis", heranca: "Dracun Squama", tipo: "Sauro", kind: "passiva" },
+  { id: "inflexiveis", heranca: "Dracun Squama", tipo: "Sauro", kind: "passiva", use: saurianSize },
   { id: "tirano", heranca: "Dracun Squama", tipo: "Vorme", kind: "acao", use: wings },
   { id: "asasFolkas", heranca: "Folkas", kind: "acao", use: wings },
   { id: "tecelao", heranca: "Folkas", kind: "manutencao", use: dropThread },
@@ -104,6 +104,7 @@ export const ABILITIES = [
   { id: "emanacao", heranca: "Titã", kind: "acao", uso: "combate", use: emanation },
   { id: "artesao", heranca: "Titã", kind: "acao", use: artisan },
   { id: "instinto", heranca: "Titã", tipo: "Kourós", kind: "reacao" },
+  { id: "tesouro", heranca: "Titã", tipo: "Kourós", kind: "acao", use: legendaryTreasure },
   { id: "estrutura", heranca: "Titã", tipo: "Aeterós", kind: "reacao" },
   { id: "montanha", heranca: "Titã", tipo: "Dvegar", kind: "reacao" },
   { id: "telestesia", heranca: "Marebito", kind: "acao", use: telesthesia },
@@ -124,7 +125,7 @@ export const ABILITIES = [
   { id: "erratica", heranca: "Ta-Ur", kind: "passiva" },
   { id: "atracao", heranca: "Ta-Ur", tipo: "Fauno", kind: "reacao", recarga: "six", use: actor => attraction(actor, null) },
   { id: "carga", heranca: "Ta-Ur", tipo: "Auroque", kind: "acao", recarga: "six", use: bloodyCharge },
-  { id: "labirintica", heranca: "Ta-Ur", tipo: "Auroque", kind: "reacao" },
+  { id: "labirintica", heranca: "Ta-Ur", tipo: "Auroque", kind: "passiva" },
   { id: "equino", heranca: "Ta-Ur", tipo: "Galopalma", kind: "passiva" },
   { id: "afinidade", heranca: "Ta-Ur", tipo: "Galopalma", kind: "reacao" }
 ];
@@ -245,15 +246,18 @@ async function cleanseOne(actor) {
 const IMPROVISED = ["Corda", "Gancho", "Tocha", "Vara", "Bandagem", "Cobertor", "Chave"];
 
 async function improvise(actor) {
+  if (game.combat?.started && game.combat.combatants.some(c => c.actor === actor)) return ui.notifications.warn(L("GM.Class.restOnly"));
   const data = await ask(abilityName("improvisacao"), `<p>${L("GM.Ability.improvisacao.ask")}</p>
     <select name="item">${IMPROVISED.map(i => `<option>${i}</option>`).join("")}</select>`);
   if (!data) return null;
-  await actor.createEmbeddedDocuments("Item", [{ name: `${data.item} Improvisada`, type: "objeto", system: { quantidade: 1, descricao: L("GM.Ability.improvisacao.desc") } }]);
-  return report([F("GM.Ability.improvisacao.done", { name: who(actor), item: escape(`${data.item} Improvisada`) })], abilityName("improvisacao"));
+  const made = `${data.item} ${["Gancho", "Cobertor"].includes(data.item) ? "Improvisado" : "Improvisada"}`;
+  await actor.createEmbeddedDocuments("Item", [{ name: made, type: "objeto", system: { quantidade: 1, descricao: L("GM.Ability.improvisacao.desc") }, flags: { [SYSTEM_ID]: { improvisado: true, usoUnico: true } } }]);
+  return report([F("GM.Ability.improvisacao.done", { name: who(actor), item: escape(made) })], abilityName("improvisacao"));
 }
 
 /** Dinheiro fala!!: spend Capital for a mundane item (Comum 1, Especializado 2, Raro 3). */
 async function moneyTalks(actor) {
+  if (game.combat?.started && game.combat.combatants.some(c => c.actor === actor)) return ui.notifications.warn(L("GM.Class.restOnly"));
   const cap = actor.system.capital;
   const data = await ask(abilityName("dinheiro"), `<p>${F("GM.Ability.dinheiro.ask", { n: cap.value, max: cap.max })}</p>
     <input type="text" name="item" placeholder="${L("GM.Ability.dinheiro.itemName")}">
@@ -330,6 +334,22 @@ CHAT_ACTIONS.vislumbre = {
 /* -------------------------------------------- */
 /*  Dracun Squama                               */
 /* -------------------------------------------- */
+
+/** Lascas Translúcidas: reached by its own element, +3 Bravura and +3 Genialidade once per combat (even immune). */
+async function shards(actor) {
+  if (!hasAbility(actor, "lascas") || !ready(actor, "lascas")) return;
+  await spend(actor, "lascas");
+  await applyEffect(actor, "bravura", 3, { fromAbility: true, quiet: true });
+  await applyEffect(actor, "genialidade", 3, { fromAbility: true, quiet: true });
+  await report([F("GM.Ability.lascas.done", { name: who(actor) })], abilityName("lascas"));
+}
+
+/** Escamas Inflexíveis: a Sauro may be Grande (or Médio again). */
+async function saurianSize(actor) {
+  const big = actor.system.details.tamanho === "grande";
+  const ok = await DialogV2.confirm({ window: { title: abilityName("inflexiveis") }, content: `<p>${L(big ? "GM.Class.sauroMedium" : "GM.Class.sauroBig")}</p>`, rejectClose: false });
+  return ok ? actor.update({ "system.details.tamanho": big ? "medio" : "grande" }, { gmRule: true }) : null;
+}
 
 /** Baforada Elemental: a cone of 2d8 + Resiliência of the chosen element and its second effect; then the d6 recharge. */
 async function breath(actor) {
@@ -415,6 +435,9 @@ async function shanti(actor) {
   if (!token) return null;
   const other = actorOfToken(token);
   if (!other || other === actor) return null;
+  const mine = tokenOfActor(actor);
+  if (mine && !adjacent(mine, token)) return ui.notifications.warn(L("GM.Class.touch"));
+  if (!(await beginAction(actor, "ability", { acao: "rapida" }))) return null;
   if (partnerOf(other)) await unlinkShanti(other, "will");
   await write(actor, { [`flags.${SYSTEM_ID}.shanti`]: other.uuid, [`flags.${SYSTEM_ID}.shantiDono`]: true });
   await write(other, { [`flags.${SYSTEM_ID}.shanti`]: actor.uuid });
@@ -453,7 +476,7 @@ async function emanation(actor, { end = false, why = "will" } = {}) {
     await write(actor, { "system.energia.value": Math.min(actor.system.energia.value, actor.system.energia.max) });
     return report([F("GM.Ability.emanacao.end", { name: who(actor), why: L(`GM.Ability.why.${why}`) })], abilityName("emanacao"));
   }
-  if (!(await beginAction(actor, "ability", {}))) return null;
+  if (!(await beginAction(actor, "ability", { acao: "padrao" }))) return null;
   await spend(actor, "emanacao");
   await write(actor, { [`flags.${SYSTEM_ID}.emanacao`]: true });
   await write(actor, { "system.energia.value": actor.system.energia.value + 10 });
@@ -469,7 +492,7 @@ async function artisan(actor) {
   const options = MARKS.map(m => `<option value="${m}">${L(`GM.Ability.mark.${m}`)}</option>`).join("");
   const data = await ask(abilityName("artesao"), `<p>${L("GM.Ability.artesao.ask")}</p><select name="a">${options}</select>${twice ? `<select name="b"><option value="">—</option>${options}</select>` : ""}`);
   if (!data) return null;
-  if (!(await beginAction(actor, "ability", {}))) return null;
+  if (!(await beginAction(actor, "ability", { acao: "rapida" }))) return null;
   const picked = [data.a, data.b].filter(Boolean);
   const tokens = receivers();
   const targets = tokens.length ? tokens.map(t => actorOfToken(t)) : [actor];
@@ -477,6 +500,21 @@ async function artisan(actor) {
   const lines = [];
   for (const mark of picked) {
     for (const target of targets) {
+      // On an object of the scene the Mark works on its durability
+      if (kind.object(target) && (mark === "restauracao")) {
+        const n = await applyHealing(target, target.system.energia.max, { healer: actor, instant: false });
+        lines.push(F("GM.Class.objectMended", { name: who(target), n }));
+        lines.push(F("GM.Ability.artesao.marked", { name: who(target), mark: L(`GM.Ability.mark.${mark}`) }));
+        continue;
+      }
+      if (kind.object(target) && ["destruicao", "fortaleza"].includes(mark)) {
+        const dice = ((mark === "fortaleza") && hasAbility(actor, "estrutura")) ? 3 : 2;
+        const r = await new Roll(`${dice}d8 + ${pre}`).evaluate();
+        if (mark === "destruicao") await applyDamage(target, r.total, { source: "ability", type: "fisico", attacker: actor });
+        else await write(target, { "system.energia.bonus": target.system.energia.bonus + r.total, "system.energia.value": target.system.energia.value + r.total });
+        lines.push(F(mark === "destruicao" ? "GM.Class.objectBroke" : "GM.Class.objectStronger", { name: who(target), n: r.total }));
+        continue;
+      }
       if (mark === "montanha") await applyEffect(target, "bravura", 3, { source: actor, fromAbility: true });
       else if (mark === "brisa") await applyEffect(target, "celeridade", 3, { source: actor, fromAbility: true });
       else if (mark === "restauracao") await applyEffect(target, "algido", 2, { source: actor, fromAbility: true });
@@ -507,7 +545,7 @@ async function telesthesia(actor) {
   const token = oneTarget();
   if (!token) return null;
   const target = actorOfToken(token);
-  if (!(await beginAction(actor, "ability", {}))) return null;
+  if (!(await beginAction(actor, "ability", { acao: "padrao" }))) return null;
   const r = await resist(target, "mente", 10 + attributeValue(actor, "disciplina"), abilityName("telestesia"));
   if (r.passed) return report([F("GM.Ability.telestesia.resisted", { name: who(target) })], abilityName("telestesia"));
   const data = await ask(abilityName("telestesia"), `<p>${F("GM.Ability.telestesia.ask", { name: escape(target.name) })}</p>
@@ -544,6 +582,23 @@ async function telesthesia(actor) {
 }
 
 /* -------------------------------------------- */
+/*  Titã · Kourós                               */
+/* -------------------------------------------- */
+
+/** Tesouro Lendário: one weapon of the Kourós becomes its perfect piece (+1d4 damage). */
+async function legendaryTreasure(actor) {
+  const list = actor.items.filter(i => (i.type === "arma") && i.system.dano);
+  if (!list.length) return ui.notifications.warn(L("GM.Ability.carga.noWeapon"));
+  const now = list.find(i => i.getFlag(SYSTEM_ID, "tesouro"));
+  const data = await ask(abilityName("tesouro"), `<p>${L("GM.Class.treasureAsk")}</p><select name="w">${list.map(w => `<option value="${w.id}" ${w === now ? "selected" : ""}>${escape(w.name)}</option>`).join("")}</select>`);
+  const weapon = data && actor.items.get(data.w);
+  if (!weapon) return null;
+  if (now && (now !== weapon)) await now.unsetFlag(SYSTEM_ID, "tesouro");
+  await weapon.setFlag(SYSTEM_ID, "tesouro", true);
+  return report([F("GM.Class.treasureDone", { name: who(actor), item: escape(weapon.name) })], abilityName("tesouro"));
+}
+
+/* -------------------------------------------- */
 /*  Eranko                                      */
 /* -------------------------------------------- */
 
@@ -575,7 +630,7 @@ async function lordOfKind(actor) {
     const r = await resist(target, "mente", 10 + attributeValue(actor, "disciplina"), abilityName("senhor"));
     if (r.passed) lines.push(F("GM.Ability.senhor.resisted", { name: who(target) }));
     else {
-      await write(t, { disposition: me?.disposition ?? CONST.TOKEN_DISPOSITIONS.FRIENDLY, [`flags.${SYSTEM_ID}.controladoPor`]: actor.uuid });
+      await write(t, { disposition: me?.disposition ?? CONST.TOKEN_DISPOSITIONS.FRIENDLY, [`flags.${SYSTEM_ID}.controladoPor`]: actor.uuid, [`flags.${SYSTEM_ID}.ladoAntes`]: t.disposition });
       held++;
       lines.push(F("GM.Ability.senhor.controlled", { name: who(target), master: who(actor) }));
     }
@@ -585,6 +640,12 @@ async function lordOfKind(actor) {
 
 /** A Fera Interior: 5 Fúria, once per chapter. */
 async function innerBeast(actor) {
+  // The GM agrees that the moment was strong enough
+  const gm = game.users.activeGM;
+  if (gm && !gm.isSelf) {
+    const yes = Number(await gm.query(`${SYSTEM_ID}.ask`, { title: abilityName("fera"), text: F("GM.Class.feraAsk", { name: escape(actor.name) }) }, { timeout: 60000 }).catch(() => 0));
+    if (!yes) return ui.notifications.warn(L("GM.Class.feraNo"));
+  }
   await spend(actor, "fera");
   await applyEffect(actor, "furia", 5, { source: actor, fromAbility: true });
   return report([F("GM.Ability.fera.done", { name: who(actor) })], abilityName("fera"));
@@ -618,7 +679,7 @@ async function greenHeart(actor, { end = false, why = "will" } = {}) {
   const token = oneTarget();
   if (!token) return null;
   const target = actorOfToken(token);
-  if ((target.system.atributos?.sabedoria?.total ?? 0) < 0) return report([F("GM.Ability.coracao.empty", { name: who(target) })], abilityName("coracao"));
+  if (kind.object(target) || kind.construct(target) || kind.undead(target) || ((target.system.atributos?.sabedoria?.total ?? 0) < 0)) return report([F("GM.Ability.coracao.empty", { name: who(target) })], abilityName("coracao"));
   await write(actor, { [`flags.${SYSTEM_ID}.coracao`]: target.uuid });
   return report([F("GM.Ability.coracao.start", { name: who(actor), other: who(target) })], abilityName("coracao"));
 }
@@ -629,6 +690,7 @@ async function burrow(actor) {
     await setStacks(actor, "subterraneo", 0);
     return report([F("GM.Ability.telurica.up", { name: who(actor) })], abilityName("telurica"));
   }
+  if (!(await beginAction(actor, "ability", { acao: "conjunta" }))) return null;
   await applyEffect(actor, "subterraneo", 1, { fromAbility: true, quiet: true });
   return report([F("GM.Ability.telurica.down", { name: who(actor) })], abilityName("telurica"));
 }
@@ -680,7 +742,11 @@ async function attraction(actor, uuids) {
   const lines = [];
   for (const t of tokens) {
     const c = t.object.center;
-    const moved = await push(t, { x: c.x - (dx * size), y: c.y - (dy * size) }, n);
+    // A foe is never led into difficult terrain
+    const me = tokenOfActor(actor);
+    let far = n;
+    if (me && foes(me, t)) for (let i = 1; i <= n; i++) if (difficultAt({ x: c.x + (dx * size * i), y: c.y + (dy * size * i) })) { far = i - 1; break; }
+    const moved = far ? await push(t, { x: c.x - (dx * size), y: c.y - (dy * size) }, far) : 0;
     lines.push(F("GM.Ability.atracao.done", { name: who(t.actor), n: moved }));
   }
   return report(lines, abilityName("atracao"));
@@ -715,7 +781,7 @@ async function bloodyCharge(actor) {
 /* -------------------------------------------- */
 
 const TEST_BONUSES = {
-  instinto: [{ key: "d6", formula: "1d6" }, { key: "min10", formula: "", min: 10 }],
+  instinto: [{ key: "d6", formula: "1d6", min: 10 }],
   estrutura: [{ key: "d6", formula: "1d6" }],
   montanha: [{ key: "d6", formula: "1d6" }],
   afinidade: [{ key: "2d", formula: "2d6" }]
@@ -727,13 +793,13 @@ CHAT_ACTIONS.testBonus = {
     if (data.used?.includes("testBonus")) return null;
     const bonus = TEST_BONUSES[button.dataset.ability]?.find(b => b.key === button.dataset.key);
     if (!bonus) return null;
-    let total = message.rolls[0]?.total ?? 0;
+    let total = data.total ?? message.rolls[0]?.total ?? 0;
     let extra = 0;
     if (bonus.formula) extra = (await new Roll(bonus.formula).evaluate()).total;
     total += extra;
     if (bonus.min) total = Math.max(bonus.min, total);
-    await message.update({ [`flags.${SYSTEM_ID}.used`]: [...(data.used ?? []), "testBonus"] });
-    return report([F("GM.Ability.testBonus", { name: who(actor), ability: abilityName(button.dataset.ability), extra: bonus.formula ? `+${extra} (${bonus.formula})` : L("GM.Ability.min10"), total })], abilityName(button.dataset.ability));
+    await message.update({ [`flags.${SYSTEM_ID}.used`]: [...(data.used ?? []), "testBonus"], [`flags.${SYSTEM_ID}.total`]: total });
+    return report([F("GM.Ability.testBonus", { name: who(actor), ability: abilityName(button.dataset.ability), extra: `+${extra} (${bonus.formula})${bonus.min ? `, ${L("GM.Ability.min10")}` : ""}`, total })], abilityName(button.dataset.ability));
   }
 };
 
@@ -755,7 +821,7 @@ export function registerAbilities() {
     if (kind === "test") {
       for (const [id, list] of Object.entries(TEST_BONUSES)) {
         if (!hasAbility(actor, id)) continue;
-        for (const b of list) out += `<button type="button" data-gm-action="testBonus" data-ability="${id}" data-key="${b.key}"><i class="fa-solid fa-plus"></i> ${abilityName(id)} (${b.formula || L("GM.Ability.min10")})</button>`;
+        for (const b of list) out += `<button type="button" data-gm-action="testBonus" data-ability="${id}" data-key="${b.key}"><i class="fa-solid fa-plus"></i> ${abilityName(id)} (${b.formula})</button>`;
       }
     }
     if ((kind === "attack") && info.hits && hasAbility(actor, "atracao") && ready(actor, "atracao")) {
@@ -816,6 +882,7 @@ export function registerAbilities() {
     const scales = scalesOf(target);
     if (scales && ctx.arcano && (ctx.arcano === scales.arcano) && (EFFECTS[id]?.kind === "neg") && (ctx.source !== target)) {
       await report([F("GM.Ability.escamas.immune", { name: who(target), effect: EFFECTS[id].name })], abilityName("escamas"));
+      await shards(target);
       return 0;
     }
     const senses = hasAbility(target, "sentidos") ? (target.getFlag(SYSTEM_ID, "sentidos") ?? []) : [];
@@ -887,20 +954,13 @@ export function registerAbilities() {
     const scales = scalesOf(actor);
     if (scales && ctx.arcano && (ctx.arcano === scales.arcano) && ["spell", "ability"].includes(ctx.source) && (ctx.attacker !== actor)) {
       await report([F("GM.Ability.escamas.immuneDamage", { name: who(actor) })], abilityName("escamas"));
+      await shards(actor);
       return 0;
     }
     if (hasAbility(actor, "inflexiveis") && (ctx.type === "fisico") && ctx.direct) return Math.max(0, dmg - 3);
     return dmg;
   });
   onTrigger("damaged", async (actor, dmg, ctx) => {
-    // Lascas Translúcidas: hit by its own element, +3 Bravura and +3 Genialidade once per combat
-    const scales = scalesOf(actor);
-    if (scales && hasAbility(actor, "lascas") && ready(actor, "lascas") && (ctx.arcano === scales.arcano) && ["spell", "ability"].includes(ctx.source)) {
-      await spend(actor, "lascas");
-      await applyEffect(actor, "bravura", 3, { fromAbility: true, quiet: true });
-      await applyEffect(actor, "genialidade", 3, { fromAbility: true, quiet: true });
-      await report([F("GM.Ability.lascas.done", { name: who(actor) })], abilityName("lascas"));
-    }
     // Falling to −1 or less ends Shanti, Emanação and Coração Verde
     if (ctx.energia <= -1) {
       if (actor.getFlag(SYSTEM_ID, "shantiDono")) await unlinkShanti(actor, "down");
@@ -926,6 +986,12 @@ export function registerAbilities() {
   // Healing: Devorar steals half, Shanti shares half, the threads Turquesa, Opalino and Girassol
   onTrigger("healIn", async (heal, actor, ctx) => {
     if (ctx.devoured || ctx.shared || !heal) return heal;
+    // Armadura de Escamas also refuses the healing of its arcano
+    const scales = scalesOf(actor);
+    if (scales && ctx.arcano && (ctx.arcano === scales.arcano) && (ctx.source === "spell") && (ctx.healer !== actor)) {
+      await report([F("GM.Class.scalesHeal", { name: who(actor) })], abilityName("escamas"));
+      return 0;
+    }
     const me = tokenOfActor(actor);
     const yoma = me && (canvas.scene?.tokens.contents ?? []).find(t => t.actor && (t.actor !== actor) && adjacent(me, t) && hasAbility(t.actor, "devorar"));
     const steal = Math.floor(heal / 2);
@@ -1002,7 +1068,78 @@ export function registerAbilities() {
       if (actor.getFlag(SYSTEM_ID, "emanacao")) await emanation(actor, { end: true, why: "scene" });
       if (actor.getFlag(SYSTEM_ID, "marcas")) await actor.unsetFlag(SYSTEM_ID, "marcas");
       if (actor.getFlag(SYSTEM_ID, "prever")) await actor.unsetFlag(SYSTEM_ID, "prever");
+      if (actor.getFlag(SYSTEM_ID, "lerPensamentos")) await actor.unsetFlag(SYSTEM_ID, "lerPensamentos");
     }
+    // Senhor da Espécie: the animals go back to their side at the end of the scene
+    for (const t of canvas.scene?.tokens.contents ?? []) {
+      if (t.getFlag(SYSTEM_ID, "controladoPor") === undefined) continue;
+      const before = t.getFlag(SYSTEM_ID, "ladoAntes");
+      await t.update({ ...(before === undefined ? {} : { disposition: before }), [`flags.${SYSTEM_ID}.-=controladoPor`]: null, [`flags.${SYSTEM_ID}.-=ladoAntes`]: null });
+    }
+  });
+
+  // Prever Movimentos: the foreseen one fell, another may be foreseen
+  onTrigger("damaged", async (actor, dmg, ctx) => {
+    if ((ctx.energia ?? 1) > 0) return;
+    for (const a of new Set((canvas.scene?.tokens.contents ?? []).map(t => t.actor).filter(x => x?.getFlag(SYSTEM_ID, "prever") === actor.uuid))) {
+      await write(a, { [`flags.${SYSTEM_ID}.-=prever`]: null });
+      await report([F("GM.Class.foreseeEnds", { name: who(a) })], abilityName("telestesia"));
+    }
+  });
+  // Ler Pensamentos: +2 on Interrogatório, Intimidação (Força) and Lábia (Precisão) while its target is aimed at
+  onTrigger("testMods", (mods, actor, key) => {
+    const read = actor.getFlag(SYSTEM_ID, "lerPensamentos");
+    if (read && ["forca", "precisao", "sabedoria", "disciplina", "potencia", "percepcao"].includes(key) && [...game.user.targets].some(t => t.actor?.uuid === read)) {
+      mods.bonus += 2;
+      mods.notes.push(`${L("GM.Ability.telestesia.ler")}: +2`);
+    }
+    return mods;
+  });
+  // Tesouro Lendário: +1d4 on the damage of the perfect weapon
+  onTrigger("damageFormula", (w, actor, item) => {
+    if (item.getFlag(SYSTEM_ID, "tesouro") && hasAbility(actor, "tesouro")) {
+      w.dano = `${w.dano} + 1d4`;
+      w.tags.push(abilityName("tesouro"));
+    }
+    return w;
+  });
+  CONFIG.GM.sturdyMaker = actor => hasAbility(actor, "estrutura");
+  // Movimentação Errática and the ones of the water: terrain costs them nothing
+  (CONFIG.GM.surefoot ??= []).push((actor, terrain) => hasAbility(actor, "erratica") || ((terrain === "agua") && hasAbility(actor, "aquatico")));
+
+  // Armas Ferais: one more basic attack a round
+  onTrigger("attackReactions", (html, attacker, results, info) => {
+    const item = info.item;
+    if ((item?.getFlag?.(SYSTEM_ID, "natural") !== "ferais") || info.opportunity || info.opts?.extra || !hasAbility(attacker, "ferais")) return html;
+    const key = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : null;
+    if (key && (attacker.getFlag(SYSTEM_ID, "feralExtra") === key)) return html;
+    return `${html}<button type="button" data-gm-action="feralExtra"><i class="fa-solid fa-paw"></i> ${L("GM.Class.feralExtra")}</button>`;
+  });
+  CHAT_ACTIONS.feralExtra = {
+    allowed: (message, actor) => !!actor?.isOwner,
+    run: async (message, button, actor) => {
+      const data = message.flags[SYSTEM_ID];
+      const key = game.combat?.started ? `${game.combat.id}.${game.combat.round}` : message.id;
+      if (actor.getFlag(SYSTEM_ID, "feralExtra") === key) return null;
+      await write(actor, { [`flags.${SYSTEM_ID}.feralExtra`]: key });
+      const item = actor.items.get(data.itemId);
+      return item ? rollAttack(item, { free: true, extra: true, label: L("GM.Class.feralExtra") }) : null;
+    }
+  };
+
+  // Modelo Especial (Vorme, Grande Fera, Auroque): only what was made for that body
+  const special = actor => isT(actor, "Vorme") || isT(actor, "Grande Fera") || isT(actor, "Auroque");
+  const bodyWeapon = item => item.getFlag(SYSTEM_ID, "natural") || item.getFlag(SYSTEM_ID, "desarmado");
+  Hooks.on("createItem", async (item, options, userId) => {
+    if ((userId !== game.user.id) || options?.gmRule || (item.type !== "arma") || !(item.parent instanceof Actor)) return;
+    if (item.parent.getFlag(SYSTEM_ID, "criatura") || !special(item.parent) || bodyWeapon(item) || item.getFlag(SYSTEM_ID, "usoUnico")) return;
+    const fits = await DialogV2.confirm({ window: { title: item.name }, content: `<p>${F("GM.Class.madeFor", { name: escape(item.parent.name) })}</p>`, rejectClose: false });
+    if (!fits) await item.setFlag(SYSTEM_ID, "foraDeMedida", true);
+  });
+  onTrigger("weaponGate", (ok, actor, item) => {
+    if (!ok || !item.getFlag(SYSTEM_ID, "foraDeMedida") || !special(actor)) return ok;
+    ui.notifications.warn(F("GM.Class.notMade", { name: actor.name, item: item.name }));
+    return false;
   });
 
   // A new heritage type: the Galopalma takes 2×2 squares and is Montado, the Tramudi is a Voador

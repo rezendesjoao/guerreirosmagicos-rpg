@@ -126,25 +126,24 @@ ortografia corrigida.
   `OPS[op]`, uma vez por cartão (`flags.mUsed`). O botão Renovar do mestre também zera `flags.tec`.
 - Escolhas minhas nas maestrias (CONFIRMAR com o usuário):
   - Gerais: PEV = Energia Vital (custo recusado se não houver PEV suficiente); "recurso" = Mana ou PEV à escolha
-    (como nas magias); ações (padrão/rápida/movimento) não são contadas, só avisadas; passivas de uma disciplina só
+    (como nas magias); técnica cujo texto nomeia a ação a gasta (`useTechnique`, devolvida se cancelar); passivas de uma disciplina só
     valem com arma daquela disciplina (Lâminas, Hastes, Impacto, Vetorial, Escudos), pelo `tipo`/nome da arma
     (`catOf`); "corpo a corpo" = arma não Vetorial com alcance ≤ 2; teste de Corpo/Mente pedido por técnica física =
     10 + Precisão do usuário (as de Fé usam 10 + Disciplina); "teste de Precisão contra o Corpo do alvo" = 3d6 +
     Precisão do usuário vira a dificuldade do Corpo do alvo; "o alvo para imediatamente" = 1 Enraizado; "até o início
     do seu próximo turno" = até a próxima manutenção; "próximo" sem número = 6 espaços.
-  - Texto que não fecha: Wugenji agora age pelas propriedades Iaijutsu e Bushido (`weapons.mjs`); Dragooneiro (propriedade Acrobática), Abalo Sísmico (a Tática
-    das notas do mestre) e Vingador "Hoje Não…" (Incapaz de Lutar a −10) não existem no sistema: ficaram só no
-    texto. Notas "- 1 Mana" do Bastione/Dragooneiro = ganha 1 Mana (só a varredura dá; o salto não é detectável).
+  - Texto que não fecha: Wugenji agora age pelas propriedades Iaijutsu e Bushido (`weapons.mjs`); Dragooneiro dá
+    Acrobática às hastes (`CONFIG.GM.acrobatic`); Vingador "Hoje Não…" = Inconsciente só a −10 (`hardToDown`). Notas "- 1 Mana" do Bastione/Dragooneiro = ganha 1 Mana (só a varredura dá; o salto não é detectável).
     Bruto do Devastador: arremesso de 1d4 se falhar no Corpo, +1 espaço por recurso num botão. Asceta: o dreno vale
     em ataques de Impacto. Acupuntura: tronco dá +1 sem teste; vale em qualquer arma. Saque Rápido = 3 Bravura no
-    primeiro ataque de Lâminas de cada combate. Sicário: só avisa a Ação Rápida extra (uma por turno).
+    primeiro ataque de Lâminas de cada combate. Sicário: Padrão com duas lâminas + Rápida no mesmo alvo devolve a Rápida.
   - Hastes: Interditar virou clique/botão quando um inimigo anda a até alcance+3; Intercepção = ataque e, se acertar,
-    ele para; Perfurar só avisa (marque os alvos da linha). Carga e Investida Montada precisam do deslocamento
+    ele para; Perfurar pergunta quem do caminho entra (filtro `attackTargets`, `opts.through`). Carga e Investida Montada precisam do deslocamento
     rastreado no turno (2 em linha reta / 3 montado).
   - Vetorial: Flechas Gêmeas = −3 de iniciativa e marcar dois alvos; Granada = zona de 5×5 (2 em volta) que estoura
     com 4d8 físico quando um inimigo entra ou é detonada; Postura do Atirador dura até se mover; Disparo Calculado
     pergunta quantas ações foram gastas; Finta do Pistoleiro: só Chicote→Disparo (acerto garantido) e
-    Disparo→Chicote (+3 no Laçar) são automáticos; chicote/pistola/arco são reconhecidos pelo nome ou tipo da arma.
+    Disparo→Chicote (+3 no Laçar), rolamento e salto (botões) são automáticos; chicote/pistola/arco são reconhecidos pelo nome ou tipo da arma.
   - Performáticas: B sem texto (Bardabim, Salahmaleko, Mômaro) entraram como "a definir"; Melodia Cativante =
     Desavisado até a próxima rodada; Acalanto = Pacificado; Estouro Harmônico = cone 1/3/5; dano sonoro = mágico.
   - Escudos: Legião usa o Interpor do cartão (+1 Fortificar por aliado na rodada, sai na manutenção); Muralha de
@@ -156,11 +155,11 @@ ortografia corrigida.
     disser). "Geral E-D-C" (1 ponto de arcano por ranque) não tem onde morar: ficou só informativo.
   - Busca/Subterfúgio/Conhecimento/Influência: teste de Busca = 3d6 + Percepção (um rolamento com todas as técnicas
     de Busca); Conhecimento = Sabedoria; Influência pergunta o atributo (Sabedoria por padrão, lembra a última);
-    vantagem de Nada se Esconde não é rolada, só ataque normal em Oculto/Invisível; "das Sombras" perdeu a primeira
+    Nada se Esconde rola com vantagem (4d6, ficam 3) e ataca normalmente Oculto/Invisível; "das Sombras" perdeu a primeira
     palavra no handout (ficou "Das Sombras"); "não sabe da sua presença" = alvo Desavisado ou usuário Invisível;
     Passo Silencioso dá Invisível = total/5; Desaparecer na Multidão vale sempre (passiva) em batalha; Mãos Leves
     rouba um `objeto` aleatório; Gatuno, Pioneiro, Peregrino, Mecânico, Erudito sem texto. Línguas entraram como
-    informação; Favorável (Flerte) não é um efeito.
+    fala (só quem conhece lê); Influência com alvo: Mente contra o total, humor em `flags.tecHumor` até o fim da cena.
   - Alquimia: materiais = itens `objeto` pelo nome; produto = `objeto` "Bomba: Bomba Incendiária"; perfume 3×3
     (Perfurmista 5×5: o 4×4 não tem centro) e quem entra na nuvem durante as rodadas também recebe (não repete a
     cada rodada); tóxico gasta no próximo ataque que acertar; revestimento dura 3 acertos; Espirro virou efeito novo
@@ -173,8 +172,15 @@ ortografia corrigida.
     do turno volta ao PEV de antes se não foi curado; Heróis Nunca Morrem usa o maior entre Corpo e Mente, uma vez por
     sessão (Renovar); Devoção transfere 50% sempre; Profecia: 3d6 guardados, até 3 vezes por sessão, botões nos
     cartões de teste/ataque/magia; Pequena Prece +1 também; Distração = inimigos adjacentes a você têm −2 para acertar
-    você; Formação Defensiva = −2 para acertar aliados adjacentes a você; Forma Selvagem só marca 3 rodadas (sem
-    ficha de criatura); Cura Clerical = ranque de Fé + 3 usos (F = 3). Invocações sem fichas de criatura: só texto.
+    você; Formação Defensiva = −2 para acertar aliados adjacentes a você; Forma Selvagem = criatura do Bestiário do
+    tipo da divindade e do ranque de Fé (`flags.tecForma`); Cura Clerical = ranque de Fé + 3 usos (F = 3).
+    Mesalfos vêm do Bestiário (`summonCreature`); Familiares/Mímicos (sem ficha) viram perfil simples por ranque.
+- `module/classes.mjs` (pedido de 2026-12-02: "tudo que for só texto" das classes e heranças automatizado): reembrulha
+  técnicas do `MASTERY` com `TOOLS` de masteries.mjs (Erudito, línguas, Influência, treinos, Garupa, invocações, Forma
+  Selvagem, Rito/`consagrado`, Perfurar/Flechas Gêmeas, Finta, Instinto de Perigo, vantagem `mods.advantage` em
+  rollTest). Terreno difícil: `difficultAt`/`ignoresTerrain` (grid.mjs, `CONFIG.GM.surefoot`), custo em `WALK.cost`;
+  `gmFree` nas options de movimento = não gasta a ação de movimento. Escolhas minhas: vantagem = 4d6 fica 3; Itens
+  Improvisados são de uso único; Familiar/Mímico com 10/15/20 PEV por ranque E/D/C.
 - Armas em `module/weapons.mjs` (pedido de 2026-11-28: as armas dos handouts por ranque de Maestria, propriedades
   automáticas). Texto: `tools/armas.mjs` lê `Downloads/armas_reliquias.md` e gera `src/data/armas.json` (armas,
   tabelas por ranque, canções, propriedades); `build.mjs` faz o pack `armas` (pasta por disciplina, subpasta por

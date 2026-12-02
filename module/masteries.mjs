@@ -17,15 +17,15 @@
 import { GRADES, SYSTEM_ID } from "./config.mjs";
 import { TECHNIQUE_KINDS, effectStacks } from "./data.mjs";
 import { REACH_MODS,
-  ATTACK_TARGET_MODS, CHAT_ACTIONS, EFFECTS, TARGET_RULES, applyBarrier, applyDamage, applyEffect, applyHealing, gainMana, gmOp, onTrigger,
+  ATTACK_TARGET_MODS, CHAT_ACTIONS, EFFECTS, TARGET_RULES, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, gainMana, gmOp, onTrigger,
   ownTurn, push, registerGMOp, report, resist, setStacks, write
 } from "./effects.mjs";
-import { adjacent, squares, allies, foes } from "./grid.mjs";
-import { ran, spendTurnAction } from "./combat.mjs";
+import { adjacent, squares, allies, foes, difficultAt, ignoresTerrain } from "./grid.mjs";
+import { ran, spendTurnAction, textAction } from "./combat.mjs";
 import { actorOfToken, applyLuck, attributeValue, critOf, flagKey, isCritHit, reachOf, rollAttack, rollTest, tokenOfActor } from "./rolls.mjs";
 import {
   ZONES, boxAround, boxAt, cellFree, cellOf, choose, coneCells, covers, createZone, deleteZone, dirTo, freeCellsAround, kind, lineCells,
-  payResources, pickCell, pickFrom, askNumber, sceneTokens, squaresToCell, summon, summons, zoneCells, zones
+  payResources, pathCells, pickCell, pickFrom, askNumber, sceneTokens, squaresToCell, summon, summons, zoneCells, zones
 } from "./spell-engine.mjs";
 import { ALCHEMY_USES, registerAlchemy, taintedBlood } from "./alchemy.mjs";
 
@@ -262,8 +262,23 @@ function trackMove(doc, movement, operation) {
   const dir = { dx: Math.sign(Math.round((to.x - from.x) / size())), dy: Math.sign(Math.round((to.y - from.y) / size())) };
   const line = (dir.dx === 0) || (dir.dy === 0);
   const w = walkOf(doc);
+  // Difficult terrain: +1 per square walked in (Passo Seguro forgives the first one of the turn)
+  let rough = 0;
+  let safe = w.safe ?? false;
+  if (!operation?.gmForced) {
+    const cell = p => ({ c: Math.round(p.x / size()), r: Math.round(p.y / size()) });
+    for (const p of pathCells(cell(from), cell(to)).slice(1)) {
+      const terrain = difficultAt({ x: (p.c + 0.5) * size(), y: (p.r + 0.5) * size() }, doc.parent);
+      if (!terrain || ignoresTerrain(doc.actor, terrain)) continue;
+      if (!safe && knows(doc.actor, "movimentacao.passo-seguro")) { safe = true; continue; }
+      rough++;
+    }
+  }
+  // Escalador Experiente: a climb costs half
+  const climb = (movement?.method === "climb") || (doc.movementAction === "climb");
+  const paid = (climb && knows(doc.actor, "movimentacao.pioneiro")) ? Math.ceil(n / 2) : n;
   const same = !w.dir || ((w.dir.dx === dir.dx) && (w.dir.dy === dir.dy));
-  WALK.set(doc.id, { key: turnKey(), n: w.n + n, dir, straight: (w.n ? w.straight && same : true) && line, forced: !!operation?.gmForced, from });
+  WALK.set(doc.id, { key: turnKey(), n: w.n + n, cost: (w.cost ?? 0) + paid + rough, safe, dir, straight: (w.n ? w.straight && same : true) && line, forced: !!operation?.gmForced, from });
 }
 
 /* -------------------------------------------- */
@@ -277,7 +292,7 @@ function trackMove(doc, movement, operation) {
 const def = (key, o = {}) => { MASTERY[key] = { ...o }; };
 
 /** A technique that pays its cost and waits for the next attack (with a choice, optionally). */
-const armer = (key, choices = null, { needCat = null } = {}) => async actor => {
+const armer = (key, choices = null, { needCat = null, spends = false } = {}) => async actor => {
   if (armed(actor, key)) return ui.notifications.info(T("alreadyArmed", { name: nameOf(actor, key) }));
   let value = true;
   if (choices) {
@@ -285,6 +300,7 @@ const armer = (key, choices = null, { needCat = null } = {}) => async actor => {
     if (!value) return null;
   }
   if (needCat && !weaponsOf(actor, needCat).length) return ui.notifications.warn(T("noWeapon", { cat: CONFIG.GM.DISCIPLINE_NAMES[needCat] }));
+  if (spends && !(await spendTurnAction(actor, value, nameOf(actor, key)))) return null;
   if (!(await pay(actor, key))) return null;
   await arm(actor, key, value);
   ui.notifications.info(T("armed", { name: nameOf(actor, key) }));
@@ -328,7 +344,7 @@ def("impacto.peso-implacavel");
 def("impacto.peao-esmagador", { use: actor => spin(actor, "impacto.peao-esmagador", "impacto", true) });
 def("impacto.demolidor");
 def("impacto.forcar-a-barra");
-def("impacto.golpe-carregado", { use: armer("impacto.golpe-carregado", ["rapida", "padrao"]) });
+def("impacto.golpe-carregado", { use: armer("impacto.golpe-carregado", ["rapida", "padrao"], { spends: true }) });
 def("impacto.base-firme");
 def("impacto.abalo-sismico");
 def("impacto.recuperar-postura");
@@ -514,9 +530,15 @@ export async function useTechnique(item) {
   const key = keyOf(item);
   const m = MASTERY[key];
   if (!actor || !m) return item.toChat();
-  if (m.use) return m.use(actor, item);
-  if (m.test) return narrative(actor, key, m.test, m.note ? [T(`note.${m.note}`)] : []);
-  return item.toChat();
+  // The action its text names is spent (given back when the technique was called off)
+  const acao = !key.startsWith("alquimia.") && textAction(item.system.descricao);
+  const before = actor.getFlag(SYSTEM_ID, "acoes") ?? null;
+  if (acao && !(await beginAction(actor, "technique", { item }))) return null;
+  const done = m.use ? await m.use(actor, item) : (m.test ? await narrative(actor, key, m.test, m.note ? [T(`note.${m.note}`)] : []) : await item.toChat());
+  if (acao && (done?.documentName !== "ChatMessage")) {
+    await write(actor, before ? { [`flags.${SYSTEM_ID}.acoes`]: before } : { [`flags.${SYSTEM_ID}.-=acoes`]: null });
+  }
+  return done;
 }
 
 /** The social tests (Influência, Fé): the attribute the user picks (Sabedoria by default, remembered). */
@@ -536,7 +558,7 @@ async function narrative(actor, key, attr, notes = [], paid = false, bonus = 0) 
   if (attr === "social") attr = await socialAttr(actor);
   if (!attr) return item ? item.toChat() : null;
   return rollTest(actor, attr, L(`GM.Attr.${attr}`), {
-    bonus, subtitle: nameOf(actor, key), notes: [...(bonus ? [T("bonusNote", { n: bonus })] : []), ...notes],
+    bonus, technique: key, subtitle: nameOf(actor, key), notes: [...(bonus ? [T("bonusNote", { n: bonus })] : []), ...notes],
     extra: item?.system.descricao ? `<p class="gm-mastery-text">${escape(item.system.descricao).replace(/\n/g, "<br>")}</p>` : ""
   });
 }
@@ -563,7 +585,7 @@ async function mysticVigor(actor) {
   const key = "impacto.asceta";
   if ((actor.system.mana.value ?? 0) < 1) return ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
   const pick = await choose(T("mysticVigor"), [{ value: "bravura", label: EFFECTS.bravura.name }, { value: "fortificar", label: EFFECTS.fortificar.name }]);
-  if (!pick) return null;
+  if (!pick || !(await spendTurnAction(actor, "rapida", T("mysticVigor")))) return null;
   await write(actor, { "system.mana.value": actor.system.mana.value - 1 });
   await applyHealing(actor, 1, { source: "ability" });
   await applyEffect(actor, pick, 1, { source: actor, quiet: true });
@@ -591,6 +613,7 @@ async function eliteShooter(actor) {
   if (pick === "foco") {
     const tok = myTok(actor);
     if (walkOf(tok).n) return ui.notifications.warn(T("movedThisTurn"));
+    if (!(await spendTurnAction(actor, "rapida", T("focus")))) return null;
     await setState(actor, `${key}.foco`, { armed: { x: tok?.x, y: tok?.y } });
     return card(actor, key, [T("focusOn", { name: who(actor) })]);
   }
@@ -613,6 +636,7 @@ async function sniper(actor) {
   if (mine.length) options.push({ value: "detonar", label: T("detonate") });
   const pick = await choose(nameOf(actor, key), options);
   if (pick === "postura") {
+    if (!stance && !(await spendTurnAction(actor, "movimento", T("stanceOn")))) return null;
     if (stance) await clearState(actor, `${key}.postura`);
     else await setState(actor, `${key}.postura`, { armed: true });
     return card(actor, key, [T(stance ? "stanceEnds" : "stanceStarts", { name: who(actor) })]);
@@ -674,6 +698,7 @@ async function calculatedShot(actor) {
   if (quick === null) return null;
   const main = await askNumber(nameOf(actor, key), T("calcMain"), { min: 0, max: 2, value: 0 });
   if (main === null || (!quick && !main)) return null;
+  for (const k of [quick > 0 && "rapida", quick > 1 && "movimento", main > 0 && "padrao"].filter(Boolean)) if (!(await spendTurnAction(actor, k, nameOf(actor, key)))) return null;
   if (!(await pay(actor, key))) return null;
   const dmg = (2 * quick) + (3 * main);
   const pen = quick + (2 * main);
@@ -724,7 +749,7 @@ async function shieldWall(actor) {
   const tok = myTok(actor);
   if (!tok) return ui.notifications.warn(T("noToken"));
   const n = await askNumber(T("shieldWall"), T("shieldWallHow"), { min: 1, max: 3, value: 3 });
-  if (!n || !(await payPEV(actor, n))) return null;
+  if (!n || !(await spendTurnAction(actor, "padrao", T("shieldWall"))) || !(await payPEV(actor, n))) return null;
   const fake = { caster: actor, name: T("shieldWall"), token: tok };
   for (let i = 0; i < n; i++) {
     const cell = await pickCellNear(tok, 3, T("pickShadow", { i: i + 1, n }));
@@ -750,6 +775,7 @@ async function pickPrincess(actor) {
 async function suppression(actor) {
   const key = "escudos.templario";
   const on = !!stateOf(actor, `${key}.campo`)?.armed;
+  if (!on && !(await spendTurnAction(actor, "rapida", nameOf(actor, key)))) return null;
   if (on) await clearState(actor, `${key}.campo`);
   else await setState(actor, `${key}.campo`, { armed: true });
   return card(actor, key, [T(on ? "fieldOff" : "fieldOn", { name: who(actor) })]);
@@ -950,7 +976,7 @@ async function stepTechnique(actor, key, n) {
   if ((key === "movimentacao.predacao") && sceneTokens().some(t => hostile(tok, t) && adjacent(tok, t))) return ui.notifications.warn(T("foeNear"));
   const cell = await pickCellNear(tok, n, T("pickStepN", { n }));
   if (!cell || !(await pay(actor, key))) return null;
-  await write(tok, { x: cell.c * size(), y: cell.r * size() });
+  await write(tok, { x: cell.c * size(), y: cell.r * size() }, { gmFree: true });
   return card(actor, key, [T("stepped", { name: who(actor) })]);
 }
 
@@ -1005,9 +1031,9 @@ async function medicine(actor) {
 async function scholar(actor) {
   const key = "conhecimento.erudito";
   const half = Math.floor(attributeValue(actor, "sabedoria") / 2);
-  const pick = await choose(nameOf(actor, key), [{ value: "defesa", label: T("scholarDef", { n: half }) }, { value: "acerto", label: T("scholarHit", { n: half }) }, { value: "info", label: T("scholarInfo") }]);
+  const pick = await choose(nameOf(actor, key), [{ value: "defesa", label: T("scholarDef", { n: half }) }, { value: "acerto", label: T("scholarHit", { n: half }) }, { value: "info", label: L("GM.Class.scholarPick") }]);
   if (!pick) return null;
-  if (pick === "info") return techOf(actor, key).toChat();
+  if (pick === "info") return CONFIG.GM.scholarFields(actor);
   if (!(await payPEV(actor, 2))) return null;
   await write(actor, { [`flags.${SYSTEM_ID}.tecErudito`]: { what: pick, n: half, round: round() } });
   return card(actor, key, [T("scholarOn", { name: who(actor), what: L(pick === "defesa" ? "GM.Derived.defesa" : "GM.Weapon.acerto"), n: half })]);
@@ -1020,24 +1046,32 @@ const MACHINES = {
   engenho: { name: "Engenho de Guerra", energia: 20, arma: { name: "Canhão de Cerco", alcance: "5-6-7-8-9-10", acerto: "2d8 + Precisão", dano: "2d10 + Sabedoria" } }
 };
 /** Mecanicista: Mãos Habilidosas (1 PEV, Precisão × 3 of an object's durability) or one of its machines. */
-async function mechanist(actor) {
+async function mechanist(actor, item = null, chosen = null) {
   const key = "conhecimento.mecanicista";
   const tok = myTok(actor);
-  const pick = await choose(nameOf(actor, key), [{ value: "repair", label: T("mechRepair") }, ...Object.entries(MACHINES).map(([v, m]) => ({ value: v, label: m.name }))]);
+  const pick = chosen ?? await choose(nameOf(actor, key), [{ value: "repair", label: T("mechRepair") }, ...Object.entries(MACHINES).map(([v, m]) => ({ value: v, label: m.name }))]);
   if (!pick) return null;
   if (pick === "repair") {
     const t = firstTarget();
     if (!t || !(kind.object(tokActor(t)) || kind.construct(tokActor(t)))) return ui.notifications.warn(T("mechWhat"));
-    if (!(await payPEV(actor, 1))) return null;
+    if (!(await spendTurnAction(actor, "rapida", T("mechRepair"))) || !(await payPEV(actor, 1))) return null;
     const n = await applyHealing(tokActor(t), 3 * attributeValue(actor, "precisao"), { healer: actor, source: "ability", instant: false });
     return card(actor, key, [T("mechRepaired", { name: who(tokActor(t)), n })]);
   }
   if (!tok) return ui.notifications.warn(T("noToken"));
   const m = MACHINES[pick];
+  // A machine that was destroyed is repaired (Zodia) before it wakes again
+  const broken = actor.getFlag(SYSTEM_ID, `tecQuebrada.${pick}`);
+  const price = { automato: 200, sentinela: 80, engenho: 500 }[pick];
+  if (broken) {
+    if (actor.system.zodia < price) return ui.notifications.warn(F("GM.Class.repairPoor", { n: price }));
+    if ((await choose(m.name, [{ value: "yes", label: F("GM.Class.repairPay", { n: price }) }, { value: "no", label: L("No") }])) !== "yes") return null;
+  }
   const cell = await pickCellNear(tok, 2, T("mechWhere"));
   if (!cell) return null;
+  if (broken) await write(actor, { "system.zodia": actor.system.zodia - price, [`flags.${SYSTEM_ID}.tecQuebrada.-=${pick}`]: null });
   await summon({ caster: actor, token: tok, name: m.name }, {
-    name: m.name, img: "icons/svg/clockwork.svg", cell, energia: m.energia, kind: "maquina", tipo: "Construto · Máquina",
+    name: m.name, img: "icons/svg/clockwork.svg", cell, energia: m.energia, kind: "maquina", data: { maquina: pick }, tipo: "Construto · Máquina",
     attrs: { precisao: attributeValue(actor, "precisao"), sabedoria: attributeValue(actor, "sabedoria") }, deslocamento: 4, weapon: m.arma, disposition: tok.disposition
   });
   if (m.montaria && (await choose(m.name, [{ value: "yes", label: T("mechBoard") }, { value: "no", label: L("No") }])) === "yes") {
@@ -1048,11 +1082,11 @@ async function mechanist(actor) {
 }
 
 /** Escriba: Grimório Desperto (3 PEVs: a grimoire the spells may leave from) or Pena Viva (5 PEVs: a scroll). */
-async function scribe(actor) {
+async function scribe(actor, item = null, chosen = null) {
   const key = "conhecimento.escriba";
   const tok = myTok(actor);
   const book = summons("grimorio", actor.uuid)[0] ?? null;
-  const pick = await choose(nameOf(actor, key), [
+  const pick = (chosen === "book") ? (book ? "origin" : "book") : chosen ?? await choose(nameOf(actor, key), [
     book ? { value: "origin", label: T(actor.getFlag(SYSTEM_ID, "grimorioOrigem") ? "scribeSelf" : "scribeBook") } : { value: "book", label: T("scribeOpen") },
     { value: "pen", label: T("scribePen") }
   ]);
@@ -1065,7 +1099,7 @@ async function scribe(actor) {
   if (pick === "book") {
     if (!tok) return ui.notifications.warn(T("noToken"));
     const cell = await pickCellNear(tok, 10, T("scribeWhere"));
-    if (!cell || !(await payPEV(actor, 3))) return null;
+    if (!cell || !(await spendTurnAction(actor, "padrao", T("scribeOpen"))) || !(await payPEV(actor, 3))) return null;
     await summon({ caster: actor, token: tok, name: "Grimório Desperto" }, {
       name: "Grimório Desperto", img: "icons/sundries/books/book-embossed-blue.webp", cell, energia: 10, kind: "grimorio", tipo: "Mímico", deslocamento: 4, alpha: 0.85, disposition: tok.disposition
     });
@@ -1078,7 +1112,7 @@ async function scribe(actor) {
   const known = actor.items.filter(i => ["magia", "tecnica"].includes(i.type));
   const id = await pickFrom(nameOf(actor, key), T("scribeWhat"), known.map(i => ({ value: i.id, label: i.name })));
   const spell = id && actor.items.get(id);
-  if (!spell || !(await payPEV(actor, 5))) return null;
+  if (!spell || !(await spendTurnAction(actor, "total", T("scribePen"))) || !(await payPEV(actor, 5))) return null;
   const data = spell.toObject();
   delete data._id;
   await actor.createEmbeddedDocuments("Item", [{ name: `Pergaminho: ${spell.name}`, type: "objeto", img: "icons/sundries/scrolls/scroll-runed-brown.webp",
@@ -1121,7 +1155,7 @@ async function steedSurge(actor) {
   const key = "animais.chevalier";
   if (!has(actor, "montado")) return ui.notifications.warn(T("notMounted"));
   if (!(await payPEV(actor, 2))) return null;
-  return card(actor, key, [T("steedSurge", { name: who(actor) })]);
+  return card(actor, key, [T("steedSurge", { name: who(actor) })], btn("quickHit", T("shadowHit"), actor, { key }, "fa-horse"));
 }
 
 /** The partner animal (parceiro) or the bird (ave): the target becomes it. */
@@ -1156,6 +1190,7 @@ async function markPrey(actor) {
   const tok = firstTarget();
   if (!tok) return ui.notifications.warn(L("GM.Ability.needTarget"));
   await setState(actor, `${key}.presa`, { armed: tokActor(tok).uuid });
+  for (const b of beastsOf(actor)) b.reset();
   return card(actor, key, [T("preySet", { name: who(actor), other: who(tokActor(tok)) })]);
 }
 
@@ -1332,7 +1367,8 @@ async function coordinatedCommand(actor) {
   if (!a) return null;
   const b = await pickFrom(nameOf(actor, key), T("whoHelped"), near.filter(t => t.id !== a).map(t => ({ value: t.id, label: t.name })));
   if (!b || !(await pay(actor, key))) return null;
-  return card(actor, key, [T("commanded", { a: who(tokActor(canvas.scene.tokens.get(a))), b: who(tokActor(canvas.scene.tokens.get(b))) })]);
+  const doer = tokActor(canvas.scene.tokens.get(a));
+  return card(actor, key, [T("commanded", { a: who(doer), b: who(tokActor(canvas.scene.tokens.get(b))) })], btn("quickHit", `${T("shadowHit")} (${doer.name})`, doer, { key: "autoridade.comando-coordenado" }, "fa-bolt"));
 }
 
 /** Avançar: 1 PEV; up to 2 NPC allies step 1 square toward the cell clicked. */
@@ -1413,6 +1449,14 @@ Object.assign(ZONES, {
 export function masteryMods(actor) {
   const out = {};
   if (!actor?.items) return out;
+  if (game.ready) {
+    for (const a of game.actors) {
+      const p = a.flags?.[SYSTEM_ID]?.tecPartner;
+      if (p && (a !== actor) && [p.parceiro, p.ave].includes(actor.uuid) && a.flags[SYSTEM_ID].tec?.["animais_alfa_presa"]?.armed) { out.deslocamento = (out.deslocamento ?? 0) + 1; break; }
+    }
+  }
+  const shape = actor.flags?.[SYSTEM_ID]?.tecForma;
+  if (shape) out.deslocamento = (out.deslocamento ?? 0) + (shape.passo ?? 0);
   for (const item of techniques(actor)) {
     const key = keyOf(item);
     if ((key === "movimentacao.trabalho-de-pernas") || (key === "movimentacao.impulso")) out.deslocamento = (out.deslocamento ?? 0) + 1;
@@ -1844,7 +1888,11 @@ const CAT_NAME = cat => CONFIG.GM.DISCIPLINE_NAMES[cat] ?? cat;
 export function registerMasteries() {
   CONFIG.GM.softFall = actor => knows(actor, "movimentacao.ler-o-vento");
   CONFIG.GM.hardToDown = actor => knows(actor, "laminas.vingador");
-  CONFIG.GM.walked = tok => walkOf(tok).n;
+  CONFIG.GM.walked = tok => walkOf(tok).cost ?? walkOf(tok).n;
+  CONFIG.GM.runBonus = actor => (knows(actor, "movimentacao.arrancada") ? 2 : 0);
+  CONFIG.GM.acrobatic = item => (catOf(item) === "hastes") && knows(item.actor, "hastes.dragooneiro");
+  CONFIG.GM.threatReach = (actor, weapon, set) => { if ((catOf(weapon) === "hastes") && knows(actor, "hastes.bastione")) set.add(1).add(2); };
+  (CONFIG.GM.surefoot ??= []).push((actor, terrain) => (knows(actor, "movimentacao.pioneiro") && !has(actor, "montado")) || ((terrain === "agua") && knows(actor, "movimentacao.nadador")));
   // Vingador (heavy blades reach 1-2) and Perfurar (one square past the reach of a Haste)
   REACH_MODS.push((item, set) => {
     const actor = item.actor;
@@ -1852,6 +1900,11 @@ export function registerMasteries() {
     const cat = catOf(item);
     if ((cat === "laminas") && (item.system.categoria === "pesada") && knows(actor, "laminas.vingador")) set.add(1).add(2);
     if ((cat === "hastes") && knows(actor, "hastes.perfurar")) set.add(Math.max(...set) + 1);
+    if ((cat === "vetorial") && knows(actor, "vetorial.olho-de-aguia")) set.add(Math.max(...set) + 1);
+    if ((cat === "vetorial") && stateOf(actor, "vetorial.franco-atirador.postura")?.armed) {
+      const top = Math.max(...set);
+      for (let n = top + 1; n <= top * 2; n++) set.add(n);
+    }
   });
   CONFIG.GM.masteryMods = masteryMods;
   registerAlchemy({ knows, techOf, nameOf, pay, payPEV, card, catOf, grantTemp, T, dcOf, weaponsOf, pickWeapon, pickCellNear, MASTERY });
@@ -2154,9 +2207,21 @@ export function registerMasteries() {
       await grantTemp(actor, "guarda", 1);
       line("laminas.lamina-guardia", `${EFFECTS.guarda.name} +1`);
     }
-    if ((cat === "laminas") && knows(actor, "laminas.sicario") && (weaponsOf(actor, "laminas").length >= 2) && (results.length === 1) && own && !used(actor, "laminas.sicario", "turn")) {
-      await markUsed(actor, "laminas.sicario", "turn");
-      line("laminas.sicario", T("twinBlades"));
+    // Sicário: both blades in the Padrão and one in the Rápida on the same target give the Rápida back
+    if ((cat === "laminas") && knows(actor, "laminas.sicario") && (results.length === 1) && own && !used(actor, "laminas.sicario.extra", "turn")) {
+      const s = stateOf(actor, "laminas.sicario");
+      const now = (s?.turn === turnKey()) && (s.alvo === results[0].uuid) ? { ...s } : { turn: turnKey(), alvo: results[0].uuid, par: false, rapida: false };
+      if ((info.opts?.kind === "padrao") && info.opts.pair) {
+        const other = actor.items.get(info.opts.pair);
+        if (other && (catOf(other) === "laminas")) now.par = true;
+      }
+      if (info.opts?.kind === "rapido") now.rapida = true;
+      await setState(actor, "laminas.sicario", now);
+      if (now.par && now.rapida && game.combat?.started) {
+        await markUsed(actor, "laminas.sicario.extra", "turn");
+        await write(actor, { [`flags.${SYSTEM_ID}.acoes.rapida`]: 0 });
+        line("laminas.sicario", T("twinBlades"));
+      }
     }
     for (const r of hits) {
       const rTok = tokenOfActor(r.actor);
@@ -2275,6 +2340,10 @@ export function registerMasteries() {
         if ((cat === "hastes") && opts.technique !== "hastes.intercepcao" && (info.man?.tec?.obliquo || false)) add(btn("oblique", `${nameOf(attacker, "hastes.passo-obliquo")}: ${T("swap")}`, attacker, { ...data, swap: 1 }, "fa-right-left"));
         if (info.man?.tec?.carga) add(btn("pushOne", `${nameOf(attacker, "hastes.carga")}: ${T("push1")} ${r.name}`, attacker, { ...data, key: "hastes.carga", n: 1 }, "fa-arrow-right"));
         if (isWhip(item) && (info.lassoes ?? []).includes(r.uuid)) add(btn("lasso", `${T("lasso")} ${r.name}`, attacker, { ...data, n: 1 }, "fa-gopuram"));
+        if (knows(attacker, "vetorial.aventureiro") && (stateOf(attacker, "vetorial.aventureiro.finta")?.turn === turnKey()) && !stateOf(attacker, "vetorial.aventureiro.finta").spent) {
+          if (isGun(item)) add(btn("feintRoll", L("GM.Class.feintRoll"), attacker, data, "fa-person-running"));
+          if (isWhip(item)) add(btn("feintVault", `${L("GM.Class.feintVault")} ${r.name}`, attacker, data, "fa-person-falling"));
+        }
         if ((cat === "vetorial") && knows(attacker, "vetorial.marca-do-atirador")) add(btn("mark", `${nameOf(attacker, "vetorial.marca-do-atirador")} → ${r.name}`, attacker, data, "fa-crosshairs"));
         if ((cat === "impacto") && knows(attacker, "impacto.abalo-sismico")) add(btn("quake", `${nameOf(attacker, "impacto.abalo-sismico")} → ${r.name}`, attacker, data, "fa-house-crack"));
         if ((cat === "impacto") && knows(attacker, "impacto.devastador")) add(btn("brute", `${T("bruteTitle")} +1 → ${r.name}`, attacker, { ...data, repeat: 1 }, "fa-hand-back-fist"));
@@ -2753,4 +2822,10 @@ export function techniquesView(actor) {
 
 /** For the console and macros. */
 export const masteryList = () => Object.keys(MASTERY);
+/** What module/classes.mjs builds on. */
+export const TOOLS = {
+  OPS, T, arm, armed, btn, beastsOf, card, clearState, dcOf, def, disarm, firstTarget, friendly, hostile, isGun, isWhip, knows, markUsed, mechanist, myTok,
+  nameOf, narrative, offer, partnerOf, pay, payPEV, pickCellNear, pickPartner, plain, profane, report, resist, round, roundKey, scribe, setState, size, stateOf,
+  targetsNow, techOf, techniques, tokActor, tokOfUuid, turnKey, used, userRoll, weaponsOf, who
+};
 export { CAT_NAME, walkOf };

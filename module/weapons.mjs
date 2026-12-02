@@ -48,7 +48,7 @@ export const SONGS = Object.fromEntries(WEAPON_DATA.songs.map(s => [plain(s.name
 
 /** The properties of a weapon, plain ("agil", "duas maos", "canto da pedra", "defesa +1", the songs…). */
 export const propsOf = item => new Set(String(item?.system?.propriedades ?? "").split(/,|\s+e\s+/).map(plain).filter(Boolean));
-export const hasProp = (item, key) => isWeapon(item) && propsOf(item).has(key);
+export const hasProp = (item, key) => isWeapon(item) && (propsOf(item).has(key) || ((key === "acrobatica") && !!CONFIG.GM?.acrobatic?.(item)));
 const weapons = actor => (actor?.items ?? []).filter(isWeapon);
 const carries = (actor, key) => weapons(actor).some(w => hasProp(w, key));
 

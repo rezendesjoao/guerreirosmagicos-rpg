@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.0.5 — Classes e heranças sem nada só no texto
+
+- **Heranças**: Tesouro Lendário do Kourós (+1d4 numa arma), Sauro Grande por clique, Armadura de Escamas barra também a
+  cura do próprio arcano e as Lascas Translúcidas disparam mesmo imune, Shanti pede toque (adjacente) e gasta a Ação
+  Rápida, Emanação/Telestesia (Padrão), Artesão (Rápida) e Pressão Telúrica (Combinada) gastam a ação, Marcas do Artesão
+  em objetos mexem na durabilidade, Estrutura Viva (Aeterós) dá +1d6 de durabilidade ao que cria, o d6 do Instinto
+  Primordial soma no total com mínimo 10, Ler Pensamentos dá +2 de verdade, Prever Movimentos troca de alvo quando ele
+  cai, A Fera Interior pede o sim do mestre, Armas Ferais com o ataque extra por rodada, Senhor da Espécie devolve os
+  animais no fim da cena, Modelo Especial (Vorme, Grande Fera, Auroque) pergunta se a arma nova foi feita sob medida,
+  Encantamento de Atração não leva inimigo para terreno difícil, Itens Improvisados quebram ao usar e no fim da cena.
+- **Terreno difícil**: Regiões do Foundry com "Modificar custo de movimento" (ou chamadas Terreno Difícil, Água, Rio,
+  Lago, Mar) custam +1 por casa; Movimentação Errática, Pioneiro, Voador e Subterrâneo ignoram; Nadador e Domador das
+  Ondas ignoram água; Passo Seguro perdoa a primeira casa do turno; Escalador paga metade. A Corrida é detectada no
+  mesmo movimento e há aviso ao passar do dobro do deslocamento (+2 com Arrancada).
+- **Técnicas e especializações**: as técnicas com ação no texto gastam a ação (devolvida se cancelar); Sicário devolve a
+  Ação Rápida; Perfurar pega quem está no caminho; Flechas Gêmeas pergunta o segundo alvo; Olho de Águia e a Postura do
+  Atirador mudam o alcance; Bastione ameaça 1-2; Dragooneiro ganha Acrobática; Finta do Pistoleiro com rolamento e salto;
+  Erudito escolhe 3 áreas sabidas sem teste; línguas viram fala que só quem conhece lê; Influência resiste com Mente e
+  deixa o humor; Ritmo do Trabalho (+2), Código Harmônico (sinal sussurrado), Rastro Latente (direção e distância),
+  Nada se Esconde e Pioneiro com vantagem (4d6, 3 maiores), Instinto de Perigo avisa armadilha ou inimigo escondido.
+- **Animais, invocações e fé**: treinos do animal com efeito (busca, rastro, guarda, mensagem, montaria), Montaria
+  Confiável monta/desmonta, Garupa do Chevalier, Mesalfos do Bestiário e Familiares/Mímicos por ranque de Invocações,
+  máquinas do Mecanicista pelos próprios itens (reparo em Zodia depois de destruídas), Forma Selvagem vira a criatura do
+  Bestiário (imagem, armas naturais, deslocamento) e Rito consagra uma área onde morto-vivo não entra.
+- **Magias**: Fio Âmbar enfim dá +1 de alcance; Sutura Espiã abre a imagem do lugar escolhido, com o sim do mestre.
+
 ## 1.0.4 — Magias pela Maestria
 
 - Energia, Criação, Cósmica e Proibida dão slots de magia: cada ranque alcançado dá 1 magia dele e mais 1 de cada ranque

@@ -80,6 +80,26 @@ export function moveBlock(actor) {
   return null;
 }
 
+/** The Foundry regions that make a point of the scene difficult to cross ("modifyMovementCost", or named so). */
+export function difficultAt(point, scene = canvas?.scene) {
+  for (const region of scene?.regions ?? []) {
+    const cost = region.behaviors?.find(b => (b.type === "modifyMovementCost") && !b.disabled);
+    const named = /terreno dif[ií]cil|[aá]gua|\brio\b|\blago\b|\bmar\b/i.test(region.name ?? "");
+    const hard = cost ? (Number(cost.system?.difficulties?.walk ?? 1) > 1) : named;
+    if (!hard) continue;
+    try {
+      if (region.testPoint({ ...point, elevation: region.elevation?.bottom ?? 0 })) return /[aá]gua|\brio\b|\blago\b|\bmar\b/i.test(region.name ?? "") ? "agua" : "terra";
+    } catch(err) { continue; }
+  }
+  return null;
+}
+/** Does this actor ignore the cost of that terrain? */
+export function ignoresTerrain(actor, terrain) {
+  const s = effectStacks(actor);
+  if (s.voador || s.subterraneo) return true;
+  return !!CONFIG.GM?.surefoot?.some(fn => { try { return fn(actor, terrain); } catch(err) { return false; } });
+}
+
 /** A cell is free when no other token stands on it. */
 function cellFree(doc, x, y) {
   const me = cellsOf(doc, x, y);

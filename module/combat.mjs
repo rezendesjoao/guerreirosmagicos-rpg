@@ -257,7 +257,8 @@ async function offerOpportunity(doc, from) {
     if (s.inconsciente || s.morto || s.sono || s.sonolento || s.congelado || s.desorientar || s.voador || s.plasma || s.desabilitado) continue;
     const before = squares(t, doc, null, from);
     const after = squares(t, doc);
-    const arms = (await meleeWeapons(a)).filter(w => reachSet(w).has(before) && !reachSet(w).has(after) && (after > before));
+    const threat = w => { const set = new Set(reachSet(w)); CONFIG.GM?.threatReach?.(a, w, set); return set; };
+    const arms = (await meleeWeapons(a)).filter(w => threat(w).has(before) && !threat(w).has(after) && (after > before));
     if (!arms.length || (tokenOfActor(a) === doc)) continue;
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: a }), whisper: owners(a),
@@ -553,12 +554,19 @@ export function registerCombat() {
     const actor = doc.actor;
     if (!actor || operation?.gmForced) return;
     const from = { x: movement?.origin?.x ?? doc.x, y: movement?.origin?.y ?? doc.y };
-    if (user?.isSelf && counting(actor)) {
+    // The walk tracker (masteries.mjs) hears the same hook: let it count this step first
+    await null;
+    if ((user?.isSelf ?? (user === game.user.id)) && counting(actor) && !operation?.gmFree) {
       const used = usedOf(actor);
+      const walked = CONFIG.GM?.walked?.(doc) ?? 0;
+      const pace = actor.system.deslocamento?.value ?? 4;
       if (!used.movimento) {
         await setUsed(actor, { movimento: 1 });
         await fire("moveAction", actor);
-      } else if (!used.padrao && CONFIG.GM?.walked && (CONFIG.GM.walked(doc) > (actor.system.deslocamento?.value ?? 4))) {
+      }
+      const most = (pace * 2) + (CONFIG.GM?.runBonus?.(actor) ?? 0);
+      if (walked > most) ui.notifications.warn(F("GM.Class.tooFar", { name: doc.name, n: walked, max: most }));
+      if (!used.padrao && !usedOf(actor).padrao && (walked > pace)) {
         // Past the deslocamento it is a Corrida: the Padrão became a second movement
         await setUsed(actor, { padrao: 1, corrida: 1 });
         await fire("moveAction", actor);

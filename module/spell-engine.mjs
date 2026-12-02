@@ -390,6 +390,8 @@ export class Cast {
     return list.filter(t => !out.includes(t));
   }
   get reach() { return reachOf(this.item); }
+  /** What a range becomes for this casting (Fio Âmbar: +1). */
+  far(range) { return range + ((this.data?.fio === "ambar") ? 1 : 0); }
   get name() { return this.item.name; }
 
   /** A formula with the caster's attributes as numbers (for what a zone or a mark rolls later). */
@@ -407,7 +409,7 @@ export class Cast {
   }
 
   /** Within reach (squares, diagonal = 2)? */
-  within(tok, range = this.reach) { return !this.token || (squares(this.token, tok) <= range); }
+  within(tok, range = this.reach) { return !this.token || (squares(this.token, tok) <= this.far(range)); }
 
   /**
    * The aimed targets within reach: `min` needed (warns and returns null when missing), at most `max`; `self` lets the
@@ -422,7 +424,7 @@ export class Cast {
       list = list.filter(t => actorOfToken(t) !== this.caster);
     }
     const far = list.filter(t => !this.within(t, range) && (actorOfToken(t) !== this.caster));
-    for (const t of far) ui.notifications.warn(F("GM.Spell.outOfRange", { name: t.name, n: range }));
+    for (const t of far) ui.notifications.warn(F("GM.Spell.outOfRange", { name: t.name, n: this.far(range) }));
     list = list.filter(t => !far.includes(t));
     if (list.length < min) {
       ui.notifications.warn(F(min > 1 ? "GM.Spell.needTargets" : "GM.Spell.needTarget", { spell: this.name, n: min }));
@@ -437,7 +439,7 @@ export class Cast {
     const path = pathCells(cellOf(this.token), cellOf(target)).slice(1);
     for (const cell of path) {
       const hit = sceneTokens().find(t => (t !== this.token) && covers(t, [cell]));
-      if (hit) return (squares(this.token, hit) <= range) ? hit : null;
+      if (hit) return (squares(this.token, hit) <= this.far(range)) ? hit : null;
     }
     return target;
   }
@@ -654,7 +656,10 @@ export function registerEngineOps() {
     let folder = game.folders.find(f => (f.type === "Actor") && f.getFlag(SYSTEM_ID, "summons"));
     folder ??= await Folder.create({ name: L("GM.Spell.summonFolder"), type: "Actor", color: "#5a3fb0", flags: { [SYSTEM_ID]: { summons: true } } });
     const a = def.attrs ?? {};
-    const energia = Math.max(1, def.energia ?? 1);
+    // Estrutura Viva (Aeterós): what it makes is sturdier
+    const maker = def.by ? fromUuidSync(def.by) : null;
+    const sturdy = (def.object && maker && CONFIG.GM?.sturdyMaker?.(maker)) ? (await new Roll("1d6").evaluate()).total : 0;
+    const energia = Math.max(1, (def.energia ?? 1) + sturdy);
     const resiliencia = 0;
     const actor = await Actor.create({
       name: def.name, type: "character", img: def.img ?? "icons/svg/mystery-man.svg", folder: folder.id,
@@ -674,6 +679,24 @@ export function registerEngineOps() {
     }
     const s = scene.grid.size;
     const td = await actor.getTokenDocument({ x: def.cell.c * s, y: def.cell.r * s, disposition: def.disposition, actorLink: true, alpha: def.alpha ?? 1 });
+    await scene.createEmbeddedDocuments("Token", [td.toObject()]);
+  });
+  // A creature of the Bestiário (a Mesalfo), conjured beside its summoner
+  registerGMOp("summonCreature", async (sceneUuid, packUuid, def) => {
+    const scene = await fromUuid(sceneUuid);
+    const from = await fromUuid(packUuid);
+    if (!scene || !from) return;
+    let folder = game.folders.find(f => (f.type === "Actor") && f.getFlag(SYSTEM_ID, "summons"));
+    folder ??= await Folder.create({ name: L("GM.Spell.summonFolder"), type: "Actor", color: "#5a3fb0", flags: { [SYSTEM_ID]: { summons: true } } });
+    const data = from.toObject();
+    delete data._id;
+    const actor = await Actor.create(foundry.utils.mergeObject(data, {
+      folder: folder.id, ownership: { default: 0, ...Object.fromEntries((def.owners ?? []).map(id => [id, 3])) },
+      prototypeToken: { actorLink: true, disposition: def.disposition },
+      flags: { [SYSTEM_ID]: { summon: { kind: def.kind, by: def.by, spell: def.spell, object: false, until: null, data: {} } } }
+    }));
+    const s = scene.grid.size;
+    const td = await actor.getTokenDocument({ x: def.cell.c * s, y: def.cell.r * s, disposition: def.disposition, actorLink: true });
     await scene.createEmbeddedDocuments("Token", [td.toObject()]);
   });
   registerGMOp("despawn", async tokenUuid => {

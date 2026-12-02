@@ -14,6 +14,7 @@ import { effectStacks } from "./data.mjs";
 import { EFFECTS, applyDamage, applyEffect, applyHealing, gainMana, onTrigger, report, setStacks, write } from "./effects.mjs";
 import { squares } from "./grid.mjs";
 import { actorOfToken, attributeValue, resolveFormula, rollTest, tokenOfActor } from "./rolls.mjs";
+import { spendTurnAction } from "./combat.mjs";
 import { ZONES, boxAround, boxAt, choose, covers, createZone, pickFrom, rectCells, sceneTokens } from "./spell-engine.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -311,6 +312,7 @@ async function craftOrUse(actor, cat, key, title) {
     const id = (stock.length === 1) ? stock[0].id : await pickFrom(title, T("alc.which"), stock.map(i => ({ value: i.id, label: `${i.name} ×${i.system.quantidade ?? 1}` })));
     const item = actor.items.get(id);
     if (!item) return null;
+    if (!(await spendTurnAction(actor, "movimento", title))) return null;
     const f = item.getFlag(SYSTEM_ID, "alquimia");
     const done = await applyProduct(actor, cat, f.recipe, f.second);
     if (done !== false) await spendProduct(item);
@@ -319,6 +321,7 @@ async function craftOrUse(actor, cat, key, title) {
   const recipe = await pickRecipe(actor, cat, title);
   if (!recipe) return null;
   let second = null;
+  if (!(await spendTurnAction(actor, "padrao", title))) return null;
   const mats = [...recipeMats(actor, cat, BOOKS[cat][recipe])];
   // Granadeiro · Dupla Reagência: two reagent fruits in one bomb (2 PEVs)
   if ((cat === "bomba") && H.knows(actor, "alquimia.granadeiro")) {
