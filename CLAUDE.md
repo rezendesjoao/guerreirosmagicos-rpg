@@ -40,6 +40,11 @@ ortografia corrigida.
   só para `flags.criatura`: corte circular, fundo branco (pedido do usuário), imagem dentro do círculo, altas alinhadas ao topo, anel ocupando o quadrado (`FILL`). O `build.mjs`
   põe o anel no pack; `dressOldTokens` veste uma vez por mundo (configuração `bordaBestiario`) as já importadas.
 
+- 1.0.3: o anel é o do sistema (`assets/tokens/border-token-base.png` + `.json`, config `guerreirosmagicos`, padrão de
+  `core.dynamicTokenRing`) e todo token com anel é cortado; o bit 0x80 troca o bege pela cor (`ring.colors.ring`; sem ela,
+  `mainColor`, lida dos pixels da imagem). Botão no Token HUD (`chooseColor`). Com outro anel escolhido nas configurações,
+  só as criaturas são cortadas.
+
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
   Percepção (mental desde a 0.3). Criação: 7 físicos, 7 mentais, 7 livres, no máximo 7 por atributo antes da herança;

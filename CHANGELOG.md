@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 — Borda nova e cor da borda
+
+- Os tokens com anel usam a borda do sistema (`assets/tokens/border-token-base.png`), que já vem escolhida nas
+  configurações do Foundry (Anel dinâmico: Guerreiros Mágicos).
+- **Cor da borda**: botão da paleta no menu do token (clique direito), com a opção de valer também nos próximos tokens da
+  ficha. Sem cor escolhida, a borda usa a cor predominante da imagem.
+
 ## 1.0.2 — Borda nos tokens do Bestiário
 
 - Toda criatura do Bestiário vem com o token já com borda (o anel dinâmico do próprio Foundry, sem módulo): a imagem é

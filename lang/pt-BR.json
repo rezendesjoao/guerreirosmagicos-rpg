@@ -1859,6 +1859,14 @@
         "criacaoMestre": "Abrir o assistente sozinho para o mestre",
         "criacaoMestreHint": "Ao abrir uma ficha não iniciada. Para os jogadores abre sempre."
       }
+    },
+    "Border": {
+      "ring": "Guerreiros Mágicos",
+      "color": "Cor da borda",
+      "hint": "Sem cor escolhida, a borda usa a cor predominante da imagem do token.",
+      "sheet": "Usar também nos próximos tokens desta ficha",
+      "use": "Usar esta cor",
+      "auto": "Cor da imagem"
     }
   }
 }
