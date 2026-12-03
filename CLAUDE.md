@@ -20,7 +20,7 @@ ortografia corrigida.
   7ª divindade não informada (a lista tem 7 nomes achados nos textos); Patrício soma 1.000 Zodia.
 - Pendentes do mestre: imagem dos cones (M3), ingredientes (A12), textos vazios (T5: Bardabim, Salahmaleko, Mômaro,
   Gatuno…), X6, G5 (não entendeu), Película contra tique (E12), atributos de Leanan Sidhe e Val Leo.
-- Conteúdo: `tools/bestiario.mjs`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
+- Conteúdo: `tools/bestiario.mjs` (+ `tools/roll20.mjs`), `tools/fichas.mjs`, `tools/mapas.py`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
   `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
 
 ## Criação e crescimento (2026-12-02, pedido do usuário: "bem rígido")
@@ -38,6 +38,19 @@ ortografia corrigida.
 - Magias por Maestria (1.0.4, regra do usuário): `spellCount` = ranque da disciplina − ranque da magia + 1 (cumulativo);
   `ARCANOS[].disciplina` liga a escola à Maestria; a magia escolhida leva `flags.escolhida` ("energia.E"), a de grimório não.
   Jogador não cria magia à mão nem apaga a escolhida (lock.mjs).
+
+## Mapas e Personagens (1.1.0, pedido de 2026-12-02)
+- `tools/mapas.py` (Python: Pillow + numpy; `python -I tools/mapas.py <zip>`, `MAPAS_REUSE=1` reaproveita os webp já
+  feitos) lê o zip do Roll20 (nomes em cp437), converte para `assets/mapas/<pasta>/*.webp` + `thumbs/` e escreve
+  `src/data/mapas.json`. A lista `SCENES` diz pasta, nome, fundo e peças (tiles ocultos); `SAME_AS` são as cópias
+  idênticas deixadas de fora; o script para se sobrar imagem sem cena. Grade: autocorrelação das bordas, 12 a 40
+  quadrados no lado menor (grade fina de 40 a 90 só com pontuação 1,3× maior); sem padrão, 20 quadrados (estimada).
+  Cena com 100 px por quadrado (a imagem é esticada), `tokenVision: false`. Nomes "Nova página" renomeados por mim
+  (Taverna, Templo Submerso na Selva, Ruínas do Jardim, Sala do Ritual).
+- `tools/fichas.mjs` lê `../fichas-professores-assistentes-alunos.txt` → `src/data/fichas.json`; o leitor de macros é o
+  do Bestiário, agora em `tools/roll20.mjs` (o `bestiario.json` sai idêntico). HP = o maior entre HP/Max Hp e Energia
+  Vital (quatro fichas discordam); Viridea, Prof. Brugavez e Jasper vieram sem atributos no export.
+- `build.mjs`: packs `personagens` (Actor, flag `npc`, `actorLink`) e `mapas` (Scene). `isRuled`/`isBlank` ignoram `npc`.
 
 ## Borda dos tokens do Bestiário (1.0.2)
 - `module/token-borda.mjs`: anel dinâmico do Foundry (`prototypeToken.ring`) com subclasses do anel e do shader (bit 0x40)

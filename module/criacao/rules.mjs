@@ -148,10 +148,11 @@ export const languageCount = maestria => 1 + Math.floor(GRADES.indexOf(maestria?
 
 /** A character with nothing made yet: no heritage type, no attribute, not a creature, not a summon. */
 export function isBlank(actor) {
-  return (actor?.type === "character") && !actor.getFlag(SYSTEM_ID, "criatura") && !actor.getFlag(SYSTEM_ID, "summon")
+  return (actor?.type === "character") && !actor.getFlag(SYSTEM_ID, "criatura") && !actor.getFlag(SYSTEM_ID, "summon") && !actor.getFlag(SYSTEM_ID, "npc")
     && !actor.getFlag(SYSTEM_ID, "criacao") && !actor.items.some(i => i.type === "linhagem")
     && !sum(PHYSICAL, actor._source.system.fisicos) && !sum(MAGICAL, actor._source.system.magicos);
 }
 
-/** A player's character, whose numbers follow the rules (not a creature nor a summon). */
-export const isRuled = actor => (actor?.type === "character") && !actor.getFlag(SYSTEM_ID, "criatura") && !actor.getFlag(SYSTEM_ID, "summon");
+/** A player's character, whose numbers follow the rules (not a creature, a summon nor an NPC of the Instituto). */
+export const isRuled = actor => (actor?.type === "character") && !actor.getFlag(SYSTEM_ID, "criatura") && !actor.getFlag(SYSTEM_ID, "summon")
+  && !actor.getFlag(SYSTEM_ID, "npc");

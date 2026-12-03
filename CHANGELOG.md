@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — Mapas e Personagens do Instituto
+
+- **Mapas** (compêndio de Cenas novo): os 200 arquivos do zip do Roll20 viraram 121 cenas em pastas — Instituto
+  V.A.R.E.T.A.A. (Áreas Comuns, Salas de Aula, Salas e Escritórios dos Professores, Treinamento), Arenas e Torneios,
+  Radiata e Florestas de Radia, Besna, Deserto, Cidades e Lugares, Templos e Santuários, Florestas e Covis, Mapas do
+  Mundo e Ilustrações e Cenas (sem grade). As peças soltas de cada página (tokens, tendas, caixotes, névoas, brasões)
+  entram como tiles ocultos no canto da cena; cópias idênticas ficaram de fora. Imagens em webp (`assets/mapas`).
+  A grade é detectada quando o mapa repete um padrão claro; nas outras 28 cenas é uma estimativa (20 quadrados no lado
+  menor, flag `gradeEstimada`): ajuste com Configurar Grade.
+- **Personagens do Instituto** (compêndio de Atores novo): 10 professores, 5 assistentes e 30 alunos lidos das fichas do
+  Roll20, com atributos, Energia Vital, Mana, ataques, magias (as do compêndio entram automatizadas), técnicas, ficha
+  (alcunha, idade, herança, divindade) e biografia. Tokens vinculados e neutros; ficam fora das regras de criação
+  (flag `npc`).
+
 ## 1.0.5 — Classes e heranças sem nada só no texto
 
 - **Heranças**: Tesouro Lendário do Kourós (+1d4 numa arma), Sauro Grande por clique, Armadura de Escamas barra também a

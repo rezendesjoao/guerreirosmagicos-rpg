@@ -438,6 +438,20 @@ const CREATURE_ICONS = {
   "Morto-Vivo": "icons/magic/death/skull-energy-light-purple.webp", "Goblinóides": "icons/creatures/mammals/rodent-rat-green.webp", "Daemon": "icons/magic/unholy/silhouette-light-fire-blue.webp"
 };
 const TECH_KIND_ICON = { passiva: "icons/magic/life/heart-cross-blue.webp", reacao: "icons/magic/defensive/shield-barrier-glowing-blue.webp" };
+/** The items of a sheet read from Roll20: a { ref } becomes the compendium's own item, the rest goes in as read. */
+function actorItems(aid, c, key, weaponIcon) {
+  return c.items.map((i, k) => {
+    const from = i.ref && compendium.get(`${i.ref.type}:${i.ref.name}`);
+    if (i.ref && !from) { console.warn(`! ${c.name}: ${i.ref.name} não está no compêndio`); return null; }
+    const iid = id(`${key}:${aid}:${i.ref?.name ?? i.name}:${k}`);
+    const type = from?.type ?? i.type;
+    const base = from ? { name: from.name, img: from.img, system: from.system } : {
+      name: i.name, system: i.system,
+      img: type === "arma" ? weaponIcon : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
+    };
+    return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: {} };
+  }).filter(Boolean);
+}
 const bestiario = read("bestiario.json");
 const bestiarioDocs = [];
 const creatureFolders = new Map();
@@ -460,23 +474,66 @@ for (const c of bestiario.criaturas) {
   const folderId = creatureFolder(c.pasta);
   const core = CREATURE_ICONS[c.pasta[0]];
   const img = c.img || ((core && exists(core)) ? core : "icons/svg/mystery-man.svg");
-  const items = c.items.map((i, k) => {
-    const from = i.ref && compendium.get(`${i.ref.type}:${i.ref.name}`);
-    if (i.ref && !from) { console.warn(`! ${c.name}: ${i.ref.name} não está no compêndio`); return null; }
-    const iid = id(`criatura:${aid}:${i.ref?.name ?? i.name}:${k}`);
-    const type = from?.type ?? i.type;
-    const base = from ? { name: from.name, img: from.img, system: from.system } : {
-      name: i.name, system: i.system,
-      img: type === "arma" ? "icons/creatures/claws/claw-curved-jagged-gray.webp" : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
-    };
-    return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: {} };
-  }).filter(Boolean);
+  const items = actorItems(aid, c, "criatura", "icons/creatures/claws/claw-curved-jagged-gray.webp");
   bestiarioDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: [],
     prototypeToken: { name: c.name, actorLink: false, disposition: -1, displayName: 20, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: { criatura: c.criatura } }
   });
 }
+
+// ---------------------------------------------------------------------------------------------------- Personagens
+// The teachers, assistants and students of the Instituto (tools/fichas.mjs): named NPCs, linked tokens, neutral
+const PEOPLE_FOLDERS = ["Professores", "Assistentes", "Alunos"];
+const personagemDocs = PEOPLE_FOLDERS.map((name, i) => {
+  const fid = id(`folder:personagens:${name}`);
+  return { _id: fid, _key: `!folders!${fid}`, name, type: "Actor", folder: null, sorting: "a", sort: (i + 1) * 1000, color: null, flags: {} };
+});
+const NPC_WEAPON = exists("icons/weapons/swords/sword-guard-steel-green.webp") ? "icons/weapons/swords/sword-guard-steel-green.webp" : "icons/svg/sword.svg";
+for (const c of read("fichas.json")) {
+  const aid = id(`personagem:${[...c.pasta, c.name].join("/")}`);
+  const img = "icons/svg/mystery-man.svg";
+  personagemDocs.push({
+    _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: id(`folder:personagens:${c.pasta[0]}`), sort: 0,
+    system: c.system, items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
+    prototypeToken: { name: c.name, actorLink: true, disposition: 0, displayName: 30, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
+    flags: { guerreirosmagicos: { npc: c.npc } }
+  });
+}
+
+// ---------------------------------------------------------------------------------------------------- Mapas
+// The scenes of the campaign (tools/mapas.py): a folder per place, the loose pieces of a Roll20 page as hidden tiles
+const mapaDocs = [];
+const mapFolders = new Map();
+const mapFolder = parts => {
+  let parent = null;
+  parts.forEach((name, k) => {
+    const key = parts.slice(0, k + 1).join("/");
+    if (!mapFolders.has(key)) {
+      const fid = id(`folder:mapas:${key}`);
+      mapFolders.set(key, fid);
+      mapaDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Scene", folder: parent, sorting: "m", sort: mapFolders.size * 100, color: null, flags: {} });
+    }
+    parent = mapFolders.get(key);
+  });
+  return parent;
+};
+const SYS = "systems/guerreirosmagicos";
+read("mapas.json").forEach((m, i) => {
+  const sid = id(`mapa:${m.name}`);
+  const tiles = m.tiles.map((t, k) => {
+    const tid = id(`mapa:${m.name}:tile:${k}`);
+    return { _id: tid, _key: `!scenes.tiles!${sid}.${tid}`, texture: { src: `${SYS}/${t.img}` }, x: t.x, y: t.y, width: t.width, height: t.height, hidden: true, sort: k, flags: {} };
+  });
+  const battle = m.grid.type === 1;
+  mapaDocs.push({
+    _id: sid, _key: `!scenes!${sid}`, name: m.name, folder: mapFolder(m.pasta), sort: i * 10, navigation: false, active: false,
+    background: { src: `${SYS}/${m.img}` }, thumb: `${SYS}/${m.thumb}`, width: m.width, height: m.height, padding: battle ? 0.1 : 0, backgroundColor: "#0b1020",
+    grid: { type: m.grid.type, size: m.grid.size, distance: 1.5, units: "m" }, tokenVision: false, fog: { exploration: false },
+    tiles, tokens: [], walls: [], lights: [], sounds: [], notes: [], drawings: [], templates: [], regions: [],
+    flags: { guerreirosmagicos: { origem: m.origem, gradeEstimada: m.grid.estimada } }
+  });
+});
 
 // ---------------------------------------------------------------------------------------------------- Materiais
 const materiais = read("materiais.json");
@@ -546,6 +603,8 @@ read("legados.json").forEach((l, i) => {
 
 const counts = {
   bestiario: writePack("bestiario", bestiarioDocs),
+  personagens: writePack("personagens", personagemDocs),
+  mapas: writePack("mapas", mapaDocs),
   materiais: writePack("materiais", materialDocs),
   herancas: writePack("herancas", herancaDocs),
   regras: writePack("regras", journals),

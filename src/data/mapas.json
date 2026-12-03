@@ -1,0 +1,2591 @@
+[
+ {
+  "name": "Entrada",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/entrada.webp",
+  "thumb": "assets/mapas/thumbs/entrada.webp",
+  "width": 2000,
+  "height": 2787,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Entrada.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Vestíbulo",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/vestibulo.webp",
+  "thumb": "assets/mapas/thumbs/vestibulo.webp",
+  "width": 3600,
+  "height": 6400,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Vestíbulo.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Hall",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/hall.webp",
+  "thumb": "assets/mapas/thumbs/hall.webp",
+  "width": 2000,
+  "height": 4000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Hall.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Hall (2)",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/hall-2.webp",
+  "thumb": "assets/mapas/thumbs/hall-2.webp",
+  "width": 2000,
+  "height": 3574,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Hall (2).jpg",
+  "tiles": []
+ },
+ {
+  "name": "Corredor das Memórias",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/corredor-memorias.webp",
+  "thumb": "assets/mapas/thumbs/corredor-das-memorias.webp",
+  "width": 2000,
+  "height": 3958,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Corredor Memórias.png",
+  "tiles": []
+ },
+ {
+  "name": "Refeitório",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/refeitorio.webp",
+  "thumb": "assets/mapas/thumbs/refeitorio.webp",
+  "width": 1408,
+  "height": 2042,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Refeitório.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sacada do Instituto",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sacada-do-instituto.webp",
+  "thumb": "assets/mapas/thumbs/sacada-do-instituto.webp",
+  "width": 2600,
+  "height": 4301,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sacada do Instituto.png",
+  "tiles": []
+ },
+ {
+  "name": "Biblioteca",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/library.webp",
+  "thumb": "assets/mapas/thumbs/biblioteca.webp",
+  "width": 2000,
+  "height": 3651,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Library.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Reuniões",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/meeting-room.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-reunioes.webp",
+  "width": 1600,
+  "height": 1600,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Meeting Room.png",
+  "tiles": []
+ },
+ {
+  "name": "Enfermaria 1",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/enfermaria-01.webp",
+  "thumb": "assets/mapas/thumbs/enfermaria-1.webp",
+  "width": 2362,
+  "height": 4559,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Enfermaria - 01.png",
+  "tiles": []
+ },
+ {
+  "name": "Enfermaria 2",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/enfermaria-02.webp",
+  "thumb": "assets/mapas/thumbs/enfermaria-2.webp",
+  "width": 2380,
+  "height": 4606,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Enfermaria - 02.png",
+  "tiles": []
+ },
+ {
+  "name": "Quartos",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Áreas Comuns"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/quartos.webp",
+  "thumb": "assets/mapas/thumbs/quartos.webp",
+  "width": 1400,
+  "height": 2401,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Quartos.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sala Clássica",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-classica.webp",
+  "thumb": "assets/mapas/thumbs/sala-classica.webp",
+  "width": 2000,
+  "height": 2231,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Sala Clássica.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sala Seminário",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-seminario.webp",
+  "thumb": "assets/mapas/thumbs/sala-seminario.webp",
+  "width": 2000,
+  "height": 2753,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Sala Seminário.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Estudos",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-de-estudos.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-estudos.webp",
+  "width": 2800,
+  "height": 3200,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala de Estudos.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Sala Jardineira",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-jardineira.webp",
+  "thumb": "assets/mapas/thumbs/sala-jardineira.webp",
+  "width": 3700,
+  "height": 6596,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala Jardineira.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Aula Árvore",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-de-aula-arvore.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-aula-arvore.webp",
+  "width": 1800,
+  "height": 2598,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala de Aula Árvore.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Aula da Faragonda",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-de-aula-faragonda.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-aula-da-faragonda.webp",
+  "width": 3210,
+  "height": 4596,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala de Aula Faragonda.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Mesalfos",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-mesalfos.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-mesalfos.webp",
+  "width": 1800,
+  "height": 2400,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala Mesalfos.png",
+  "tiles": []
+ },
+ {
+  "name": "Laboratório das Hortênsias",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/laboratorio-das-hortencias.webp",
+  "thumb": "assets/mapas/thumbs/laboratorio-das-hortensias.webp",
+  "width": 2000,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Laboratório das Hortências.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Aula do Jekill",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas de Aula"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/eldoria-jekill-classroom.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-aula-do-jekill.webp",
+  "width": 3600,
+  "height": 5195,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Eldoria - Jekill Classroom.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala do Bamvroz",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/bamvros-room.webp",
+  "thumb": "assets/mapas/thumbs/sala-do-bamvroz.webp",
+  "width": 2000,
+  "height": 2790,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Bamvros Room.png",
+  "tiles": []
+ },
+ {
+  "name": "Dojo do Kanesada",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/dojo-kanesada.webp",
+  "thumb": "assets/mapas/thumbs/dojo-do-kanesada.webp",
+  "width": 3429,
+  "height": 6117,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Dojo - Kanesada.png",
+  "tiles": []
+ },
+ {
+  "name": "Dojo do Kanesada (interior)",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/dojo-in-kanesada.webp",
+  "thumb": "assets/mapas/thumbs/dojo-do-kanesada-interior.webp",
+  "width": 2000,
+  "height": 3335,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Dojo In - Kanesada.png",
+  "tiles": []
+ },
+ {
+  "name": "Escritório da Faragonda",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/office-faragonda.webp",
+  "thumb": "assets/mapas/thumbs/escritorio-da-faragonda.webp",
+  "width": 2000,
+  "height": 2452,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Office Faragonda.png",
+  "tiles": []
+ },
+ {
+  "name": "Acervo da Madame Prudaj",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/prudaj-acervo-room.webp",
+  "thumb": "assets/mapas/thumbs/acervo-da-madame-prudaj.webp",
+  "width": 2000,
+  "height": 2680,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Prudaj Acervo Room.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala da Viridea 1",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-da-viridea-01.webp",
+  "thumb": "assets/mapas/thumbs/sala-da-viridea-1.webp",
+  "width": 2000,
+  "height": 5107,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Sala da Viridea - 01.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala da Viridea 2",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-da-viridea-02.webp",
+  "thumb": "assets/mapas/thumbs/sala-da-viridea-2.webp",
+  "width": 2000,
+  "height": 5110,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Sala da Viridea - 02.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala da Viridea 3",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-da-viridea-03.webp",
+  "thumb": "assets/mapas/thumbs/sala-da-viridea-3.webp",
+  "width": 2000,
+  "height": 5100,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala da Viridea - 03.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala da Iridessa",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-de-iridessa.webp",
+  "thumb": "assets/mapas/thumbs/sala-da-iridessa.webp",
+  "width": 2000,
+  "height": 2667,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Sala de Iridessa.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala do Voltenbrig",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/sala-do-voltenbrig.webp",
+  "thumb": "assets/mapas/thumbs/sala-do-voltenbrig.webp",
+  "width": 2543,
+  "height": 3391,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Sala do Voltenbrig.png",
+  "tiles": []
+ },
+ {
+  "name": "Templo do Voltenbrig",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/templo-voltenbrig.webp",
+  "thumb": "assets/mapas/thumbs/templo-do-voltenbrig.webp",
+  "width": 2512,
+  "height": 4763,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Templo Voltenbrig.png",
+  "tiles": [
+   {
+    "img": "assets/mapas/instituto-v-a-r-e-t-a-a/copia-de-templo-voltenbrig.webp",
+    "x": 0,
+    "y": 0,
+    "width": 4763,
+    "height": 4763
+   }
+  ]
+ },
+ {
+  "name": "Escritório do Jekill",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/eldoria-jekill-office.webp",
+  "thumb": "assets/mapas/thumbs/escritorio-do-jekill.webp",
+  "width": 1800,
+  "height": 2201,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Eldoria - Jekill Office.png",
+  "tiles": []
+ },
+ {
+  "name": "Escritório",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/escritorio.webp",
+  "thumb": "assets/mapas/thumbs/escritorio.webp",
+  "width": 1600,
+  "height": 1600,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Escritório.png",
+  "tiles": []
+ },
+ {
+  "name": "Escritório sem Dono",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/escritorio-sem-dono.webp",
+  "thumb": "assets/mapas/thumbs/escritorio-sem-dono.webp",
+  "width": 5500,
+  "height": 5500,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Escritório - Sem dono.png",
+  "tiles": []
+ },
+ {
+  "name": "Office",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Salas e Escritórios dos Professores"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/office.webp",
+  "thumb": "assets/mapas/thumbs/office.webp",
+  "width": 2714,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Office.png",
+  "tiles": []
+ },
+ {
+  "name": "Áreas de Teste",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Treinamento"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/areas-de-teste.webp",
+  "thumb": "assets/mapas/thumbs/areas-de-teste.webp",
+  "width": 3000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Áreas de Teste.webp",
+  "tiles": []
+ },
+ {
+  "name": "Floresta de Treinamento",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Treinamento"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/floresta-de-treimento-01.webp",
+  "thumb": "assets/mapas/thumbs/floresta-de-treinamento.webp",
+  "width": 3644,
+  "height": 3644,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta de Treimento - 01.webp",
+  "tiles": [
+   {
+    "img": "assets/mapas/instituto-v-a-r-e-t-a-a/floresta-de-treimento-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 534,
+    "height": 534
+   }
+  ]
+ },
+ {
+  "name": "Portal da Floresta dos Mesalfos",
+  "pasta": [
+   "Instituto V.A.R.E.T.A.A.",
+   "Treinamento"
+  ],
+  "img": "assets/mapas/instituto-v-a-r-e-t-a-a/portal-do-mesalfos-forest.webp",
+  "thumb": "assets/mapas/thumbs/portal-da-floresta-dos-mesalfos.webp",
+  "width": 6382,
+  "height": 8510,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Portal do Mesalfos Forest.png",
+  "tiles": []
+ },
+ {
+  "name": "Arena",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/arena.webp",
+  "thumb": "assets/mapas/thumbs/arena.webp",
+  "width": 4300,
+  "height": 2801,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Arena.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Arena Celestial",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/arena-celestial.webp",
+  "thumb": "assets/mapas/thumbs/arena-celestial.webp",
+  "width": 1800,
+  "height": 2996,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Arena Celestial.png",
+  "tiles": []
+ },
+ {
+  "name": "Arena dos Elementos",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/arena-elements.webp",
+  "thumb": "assets/mapas/thumbs/arena-dos-elementos.webp",
+  "width": 2020,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Arena Elements.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Arena do Submundo",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/arena-do-submundo.webp",
+  "thumb": "assets/mapas/thumbs/arena-do-submundo.webp",
+  "width": 2667,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Arena do Submundo.webp",
+  "tiles": []
+ },
+ {
+  "name": "Arena das Quatro Regiões",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/four-regions-arena.webp",
+  "thumb": "assets/mapas/thumbs/arena-das-quatro-regioes.webp",
+  "width": 2000,
+  "height": 2105,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Four Regions Arena.png",
+  "tiles": []
+ },
+ {
+  "name": "Coliseu 1",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/coliseu-01.webp",
+  "thumb": "assets/mapas/thumbs/coliseu-1.webp",
+  "width": 3466,
+  "height": 2400,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Coliseu - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Coliseu 2",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/coliseu-02.webp",
+  "thumb": "assets/mapas/thumbs/coliseu-2.webp",
+  "width": 2800,
+  "height": 4000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Coliseu - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Coliseu 3",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/coliseu-03.webp",
+  "thumb": "assets/mapas/thumbs/coliseu-3.webp",
+  "width": 2000,
+  "height": 2124,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Coliseu - 03.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Shiranui",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/shiranui.webp",
+  "thumb": "assets/mapas/thumbs/shiranui.webp",
+  "width": 2362,
+  "height": 3320,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Shiranui.png",
+  "tiles": []
+ },
+ {
+  "name": "Provação de Shiranui",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/shiranui-trial.webp",
+  "thumb": "assets/mapas/thumbs/provacao-de-shiranui.webp",
+  "width": 3700,
+  "height": 5203,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Shiranui Trial.png",
+  "tiles": []
+ },
+ {
+  "name": "Batalha Espacial",
+  "pasta": [
+   "Arenas e Torneios"
+  ],
+  "img": "assets/mapas/arenas-e-torneios/space-battle.webp",
+  "thumb": "assets/mapas/thumbs/batalha-espacial.webp",
+  "width": 6400,
+  "height": 9197,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Space Battle.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Radiata",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radiata.webp",
+  "thumb": "assets/mapas/thumbs/radiata.webp",
+  "width": 10400,
+  "height": 7800,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radiata.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Radiata — Floresta da Ponte",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radiata-floresta-ponte.webp",
+  "thumb": "assets/mapas/thumbs/radiata-floresta-da-ponte.webp",
+  "width": 2200,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radiata Floresta Ponte.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Teatro Vancoor 1",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radia-teatro-vancoor-01.webp",
+  "thumb": "assets/mapas/thumbs/teatro-vancoor-1.webp",
+  "width": 1500,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radia - Teatro Vancoor - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Teatro Vancoor 2",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radia-teatro-vancoor-02.webp",
+  "thumb": "assets/mapas/thumbs/teatro-vancoor-2.webp",
+  "width": 2698,
+  "height": 2024,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radia - Teatro Vancoor - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Criaturas Misteriosas (estalagem)",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radia-criaturas-misteriosas-01.webp",
+  "thumb": "assets/mapas/thumbs/criaturas-misteriosas-estalagem.webp",
+  "width": 3200,
+  "height": 2802,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radia - Criaturas Misteriosas - 01.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/radia-criaturas-misteriosas-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 2286,
+    "height": 2286
+   }
+  ]
+ },
+ {
+  "name": "Criaturas Misteriosas — Frente",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/criaturas-misteriosas-new-frente.webp",
+  "thumb": "assets/mapas/thumbs/criaturas-misteriosas-frente.webp",
+  "width": 2000,
+  "height": 3554,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Criaturas Misteriosas New - Frente.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Criaturas Misteriosas — Dia",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/criaturas-misteriosas-new-01.webp",
+  "thumb": "assets/mapas/thumbs/criaturas-misteriosas-dia.webp",
+  "width": 2500,
+  "height": 5000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Criaturas Misteriosas New - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Criaturas Misteriosas — Noite",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/criaturas-misteriosas-new-02.webp",
+  "thumb": "assets/mapas/thumbs/criaturas-misteriosas-noite.webp",
+  "width": 2000,
+  "height": 4000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Criaturas Misteriosas New - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Lobos Famintos 1",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radia-lobos-famintos-01.webp",
+  "thumb": "assets/mapas/thumbs/lobos-famintos-1.webp",
+  "width": 2100,
+  "height": 3499,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radia - Lobos Famintos - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Lobos Famintos 2",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/radia-lobos-famintos-02.webp",
+  "thumb": "assets/mapas/thumbs/lobos-famintos-2.webp",
+  "width": 4000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Radia - Lobos Famintos - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Floresta de Radia — Rio",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-river.webp",
+  "thumb": "assets/mapas/thumbs/floresta-de-radia-rio.webp",
+  "width": 2200,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta Radia - River.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Floresta de Radia — Caravana",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-01.webp",
+  "thumb": "assets/mapas/thumbs/floresta-de-radia-caravana.webp",
+  "width": 3641,
+  "height": 2791,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta Radia - Caravana - 01.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 1422,
+    "height": 1422
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-03.webp",
+    "x": 1422,
+    "y": 0,
+    "width": 1422,
+    "height": 1422
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-04.webp",
+    "x": 0,
+    "y": 1422,
+    "width": 3641,
+    "height": 850
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-05.webp",
+    "x": 0,
+    "y": 2272,
+    "width": 1116,
+    "height": 2354
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-06.webp",
+    "x": 1116,
+    "y": 2272,
+    "width": 711,
+    "height": 711
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-07.webp",
+    "x": 1827,
+    "y": 2272,
+    "width": 1422,
+    "height": 715
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-08.webp",
+    "x": 0,
+    "y": 4626,
+    "width": 597,
+    "height": 612
+   },
+   {
+    "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-caravana-09.webp",
+    "x": 597,
+    "y": 4626,
+    "width": 1067,
+    "height": 722
+   }
+  ]
+ },
+ {
+  "name": "Floresta de Radia — Culto",
+  "pasta": [
+   "Radiata e Florestas de Radia"
+  ],
+  "img": "assets/mapas/radiata-e-florestas-de-radia/floresta-radia-worship.webp",
+  "thumb": "assets/mapas/thumbs/floresta-de-radia-culto.webp",
+  "width": 3400,
+  "height": 5098,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta Radia - Worship.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Besna — Cidade 1",
+  "pasta": [
+   "Besna"
+  ],
+  "img": "assets/mapas/besna/besna-cidade-01.webp",
+  "thumb": "assets/mapas/thumbs/besna-cidade-1.webp",
+  "width": 2000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Besna - Cidade - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Besna — Cidade 2",
+  "pasta": [
+   "Besna"
+  ],
+  "img": "assets/mapas/besna/besna-cidade-02.webp",
+  "thumb": "assets/mapas/thumbs/besna-cidade-2.webp",
+  "width": 2000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Besna - Cidade - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Besna — Caverna",
+  "pasta": [
+   "Besna"
+  ],
+  "img": "assets/mapas/besna/besna-caverna.webp",
+  "thumb": "assets/mapas/thumbs/besna-caverna.webp",
+  "width": 2465,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Besna - Caverna.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Besna — Ataque",
+  "pasta": [
+   "Besna"
+  ],
+  "img": "assets/mapas/besna/besna-cidade-01.webp",
+  "thumb": "assets/mapas/thumbs/besna-ataque.webp",
+  "width": 2000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Besna - Ataque - 04.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/besna/besna-cidade-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 2000,
+    "height": 3000
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-01.webp",
+    "x": 0,
+    "y": 3000,
+    "width": 908,
+    "height": 908
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-02.webp",
+    "x": 908,
+    "y": 3000,
+    "width": 908,
+    "height": 908
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-05.webp",
+    "x": 0,
+    "y": 3908,
+    "width": 2979,
+    "height": 2979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-05.webp",
+    "x": 0,
+    "y": 6887,
+    "width": 2979,
+    "height": 2979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-07.webp",
+    "x": 0,
+    "y": 9866,
+    "width": 993,
+    "height": 954
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-08.webp",
+    "x": 993,
+    "y": 9866,
+    "width": 908,
+    "height": 908
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-09.webp",
+    "x": 0,
+    "y": 10820,
+    "width": 1156,
+    "height": 979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-10.webp",
+    "x": 0,
+    "y": 11799,
+    "width": 1156,
+    "height": 979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-09.webp",
+    "x": 0,
+    "y": 12778,
+    "width": 1156,
+    "height": 979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-10.webp",
+    "x": 0,
+    "y": 13757,
+    "width": 1156,
+    "height": 979
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-13.webp",
+    "x": 0,
+    "y": 14736,
+    "width": 2128,
+    "height": 1904
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-14.webp",
+    "x": 0,
+    "y": 16640,
+    "width": 2482,
+    "height": 2167
+   },
+   {
+    "img": "assets/mapas/besna/besna-ataque-14.webp",
+    "x": 0,
+    "y": 18807,
+    "width": 2482,
+    "height": 2167
+   }
+  ]
+ },
+ {
+  "name": "Deserto — Campo",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/deserto-campo.webp",
+  "thumb": "assets/mapas/thumbs/deserto-campo.webp",
+  "width": 5000,
+  "height": 5000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Deserto Campo.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Deserto — Colosso Destruído",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/deserto-colosso-destruido.webp",
+  "thumb": "assets/mapas/thumbs/deserto-colosso-destruido.webp",
+  "width": 3000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Deserto-Colosso Destruido.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Deserto — Meio",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/deserto-meio-01.webp",
+  "thumb": "assets/mapas/thumbs/deserto-meio.webp",
+  "width": 2502,
+  "height": 2622,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Deserto - Meio - 01.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/deserto/deserto-meio-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 2097,
+    "height": 3496
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-03.webp",
+    "x": 0,
+    "y": 3496,
+    "width": 884,
+    "height": 714
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-04.webp",
+    "x": 884,
+    "y": 3496,
+    "width": 1009,
+    "height": 769
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-05.webp",
+    "x": 0,
+    "y": 4265,
+    "width": 699,
+    "height": 699
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-06.webp",
+    "x": 0,
+    "y": 4964,
+    "width": 2797,
+    "height": 4195
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-07.webp",
+    "x": 0,
+    "y": 9159,
+    "width": 1398,
+    "height": 1398
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-08.webp",
+    "x": 0,
+    "y": 10557,
+    "width": 1493,
+    "height": 2002
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-09.webp",
+    "x": 0,
+    "y": 12559,
+    "width": 2557,
+    "height": 5114
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-10.webp",
+    "x": 0,
+    "y": 17673,
+    "width": 1398,
+    "height": 2607
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-11.webp",
+    "x": 0,
+    "y": 20280,
+    "width": 1398,
+    "height": 699
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-12.webp",
+    "x": 1398,
+    "y": 20280,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-13.webp",
+    "x": 0,
+    "y": 21279,
+    "width": 1398,
+    "height": 1398
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-14.webp",
+    "x": 1398,
+    "y": 21279,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-15.webp",
+    "x": 0,
+    "y": 22677,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-12.webp",
+    "x": 999,
+    "y": 22677,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-17.webp",
+    "x": 0,
+    "y": 23676,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-18.webp",
+    "x": 999,
+    "y": 23676,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-19.webp",
+    "x": 0,
+    "y": 24675,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-20.webp",
+    "x": 999,
+    "y": 24675,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-21.webp",
+    "x": 0,
+    "y": 25674,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-22.webp",
+    "x": 0,
+    "y": 26673,
+    "width": 1998,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-23.webp",
+    "x": 0,
+    "y": 27672,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-24.webp",
+    "x": 999,
+    "y": 27672,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-25.webp",
+    "x": 0,
+    "y": 28671,
+    "width": 2557,
+    "height": 2557
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-26.webp",
+    "x": 0,
+    "y": 31228,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-27.webp",
+    "x": 999,
+    "y": 31228,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-28.webp",
+    "x": 0,
+    "y": 32227,
+    "width": 999,
+    "height": 999
+   },
+   {
+    "img": "assets/mapas/deserto/copia-de-deserto-meio-29.webp",
+    "x": 999,
+    "y": 32227,
+    "width": 999,
+    "height": 999
+   }
+  ]
+ },
+ {
+  "name": "Entreposto de Nazim",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/entreposto-de-nazim-01.webp",
+  "thumb": "assets/mapas/thumbs/entreposto-de-nazim.webp",
+  "width": 2000,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Entreposto de Nazim - 01.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 700,
+    "height": 700
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-03.webp",
+    "x": 700,
+    "y": 0,
+    "width": 400,
+    "height": 400
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-04.webp",
+    "x": 1100,
+    "y": 0,
+    "width": 592,
+    "height": 576
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-03.webp",
+    "x": 0,
+    "y": 700,
+    "width": 400,
+    "height": 400
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-06.webp",
+    "x": 400,
+    "y": 700,
+    "width": 1440,
+    "height": 700
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-07.webp",
+    "x": 0,
+    "y": 1400,
+    "width": 870,
+    "height": 652
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-08.webp",
+    "x": 870,
+    "y": 1400,
+    "width": 820,
+    "height": 620
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-09.webp",
+    "x": 0,
+    "y": 2052,
+    "width": 740,
+    "height": 1148
+   },
+   {
+    "img": "assets/mapas/deserto/entreposto-de-nazim-10.webp",
+    "x": 0,
+    "y": 3200,
+    "width": 2170,
+    "height": 1472
+   }
+  ]
+ },
+ {
+  "name": "Oásis da Ondina",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/oasis-da-ondina.webp",
+  "thumb": "assets/mapas/thumbs/oasis-da-ondina.webp",
+  "width": 3200,
+  "height": 3200,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Oásis da Ondina.png",
+  "tiles": []
+ },
+ {
+  "name": "Zar-Quadim",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/zar-quadim.webp",
+  "thumb": "assets/mapas/thumbs/zar-quadim.webp",
+  "width": 1800,
+  "height": 1800,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Zar-Quadim.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Covil de Rambadu",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/covil-de-rambadu.webp",
+  "thumb": "assets/mapas/thumbs/covil-de-rambadu.webp",
+  "width": 2800,
+  "height": 5104,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Covil de Rambadu.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Ninho do Embaixador",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/ninho-do-embaixador.webp",
+  "thumb": "assets/mapas/thumbs/ninho-do-embaixador.webp",
+  "width": 1200,
+  "height": 2400,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Ninho do Embaixador.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Entrada da Cripta",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/entrada-da-cripta.webp",
+  "thumb": "assets/mapas/thumbs/entrada-da-cripta.webp",
+  "width": 1286,
+  "height": 1929,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Entrada da Cripta.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Cripta Real",
+  "pasta": [
+   "Deserto"
+  ],
+  "img": "assets/mapas/deserto/cripta-real.webp",
+  "thumb": "assets/mapas/thumbs/cripta-real.webp",
+  "width": 2337,
+  "height": 3239,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Cripta Real.png",
+  "tiles": []
+ },
+ {
+  "name": "Ducado Grão D'oro de Edelmar",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/ducado-grao-d-oro-de-edelmar.webp",
+  "thumb": "assets/mapas/thumbs/ducado-grao-d-oro-de-edelmar.webp",
+  "width": 7900,
+  "height": 7900,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Ducado Grão D'oro de Edelmar.webp",
+  "tiles": []
+ },
+ {
+  "name": "Mansão Khan",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/mansao-khan.webp",
+  "thumb": "assets/mapas/thumbs/mansao-khan.webp",
+  "width": 8800,
+  "height": 6801,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Mansão Khan.webp",
+  "tiles": []
+ },
+ {
+  "name": "Mercado Goblin",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/mercado-goblin.webp",
+  "thumb": "assets/mapas/thumbs/mercado-goblin.webp",
+  "width": 2000,
+  "height": 3355,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Mercado Goblin.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Outro Bairro",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/outro-bairro.webp",
+  "thumb": "assets/mapas/thumbs/outro-bairro.webp",
+  "width": 2000,
+  "height": 2666,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Outro Bairro.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Ruas (Noite)",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/ruas-noite-01.webp",
+  "thumb": "assets/mapas/thumbs/ruas-noite.webp",
+  "width": 4444,
+  "height": 3111,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Ruas - Noite - 01.webp",
+  "tiles": []
+ },
+ {
+  "name": "Ruas (Dia)",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/ruas-dia-02.webp",
+  "thumb": "assets/mapas/thumbs/ruas-dia.webp",
+  "width": 4444,
+  "height": 3111,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Ruas - Dia - 02.webp",
+  "tiles": []
+ },
+ {
+  "name": "Lojas",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/lojas.webp",
+  "thumb": "assets/mapas/thumbs/lojas.webp",
+  "width": 5168,
+  "height": 3445,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Lojas.webp",
+  "tiles": []
+ },
+ {
+  "name": "Taverna",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/nova-pagina-1.webp",
+  "thumb": "assets/mapas/thumbs/taverna.webp",
+  "width": 3000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Nova página 1.webp",
+  "tiles": [
+   {
+    "img": "assets/mapas/cidades-e-lugares/nova-pagina-1-2.webp",
+    "x": 0,
+    "y": 0,
+    "width": 3435,
+    "height": 2130
+   }
+  ]
+ },
+ {
+  "name": "Aeronave Pequena",
+  "pasta": [
+   "Cidades e Lugares"
+  ],
+  "img": "assets/mapas/cidades-e-lugares/aeronave-pequena.webp",
+  "thumb": "assets/mapas/thumbs/aeronave-pequena.webp",
+  "width": 2000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Aeronave Pequena.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Templo de Leharim",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/templo-de-leharim.webp",
+  "thumb": "assets/mapas/thumbs/templo-de-leharim.webp",
+  "width": 4400,
+  "height": 6795,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Templo de Leharim.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Templo",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/templo.webp",
+  "thumb": "assets/mapas/thumbs/templo.webp",
+  "width": 2000,
+  "height": 3152,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Templo.webp",
+  "tiles": []
+ },
+ {
+  "name": "Sala de Aaas",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/aaas-room.webp",
+  "thumb": "assets/mapas/thumbs/sala-de-aaas.webp",
+  "width": 2000,
+  "height": 3000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Aaas Room.png",
+  "tiles": []
+ },
+ {
+  "name": "Elysium 1",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/elysium-01.webp",
+  "thumb": "assets/mapas/thumbs/elysium-1.webp",
+  "width": 4700,
+  "height": 8083,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Elysium - 01.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Elysium 2",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/elysium-02.webp",
+  "thumb": "assets/mapas/thumbs/elysium-2.webp",
+  "width": 2000,
+  "height": 3393,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": true
+  },
+  "origem": "Elysium - 02.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Templo Submerso na Selva",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/nova-pagina-1-3.webp",
+  "thumb": "assets/mapas/thumbs/templo-submerso-na-selva.webp",
+  "width": 6000,
+  "height": 7000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Nova página 1 (3).webp",
+  "tiles": []
+ },
+ {
+  "name": "Ruínas do Jardim",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/nova-pagina-2.webp",
+  "thumb": "assets/mapas/thumbs/ruinas-do-jardim.webp",
+  "width": 3100,
+  "height": 3100,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Nova página 2.png",
+  "tiles": []
+ },
+ {
+  "name": "Sala do Ritual",
+  "pasta": [
+   "Templos e Santuários"
+  ],
+  "img": "assets/mapas/templos-e-santuarios/copia-de-nova-pagina-2.webp",
+  "thumb": "assets/mapas/thumbs/sala-do-ritual.webp",
+  "width": 2133,
+  "height": 2667,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Cópia de Nova página 2.webp",
+  "tiles": []
+ },
+ {
+  "name": "Floresta Corrompida",
+  "pasta": [
+   "Florestas e Covis"
+  ],
+  "img": "assets/mapas/florestas-e-covis/floresta-corrompida.webp",
+  "thumb": "assets/mapas/thumbs/floresta-corrompida.webp",
+  "width": 2200,
+  "height": 3300,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta Corrompida.webp",
+  "tiles": []
+ },
+ {
+  "name": "Floresta de Folhas Vermelhas",
+  "pasta": [
+   "Florestas e Covis"
+  ],
+  "img": "assets/mapas/florestas-e-covis/floresta-folhas-vermelhas.webp",
+  "thumb": "assets/mapas/thumbs/floresta-de-folhas-vermelhas.webp",
+  "width": 3400,
+  "height": 1507,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Floresta folhas vermelhas.webp",
+  "tiles": []
+ },
+ {
+  "name": "Ninho de Aranhas",
+  "pasta": [
+   "Florestas e Covis"
+  ],
+  "img": "assets/mapas/florestas-e-covis/ninho-de-aranhas.webp",
+  "thumb": "assets/mapas/thumbs/ninho-de-aranhas.webp",
+  "width": 4260,
+  "height": 3290,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Ninho de Aranhas.webp",
+  "tiles": []
+ },
+ {
+  "name": "Águas Termais",
+  "pasta": [
+   "Florestas e Covis"
+  ],
+  "img": "assets/mapas/florestas-e-covis/aguas-termais.webp",
+  "thumb": "assets/mapas/thumbs/aguas-termais.webp",
+  "width": 2800,
+  "height": 2000,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Águas Termais.webp",
+  "tiles": []
+ },
+ {
+  "name": "Lagoa de Lótus",
+  "pasta": [
+   "Florestas e Covis"
+  ],
+  "img": "assets/mapas/florestas-e-covis/lotus-lagoon.webp",
+  "thumb": "assets/mapas/thumbs/lagoa-de-lotus.webp",
+  "width": 2300,
+  "height": 4803,
+  "grid": {
+   "type": 1,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Lotus Lagoon.png",
+  "tiles": []
+ },
+ {
+  "name": "Mapa de Atária 3.0",
+  "pasta": [
+   "Mapas do Mundo"
+  ],
+  "img": "assets/mapas/mapas-do-mundo/mapa-ataria-3-0-01.webp",
+  "thumb": "assets/mapas/thumbs/mapa-de-ataria-3-0.webp",
+  "width": 2667,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Mapa Atária 3.0 - 01.jpg",
+  "tiles": [
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-ataria-3-0-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 820,
+    "height": 820
+   }
+  ]
+ },
+ {
+  "name": "Mapa Fabulosas",
+  "pasta": [
+   "Mapas do Mundo"
+  ],
+  "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-01.webp",
+  "thumb": "assets/mapas/thumbs/mapa-fabulosas.webp",
+  "width": 3556,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Mapa Fabulosas - 01.png",
+  "tiles": [
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 809,
+    "height": 809
+   },
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-03.webp",
+    "x": 809,
+    "y": 0,
+    "width": 809,
+    "height": 809
+   },
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-04.webp",
+    "x": 1618,
+    "y": 0,
+    "width": 809,
+    "height": 809
+   },
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-05.webp",
+    "x": 2427,
+    "y": 0,
+    "width": 809,
+    "height": 809
+   },
+   {
+    "img": "assets/mapas/mapas-do-mundo/mapa-fabulosas-06.webp",
+    "x": 0,
+    "y": 809,
+    "width": 809,
+    "height": 809
+   }
+  ]
+ },
+ {
+  "name": "Aidora-Chan",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/aidora-chan.webp",
+  "thumb": "assets/mapas/thumbs/aidora-chan.webp",
+  "width": 2000,
+  "height": 2934,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Aidora-Chan.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Trono de Arthur",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/arthur-throne.webp",
+  "thumb": "assets/mapas/thumbs/trono-de-arthur.webp",
+  "width": 3555,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Arthur Throne.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Capa 9 (1)",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/capa-9-edit-01.webp",
+  "thumb": "assets/mapas/thumbs/capa-9-1.webp",
+  "width": 2000,
+  "height": 4445,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Capa 9 Edit - 01.png",
+  "tiles": []
+ },
+ {
+  "name": "Capa 9 (2)",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/capa-9-edit-02.webp",
+  "thumb": "assets/mapas/thumbs/capa-9-2.webp",
+  "width": 2000,
+  "height": 4445,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Capa 9 Edit - 02.png",
+  "tiles": []
+ },
+ {
+  "name": "Capa 9 (3)",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/capa-9-edit-03.webp",
+  "thumb": "assets/mapas/thumbs/capa-9-3.webp",
+  "width": 2000,
+  "height": 4445,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Capa 9 Edit - 03.png",
+  "tiles": []
+ },
+ {
+  "name": "Capa GM — TF Season 2",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/capa-gm-tf-season-2.webp",
+  "thumb": "assets/mapas/thumbs/capa-gm-tf-season-2.webp",
+  "width": 3556,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Capa GM - TF Season 2.webp",
+  "tiles": []
+ },
+ {
+  "name": "Encerramento",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/encerramento.webp",
+  "thumb": "assets/mapas/thumbs/encerramento.webp",
+  "width": 3293,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Encerramento.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Encerramento Calmo",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/encerramento-calmo.webp",
+  "thumb": "assets/mapas/thumbs/encerramento-calmo.webp",
+  "width": 3556,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Encerramento Calmo.webp",
+  "tiles": []
+ },
+ {
+  "name": "Encerramento da Classe",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/encerramento-classe-02.webp",
+  "thumb": "assets/mapas/thumbs/encerramento-da-classe.webp",
+  "width": 3566,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Encerramento Classe - 02.webp",
+  "tiles": []
+ },
+ {
+  "name": "Águas Termais (vista)",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/copia-de-aguas-termais.webp",
+  "thumb": "assets/mapas/thumbs/aguas-termais-vista.webp",
+  "width": 3000,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Cópia de Águas Termais.webp",
+  "tiles": []
+ },
+ {
+  "name": "Tumba de Rumbadur",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/tumba-de-rumbadur.webp",
+  "thumb": "assets/mapas/thumbs/tumba-de-rumbadur.webp",
+  "width": 3556,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Tumba de Rumbadur.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Entrada",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-entrada.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-entrada.webp",
+  "width": 3560,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Entrada.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Café",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-cafe.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-cafe.webp",
+  "width": 3571,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Café.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Painel",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-panel.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-painel.webp",
+  "width": 3571,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Panel.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Painel 2",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-panel-2.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-painel-2.webp",
+  "width": 4000,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Panel 2.webp",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Miniquários",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-miniquariuns.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-miniquarios.webp",
+  "width": 4000,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Miniquariuns.webp",
+  "tiles": []
+ },
+ {
+  "name": "Thalaria — Baleia",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/thalaria-whale.webp",
+  "thumb": "assets/mapas/thumbs/thalaria-baleia.webp",
+  "width": 2589,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Thalaria - Whale.png",
+  "tiles": []
+ },
+ {
+  "name": "Vimana — Cidade",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/vimana-city.webp",
+  "thumb": "assets/mapas/thumbs/vimana-cidade.webp",
+  "width": 3556,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Vimana - City.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Vimana — Caminho",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/vimana-path.webp",
+  "thumb": "assets/mapas/thumbs/vimana-caminho.webp",
+  "width": 3803,
+  "height": 2000,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Vimana - Path.jpg",
+  "tiles": []
+ },
+ {
+  "name": "Vimana — Café",
+  "pasta": [
+   "Ilustrações e Cenas"
+  ],
+  "img": "assets/mapas/ilustracoes-e-cenas/copia-de-vimana-city.webp",
+  "thumb": "assets/mapas/thumbs/vimana-cafe.webp",
+  "width": 2000,
+  "height": 2116,
+  "grid": {
+   "type": 0,
+   "size": 100,
+   "estimada": false
+  },
+  "origem": "Cópia de Vimana - City.png",
+  "tiles": []
+ }
+]

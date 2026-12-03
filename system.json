@@ -2,7 +2,7 @@
   "id": "guerreirosmagicos",
   "title": "Guerreiros Mágicos RPG",
   "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e os compêndios de Heranças, Magias, Maestrias, Armas, Bestiário, Materiais, Grimórios e Legados.",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -150,6 +150,18 @@
       "flags": {}
     },
     {
+      "name": "personagens",
+      "label": "Personagens do Instituto",
+      "path": "packs/personagens",
+      "type": "Actor",
+      "system": "guerreirosmagicos",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
       "name": "materiais",
       "label": "Materiais",
       "path": "packs/materiais",
@@ -206,6 +218,17 @@
         "ASSISTANT": "OWNER"
       },
       "flags": {}
+    },
+    {
+      "name": "mapas",
+      "label": "Mapas",
+      "path": "packs/mapas",
+      "type": "Scene",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
     }
   ],
   "packFolders": [
@@ -222,10 +245,12 @@
         "frutos",
         "materiais",
         "bestiario",
+        "personagens",
         "regras",
         "tabelas",
         "grimorios",
-        "legados"
+        "legados",
+        "mapas"
       ]
     }
   ],
@@ -237,7 +262,7 @@
   "secondaryTokenAttribute": "mana",
   "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
   "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v1.0.5/guerreirosmagicos.zip",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v1.1.0/guerreirosmagicos.zip",
   "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
   "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
   "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",
