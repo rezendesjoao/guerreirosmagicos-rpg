@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Morleniano Nobre: a escolha de Casa ganhou a opção **Nenhuma casa específica**, na criação e na troca de linhagem
+  da ficha.
+
 ## 1.1.0 — Mapas e Personagens do Instituto
 
 - **Mapas** (compêndio de Cenas novo): os 200 arquivos do zip do Roll20 viraram 121 cenas em pastas — Instituto
