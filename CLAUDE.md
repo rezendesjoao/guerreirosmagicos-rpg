@@ -52,6 +52,10 @@ ortografia corrigida.
   Vital (quatro fichas discordam); Viridea, Prof. Brugavez e Jasper vieram sem atributos no export.
 - Retratos (2026-12-03, lista do usuário): `src/data/retratos.json` (nome → URL do Roll20, com CORS `*`) vira `img` e
   `prototypeToken.texture.src` (anel ligado, `cover`); nome sem retrato avisa no build e fica `mystery-man`.
+- Imagens locais (1.1.3, pedido do usuário: não depender do Roll20): `python -I tools/imagens.py <pasta fora do repo>`
+  baixa todo link `files.d20.io` de `src/data/*.json` (o maior tamanho: original → max) e grava
+  `assets/imagens/<id do Roll20>.webp` (lado ≤ 1024, q85; pula o que já existe). `localImage` no build troca o link
+  pelo arquivo (Bestiário, Personagens, Materiais); link sem cópia fica remoto e o build avisa.
 - `build.mjs`: packs `personagens` (Actor, flag `npc`, `actorLink`) e `mapas` (Scene). `isRuled`/`isBlank` ignoram `npc`.
 
 ## Borda dos tokens do Bestiário (1.0.2)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.3
+
+- As imagens do **Bestiário**, dos **Personagens do Instituto** e dos **Materiais** (341 ao todo) agora vêm dentro do
+  sistema (`assets/imagens`), em vez de links do Roll20: continuam funcionando mesmo que o Roll20 apague os arquivos.
+  Fichas já importadas seguem com o link antigo até serem importadas de novo do compêndio.
+
 ## 1.1.2
 
 - **Personagens do Instituto**: os 45 professores, assistentes e alunos ganharam retrato, na ficha e no token (recortado no

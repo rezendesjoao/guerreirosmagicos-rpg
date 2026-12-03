@@ -16,6 +16,16 @@ const DATA = path.join(ROOT, "src", "data");
 const SRC = path.join(ROOT, "src", "packs");
 const DEST = path.join(ROOT, "packs");
 const read = name => JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8"));
+/** A Roll20 picture as the system's own copy (tools/imagens.py saves it as assets/imagens/<id>.webp): no compendium
+ * should depend on Roll20 keeping the file. A link with no copy yet stays a link and is reported. */
+const REMOTE_MISSING = [];
+const localImage = url => {
+  const iid = /^https:\/\/files\.d20\.io\/images\/(\d+)\//.exec(url ?? "")?.[1];
+  if (!iid) return url;
+  if (fs.existsSync(path.join(ROOT, "assets", "imagens", `${iid}.webp`))) return `systems/guerreirosmagicos/assets/imagens/${iid}.webp`;
+  REMOTE_MISSING.push(url);
+  return url;
+};
 
 /** A stable 16-character id from a key. */
 const id = key => {
@@ -473,7 +483,7 @@ for (const c of bestiario.criaturas) {
   const aid = id(`criatura:${[...c.pasta, c.name].join("/")}`);
   const folderId = creatureFolder(c.pasta);
   const core = CREATURE_ICONS[c.pasta[0]];
-  const img = c.img || ((core && exists(core)) ? core : "icons/svg/mystery-man.svg");
+  const img = localImage(c.img) || ((core && exists(core)) ? core : "icons/svg/mystery-man.svg");
   const items = actorItems(aid, c, "criatura", "icons/creatures/claws/claw-curved-jagged-gray.webp");
   bestiarioDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: [],
@@ -495,7 +505,7 @@ const PORTRAITS = read("retratos.json");
 for (const c of read("fichas.json")) {
   const aid = id(`personagem:${[...c.pasta, c.name].join("/")}`);
   if (!PORTRAITS[c.name]) console.warn(`! ${c.name}: sem retrato em retratos.json`);
-  const img = PORTRAITS[c.name] || "icons/svg/mystery-man.svg";
+  const img = localImage(PORTRAITS[c.name]) || "icons/svg/mystery-man.svg";
   personagemDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: id(`folder:personagens:${c.pasta[0]}`), sort: 0,
     system: c.system, items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
@@ -558,7 +568,7 @@ const materialFolder = parts => {
 materiais.materiais.forEach((m, k) => {
   const mid = id(`material:${m.name}`);
   materialDocs.push({
-    _id: mid, _key: `!items!${mid}`, name: m.name, type: "objeto", img: m.img || (exists(m.icon) ? m.icon : "icons/containers/bags/pack-leather-white-tan.webp"), folder: materialFolder(m.pasta), sort: k * 10,
+    _id: mid, _key: `!items!${mid}`, name: m.name, type: "objeto", img: localImage(m.img) || (exists(m.icon) ? m.icon : "icons/containers/bags/pack-leather-white-tan.webp"), folder: materialFolder(m.pasta), sort: k * 10,
     system: { quantidade: 1, valor: m.valor, descricao: m.descricao }, effects: [], flags: {}
   });
 });
@@ -620,6 +630,7 @@ const counts = {
   frutos: writePack("frutos", frutoDocs),
   maestrias: writePack("maestrias", maestriaDocs)
 };
+if (REMOTE_MISSING.length) console.warn(`! ${REMOTE_MISSING.length} imagens ainda no Roll20: rode python -I tools/imagens.py <pasta>`);
 console.log("fontes:", JSON.stringify(counts));
 
 // ---------------------------------------------------------------------------------------------------- Compile
