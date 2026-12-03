@@ -490,9 +490,12 @@ const personagemDocs = PEOPLE_FOLDERS.map((name, i) => {
   return { _id: fid, _key: `!folders!${fid}`, name, type: "Actor", folder: null, sorting: "a", sort: (i + 1) * 1000, color: null, flags: {} };
 });
 const NPC_WEAPON = exists("icons/weapons/swords/sword-guard-steel-green.webp") ? "icons/weapons/swords/sword-guard-steel-green.webp" : "icons/svg/sword.svg";
+// Their portraits (the user's Roll20 images, src/data/retratos.json): the same picture on the sheet and in the ringed token
+const PORTRAITS = read("retratos.json");
 for (const c of read("fichas.json")) {
   const aid = id(`personagem:${[...c.pasta, c.name].join("/")}`);
-  const img = "icons/svg/mystery-man.svg";
+  if (!PORTRAITS[c.name]) console.warn(`! ${c.name}: sem retrato em retratos.json`);
+  const img = PORTRAITS[c.name] || "icons/svg/mystery-man.svg";
   personagemDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: id(`folder:personagens:${c.pasta[0]}`), sort: 0,
     system: c.system, items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],

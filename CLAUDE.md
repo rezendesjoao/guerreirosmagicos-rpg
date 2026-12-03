@@ -50,6 +50,8 @@ ortografia corrigida.
 - `tools/fichas.mjs` lê `../fichas-professores-assistentes-alunos.txt` → `src/data/fichas.json`; o leitor de macros é o
   do Bestiário, agora em `tools/roll20.mjs` (o `bestiario.json` sai idêntico). HP = o maior entre HP/Max Hp e Energia
   Vital (quatro fichas discordam); Viridea, Prof. Brugavez e Jasper vieram sem atributos no export.
+- Retratos (2026-12-03, lista do usuário): `src/data/retratos.json` (nome → URL do Roll20, com CORS `*`) vira `img` e
+  `prototypeToken.texture.src` (anel ligado, `cover`); nome sem retrato avisa no build e fica `mystery-man`.
 - `build.mjs`: packs `personagens` (Actor, flag `npc`, `actorLink`) e `mapas` (Scene). `isRuled`/`isBlank` ignoram `npc`.
 
 ## Borda dos tokens do Bestiário (1.0.2)

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- **Personagens do Instituto**: os 45 professores, assistentes e alunos ganharam retrato, na ficha e no token (recortado no
+  anel do sistema). Num mundo que já importou essas fichas, importe-as de novo do compêndio.
+
 ## 1.1.1
 
 - Morleniano Nobre: a escolha de Casa ganhou a opção **Nenhuma casa específica**, na criação e na troca de linhagem
