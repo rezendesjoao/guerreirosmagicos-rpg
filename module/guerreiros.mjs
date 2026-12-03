@@ -18,6 +18,7 @@ import { registerCombat } from "./combat.mjs";
 import { registerWizard, CreationWizard } from "./criacao/wizard.mjs";
 import { registerLock } from "./criacao/lock.mjs";
 import { registerTokenBorder } from "./token-borda.mjs";
+import { registerTokenBars } from "./token-barras.mjs";
 import { TECHNIQUE_KINDS } from "./data.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
@@ -102,6 +103,7 @@ Hooks.once("init", () => {
   registerWizard();
   registerLock();
   registerTokenBorder();
+  registerTokenBars();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();

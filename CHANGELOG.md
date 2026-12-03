@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.4
+
+- **Barras dos tokens**: três barras acima do token, de cima para baixo: Barreira (só aparece quando há pontos de
+  Barreira), Energia Vital e Mana.
+- **Nome do token** sempre visível para todos. Vale para todo token novo e, uma vez por mundo, para os atores e tokens
+  que já existem.
+
 ## 1.1.3
 
 - As imagens do **Bestiário**, dos **Personagens do Instituto** e dos **Materiais** (341 ao todo) agora vêm dentro do

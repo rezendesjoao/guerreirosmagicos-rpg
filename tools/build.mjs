@@ -487,7 +487,7 @@ for (const c of bestiario.criaturas) {
   const items = actorItems(aid, c, "criatura", "icons/creatures/claws/claw-curved-jagged-gray.webp");
   bestiarioDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: [],
-    prototypeToken: { name: c.name, actorLink: false, disposition: -1, displayName: 20, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
+    prototypeToken: { name: c.name, actorLink: false, disposition: -1, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: { criatura: c.criatura } }
   });
 }
@@ -509,7 +509,7 @@ for (const c of read("fichas.json")) {
   personagemDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: id(`folder:personagens:${c.pasta[0]}`), sort: 0,
     system: c.system, items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
-    prototypeToken: { name: c.name, actorLink: true, disposition: 0, displayName: 30, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
+    prototypeToken: { name: c.name, actorLink: true, disposition: 0, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: img, fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: { npc: c.npc } }
   });
 }

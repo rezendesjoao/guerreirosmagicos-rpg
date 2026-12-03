@@ -68,6 +68,15 @@ ortografia corrigida.
   `mainColor`, lida dos pixels da imagem). Botão no Token HUD (`chooseColor`). Com outro anel escolhido nas configurações,
   só as criaturas são cortadas.
 
+## Barras e nome dos tokens (1.1.4, pedido de 2026-12-03)
+- `module/token-barras.mjs`: `CONFIG.Token.objectClass` = `GuerreirosToken` (estende o que já estiver lá). Três barras empilhadas
+  ACIMA do token, de cima para baixo: Barreira (só com valor > 0; não é barra do Foundry, redesenhada nos hooks
+  `updateActor`/`updateToken`), Energia Vital (`bar1`) e Mana (`bar2`, some com máximo 0); a dica de elevação sobe acima
+  delas. Nome sempre visível para todos (`_refreshState`; token secreto continua secreto). `preCreateActor`/`preCreateToken`
+  forçam `TOKEN_DEFAULTS` (displayName ALWAYS, bar1 energia, bar2 mana; displayBars NONE vira OWNER); `setOldTokens` acerta
+  atores e tokens do mundo uma vez (configuração `barrasTokens`). O `guerreiros.mjs` é CRLF: edição por script com `
+` não casa.
+
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
   Percepção (mental desde a 0.3). Criação: 7 físicos, 7 mentais, 7 livres, no máximo 7 por atributo antes da herança;
