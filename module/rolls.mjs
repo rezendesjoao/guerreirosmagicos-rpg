@@ -2,6 +2,7 @@ import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SIZE_RULES, SYSTEM_ID, TEST_DIC
 import { effectStacks } from "./data.mjs";
 import { ATTACK_TARGET_MODS, CHAT_ACTIONS, REACH_MODS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
+import { tidyFormula } from "./formula.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -30,11 +31,11 @@ export function resolveFormula(actor, formula) {
     const key = NAME_TO_KEY[word.toLocaleLowerCase("pt-BR")];
     return key ? `(${attributeValue(actor, key)})` : word;
   });
-  return out.replace(/(\(-?\d+\))\s*\/\s*(\d+)/g, "floor($1/$2)");
+  return tidyFormula(out.replace(/(\(-?\d+\))\s*\/\s*(\d+)/g, "floor($1/$2)"));
 }
 
 /** The +1 per 5 Mana every test gets, as a formula term (never damage nor healing). */
-const manaTerm = actor => (actor?.system.manaBonus ? ` + ${actor.system.manaBonus}` : "");
+export const manaTerm = actor => (actor?.system.manaBonus ? ` + ${actor.system.manaBonus}` : "");
 
 /** Trevo raises the lowest die, Azarado lowers the highest one (one per stack). */
 export async function applyLuck(actor, roll) {
@@ -346,7 +347,7 @@ export async function rollAttack(item, opts = {}) {
   // The Maestria techniques read the outcome (Lâmina Guardiã, Quebrante, Recuperar Postura…)
   if (actor) await fire("attackResolved", actor, item, results, { crit: crit.crit, opportunity, total: roll.total, opts, man }, auto);
 
-  const facts = [opts.label && escape(opts.label), man.half && L("GM.Ability.half"), sys.dano && `${L("GM.Weapon.dano")}: ${escape(sys.dano)}`, sys.alcance && `${L("GM.Weapon.alcance")}: ${escape(sys.alcance)}`,
+  const facts = [opts.label && escape(opts.label), man.half && L("GM.Ability.half"), sys.dano && `${L("GM.Weapon.dano")}: <span data-tooltip="${escape(sys.dano)}">${escape(resolveFormula(actor, sys.dano))}</span>`, sys.alcance && `${L("GM.Weapon.alcance")}: ${escape(sys.alcance)}`,
     `${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}`, opportunity ? L("GM.Auto.opportunity") : (actor && ["rapido", "padrao"].includes(opts.kind) && game.combat?.started && L(`GM.Action.attack.${opts.kind}`))].filter(Boolean).join(" · ");
   const targetLines = results.length ? `<ul class="gm-targets">${results.map(r => r.blocked
     ? `<li class="is-miss">${escape(r.name)}: <strong>${(r.blocked === "alcance") ? L("GM.Auto.outOfReach") : F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`

@@ -33,6 +33,7 @@
           </li>
           {{/each}}
         </ul>
+        {{#if (eq d.key "animais")}}<div class="gm-trainings"><small>{{localize "GM.Training.label"}}</small>{{#each @root.trainings as |t|}}<a class="gm-training {{#if t.on}}is-on{{/if}}" {{#if @root.canTrain}}data-action="training"{{/if}} data-training="{{t.key}}" data-tooltip="{{t.tip}}">{{t.name}}</a>{{/each}}</div>{{/if}}
         {{#if (and @root.editable (not @root.locked))}}<a class="gm-disc__add" data-action="itemCreate" data-type="tecnica" data-disciplina="{{d.key}}"><i class="fa-solid fa-plus"></i> {{localize "GM.Technique.add"}}</a>{{/if}}
       </div>
       {{/each}}

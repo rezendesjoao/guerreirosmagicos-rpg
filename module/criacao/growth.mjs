@@ -142,7 +142,7 @@ export class TechniquePicker extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       titulo: (this.ranque === "lingua") ? L("GM.Pick.linguas") : DISCIPLINE_NAMES[this.disciplina], ranque: (this.ranque === "lingua") ? "" : this.ranque,
       abertas, pronto: (this.picked.length > 0) && (abertas > 0), texto: F("GM.Pick.lead", { n: abertas }),
-      opcoes: opcoes.map(t => ({ chave: t.chave, name: t.name, img: t.img, texto: t.descricao, tipo: this.magia ? t.tipo : (CONFIG.GM.TECHNIQUE_KINDS[t.tipo] ?? ""), custo: t.custo ? `${t.custo} ${(this.magia || (t.recurso === "recurso")) ? L("GM.Technique.recursos") : "PEV"}` : "", on: this.picked.includes(t.chave), off: !this.picked.includes(t.chave) && (this.picked.length >= abertas) && (abertas > 1) }))
+      opcoes: opcoes.map(t => ({ chave: t.chave, name: t.name, img: t.img, texto: t.descricao, arcano: this.magia ? t.arcano : "", tipo: this.magia ? t.tipo : (CONFIG.GM.TECHNIQUE_KINDS[t.tipo] ?? ""), custo: t.custo ? `${t.custo} ${(this.magia || (t.recurso === "recurso")) ? L("GM.Technique.recursos") : "PEV"}` : "", on: this.picked.includes(t.chave), off: !this.picked.includes(t.chave) && (this.picked.length >= abertas) && (abertas > 1) }))
     };
   }
 

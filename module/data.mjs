@@ -1,5 +1,6 @@
 import { pointState } from "./criacao/rules.mjs";
 import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, WEAPON_CATEGORIES } from "./config.mjs";
+import { typeBonus } from "./monstros-data.mjs";
 
 const { fields } = foundry.data;
 const { NumberField, StringField, HTMLField, SchemaField, ArrayField, BooleanField } = fields;
@@ -165,7 +166,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     const actor = this.parent;
     const tipo = actor?.items.find(i => i.type === "linhagem") ?? null;
-    const bonus = tipo?.system.totalBonus ?? {};
+    const bonus = { ...(tipo?.system.totalBonus ?? {}) };
+    // The creature types the GM marked (Goblinóides, Daemon) add theirs
+    for (const [k, n] of Object.entries(typeBonus(actor))) bonus[k] = (bonus[k] ?? 0) + n;
     const mods = effectMods(actor);
     this.efeitos = mods;
 

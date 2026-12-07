@@ -144,8 +144,10 @@ async function addProduct(actor, cat, recipe, extra = {}) {
   const same = productsOf(actor, cat).find(i => (i.getFlag(SYSTEM_ID, "alquimia")?.recipe === recipe) && (i.getFlag(SYSTEM_ID, "alquimia")?.second === (extra.second ?? null)));
   if (same) return same.update({ "system.quantidade": (same.system.quantidade ?? 1) + 1 });
   const second = extra.second ? ` + ${BOOKS[cat][extra.second].label}` : "";
+  // "Kombucha Vermelha" already says what it is; the others get their book ("Bomba: Bomba Incendiária" stays as it was)
+  const head = r.label.startsWith(CAT_LABEL[cat]) && (cat === "kombucha") ? "" : `${CAT_LABEL[cat]}: `;
   return actor.createEmbeddedDocuments("Item", [{
-    name: `${CAT_LABEL[cat]}: ${r.label}${second}`, type: "objeto", img: CAT_ICON[cat],
+    name: `${head}${r.label}${second}`, type: "objeto", img: CAT_ICON[cat],
     system: { quantidade: 1, descricao: T(`alc.desc.${cat}`) }, flags: { [SYSTEM_ID]: { alquimia: { cat, recipe, second: extra.second ?? null } } }
   }]);
 }
@@ -544,3 +546,56 @@ export async function taintedBlood(me, attacker) {
 }
 
 export const ALCHEMY_BOOKS = BOOKS;
+
+/* -------------------------------------------- */
+/*  The alchemy bench and the consumables       */
+/* -------------------------------------------- */
+
+/** The technique of each book (its card names the product). */
+const BOOK_TECH = { kombucha: "alquimia.preparar-kombuchas", perfume: "alquimia.perfume", bomba: "alquimia.bomba", toxico: "alquimia.toxicos", revestimento: "alquimia.revestimento-alquimico" };
+
+/** What the bench reads: for each recipe its materials (the set the character can make first), what is had, and the stock. */
+export function benchView(actor, cat, { free = false } = {}) {
+  const book = BOOKS[cat] ?? {};
+  return Object.entries(book).map(([key, r]) => {
+    const sets = (cat === "kombucha") ? r.alt.map(alt => [...r.base, ...alt]) : [r.mats];
+    const usable = sets.find(m => enough(actor, m)) ?? null;
+    const mats = usable ?? sets[0];
+    return {
+      key, label: r.label, sets: sets.map(m => ({ on: m === usable, mats: m.map(([name, n]) => ({ name, n, have: countOf(actor, name), ok: countOf(actor, name) >= n })) })),
+      can: free || !!usable, mats, stock: productsOf(actor, cat).filter(i => i.getFlag(SYSTEM_ID, "alquimia")?.recipe === key).reduce((n, i) => n + (i.system.quantidade ?? 1), 0)
+    };
+  });
+}
+
+/**
+ * Make a product at the bench: Ação Padrão in combat, the materials spent (the GM makes from an endless stock and
+ * spends neither materials nor actions). The product goes to the inventory, ready to be used.
+ */
+export async function craftAtBench(actor, cat, key, { free = false } = {}) {
+  const r = BOOKS[cat]?.[key];
+  if (!r) return null;
+  const mats = recipeMats(actor, cat, r);
+  if (!free && !enough(actor, mats)) {
+    ui.notifications.warn(T("alc.noMaterials", { mats: matsText(mats) }));
+    return null;
+  }
+  if (!free && !(await spendTurnAction(actor, "padrao", r.label))) return null;
+  if (!free) await consume(actor, mats);
+  await addProduct(actor, cat, key);
+  return H.card(actor, BOOK_TECH[cat], [T("alc.made", { name: escape(r.label), mats: free ? L("GM.Bench.endless") : matsText(mats) })]);
+}
+
+/** Is this item something made by alchemy (a consumable)? */
+export const isProduct = item => (item?.type === "objeto") && !!item.getFlag(SYSTEM_ID, "alquimia")?.cat;
+
+/** Use a consumable (kombucha drunk or thrown, perfume, bomb, toxin or coating on a weapon): Ação de Movimento. */
+export async function useProduct(item) {
+  const actor = item?.actor;
+  const f = item?.getFlag(SYSTEM_ID, "alquimia");
+  if (!actor || !f?.cat || !BOOKS[f.cat]?.[f.recipe]) return item?.toChat?.();
+  if (!(await spendTurnAction(actor, "movimento", item.name))) return null;
+  const done = await applyProduct(actor, f.cat, f.recipe, f.second ?? null);
+  if (done !== false) await spendProduct(item);
+  return done;
+}

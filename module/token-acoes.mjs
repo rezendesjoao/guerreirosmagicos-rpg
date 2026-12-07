@@ -9,6 +9,11 @@ import { SYSTEM_ID } from "./config.mjs";
 import { grapple, unarmed } from "./combat.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
+import { isProduct } from "./alchemy.mjs";
+import { AlchemyBench } from "./alquimia-bancada.mjs";
+import { spendSand, sandPool } from "./divindades.mjs";
+import { previewTooltip } from "./previa.mjs";
+import { canUndo, undoLast, undoLabel } from "./desfazer.mjs";
 
 const L = key => game.i18n.localize(key);
 const esc = value => foundry.utils.escapeHTML(String(value ?? ""));
@@ -35,7 +40,7 @@ async function groupsOf(actor) {
   const weapons = items("arma").filter(i => !i.getFlag(SYSTEM_ID, "desarmado")).map(w => {
     const s = w.system;
     const broken = w.getFlag(SYSTEM_ID, "quebrada") || w.getFlag(SYSTEM_ID, "descarregada") || w.getFlag(SYSTEM_ID, "arremessada");
-    return { action: "item", id: w.id, name: w.name, img: w.img, tip: [s.acerto, s.dano, s.alcance && `${L("GM.Weapon.alcance")} ${s.alcance}`].filter(Boolean).join(" · "), cls: broken ? "is-poor" : "" };
+    return { action: "item", id: w.id, name: w.name, img: w.img, tip: previewTooltip(w), html: true, cls: broken ? "is-poor" : "" };
   });
   const attacks = [
     ...weapons,
@@ -43,7 +48,7 @@ async function groupsOf(actor) {
     { action: "grapple", name: L("GM.Grab.title"), img: "icons/skills/melee/hand-grip-staff-blue.webp", tip: L("GM.TokenActions.grappleTip") }
   ];
   const spells = items("magia").map(m => ({
-    action: "item", id: m.id, name: m.name, img: m.img,
+    action: "item", id: m.id, name: m.name, img: m.img, cls: `gm-arc gm-arc--${m.system.arcano}`,
     tip: [m.system.ranque && `${L("GM.TokenActions.rank")} ${m.system.ranque}`, m.system.custo && `${m.system.custo} Mana`, m.system.dificuldade && `${L("GM.TokenActions.difficulty")} ${m.system.dificuldade}`, plain(m.system.efeito)].filter(Boolean).join(" · ")
   }));
   const techniques = techniquesView(actor).filter(t => t.active).map(t => ({
@@ -54,11 +59,22 @@ async function groupsOf(actor) {
     action: "item", id: m.id, name: m.name, img: actor.items.get(m.id)?.img, cls: [m.armed && "is-armed", m.poor && "is-poor"].filter(Boolean).join(" "),
     tip: [`${m.cost} Mana`, plain(m.short)].filter(Boolean).join(" · ")
   }));
+  // Usar item: the consumables (alchemy products, scrolls, improvised items), the alchemy bench and the Areia Divina
+  const usable = items("objeto").filter(o => isProduct(o) || o.getFlag(SYSTEM_ID, "pergaminho") || o.getFlag(SYSTEM_ID, "improvisado")).map(o => ({
+    action: "item", id: o.id, name: `${o.name}${(o.system.quantidade ?? 1) > 1 ? ` ×${o.system.quantidade}` : ""}`, img: o.img, tip: plain(o.system.descricao) || L("GM.TokenActions.useItem")
+  }));
+  const sand = sandPool();
+  const things = [
+    ...usable,
+    { action: "bench", name: L("GM.Bench.title"), img: "icons/tools/laboratory/mortar-powder-green.webp", tip: L("GM.Bench.tip") },
+    { action: "sand", name: `${L("GM.Areia.label")} (${sand.value}/${sand.max})`, img: "icons/commodities/materials/bowl-powder-gold.webp", tip: L("GM.Areia.spendTip"), cls: sand.value ? "" : "is-poor" }
+  ];
   return [
     { id: "attacks", label: L("GM.TokenActions.attacks"), icon: "fa-solid fa-hand-fist", actions: attacks },
     { id: "spells", label: L("GM.TokenActions.spells"), icon: "fa-solid fa-wand-sparkles", actions: spells },
     { id: "techniques", label: L("GM.TokenActions.techniques"), icon: "fa-solid fa-star", actions: techniques },
-    { id: "maneuvers", label: L("GM.TokenActions.maneuvers"), icon: "fa-solid fa-bolt", actions: maneuvers }
+    { id: "maneuvers", label: L("GM.TokenActions.maneuvers"), icon: "fa-solid fa-bolt", actions: maneuvers },
+    { id: "items", label: L("GM.TokenActions.items"), icon: "fa-solid fa-flask", actions: things }
   ].filter(g => g.actions.length);
 }
 
@@ -75,11 +91,12 @@ async function render() {
   const groups = await groupsOf(actor);
   if (shown !== actor) return;
   bar ??= makeBar();
-  bar.innerHTML = `<div class="gm-tah__name">${esc(actor.name)}</div>${groups.map(g => `
+  const undo = game.user.isGM ? `<button type="button" class="gm-tah__undo" data-tah="undo" ${canUndo() ? "" : "disabled"} data-tooltip="${esc(undoLabel())}"><i class="fa-solid fa-rotate-left"></i></button>` : "";
+  bar.innerHTML = `<div class="gm-tah__name">${esc(actor.name)}</div>${undo}${groups.map(g => `
     <div class="gm-tah__group ${pinned === g.id ? "is-open" : ""}" data-group="${g.id}">
       <button type="button" class="gm-tah__cat" data-tah="group"><i class="${g.icon}"></i> ${esc(g.label)}</button>
       <div class="gm-tah__panel">${g.actions.map(a => `
-        <button type="button" class="gm-tah__act ${a.cls ?? ""}" data-tah="${a.action}" ${a.id ? `data-item-id="${a.id}"` : ""} data-tooltip="${esc(a.tip)}">
+        <button type="button" class="gm-tah__act ${a.cls ?? ""}" data-tah="${a.action}" ${a.id ? `data-item-id="${a.id}"` : ""} data-tooltip="${esc(a.tip)}" ${a.html ? 'data-tooltip-class="gm-preview-tip"' : ""}>
           <img src="${esc(a.img || "icons/svg/item-bag.svg")}" alt=""><span>${esc(a.name)}</span>
         </button>`).join("")}
       </div>
@@ -115,6 +132,9 @@ async function onClick(event) {
   }
   if (kind === "unarmed") return (await unarmed(actor))?.use();
   if (kind === "grapple") return grapple(actor);
+  if (kind === "bench") return AlchemyBench.open(actor);
+  if (kind === "sand") return spendSand(actor);
+  if (kind === "undo") return undoLast();
   return actor.items.get(button.dataset.itemId)?.use();
 }
 
@@ -132,7 +152,10 @@ export function registerTokenActions() {
   for (const hook of ["updateActor", "createItem", "updateItem", "deleteItem", "createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
     Hooks.on(hook, doc => { if (mine(doc)) refresh(); });
   }
-  // Ownership given or taken away while the token is selected
-  Hooks.on("updateToken", doc => { if (doc.object?.controlled) refresh(); });
+  // Ownership given or taken away, or a token moved (the preview of the attacks counts the distance)
+  Hooks.on("updateToken", () => { if (shown) refresh(); });
+  Hooks.on("targetToken", user => { if (user.isSelf && shown) refresh(); });
+  Hooks.on("updateSetting", setting => { if (shown && setting.key?.endsWith("areiaGrupo")) refresh(); });
+  Hooks.on("gmUndoChanged", () => { if (shown) refresh(); });
   Hooks.on("deleteToken", () => refresh());
 }

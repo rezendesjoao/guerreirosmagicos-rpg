@@ -191,7 +191,8 @@
       "grip": "Versátil: alternar uma / duas mãos",
       "gripOne": "Uma mão",
       "gripTwo": "Duas mãos",
-      "criticoMax": "tirar o maior número"
+      "criticoMax": "tirar o maior número",
+      "propsTip": "Passe o mouse sobre uma propriedade para ler o que ela faz"
     },
     "Magic": {
       "plural": "Magias",
@@ -1501,11 +1502,11 @@
         "tainted": "Sangue Contaminado",
         "noToxinOn": "{name} não tem nenhum tóxico ativo.",
         "desc": {
-          "perfume": "Perfume pronto. Use pela técnica Perfume (ação de movimento): nuvem 3×3 ao seu redor.",
-          "bomba": "Bomba pronta. Use pela técnica Bomba (ação de movimento): arremesso até 3 espaços, área 2×2.",
-          "toxico": "Tóxico pronto. Aplique numa arma pela técnica Tóxicos (ação de movimento).",
-          "revestimento": "Revestimento pronto. Aplique numa arma pela técnica Revestimento Alquímico (ação de movimento).",
-          "kombucha": "Kombucha pronta. Beba (ação de movimento) ou arremesse num aliado a até 3 espaços."
+          "perfume": "Perfume pronto. Clique para usar (Ação de Movimento): nuvem 3×3 ao seu redor.",
+          "bomba": "Bomba pronta. Clique para usar (Ação de Movimento): arremesso até 3 espaços, área 2×2.",
+          "toxico": "Tóxico pronto. Clique para aplicar numa arma (Ação de Movimento).",
+          "revestimento": "Revestimento pronto. Clique para aplicar numa arma (Ação de Movimento).",
+          "kombucha": "Kombucha pronta. Clique para beber (Ação de Movimento) ou arremessar num aliado a até 3 espaços."
         }
       },
       "predatorGaze": "Olhar do Predador: acerto garantido",
@@ -1671,7 +1672,7 @@
       "fall": "Queda",
       "noParty": "Nenhum personagem de jogador no mundo.",
       "restText": "Recupera todos os PEVs e zera Mana e Barreira.",
-      "sceneText": "Fim de cena, capítulo ou fase: PEVs e Areia Divina voltam, o Nobre recupera 1 de Capital, habilidades e técnicas se renovam.",
+      "sceneText": "Fim de cena, capítulo ou fase: PEVs e a Areia Divina do grupo voltam, o Nobre recupera 1 de Capital, habilidades e técnicas se renovam.",
       "restDone": "{names} descansam: PEVs cheios, Mana e Barreira a zero.",
       "sceneDone": "Fim de cena para {names}: PEVs e Areia Divina recuperados, habilidades e técnicas renovadas.",
       "fruit": "Fruto",
@@ -1722,7 +1723,19 @@
     },
     "Areia": {
       "label": "Areia Divina",
-      "hint": "Areia Divina atual e máxima: volta no fim de cena."
+      "hint": "A Areia Divina é do grupo, não de um jogador só. Volta ao máximo no fim de cena; só o mestre muda os números.",
+      "party": "do grupo",
+      "spend": "Gastar Areia",
+      "spendTip": "Gasta a Areia Divina do grupo: a runa da divindade do personagem surge na terra, com o som do milagre, para todos.",
+      "empty": "O grupo não tem Areia Divina.",
+      "howMany": "Quanta Areia Divina",
+      "why": "Para quê (opcional)",
+      "whyHint": "a bênção, o milagre pedido…",
+      "left": "Areia do grupo: {n}/{max}.",
+      "noDeity": "(O personagem não tem divindade: o milagre acontece sem runa.)",
+      "miracle": "Um milagre acontece",
+      "spent": "{name} gasta {n} de Areia Divina e {god} responde.",
+      "theGods": "os deuses"
     },
     "Pick": {
       "linguas": "Línguas",
@@ -1998,7 +2011,86 @@
       "maneuvers": "Manobras",
       "grappleTip": "Ataque desarmado contra a Defesa do alvo marcado (adjacente)",
       "rank": "Ranque",
-      "difficulty": "Dif."
+      "difficulty": "Dif.",
+      "items": "Itens",
+      "useItem": "Usar o item"
+    },
+    "Deity": {
+      "domains": "Domínios",
+      "symbol": "Símbolo Sagrado",
+      "flower": "Flor",
+      "avatar": "Avatar",
+      "pick": "Escolha a divindade do seu guerreiro: passe o mouse sobre uma runa para ver seus domínios e clique para ler sobre ela."
+    },
+    "Bench": {
+      "title": "Alquimia",
+      "tip": "A bancada de alquimia: Kombuchas, Perfumes, Bombas, Tóxicos e Revestimentos, com os materiais do inventário.",
+      "endless": "estoque infinito do mestre",
+      "gmFree": "Mestre: cria sem materiais e sem gastar ações.",
+      "books": {
+        "kombucha": "Kombuchas",
+        "perfume": "Perfumes",
+        "bomba": "Bombas",
+        "toxico": "Tóxicos",
+        "revestimento": "Revestimentos"
+      },
+      "how": {
+        "kombucha": "Criar é uma Ação Padrão; usar (beber, ou arremessar num aliado a até 3 espaços com Arremessar Kombuchas) é uma Ação de Movimento.",
+        "perfume": "Criar é uma Ação Padrão; usar é uma Ação de Movimento: uma área 3×3 de fumaça cheirosa com você no centro.",
+        "bomba": "Criar é uma Ação Padrão; usar é uma Ação de Movimento: uma explosão 2×2 arremessada a até 3 espaços.",
+        "toxico": "Criar é uma Ação Padrão; aplicar sobre uma arma é uma Ação de Movimento. Basta acertar o alvo (superar a Defesa) para ele testar a resistência.",
+        "revestimento": "Criar é uma Ação Padrão; aplicar sobre uma arma é uma Ação de Movimento: vale nos próximos 3 acertos."
+      },
+      "inStock": "Guardados no inventário",
+      "or": "ou",
+      "have": "Você tem {n}",
+      "make": "Criar",
+      "use": "Usar",
+      "stock": "No inventário",
+      "noStock": "Nada preparado ainda."
+    },
+    "Preview": {
+      "avg": "média {n}",
+      "blessed": "com Benção",
+      "outOfReach": "fora do alcance ({n} quadrados)",
+      "blocked": "não pode ser alvejado",
+      "squares": "{n} quadr.",
+      "noTarget": "Marque alvos para ver a chance de acerto de cada um."
+    },
+    "Undo": {
+      "button": "Desfazer",
+      "label": "Mestre",
+      "title": "Ação desfeita",
+      "nothing": "Nada para desfazer.",
+      "tip": "Desfazer a última ação ({when}): volta {names} ao que eram antes.",
+      "gmOnly": "Só o mestre pode desfazer ações.",
+      "failed": "Não foi possível desfazer tudo (veja o console).",
+      "done": "Desfeito: {names} voltaram ao que eram antes da última ação.",
+      "key": "Desfazer a última ação (mestre)",
+      "keyHint": "Volta PEVs, Mana, Barreira, efeitos e itens dos personagens tocados pela última ação."
+    },
+    "Creature": {
+      "button": "Monstro",
+      "create": "Criar monstro",
+      "createOk": "Criar",
+      "name": "Nome",
+      "newName": "Novo Monstro",
+      "folder": "Monstros",
+      "types": "Tipos",
+      "editTip": "Marcar os tipos de criatura (só o mestre)",
+      "editTitle": "Tipos de {name}",
+      "save": "Salvar",
+      "editHint": "Os tipos ligam as regras automáticas (imunidades, cura que fere o morto-vivo, fogo dobrado na Entomoflora…). Os bônus de atributo dos Goblinóides e Daemon só contam marcados aqui.",
+      "auto": "Ler da ficha (pelo tipo escrito e pela herança)",
+      "gmOnly": "Só o mestre marca os tipos de criatura.",
+      "marked": "{name} agora é {type}.",
+      "immune": "{name} é imune a {effect} (Morto-Vivo).",
+      "immuneDamage": "{name} não sofre dano de eletricidade nem de terra (Entomoflora).",
+      "undeadHurt": "A cura fere {name}: {n} de dano (Morto-Vivo).",
+      "rooted": "regenera {n} PEVs ligado ao chão (Entomoflora)"
+    },
+    "Training": {
+      "label": "Treinamentos do animal (passe o mouse)"
     }
   }
 }

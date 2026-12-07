@@ -21,6 +21,11 @@ import { registerTokenBorder } from "./token-borda.mjs";
 import { registerTokenBars } from "./token-barras.mjs";
 import { registerTokenActions } from "./token-acoes.mjs";
 import { TECHNIQUE_KINDS } from "./data.mjs";
+import { isProduct, useProduct } from "./alchemy.mjs";
+import { registerDeities } from "./divindades.mjs";
+import { registerUndo } from "./desfazer.mjs";
+import { registerMonsters } from "./monstros.mjs";
+import { AlchemyBench } from "./alquimia-bancada.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -41,6 +46,8 @@ class GuerreirosItem extends Item {
   async use() {
     if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "pergaminho")) return this.#useScroll();
     if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "improvisado")) return this.#useImprovised();
+    // Kombuchas, perfumes, bombs, toxins and coatings: used (Ação de Movimento)
+    if (this.actor && isProduct(this)) return useProduct(this);
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
@@ -106,6 +113,9 @@ Hooks.once("init", () => {
   registerTokenBorder();
   registerTokenBars();
   registerTokenActions();
+  registerDeities();
+  registerUndo();
+  registerMonsters();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();
@@ -130,7 +140,7 @@ Hooks.once("init", () => {
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList, criar: actor => CreationWizard.open(actor) };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList, criar: actor => CreationWizard.open(actor), alquimia: actor => AlchemyBench.open(actor) };
 });
 
 Hooks.once("ready", () => {

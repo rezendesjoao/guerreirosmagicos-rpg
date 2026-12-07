@@ -20,7 +20,7 @@ export async function loadCatalog() {
   const plain = html => String(html ?? "").replace(/<\/p>\s*<p>/g, "\n").replace(/<[^>]+>/g, "").trim();
   cache = {
     byUuid,
-    herancas: herancas.filter(d => d.type === "heranca").sort((a, b) => a.name.localeCompare(b.name))
+    herancas: herancas.filter(d => (d.type === "heranca") && !d.getFlag(SYSTEM_ID, "tipoCriatura")).sort((a, b) => a.name.localeCompare(b.name))
       .map(doc => ({ doc, tipos: types.filter(t => t.system.heranca === doc.name).sort((a, b) => a.sort - b.sort) })),
     legados: legados.filter(d => d.type === "legado").sort((a, b) => a.sort - b.sort),
     armas: armas.filter(d => d.type === "arma").sort((a, b) => a.name.localeCompare(b.name)),
@@ -29,7 +29,7 @@ export async function loadCatalog() {
       tipo: doc.system.tipo, custo: doc.system.custo, recurso: doc.system.recurso, descricao: doc.system.descricao
     })).sort((a, b) => a.name.localeCompare(b.name)),
     magias: magias.filter(d => d.type === "magia").map(doc => ({
-      doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina: ARCANOS[doc.system.arcano]?.disciplina ?? "", ranque: doc.system.ranque,
+      doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina: ARCANOS[doc.system.arcano]?.disciplina ?? "", ranque: doc.system.ranque, arcano: doc.system.arcano ?? "",
       tipo: ARCANOS[doc.system.arcano]?.label ?? "", custo: doc.system.custo, descricao: doc.system.descricao || doc.system.efeito
     })).sort((a, b) => a.name.localeCompare(b.name)),
     manobras: manobras.filter(d => d.type === "manobra"),

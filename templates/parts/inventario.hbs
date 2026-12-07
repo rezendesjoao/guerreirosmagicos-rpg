@@ -6,11 +6,12 @@
       <input class="gm-select" type="number" name="system.zodia" value="{{source.zodia}}" step="1">
       <small>{{localize "GM.Zodia.label"}}</small>
     </label>
-    <div class="gm-slots" data-tooltip="{{localize 'GM.Areia.hint'}}">
-      <small>{{localize "GM.Areia.label"}}</small>
-      <input class="gm-select" type="number" name="system.areia.value" value="{{source.areia.value}}" min="0" step="1"><span>/</span>
-      <input class="gm-select" type="number" name="system.areia.max" value="{{source.areia.max}}" min="0" step="1">
+    <div class="gm-slots gm-sand" data-tooltip="{{localize 'GM.Areia.hint'}}">
+      <small>{{localize "GM.Areia.label"}} <em>{{localize "GM.Areia.party"}}</em></small>
+      {{#if isGM}}<input class="gm-select" type="number" data-sand="value" value="{{sand.value}}" min="0" step="1"><span>/</span><input class="gm-select" type="number" data-sand="max" value="{{sand.max}}" min="0" step="1">{{else}}<strong>{{sand.value}}</strong><span>/</span><strong>{{sand.max}}</strong>{{/if}}
+      {{#if editable}}<a class="gm-sand__spend" data-action="spendSand" data-tooltip="{{localize 'GM.Areia.spendTip'}}"><i class="fa-solid fa-hourglass-half"></i> {{localize "GM.Areia.spend"}}</a>{{/if}}
     </div>
+    {{#if editable}}<a class="gm-alchemy-open" data-action="alchemy" data-tooltip="{{localize 'GM.Bench.tip'}}"><i class="fa-solid fa-flask-vial"></i> {{localize "GM.Bench.title"}}</a>{{/if}}
   </div>
 
   {{#if fruits.length}}

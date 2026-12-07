@@ -122,9 +122,22 @@ export function registerGMOp(name, fn) { GM_OPS[name] = fn; }
 /** Run an operation as the GM: here when this user is a GM, else relayed to the active GM. */
 export const gmOp = (name, ...args) => (game.user.isGM ? GM_OPS[name]?.(...args) : relay(name, ...args));
 
+/** What every client does when told (the miracle of the Areia Divina…). */
+const BROADCASTS = {};
+export function onBroadcast(name, fn) { BROADCASTS[name] = fn; }
+/** Run it here and on every other client. */
+export function broadcast(name, data) {
+  game.socket.emit(SOCKET, { broadcast: name, data });
+  return BROADCASTS[name]?.(data);
+}
+
 /** The socket: the active GM does what a player asked and answers when it is done. */
 export function registerSocket() {
   game.socket.on(SOCKET, async msg => {
+    if (msg.broadcast) {
+      try { await BROADCASTS[msg.broadcast]?.(msg.data); } catch(err) { console.error(`${SYSTEM_ID} | broadcast`, err); }
+      return;
+    }
     if (msg.reply) {
       pending.get(msg.reply)?.();
       pending.delete(msg.reply);

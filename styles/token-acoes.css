@@ -142,3 +142,21 @@
 .gm-tah__act.is-armed span { color: var(--tah-violet); }
 .gm-tah__act.is-poor { opacity: 0.55; }
 .gm-tah__act.is-poor:hover { opacity: 0.85; }
+
+/* The schools of magic tint their spells (2026-12-07) */
+.gm-tah__act.gm-arc { box-shadow: inset 3px 0 0 var(--arc, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--arc, transparent) 22%, transparent), transparent 70%); }
+
+/* The GM's undo: the last action (damage, effects, items) goes back */
+.gm-tah__undo { flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid #ffffff55; background: #ffffff18; color: var(--tah-gold); line-height: 28px; }
+.gm-tah__undo:not([disabled]):hover { background: var(--tah-gold); color: var(--tah-sky-night); }
+.gm-tah__undo[disabled] { opacity: .35; }
+
+/* The preview of a weapon attack (tooltip) */
+#tooltip.gm-preview-tip, .locked-tooltip.gm-preview-tip { max-width: 360px; text-align: left; }
+.gm-preview { font-size: 13px; line-height: 1.45; }
+.gm-preview ul { margin: 4px 0 0; padding: 4px 0 0 14px; border-top: 1px solid #ffffff33; }
+.gm-preview li.is-good b { color: #7ff0b5; }
+.gm-preview li.is-hard b { color: #ffd27a; }
+.gm-preview li.is-off { opacity: .7; }
+.gm-preview li.is-off b { color: #ff9aa8; }
+.gm-preview small { opacity: .8; }

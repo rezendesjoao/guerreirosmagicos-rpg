@@ -4,7 +4,19 @@
     <label class="grande"><small>{{localize "GM.Wizard.name"}}</small><input type="text" data-campo="nome" value="{{nome}}" autocomplete="off"></label>
     <div class="campos">
       {{#each campos as |c|}}<label><small>{{c.label}}</small><input type="text" data-campo="ident.{{c.k}}" value="{{c.v}}"></label>{{/each}}
-      <label><small>{{localize "GM.Details.divindade"}}</small><select data-campo="ident.divindade"><option value="">—</option>{{#each gods as |g|}}<option value="{{g}}" {{#if (eq g ../ident.divindade)}}selected{{/if}}>{{g}}</option>{{/each}}</select></label>
+    </div>
+    <div class="gm-deuses">
+      <small>{{localize "GM.Details.divindade"}}</small>
+      <div class="gm-deuses__runas">{{#each deuses as |g|}}<a class="gm-deuses__runa {{#if g.on}}on{{/if}}" style="--deus: {{g.color}}" data-action="divindade" data-deus="{{g.k}}" data-tooltip="{{g.name}} — {{g.domains}}">{{{g.rune}}}<span>{{g.name}}</span></a>{{/each}}</div>
+      {{#if deus}}<article class="gm-deus" style="--deus: {{deus.color}}">
+        <div class="gm-deus__runa">{{{deus.rune}}}</div>
+        <div class="gm-deus__texto">
+          <h3>{{deus.name}}</h3><p class="gm-deus__alcunhas">{{deus.epithets}}</p>
+          <dl><dt>{{localize "GM.Deity.domains"}}</dt><dd>{{deus.domains}}</dd><dt>{{localize "GM.Deity.symbol"}}</dt><dd>{{deus.symbol}}</dd>{{#if deus.flower}}<dt>{{localize "GM.Deity.flower"}}</dt><dd>{{deus.flower}}</dd>{{/if}}</dl>
+          {{{deus.text}}}
+          {{#if deus.avatar}}<h4>{{localize "GM.Deity.avatar"}}</h4><p>{{deus.avatar}}</p>{{/if}}
+        </div>
+      </article>{{else}}<p class="vago">{{localize "GM.Deity.pick"}}</p>{{/if}}
     </div>
     <label><small>{{localize "GM.Bio.historia"}}</small><textarea rows="6" data-campo="historia">{{historia}}</textarea></label>
   </div>

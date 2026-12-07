@@ -68,7 +68,9 @@ const techniques = actor => (actor?.items ?? []).filter(i => i.type === "tecnica
 export const techOf = (actor, key) => techniques(actor).find(i => keyOf(i) === key) ?? null;
 /** Does this character know this technique? */
 export const knows = (actor, key) => !!actor && !!techOf(actor, key);
-const tname = key => MASTERY[key]?.label ?? key.split(".")[1];
+/** The name of a technique the character does not have: its label, or its key written out ("preparar-kombuchas" → "Preparar Kombuchas"). */
+const ACCENTS = { toxicos: "Tóxicos", alquimico: "Alquímico", neutralizacao: "Neutralização", volatil: "Volátil", suspensao: "Suspensão" };
+const tname = key => MASTERY[key]?.label ?? String(key.split(".")[1] ?? key).split("-").map(w => ACCENTS[w] ?? (w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
 const nameOf = (actor, key) => techOf(actor, key)?.name ?? tname(key);
 
 /* -------------------------------------------- */

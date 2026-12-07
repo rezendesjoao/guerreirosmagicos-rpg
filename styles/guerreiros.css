@@ -997,3 +997,79 @@
 .guerreirosmagicos.gm-character .gm-fruits button { width: auto; padding: 4px 14px; border: 0; border-radius: 14px; background: var(--gm-violet); color: #fff; }
 .gm-character .gm-log { margin: 0; padding: 0 0 10px; list-style: none; font-size: 13px; }
 .gm-character .gm-log small { color: var(--gm-ink-3); margin-right: 6px; }
+
+/* Arsenal (2026-12-07): the properties of a weapon as chips; their rules text only on hover */
+.gm-character .gm-props { display: flex; flex-wrap: wrap; gap: 3px 4px; align-items: center; min-width: 0; }
+.gm-character .gm-prop { padding: 1px 7px; border-radius: 9px; border: 1px solid var(--gm-hair-2); background: var(--gm-sky-pale); color: var(--gm-sky-deep); font-size: 12px; line-height: 1.45; white-space: nowrap; cursor: help; }
+.gm-character .gm-prop:hover { background: var(--gm-sky-deep); color: #fff; border-color: var(--gm-sky-deep); }
+.gm-character .gm-prop.is-plain { cursor: default; background: transparent; color: var(--gm-ink-3); }
+.gm-character .gm-prop.is-plain:hover { background: transparent; color: var(--gm-ink-3); border-color: var(--gm-hair-2); }
+
+/* Divindade with its rune */
+.gm-character .gm-fact--deus { position: relative; }
+.gm-character .gm-fact__rune { display: inline-flex; vertical-align: middle; margin-right: 2px; }
+.gm-character .gm-fact__rune svg { width: 22px; height: 22px; }
+
+/* The party's Areia Divina and the alchemy bench */
+.gm-character .gm-sand em { font-style: normal; color: var(--gm-violet); letter-spacing: .06em; }
+.gm-character .gm-sand__spend, .gm-character .gm-alchemy-open { margin-left: 8px; padding: 3px 10px; border-radius: 12px; border: 1px solid var(--gm-hair-2); background: linear-gradient(180deg, #fff, var(--gm-crystal-2)); color: var(--gm-sky-deep); font-size: 12.5px; white-space: nowrap; }
+.gm-character .gm-sand__spend:hover { background: linear-gradient(180deg, var(--gm-gold-2), var(--gm-gold)); color: #4a3405; }
+.gm-character .gm-alchemy-open { margin-left: auto; }
+.gm-character .gm-alchemy-open:hover { background: linear-gradient(180deg, #e9fff4, var(--gm-mint)); color: #0c4a39; }
+.gm-character .gm-table--magics .gm-table__row.gm-arc { box-shadow: inset 4px 0 0 var(--arc, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--arc, transparent) 16%, transparent), transparent 55%); }
+
+/* The alchemy bench (2026-12-07) */
+.gm-bench .window-content { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: linear-gradient(180deg, var(--gm-frost), var(--gm-crystal)); color: var(--gm-ink); font-family: var(--gm-serif); }
+.gm-bench__tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.gm-bench__tab { flex: 1; min-width: 110px; border: 1px solid var(--gm-hair-2); border-bottom: 3px solid var(--book); border-radius: 8px 8px 2px 2px; background: #fff; color: var(--gm-ink-2); font: 600 13px var(--gm-caps); letter-spacing: .04em; padding: 6px 4px; }
+.gm-bench__tab.on { background: var(--book); color: #fff; }
+.gm-bench__how { margin: 0; padding: 6px 10px; border-left: 3px solid var(--book); background: color-mix(in srgb, var(--book) 9%, #fff); font-size: 13px; color: var(--gm-ink-2); }
+.gm-bench__how strong { color: var(--gm-violet); }
+.gm-bench__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 10px; }
+.gm-bench__list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
+.gm-bench__recipe { position: relative; padding: 8px 10px 8px 12px; border: 1px solid var(--gm-hair-2); border-radius: 8px; background: #fff; }
+.gm-bench__recipe.is-short { opacity: .62; }
+.gm-bench__recipe header { display: flex; align-items: center; gap: 8px; }
+.gm-bench__recipe h3 { margin: 0; flex: 1; font: 600 18px var(--gm-title); color: var(--gm-sky-deep); border: 0; }
+.gm-bench__stock { font-size: 12px; color: var(--gm-violet); }
+.gm-bench__fx { margin: 2px 0 5px; font-size: 13px; color: var(--gm-ink-2); }
+.gm-bench__mats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12.5px; padding-right: 90px; }
+.gm-bench__set { padding: 1px 6px; border-radius: 6px; border: 1px dashed transparent; }
+.gm-bench__set.on { border-color: var(--gm-mint); background: #5fd6b41a; }
+.gm-bench__or { font-style: italic; color: var(--gm-ink-3); }
+.gm-bench__mat.ok { color: #1d7a52; }
+.gm-bench__mat.no { color: var(--gm-rose); }
+.gm-bench__mat small { color: var(--gm-ink-3); }
+.gm-bench__make { position: absolute; right: 10px; bottom: 8px; width: auto; padding: 2px 10px; line-height: 22px; border-radius: 12px; border: 1px solid var(--gm-hair-2); background: linear-gradient(180deg, #fff, var(--gm-crystal-2)); color: var(--gm-sky-deep); font-size: 12.5px; }
+.gm-bench__make:not([disabled]):hover { background: linear-gradient(180deg, #e9fff4, var(--gm-mint)); color: #0c4a39; }
+.gm-bench__aside { overflow-y: auto; border-left: 1px solid var(--gm-hair-2); padding-left: 10px; }
+.gm-bench__aside h4 { margin: 0 0 6px; font: 600 12px var(--gm-caps); letter-spacing: .1em; text-transform: uppercase; color: var(--gm-ink-3); border: 0; }
+.gm-bench__aside ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gm-bench__aside li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 6px; align-items: center; font-size: 13px; }
+.gm-bench__aside li img { width: 28px; height: 28px; border: 0; border-radius: 4px; grid-row: span 2; }
+.gm-bench__aside li button { grid-column: 2; width: auto; justify-self: start; padding: 0 8px; line-height: 20px; font-size: 12px; border-radius: 10px; }
+.gm-bench__aside li.vazio { display: block; font-style: italic; color: var(--gm-ink-3); }
+
+/* The miracle of the Areia Divina in the chat */
+.gm-card--milagre header { border-left: 4px solid var(--deity); }
+.gm-card--milagre .gm-card__rune svg { display: block; }
+.gm-card--milagre .gm-card__why { font-style: italic; color: var(--gm-ink-2); }
+
+/* Creature types on the sheet (hover: their rules) */
+.gm-character .gm-ctypes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; }
+.gm-character .gm-ctypes small { font-family: var(--gm-caps); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #ffffffb0; margin-right: 2px; }
+.gm-character .gm-ctype { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 2px; border-radius: 11px; background: #ffffff26; border: 1px solid #ffffff40; color: #fff; font-size: 12.5px; cursor: help; }
+.gm-character .gm-ctype img { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; }
+.gm-character .gm-ctype__edit { color: #ffffffc0; font-size: 12px; }
+.gm-character .gm-ctype__edit:hover { color: var(--gm-gold); }
+.gm-ctype-pick { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+.gm-ctype-pick img { border: 0; }
+
+/* Trainings of animals, in the discipline Animais */
+.gm-character .gm-trainings { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 2px; }
+.gm-character .gm-trainings small { width: 100%; font-family: var(--gm-caps); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gm-ink-3); }
+.gm-character .gm-training { padding: 0 6px; border-radius: 8px; border: 1px dashed var(--gm-hair-2); color: var(--gm-ink-3); font-size: 11.5px; line-height: 1.5; cursor: help; }
+.gm-character .gm-training[data-action] { cursor: pointer; }
+.gm-character .gm-training.is-on { border-style: solid; border-color: #7a5230; background: #f3e6d6; color: #5a3a1c; }
+.gm-bench__aside li button { background: linear-gradient(180deg, #fff, var(--gm-crystal-2)); color: var(--gm-sky-deep); border: 1px solid var(--gm-hair-2); }
+.gm-bench__aside li button:hover { background: linear-gradient(180deg, #e9fff4, var(--gm-mint)); color: #0c4a39; }

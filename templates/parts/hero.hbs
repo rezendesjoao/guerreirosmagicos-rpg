@@ -14,7 +14,7 @@
     </label>
     <div class="gm-hero__facts">
       <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.legado"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{#if source.details.legado}}{{source.details.legado}}{{else}}—{{/if}}</b>{{else}}<input type="text" name="system.details.legado" value="{{source.details.legado}}" placeholder="—">{{/if}}</label>
-      <label class="gm-fact gm-fact--wide"><small>{{localize "GM.Details.divindade"}}</small><input type="text" name="system.details.divindade" value="{{source.details.divindade}}" placeholder="—" list="gm-gods-{{actor.id}}"><datalist id="gm-gods-{{actor.id}}">{{#each gods as |g|}}<option value="{{g}}"></option>{{/each}}</datalist></label>
+      <label class="gm-fact gm-fact--wide gm-fact--deus" {{#if deity}}data-tooltip="{{deity.tip}}"{{/if}}><small>{{localize "GM.Details.divindade"}}</small>{{#if deity}}<span class="gm-fact__rune">{{{deity.rune}}}</span>{{/if}}<input type="text" name="system.details.divindade" value="{{source.details.divindade}}" placeholder="—" list="gm-gods-{{actor.id}}"><datalist id="gm-gods-{{actor.id}}">{{#each gods as |g|}}<option value="{{g}}"></option>{{/each}}</datalist></label>
       <label class="gm-fact" data-tooltip="{{localize 'GM.Details.tipoTip'}}"><small>{{localize "GM.Details.tipo"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{#if source.details.tipo}}{{source.details.tipo}}{{else}}—{{/if}}</b>{{else}}<input type="text" name="system.details.tipo" value="{{source.details.tipo}}" placeholder="—">{{/if}}</label>
       <label class="gm-fact"><small>{{localize "GM.Details.genero"}}</small><input type="text" name="system.details.genero" value="{{source.details.genero}}" placeholder="—"></label>
       <label class="gm-fact"><small>{{localize "GM.Details.idade"}}</small><input type="text" name="system.details.idade" value="{{source.details.idade}}" placeholder="—"></label>
@@ -23,6 +23,11 @@
       <label class="gm-fact" data-tooltip="{{localize 'GM.Details.deslocamentoTip'}}"><small>{{localize "GM.Details.deslocamento"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{source.deslocamento.base}}</b>{{else}}<input class="gm-select" type="number" name="system.deslocamento.base" value="{{source.deslocamento.base}}" min="0" style="width: 30px">{{/if}}{{#if (ne deslocamento.value source.deslocamento.base)}}<b class="gm-fact__final">{{deslocamento.value}}</b>{{/if}}</label>
       <label class="gm-fact"><small>{{localize "GM.Details.tamanho"}}</small>{{#if locked}}<b class="gm-fact__fixed">{{lookup sizes source.details.tamanho}}</b>{{else}}<select name="system.details.tamanho">{{selectOptions sizes selected=source.details.tamanho}}</select>{{/if}}</label>
     </div>
+    {{#if (or ctypes.length (and isGM creature))}}<div class="gm-ctypes">
+      <small>{{localize "GM.Creature.types"}}</small>
+      {{#each ctypes as |t|}}<span class="gm-ctype" data-tooltip="{{t.tip}}" data-tooltip-direction="DOWN"><img src="{{t.icon}}" alt="">{{t.name}}</span>{{/each}}
+      {{#if isGM}}<a class="gm-ctype__edit" data-action="creatureTypes" data-tooltip="{{localize 'GM.Creature.editTip'}}"><i class="fa-solid fa-pen-to-square"></i></a>{{/if}}
+    </div>{{/if}}
   </div>
 
   <div class="gm-hero__pools">

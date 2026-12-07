@@ -13,6 +13,7 @@ import { ACTIONS, FRUITS, GRADES, GRADE_XP, SIZE_RULES, SYSTEM_ID, DISCIPLINE_NA
 import { effectStacks } from "./data.mjs";
 import { CHAT_ACTIONS, EFFECTS, applyDamage, applyEffect, effectOf, filter, fire, onTrigger, ownTurn, registerGMOp, gmOp, report, resist, setStacks, write } from "./effects.mjs";
 import { foes, squares, tokensOf } from "./grid.mjs";
+import { refillSand } from "./divindades.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -398,11 +399,13 @@ export async function endScene(actors) {
     const sys = a.system;
     await dropSpent(a);
     await a.update({
-      "system.energia.value": Math.max(sys.energia.value, sys.energia.max), "system.areia.value": sys.areia.max,
+      "system.energia.value": Math.max(sys.energia.value, sys.energia.max),
       "system.capital.value": Math.min(Math.max(sys.capital.max, 1), sys.capital.value + 1),
       [`flags.${SYSTEM_ID}.-=hab`]: null, [`flags.${SYSTEM_ID}.-=tec`]: null
     });
   }
+  // The Areia Divina is the party's: back to its maximum
+  await refillSand();
   if (actors.length) await tell(L("GM.Table.scene"), [F("GM.Table.sceneDone", { names: actors.map(who).join(", ") })]);
 }
 async function milestone() {

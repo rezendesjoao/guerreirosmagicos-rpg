@@ -23,6 +23,43 @@ ortografia corrigida.
 - Conteúdo: `tools/bestiario.mjs` (+ `tools/roll20.mjs`), `tools/fichas.mjs`, `tools/mapas.py`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
   `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
 
+## Pedido de 2026-12-07 (1.3.0)
+- Divindades em `module/divindades.mjs`: `DEITIES` (cor, glow, alcunhas, domínios, símbolo, texto), `runeSVG` (runas em SVG
+  inline, um glifo por divindade dentro da moldura comum), `deityKey` (lê "Leharin", "Belialruin"…). Só Belialluin veio com
+  texto do usuário (escrevi "Belialluin", ele usou também "Belialruin"); os outros têm o que os livros dizem — DOMÍNIOS E
+  TEXTOS DOS OUTROS SÃO MEUS, a confirmar/substituir pelo mestre. `GODS` em config.mjs ganhou Belialluin.
+- Areia Divina do grupo: configuração de mundo `areiaGrupo` {value, max} (o `system.areia` do ator ficou sem uso). Só o
+  mestre escreve; o jogador gasta por `gmOp("spendSand")`. O milagre é um `broadcast("miracle")` (novo em effects.mjs:
+  `onBroadcast`/`broadcast`, para todos os clientes): a runa vira textura (SVG → canvas) num PIXI.Container dentro de
+  `canvas.primary` (sortLayer 650: acima dos tiles, abaixo dos tokens) e toca `assets/sons/milagre.wav` (sintetizado por
+  `python -I tools/som-milagre.py`). `endScene` chama `refillSand`.
+- Fórmulas: `module/formula.mjs` (`tidyFormula`) roda no fim de `resolveFormula` ("2d8 + (8) + floor((8)/2)" → "2d8 + 12").
+  Prévia do ataque em `module/previa.mjs` (`attackPreview`, `hitChance` exato por enumeração dos dados com o crítico
+  da arma e a falha crítica; sem os bônus decididos pelas técnicas no ataque); a barra do token usa `previewTooltip`.
+- Propriedades das armas: `armas-data.mjs` ganhou `properties` (build), `propertyChips` em weapons.mjs; a aba Arsenal mostra
+  etiquetas com o texto no tooltip.
+- Cores das escolas: classes `gm-arc gm-arc--<arcano>` (variável `--arc` em criacao.css); "Arcano" do usuário = `ruina`,
+  "Barreira" = `protecao`. Catálogo de magias ganhou `arcano`.
+- Desfazer (`module/desfazer.mjs`, só no cliente do mestre): retrato (`toObject`) de cada ator; a cada mudança de ator,
+  item ou efeito guarda o retrato anterior; mudanças a menos de 1,5 s viram uma ação (30 guardadas). Restaura por
+  diferença com "-=chave" (update com `recursive: false` quebra em token não vinculado), itens e efeitos apagados e
+  recriados com `keepId`; opções `gmUndo/gmPiped/gmRule`. Não desfaz posição de token, zonas, invocações nem chat.
+- Alquimia: `module/alquimia-bancada.mjs` (ApplicationV2 sem template) usa `benchView`/`craftAtBench`/`useProduct`/`isProduct`
+  de alchemy.mjs. Jogador: só com os materiais (não exige a técnica — pedido literal "apenas permitir criar se tiver os
+  itens"); mestre: sem materiais e sem ação. `GuerreirosItem.use()` de um produto = `useProduct` (Ação de Movimento).
+  Kombucha nova se chama "Kombucha Vermelha" (antes "Kombucha: Kombucha Vermelha"). Barra do token: grupo Itens.
+- Monstros: `module/monstros-data.mjs` (puro: `CREATURE_TYPES`, `TRAININGS`, `creatureTypes`, `typeBonus` lido em
+  data.mjs) e `module/monstros.mjs` (gatilhos effectIn/damageIn/healIn/maintenance, Montaria ≥ 2×2, botões "Monstro" e
+  "Desfazer" na aba Atores, `editCreatureTypes`, `toggleTraining`). Tipos = flag `tipos` (marcados pelo mestre) ou, sem
+  ela, lidos do `details.tipo` e da herança (Folkas → Entomoflora, Dracun Squama → Réptil, como o usuário escreveu: vale
+  também para jogadores). Bônus de Goblinóides/Daemon só com a flag (as fichas do Bestiário já vêm com os números finais).
+  No pack herancas: pasta "Tipos de Criatura" (heranca com `flags.tipoCriatura`; o drop marca a flag, o catálogo do
+  assistente os ignora). Treinamentos em `flags.treinos` (na ficha do dono do familiar ou da criatura).
+- ESCOLHAS MINHAS a confirmar: Entomoflora regenera Resiliência (mín. 1) por manutenção, no chão (elevação 0, sem Voador);
+  "técnicas que invocam as chamas" = dano de Calor; "terra" = magias do arcano Terra; morto-vivo cura normal com magias
+  Proibidas, `ctx.negative` e descanso; dreno de vida de vampiro (se passar por applyHealing) também fere; o segundo
+  "Montaria" da lista do usuário (bilhetes e objetos leves) virou "Mensageiro"; Réptil sem regra mecânica (o texto não deu).
+
 ## Criação e crescimento (2026-12-02, pedido do usuário: "bem rígido")
 - `module/criacao/`: `rules.mjs` (puro: `pointState`, `poolFor`, `denyValue`, `openSlots`, `isBlank`, `isRuled`), `wizard.mjs`
   (motor do Império/Eternia com cara própria: céu em tela cheia, astrolábio; `frame: false`, `styles/criacao.css`,

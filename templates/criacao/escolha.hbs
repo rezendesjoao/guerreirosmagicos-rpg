@@ -1,7 +1,7 @@
 <main class="gm-ceu__painel">
   <header class="gm-ceu__topo"><span>{{#if ranque}}{{ranque}}{{else}}✦{{/if}}</span><div><h1>{{titulo}}</h1><p>{{texto}}</p></div></header>
   <div class="gm-ceu__lista">
-    {{#each opcoes as |t|}}<a class="gm-ceu__opcao {{#if t.on}}on{{/if}} {{#if t.off}}off{{/if}}" data-action="escolher" data-chave="{{t.chave}}"><strong>{{t.name}} <small>{{t.tipo}}{{#if t.custo}} · {{t.custo}}{{/if}}</small></strong><span>{{t.texto}}</span></a>{{else}}<p class="vago">{{localize "GM.Wizard.noTech"}}</p>{{/each}}
+    {{#each opcoes as |t|}}<a class="gm-ceu__opcao {{#if t.arcano}}gm-arc gm-arc--{{t.arcano}}{{/if}} {{#if t.on}}on{{/if}} {{#if t.off}}off{{/if}}" data-action="escolher" data-chave="{{t.chave}}"><strong>{{t.name}} <small>{{t.tipo}}{{#if t.custo}} · {{t.custo}}{{/if}}</small></strong><span>{{t.texto}}</span></a>{{else}}<p class="vago">{{localize "GM.Wizard.noTech"}}</p>{{/each}}
   </div>
   <nav class="gm-ceu__rumo"><button type="button" class="gm-ceu__volta" data-action="fechar"><i class="fa-solid fa-xmark"></i></button><p class="gm-ceu__falta">{{localize "GM.Pick.later"}}</p><button type="button" class="gm-ceu__vai" data-action="confirmar" {{#unless pronto}}disabled{{/unless}}>{{localize "GM.Pick.confirm"}} <i class="fa-solid fa-star"></i></button></nav>
 </main>

@@ -224,3 +224,43 @@
   .gm-ceu__arma > :nth-child(n + 5) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gm-ceu * { transition: none !important; animation: none !important; } }
+
+/* The deities (2026-12-07): runes to pick from, and the chosen one's card */
+.gm-deuses { display: flex; flex-direction: column; gap: 8px; }
+.gm-deuses > small { color: var(--c-fraco); }
+.gm-deuses__runas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.gm-deuses__runa { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; border: 1px solid transparent; color: #cfd9fb !important; font-size: 12.5px; line-height: 1.1; text-align: center; transition: background .15s, border-color .15s; }
+.gm-deuses__runa svg { width: 54px; height: 54px; transition: transform .2s; }
+.gm-deuses__runa:hover { background: color-mix(in srgb, var(--deus) 20%, transparent); }
+.gm-deuses__runa:hover svg { transform: scale(1.08) rotate(-6deg); }
+.gm-deuses__runa.on { border-color: var(--deus); background: linear-gradient(180deg, color-mix(in srgb, var(--deus) 38%, transparent), transparent); color: #fff !important; }
+.gm-deus { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 14px; border-left: 4px solid var(--deus); border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--deus) 24%, transparent), transparent 75%); }
+.gm-deus__runa svg { width: 96px; height: 96px; }
+.gm-deus h3 { font: 600 24px/1.1 var(--gm-title); color: #fff; margin: 0 !important; }
+.gm-deus h4 { font-size: 16px; color: var(--c-lilas); margin: 10px 0 4px !important; }
+.gm-deus__alcunhas { font-style: italic; color: var(--c-lilas); margin: 2px 0 6px !important; }
+.gm-deus dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 0 0 8px !important; font-size: 14px; }
+.gm-deus dt { color: var(--c-lilas); }
+.gm-deus dd { margin: 0; color: #e6ecff; }
+.gm-deus p { margin: 0 0 6px !important; font-size: 14.5px; color: #cfd9fb; }
+
+/* The schools of magic have their colours when spells are picked (2026-12-07) */
+.gm-arc--ruina { --arc: #8b3fd9; }     /* Arcano: roxo */
+.gm-arc--cura { --arc: #2fae5c; }      /* Cura: verde */
+.gm-arc--protecao { --arc: #c9ced6; }  /* Barreira: cinza claro */
+.gm-arc--ceu { --arc: #6ec6ff; }       /* Céu: azul claro */
+.gm-arc--terra { --arc: #f08a24; }     /* Terra: laranja */
+.gm-arc--agua { --arc: #1f4fb8; }      /* Água: azul escuro */
+.gm-arc--sol { --arc: #f5c518; }       /* Sol: amarelo */
+.gm-arc--lua { --arc: #7d8fa8; }       /* Lua: azul acinzentado */
+.gm-arc--estrela { --arc: #c8a2f0; }   /* Estrela: lilás */
+.gm-arc--proibida { --arc: #c1121f; }  /* Proibida: vermelho escarlate */
+.gm-ceu__opcao.gm-arc { border-left: 4px solid var(--arc); padding-right: 10px; border-radius: 0 8px 8px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--arc) 34%, transparent), color-mix(in srgb, var(--arc) 7%, transparent) 70%); }
+.gm-ceu__opcao.gm-arc strong small { color: color-mix(in srgb, var(--arc) 55%, #fff); }
+.gm-ceu__opcao.gm-arc:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--arc) 48%, transparent), color-mix(in srgb, var(--arc) 12%, transparent) 75%); }
+.gm-ceu__opcao.gm-arc.on { border-left-width: 7px; box-shadow: inset 0 0 0 1px var(--arc), 0 0 14px color-mix(in srgb, var(--arc) 45%, transparent); background: linear-gradient(90deg, color-mix(in srgb, var(--arc) 62%, transparent), color-mix(in srgb, var(--arc) 18%, transparent) 80%); }
+.gm-deuses__runas { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
+.gm-deuses__runa span { font-size: 12px; overflow-wrap: anywhere; hyphens: auto; }
+.gm-deus { grid-template-columns: 72px minmax(0, 1fr); }
+.gm-deus__runa svg { width: 72px; height: 72px; }
+.gm-deus dl { grid-template-columns: max-content minmax(0, 1fr); }

@@ -15,6 +15,7 @@
  */
 import { ATTRIBUTES, DISCIPLINES, DISCIPLINE_NAMES, GODS, GRADES, MAGICAL, PHYSICAL, SYSTEM_ID } from "../config.mjs";
 import { fromPack, loadCatalog, pickedSpell, resetCatalog } from "./catalog.mjs";
+import { DEITIES, deityCard, deityKey, runeSVG } from "../divindades.mjs";
 import { LANGUAGES, denyValue, isBlank, languageCount, nextRank, openSlots, pointState, spellCount, spellSlots, SPELL_RANKS } from "./rules.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -85,7 +86,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       estrela: CreationWizard.#onStar, limpar: CreationWizard.#onClearPoints, legado: CreationWizard.#onLegacy,
       puxar: CreationWizard.#onDraw, descartar: CreationWizard.#onDiscard, disciplina: CreationWizard.#onDiscipline,
       subir: CreationWizard.#onRaise, descer: CreationWizard.#onLower, tecnica: CreationWizard.#onTechnique, magia: CreationWizard.#onSpell, lingua: CreationWizard.#onLanguage,
-      arma: CreationWizard.#onWeapon, tirarArma: CreationWizard.#onDropWeapon, retrato: CreationWizard.#onPortrait, criar: CreationWizard.#onCreate
+      arma: CreationWizard.#onWeapon, tirarArma: CreationWizard.#onDropWeapon, retrato: CreationWizard.#onPortrait, divindade: CreationWizard.#onDeity, criar: CreationWizard.#onCreate
     }
   };
 
@@ -264,7 +265,9 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
           armas: all.map(w => ({ uuid: w.uuid, name: w.name, img: w.img, disc: DISCIPLINE_NAMES[w.system.disciplina] ?? "", ranque: w.system.ranque, dano: w.system.dano || "—", acerto: w.system.acerto, alcance: w.system.alcance, props: w.system.propriedades, n: d.armas.filter(u => u === w.uuid).length, busca: foundry.applications.ux?.SearchFilter?.cleanQuery?.(`${w.name} ${DISCIPLINE_NAMES[w.system.disciplina] ?? ""} ${w.system.propriedades}`) ?? w.name }))
         };
       }
-      case "nome": return { nome: d.nome, img: d.img, ident: d.ident, historia: d.historia, gods: GODS, campos: ["alcunha", "genero", "idade", "altura", "peso"].map(k => ({ k, label: L(`GM.Details.${k}`), v: d.ident[k] })), resumo: this.#summary() };
+      case "nome": return { nome: d.nome, img: d.img, ident: d.ident, historia: d.historia, gods: GODS,
+        deuses: Object.keys(DEITIES).map(k => ({ k, name: DEITIES[k].name, color: DEITIES[k].color, domains: DEITIES[k].domains, rune: runeSVG(k, { size: 54 }), on: deityKey(d.ident.divindade) === k })),
+        deus: deityCard(deityKey(d.ident.divindade)), campos: ["alcunha", "genero", "idade", "altura", "peso"].map(k => ({ k, label: L(`GM.Details.${k}`), v: d.ident[k] })), resumo: this.#summary() };
     }
     return {};
   }
@@ -334,7 +337,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         magias: SPELL_RANKS.filter(r => this.#spellMax(focus, r)).map(r => {
           const mine = d.magias[`${focus}.${r}`] ?? [];
           const max = this.#spellMax(focus, r);
-          return { r, resta: max - mine.length, lista: this.#spells(focus, r).map(m => ({ uuid: m.uuid, name: m.name, tipo: m.tipo, custo: m.custo, texto: m.descricao, on: mine.includes(m.uuid), off: !mine.includes(m.uuid) && (mine.length >= max) })) };
+          return { r, resta: max - mine.length, lista: this.#spells(focus, r).map(m => ({ uuid: m.uuid, name: m.name, tipo: m.tipo, arcano: m.arcano, custo: m.custo, texto: m.descricao, on: mine.includes(m.uuid), off: !mine.includes(m.uuid) && (mine.length >= max) })) };
         })
       },
       linguas: { n: nLang, resta: nLang - d.linguas.length, lista: langs.map(t => ({ chave: t.chave, name: t.name, texto: t.descricao, on: d.linguas.includes(t.chave), off: !d.linguas.includes(t.chave) && (d.linguas.length >= nLang) })) }
@@ -570,6 +573,13 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     } else this.draft.magias[slot] = [...mine, uuid];
     return this.#refresh();
   }
+  /** The deity: a click on its rune picks it (again: none). */
+  static #onDeity(event, target) {
+    const name = DEITIES[target.dataset.deus]?.name ?? "";
+    this.draft.ident.divindade = (this.draft.ident.divindade === name) ? "" : name;
+    return this.#refresh();
+  }
+
   static #onLanguage(event, target) {
     const { chave } = target.dataset;
     const d = this.draft;

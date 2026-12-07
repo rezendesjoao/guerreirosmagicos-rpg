@@ -123,7 +123,7 @@ export const SIZE_RULES = {
 };
 
 /** The gods of Granblue a character may follow. */
-export const GODS = ["Rhomir Odar", "Benelavera", "Mordecai", "Leharim", "Okagi", "Aaas", "Gloandi"];
+export const GODS = ["Rhomir Odar", "Benelavera", "Mordecai", "Gloandi", "Okagi", "Leharim", "Aaas", "Belialluin"];
 
 /** Experience (pontos de maestria) each rank of a discipline asks for. */
 export const GRADE_XP = { E: 10, D: 20, C: 30, B: 50, A: 75, S: 100 };

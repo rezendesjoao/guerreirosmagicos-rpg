@@ -49,6 +49,17 @@ export const SONGS = Object.fromEntries(WEAPON_DATA.songs.map(s => [plain(s.name
 /** The properties of a weapon, plain ("agil", "duas maos", "canto da pedra", "defesa +1", the songs…). */
 export const propsOf = item => new Set(String(item?.system?.propriedades ?? "").split(/,|\s+e\s+/).map(plain).filter(Boolean));
 export const hasProp = (item, key) => isWeapon(item) && (propsOf(item).has(key) || ((key === "acrobatica") && !!CONFIG.GM?.acrobatic?.(item)));
+/** The rules text of each property (plain name → text), from armas-data.mjs. */
+const PROPERTY_TEXT = Object.fromEntries(Object.entries(WEAPON_DATA.properties ?? {}).map(([k, v]) => [plain(k), v]));
+/** The properties of a weapon as written, each with its rules text (the sheet shows the text only on hover). */
+export function propertyChips(item) {
+  return String(item?.system?.propriedades ?? "").split(/,|\s+e\s+/).map(s => s.trim()).filter(Boolean).map(name => {
+    const key = plain(name);
+    const base = key.replace(/\s*[+\-−]?\d+.*$/, "").trim();
+    const song = SONGS[key];
+    return { name, tip: PROPERTY_TEXT[key] ?? PROPERTY_TEXT[base] ?? (song ? `${song.subtitulo ? `${song.subtitulo}. ` : ""}${song.efeito ?? ""}` : "") };
+  });
+}
 const weapons = actor => (actor?.items ?? []).filter(isWeapon);
 const carries = (actor, key) => weapons(actor).some(w => hasProp(w, key));
 

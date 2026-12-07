@@ -16,7 +16,7 @@
     {{/each}}
     {{#each foco.magias as |r|}}
     <h4>{{localize "GM.Wizard.spellOf"}} {{r.r}} {{#if r.resta}}<b>{{r.resta}}</b>{{/if}}</h4>
-    {{#each r.lista as |m|}}<a class="gm-ceu__opcao {{#if m.on}}on{{/if}} {{#if m.off}}off{{/if}}" data-action="magia" data-uuid="{{m.uuid}}" data-ranque="{{r.r}}"><strong>{{m.name}} <small>{{m.tipo}}{{#if m.custo}} · {{m.custo}} {{localize "GM.Technique.recursos"}}{{/if}}</small></strong><span>{{m.texto}}</span></a>{{/each}}
+    {{#each r.lista as |m|}}<a class="gm-ceu__opcao gm-arc gm-arc--{{m.arcano}} {{#if m.on}}on{{/if}} {{#if m.off}}off{{/if}}" data-action="magia" data-uuid="{{m.uuid}}" data-ranque="{{r.r}}"><strong>{{m.name}} <small>{{m.tipo}}{{#if m.custo}} · {{m.custo}} {{localize "GM.Technique.recursos"}}{{/if}}</small></strong><span>{{m.texto}}</span></a>{{/each}}
     {{/each}}
     {{#unless (or foco.ranques.length foco.magias.length)}}<p class="vago">{{localize "GM.Wizard.noRank"}}</p>{{/unless}}
     <h4>{{localize "GM.Wizard.languages"}} {{#if linguas.resta}}<b>{{linguas.resta}}</b>{{/if}}</h4>

@@ -1,8 +1,12 @@
 import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
+import { deityKey, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
+import { AlchemyBench } from "./alquimia-bancada.mjs";
+import { creatureTypesView, editCreatureTypes, toggleTraining, trainingsView } from "./monstros.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
 import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
+import { propertyChips } from "./weapons.mjs";
 import { effectStacks } from "./data.mjs";
 import { actionsView, grapple, learnGrimoire, releaseGrimoire, toggleAction, unarmed } from "./combat.mjs";
 import { CreationWizard, maybeOpenWizard } from "./criacao/wizard.mjs";
@@ -74,6 +78,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     form: { submitOnChange: true },
     actions: {
       itemCreate: CharacterSheet.#onItemCreate,
+      spendSand: CharacterSheet.#onSpendSand,
+      alchemy: CharacterSheet.#onAlchemy,
+      creatureTypes: CharacterSheet.#onCreatureTypes,
+      training: CharacterSheet.#onTraining,
       itemEdit: CharacterSheet.#onItemEdit,
       itemDelete: CharacterSheet.#onItemDelete,
       itemUse: CharacterSheet.#onItemUse,
@@ -165,6 +173,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       editable: this.isEditable,
       sizes: SIZES,
       gods: GODS,
+      deity: (k => k && { key: k, rune: runeSVG(k, { size: 22, frame: false }), tip: deityTip(k) })(deityKey(sys.details.divindade)),
+      sand: sandPool(),
+      ctypes: creatureTypesView(actor),
+      trainings: trainingsView(actor),
+      canTrain: game.user.isGM || (actor.isOwner && !ruled),
       ruled, blank, locked, unlocked: ruled && !locked, canCreate: CreationWizard.canCreate(actor), ledger,
       pendLinguas: pend.linguas, history: [...(actor.getFlag(SYSTEM_ID, "historico") ?? [])].reverse().map(h => ({ text: h.text, user: h.user, when: new Date(h.t).toLocaleDateString("pt-BR") })),
       fruits: itemsOf("fruto").map(f => ({ id: f.id, name: f.name, img: f.img, label: fruitLabel(f) })),
@@ -203,7 +216,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
-      weapons: itemsOf("arma"),
+      weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: propertyChips(w), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() })),
       maneuvers: itemsOf("manobra").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, grupo: MANEUVER_GROUPS[m.system.grupo] ?? "" })),
       effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
         id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
@@ -261,6 +274,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     });
     // Fields of an item typed right in its row
     el.addEventListener("change", ev => {
+      // The party's Areia Divina (only the GM types it)
+      const sand = ev.target.closest("[data-sand]");
+      if (sand) {
+        ev.stopPropagation();
+        return setSandPool({ [sand.dataset.sand]: Math.max(0, Number.parseInt(sand.value, 10) || 0) });
+      }
       const input = ev.target.closest("[data-item-field]");
       if (!input) return;
       ev.stopPropagation();
@@ -288,6 +307,16 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** A heritage dropped on the sheet: the choices it asks for, and it replaces the one the character had. */
   async _onDropItem(event, item) {
+    // A creature type (Morto-Vivo, Entomoflora…) from the compendium marks the type; it is not a heritage
+    const ctype = item?.getFlag?.(SYSTEM_ID, "tipoCriatura");
+    if (ctype) {
+      if (!game.user.isGM) return ui.notifications.warn(L("GM.Creature.gmOnly"));
+      const now = new Set(creatureTypesView(this.actor).map(t => t.key));
+      now.add(ctype);
+      await this.actor.setFlag(SYSTEM_ID, "tipos", [...now]);
+      ui.notifications.info(F("GM.Creature.marked", { name: this.actor.name, type: item.name }));
+      return null;
+    }
     // A player's character is made in the wizard; afterwards only the GM gives blood, legacy, techniques and fruits
     if (isRuled(this.actor) && !game.user.isGM && ["heranca", "linhagem", "legado", "tecnica", "fruto", "magia"].includes(item?.type)) {
       if (CreationWizard.canCreate(this.actor)) CreationWizard.open(this.actor);
@@ -408,6 +437,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static #onLearn(event, target) {
     return learnGrimoire(this.actor, this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId));
   }
+
+  /** Spend the party's Areia Divina: the rune of this character's deity on the ground. */
+  static #onSpendSand() { return spendSand(this.actor); }
+
+  /** The alchemy bench (Kombuchas, Perfumes, Bombas, Tóxicos). */
+  static #onAlchemy() { return AlchemyBench.open(this.actor); }
+
+  /** The GM marks the creature types (Morto-Vivo, Entomoflora…). */
+  static #onCreatureTypes() { return editCreatureTypes(this.actor); }
+
+  /** A training of the animal (Prospector, Guarda, Montaria…), on or off. */
+  static #onTraining(event, target) { return toggleTraining(this.actor, target.dataset.training); }
 
   static #onRelease(event, target) {
     return releaseGrimoire(this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId));

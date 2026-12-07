@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.3.0
+
+- **Divindades**: Belialluin (o Juiz Sombrio, de Vastoblue) entrou na lista. Cada divindade tem cor, runa própria
+  (desenhada pelos seus domínios e personalidade), alcunhas, domínios, símbolo e descrição. Na criação, a divindade se
+  escolhe pelas runas, com a prévia completa; na ficha, a runa aparece ao lado do nome e a descrição ao passar o mouse.
+- **Areia Divina do grupo**: agora é um recurso do grupo, não de cada jogador (o mestre define atual e máxima no
+  Inventário; volta ao máximo no fim de cena). "Gastar Areia" (Inventário ou barra do token) faz a runa da divindade do
+  personagem surgir na terra sob o token, com um som mágico, para todos na mesa.
+- **Arsenal**: a coluna Descrição das armas virou as propriedades, uma etiqueta cada; o que a propriedade faz aparece só
+  ao passar o mouse. A descrição da arma aparece ao passar o mouse no nome.
+- **Prévia do ataque**: na barra do token, passar o mouse numa arma mostra o acerto e o dano com os atributos já
+  somados ("2d8 + 12", com a média), o alcance, o crítico e, para cada alvo marcado, a Defesa, a distância e a chance
+  exata de acertar (ou "fora do alcance"). As fórmulas dos cartões também ficaram limpas ("2d8 + 12" em vez de
+  "2d8 + (8) + floor((8)/2)").
+- **Cores das escolas de magia** ao escolher magias (criação e novos ranques), na ficha e na barra: Arcano roxo, Cura
+  verde, Barreira cinza-claro, Céu azul-claro, Terra laranja, Água azul-escuro, Sol amarelo, Lua azul-acinzentado,
+  Estrela lilás, Proibida vermelho-escarlate.
+- **Desfazer (só o mestre)**: desfaz a última ação (dano, cura, efeitos e acúmulos, Mana, Barreira, itens gastos ou
+  criados) de todos os personagens que ela tocou, venha de quem vier. Botão na barra do token, na aba Atores e Ctrl+Shift+Z.
+- **Alquimia**: uma bancada (botão no Inventário e na barra do token) com Kombuchas, Perfumes, Bombas, Tóxicos e
+  Revestimentos: o efeito de cada receita, os materiais que você tem e os que faltam, e o que já está pronto. O jogador
+  só cria com os materiais no inventário (Ação Padrão em combate); o mestre cria sempre, com estoque infinito.
+- **Consumíveis**: clicar numa kombucha, perfume, bomba, tóxico ou revestimento usa o item (Ação de Movimento). A barra
+  do token ganhou o grupo **Itens** (usar consumíveis, pergaminhos, a Alquimia e a Areia Divina).
+- **Monstros**: botão "Monstro" na aba Atores cria uma criatura com nome, tamanho e tipos. Os tipos de criatura
+  (Morto-Vivo, Entomoflora, Réptil, Goblinóides, Daemon, Montaria) estão no compêndio Heranças Sanguíneas (pasta Tipos
+  de Criatura; arraste para a ficha) e aparecem no cabeçalho, com as regras ao passar o mouse. Tudo automático:
+  morto-vivo imune a Sangramento, Veneno, Anti-Cura, Sono, Espirro e Fedorento e ferido pela cura (menos magias
+  Proibidas e descanso); Entomoflora com fogo e acúmulos de Queimadura/Geladura dobrados, imune a eletricidade e terra,
+  regenerando no chão; bônus de Goblinóides e Daemon; Montaria sempre com token Grande.
+- **Treinamentos de animais**: Prospector, Forrageador, Rastreador, Provedor, Guarda, Mensageiro, Carga e Montaria, na
+  disciplina Animais da aba Maestria, com a descrição ao passar o mouse.
+
 ## 1.2.0
 
 - **Barra de ações do token**: ao selecionar o token de um personagem, uma barra no pé da tela (no lugar da barra de
