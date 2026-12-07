@@ -1,6 +1,7 @@
 /**
  * The lock of the sheet: a player's character only changes by the rules. The GM is free (with the sheet's edit switch).
- * - Attributes: only up, only with points left (pointState), never past the maximum.
+ * - Attributes: up only with points left (pointState), never past the maximum; down only by the − button
+ *   (refundPoint: the point goes back to its pool, written in the history). Typing a lower number is still refused.
  * - Maestria ranks, experience, pool bonuses, legacy, destinies, size and the rest of what is set at creation: never by
  *   hand; the buttons that grow the character pass `gmRule: true`.
  * - Techniques, heritage, type, legacy and fruits: only from the wizard, the technique picker or the GM; their names and
@@ -125,4 +126,31 @@ async function spend(actor, key) {
 export function log(actor, text, changes = {}, options = {}) {
   const lines = [...(actor.getFlag(SYSTEM_ID, "historico") ?? []), { t: Date.now(), text, user: game.user.name }].slice(-60);
   return actor.update({ ...changes, [`flags.${SYSTEM_ID}.historico`]: lines }, { gmRule: true, gmXp: true, ...options });
+}
+
+/**
+ * Lower an attribute by one (asked first): the point goes back to where it came from, the last one spent first — the
+ * free point of a fruit, then the group's fruit, then creation (whose points are counted from the attributes). The
+ * line goes to the history of the sheet.
+ */
+export const refundPoint = (actor, key) => once(actor, () => refund(actor, key));
+async function refund(actor, key) {
+  const group = (key in PHYSICAL) ? "fisicos" : "magicos";
+  const src = actor._source.system;
+  const from = src[group][key];
+  if (from <= 0) return warn(L("GM.Lock.low"));
+  const g = src.pontosGastos ?? {};
+  const counter = (group === "fisicos") ? ["livresFisicos", "fisicos"] : ["livresMentais", "mentais"];
+  const back = counter.find(c => (g[c] ?? 0) > 0) ?? null;
+  const pool = back ? ((back.startsWith("livres")) ? "livres" : ((group === "fisicos") ? "fisicos" : "mentais")) : null;
+  const label = L(PHYSICAL[key] ?? MAGICAL[key]);
+  const ok = await foundry.applications.api.DialogV2.confirm({
+    window: { title: label }, classes: ["guerreirosmagicos", "gm-dialog"],
+    content: `<p>${F("GM.Points.lowerConfirm", { attr: label, from, to: from - 1 })}</p>`, rejectClose: false
+  });
+  // Read again: a second click may have lowered it meanwhile
+  if (!ok || (actor._source.system[group][key] !== from)) return null;
+  const spent = back ? { [`system.pontosGastos.${back}`]: g[back] - 1 } : {};
+  await log(actor, F("GM.Log.pointBack", { attr: label, from, to: from - 1, pool: pool ? L(`GM.Points.pool.${pool}`) : L("GM.Points.creation") }), { [`system.${group}.${key}`]: from - 1, ...spent });
+  return from - 1;
 }

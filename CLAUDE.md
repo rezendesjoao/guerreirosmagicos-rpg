@@ -67,6 +67,9 @@ ortografia corrigida.
   barram o jogador; `log` grava junto o `flags.historico`; `once` evita clique duplo), `catalog.mjs`.
 - O que cresce a ficha passa `{ gmRule: true }` nas options (objeto novo a cada chamada: o Foundry escreve nele). O mestre é
   livre e destrava a edição na ficha com `flags.livre`. Criaturas e invocações ficam fora (`isRuled`).
+- Baixar atributo (2026-12-07, pedido do usuário): botão − em cada atributo da ficha regrada (`refundPoint` em lock.mjs,
+  para o dono e o mestre): o ponto volta ao conjunto de onde saiu (o livre do fruto primeiro, depois o do grupo, senão a
+  criação), com linha no histórico. Digitar um número menor continua barrado.
 - `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
 - XP pelo mestre (2026-12-07, pedido do usuário): na aba Maestria (o antigo Boletim), o lápis ao lado do XP livre
   (`adjustXp` em sheets.mjs, só `game.user.isGM`, ficha regrada e já criada) pergunta o novo XP livre e grava por `log`

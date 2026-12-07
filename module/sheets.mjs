@@ -11,7 +11,7 @@ import { effectStacks } from "./data.mjs";
 import { actionsView, grapple, learnGrimoire, releaseGrimoire, toggleAction, unarmed } from "./combat.mjs";
 import { CreationWizard, maybeOpenWizard } from "./criacao/wizard.mjs";
 import { TechniquePicker, eatFruit, fruitLabel, pendingPicks, raiseRank } from "./criacao/growth.mjs";
-import { log, spendPoint } from "./criacao/lock.mjs";
+import { log, refundPoint, spendPoint } from "./criacao/lock.mjs";
 import { isBlank, isRuled, nextRank, xpLedger } from "./criacao/rules.mjs";
 
 import { CASTINGS, MagicData, WEAPON_DISCIPLINES, effectLinesText, parseEffectLines } from "./data.mjs";
@@ -102,6 +102,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       adjustXp: CharacterSheet.#onAdjustXp,
       pickTechnique: CharacterSheet.#onPickTechnique,
       spendPoint: CharacterSheet.#onSpendPoint,
+      lowerPoint: CharacterSheet.#onLowerPoint,
       eatFruit: CharacterSheet.#onEatFruit,
       createCharacter: CharacterSheet.#onCreateCharacter,
       unlock: CharacterSheet.#onUnlock,
@@ -160,7 +161,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         key, label: L(label), base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
         bonusTip: [a.heranca && `${L("GM.Attr.heritageBonus")}: ${signed(a.heranca)}`, a.efeito && `${L("GM.Attr.effectBonus")}: ${signed(a.efeito)}`].filter(Boolean).join(" · "),
         group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max,
-        locked, plus: ruled && !blank && this.isEditable && ((key in PHYSICAL) ? sys.pontos.podeFisico : sys.pontos.podeMental) && (a.base < sys.pontos.max)
+        locked, plus: ruled && !blank && this.isEditable && ((key in PHYSICAL) ? sys.pontos.podeFisico : sys.pontos.podeMental) && (a.base < sys.pontos.max),
+        minus: ruled && !blank && this.isEditable && (a.base > 0)
       };
     };
     const heritage = itemsOf("heranca")[0] ?? null;
@@ -418,6 +420,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onSpendPoint(event, target) {
     return spendPoint(this.actor, target.dataset.key);
+  }
+
+  /** One point back from an attribute (to the pool it came from). */
+  static #onLowerPoint(event, target) {
+    return refundPoint(this.actor, target.dataset.key);
   }
 
   static #onEatFruit(event, target) {

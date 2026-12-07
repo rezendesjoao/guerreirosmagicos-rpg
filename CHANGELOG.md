@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- **Baixar atributo**: cada atributo da ficha tem um botão − (ao lado do +). Ele tira 1 ponto e o devolve para ser
+  distribuído de novo, no conjunto de onde saiu (livre do fruto, do grupo ou da criação), com a linha no histórico.
+  Vale para o dono da ficha e para o mestre; digitar um número menor continua barrado.
+
 ## 1.3.0
 
 - **Divindades**: Belialluin (o Juiz Sombrio, de Vastoblue) entrou na lista. Cada divindade tem cor, runa própria

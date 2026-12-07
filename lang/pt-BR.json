@@ -98,12 +98,15 @@
       "left": "Para distribuir:",
       "over": "Passou em",
       "spend": "Gastar 1 ponto aqui",
-      "confirm": "Subir {attr} de {from} para {to} com 1 ponto de {pool}? Não dá para desfazer.",
+      "confirm": "Subir {attr} de {from} para {to} com 1 ponto de {pool}?",
       "pool": {
         "fisicos": "Físicos",
         "mentais": "Mentais",
         "livres": "Livres"
-      }
+      },
+      "lower": "Tirar 1 ponto daqui (ele volta para distribuir)",
+      "lowerConfirm": "Baixar {attr} de {from} para {to}? O ponto volta para ser distribuído de novo.",
+      "creation": "Criação"
     },
     "Derived": {
       "corpo": "Corpo",
@@ -1759,11 +1762,12 @@
       "fruit": "Comeu {fruit}: {point}",
       "learn": "Aprendeu {names} ({disc})",
       "xp": "Recebeu {n} XP do mestre",
-      "xpSet": "O mestre ajustou o XP livre: {from} → {to}"
+      "xpSet": "O mestre ajustou o XP livre: {from} → {to}",
+      "pointBack": "{attr} {from} → {to} (1 ponto devolvido: {pool})"
     },
     "Lock": {
       "blank": "Crie o personagem no assistente primeiro.",
-      "down": "Um ponto já gasto não volta. Peça ao mestre.",
+      "down": "Use o botão − ao lado do atributo para baixá-lo.",
       "low": "Não desce de 0.",
       "max": "O máximo por atributo é 7 (só frutos liberam passar).",
       "fisicos": "Não dá: os pontos físicos e os livres acabaram.",

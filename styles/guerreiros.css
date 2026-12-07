@@ -1073,3 +1073,7 @@
 .gm-character .gm-training.is-on { border-style: solid; border-color: #7a5230; background: #f3e6d6; color: #5a3a1c; }
 .gm-bench__aside li button { background: linear-gradient(180deg, #fff, var(--gm-crystal-2)); color: var(--gm-sky-deep); border: 1px solid var(--gm-hair-2); }
 .gm-bench__aside li button:hover { background: linear-gradient(180deg, #e9fff4, var(--gm-mint)); color: #0c4a39; }
+/* Lower an attribute (2026-12-07): the − on the left, mirror of the + */
+.gm-character .gm-attr__minus { position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--gm-ink-2); background: var(--gm-crystal-2); border: 1px solid var(--gm-hair-2); opacity: .55; transition: opacity .15s; }
+.gm-character .gm-attr:hover .gm-attr__minus { opacity: 1; }
+.gm-character .gm-attr__minus:hover { color: #fff; background: var(--gm-sky-deep); }
