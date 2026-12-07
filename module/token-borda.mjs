@@ -18,6 +18,10 @@ const OWN = "guerreirosmagicos";
 /** The picture of Foundry's rings has an empty margin around it: this much of it is the ring, which then fills the square. */
 const FILL = 0.79;
 const DONE = "bordaBestiario";
+const CUTS = "recortesTokens";
+/** The pictures of the compendiums and their square cuts for the token (tools/tokens.py). */
+const PICTURES = `systems/${SYSTEM_ID}/assets/imagens/`;
+const CUT_PICTURES = `systems/${SYSTEM_ID}/assets/tokens/recortes/`;
 /** What a creature's token gets. */
 export const RING = { ring: { enabled: true }, texture: { fit: "cover" } };
 
@@ -104,7 +108,9 @@ export function registerTokenBorder() {
   });
 
   game.settings.register(SYSTEM_ID, DONE, { scope: "world", config: false, type: Boolean, default: false });
+  game.settings.register(SYSTEM_ID, CUTS, { scope: "world", config: false, type: Boolean, default: false });
   Hooks.once("ready", dressOldTokens);
+  Hooks.once("ready", useCutPictures);
   Hooks.on("renderTokenHUD", addColorButton);
 }
 
@@ -118,6 +124,25 @@ async function dressOldTokens() {
     if (tokens.length) await scene.updateEmbeddedDocuments("Token", tokens.map(t => ({ _id: t.id, ...RING })));
   }
   await game.settings.set(SYSTEM_ID, DONE, true);
+}
+
+/** Once per world: the actors and tokens imported before the cuts existed take the square cut of their picture. */
+async function useCutPictures() {
+  if ((game.users.activeGM?.isSelf !== true) || game.settings.get(SYSTEM_ID, CUTS)) return;
+  const cutOf = src => (src?.startsWith(PICTURES) ? CUT_PICTURES + src.slice(PICTURES.length) : null);
+  const all = [...game.actors.map(a => a.prototypeToken.texture.src), ...game.scenes.contents.flatMap(s => s.tokens.map(t => t.texture.src))];
+  const exists = new Map();
+  for (const src of new Set(all.map(cutOf).filter(Boolean))) {
+    exists.set(src, await fetch(foundry.utils.getRoute(src), { method: "HEAD" }).then(r => r.ok).catch(() => false));
+  }
+  const swap = src => (exists.get(cutOf(src)) ? cutOf(src) : null);
+  const actors = game.actors.filter(a => swap(a.prototypeToken.texture.src));
+  if (actors.length) await Actor.updateDocuments(actors.map(a => ({ _id: a.id, "prototypeToken.texture.src": swap(a.prototypeToken.texture.src) })));
+  for (const scene of game.scenes) {
+    const tokens = scene.tokens.filter(t => swap(t.texture.src));
+    if (tokens.length) await scene.updateEmbeddedDocuments("Token", tokens.map(t => ({ _id: t.id, "texture.src": swap(t.texture.src) })));
+  }
+  await game.settings.set(SYSTEM_ID, CUTS, true);
 }
 
 /* -------------------------------------------- */

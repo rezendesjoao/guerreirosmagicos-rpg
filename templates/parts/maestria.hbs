@@ -3,7 +3,7 @@
   <header class="gm-head gm-head--page">
     <h3>{{localize "GM.Tab.maestria"}}</h3>
     {{#if pendLinguas}}<a class="gm-disc__pick" data-action="pickTechnique" data-key="conhecimento" data-ranque="lingua"><i class="fa-solid fa-language"></i> {{localize "GM.Pick.linguas"}} ({{pendLinguas}})</a>{{/if}}
-    <span class="gm-xp gm-xp--ledger"><small>{{localize "GM.XP.gained"}}</small> <b>{{ledger.ganho}}</b> <small>{{localize "GM.XP.spent"}}</small> <b>{{ledger.gasto}}</b> <small>{{localize "GM.XP.free"}}</small> {{#if freeXp}}<input class="gm-select gm-num" type="number" name="system.exp.livre" value="{{source.exp.livre}}" min="0" step="1">{{else}}<b class="{{#if ledger.livre}}has{{/if}}">{{ledger.livre}}</b>{{/if}}</span>
+    <span class="gm-xp gm-xp--ledger"><small>{{localize "GM.XP.gained"}}</small> <b>{{ledger.ganho}}</b> <small>{{localize "GM.XP.spent"}}</small> <b>{{ledger.gasto}}</b> <small>{{localize "GM.XP.free"}}</small> {{#if freeXp}}<input class="gm-select gm-num" type="number" name="system.exp.livre" value="{{source.exp.livre}}" min="0" step="1">{{else}}<b class="{{#if ledger.livre}}has{{/if}}">{{ledger.livre}}</b>{{/if}}{{#if (and xpAdjust editable)}}<a class="gm-xp__gm" data-action="adjustXp" data-tooltip="{{localize 'GM.XP.adjustTip'}}"><i class="fa-solid fa-pen-to-square"></i></a>{{/if}}</span>
     <span class="gm-scale" data-tooltip="{{localize 'GM.Grade.hint'}}">
       {{#each grades as |g|}}<b class="gm-grade gm-grade--{{g}}">{{g}}</b>{{#unless @last}}<i class="fa-solid fa-angle-right"></i>{{/unless}}{{/each}}
     </span>

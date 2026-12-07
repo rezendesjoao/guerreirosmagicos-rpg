@@ -91,6 +91,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       unarmed: CharacterSheet.#onUnarmed,
       grapple: CharacterSheet.#onGrapple,
       raise: CharacterSheet.#onRaise,
+      adjustXp: CharacterSheet.#onAdjustXp,
       pickTechnique: CharacterSheet.#onPickTechnique,
       spendPoint: CharacterSheet.#onSpendPoint,
       eatFruit: CharacterSheet.#onEatFruit,
@@ -167,6 +168,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       ruled, blank, locked, unlocked: ruled && !locked, canCreate: CreationWizard.canCreate(actor), ledger,
       pendLinguas: pend.linguas, history: [...(actor.getFlag(SYSTEM_ID, "historico") ?? [])].reverse().map(h => ({ text: h.text, user: h.user, when: new Date(h.t).toLocaleDateString("pt-BR") })),
       fruits: itemsOf("fruto").map(f => ({ id: f.id, name: f.name, img: f.img, label: fruitLabel(f) })),
+      xpAdjust: game.user.isGM && ruled && !blank,
       freeXp: !locked || (ruled && game.settings.get(SYSTEM_ID, "jogadoresExp")),
       creature: !!actor.getFlag(SYSTEM_ID, "criatura"),
       turnActions: actionsView(actor),
@@ -362,6 +364,23 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static #onRaise(event, target) {
     return raiseRank(this.actor, target.dataset.key);
+  }
+
+  /** The GM sets the free experience straight from the Maestria tab; it goes to the history like every other growth. */
+  static async #onAdjustXp() {
+    const actor = this.actor;
+    if (!game.user.isGM || !isRuled(actor) || isBlank(actor)) return null;
+    const from = actor._source.system.exp.livre;
+    const to = await DialogV2.prompt({
+      window: { title: L("GM.XP.adjust") }, classes: ["guerreirosmagicos", "gm-dialog"], rejectClose: false,
+      content: `<p>${F("GM.XP.adjustText", { name: foundry.utils.escapeHTML(actor.name), free: from, spent: xpLedger(actor.system).gasto })}</p>`
+        + `<div class="form-group"><label>${L("GM.XP.free")}</label><input type="number" name="n" value="${from}" min="0" step="1" autofocus></div>`,
+      ok: { label: L("GM.Spell.ok"), callback: (ev, button) => button.form.elements.n.value }
+    }).catch(() => null);
+    if ((to === null) || (to === undefined) || (to === "")) return null;
+    const value = Math.max(0, Math.round(Number(to)) || 0);
+    if (value === actor._source.system.exp.livre) return null;
+    return log(actor, F("GM.Log.xpSet", { from, to: value }), { "system.exp.livre": value }, { gmRule: true, gmXp: true });
   }
 
   static #onPickTechnique(event, target) {

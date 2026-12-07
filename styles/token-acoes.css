@@ -1,0 +1,144 @@
+/* =====================================================================================================
+   GUERREIROS MÁGICOS — a barra de ações do token selecionado (module/token-acoes.mjs).
+
+   Uma faixa de céu perto do pé da tela: o nome do personagem e as categorias (Ataques, Magias, Técnicas,
+   Manobras) como pílulas; passar o mouse (ou clicar, para fixar) abre por cima a folha de cristal com os
+   botões. Violeta marca o que está armado; o que falta Mana ou está quebrado fica apagado.
+   ===================================================================================================== */
+
+/* The bar takes the place of Foundry's macro hotbar (user's request): the hotbar is gone from the screen */
+#hotbar { display: none !important; }
+
+#gm-token-actions {
+  --tah-sky-night: #142a5c;
+  --tah-sky-deep: #1d3d84;
+  --tah-sky: #3d7fd8;
+  --tah-sky-2: #7db6f1;
+  --tah-crystal: #eef5fe;
+  --tah-crystal-3: #cddff6;
+  --tah-ink: #1b2648;
+  --tah-ink-3: #7884a8;
+  --tah-violet: #7a5cd0;
+  --tah-magenta: #b8489c;
+  --tah-gold: #e6c063;
+  position: relative;
+  align-self: flex-start;
+  margin: 0 0 10px 6px;
+  z-index: 40;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--tah-sky-2);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--tah-sky-deep), var(--tah-sky-night));
+  box-shadow: 0 4px 18px #0008, inset 0 1px 0 #ffffff30;
+  font-family: "Gelasio", "Georgia", serif;
+  color: var(--tah-crystal);
+  pointer-events: auto;
+}
+#gm-token-actions[hidden] { display: none; }
+#gm-token-actions.gm-tah--fixed { position: fixed; left: 50%; bottom: 14px; margin: 0; transform: translateX(-50%); }
+
+.gm-tah__name {
+  padding: 0 8px 0 6px;
+  font-family: "Cinzel", "Gelasio", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--tah-gold);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The panels open over the whole bar, from its left edge */
+.gm-tah__group { position: static; }
+
+.gm-tah__cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  background: #ffffff14;
+  color: var(--tah-crystal);
+  font-family: "Cinzel", "Gelasio", serif;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gm-tah__cat:hover,
+.gm-tah__group.is-open .gm-tah__cat {
+  background: var(--tah-sky);
+  border-color: var(--tah-sky-2);
+  box-shadow: 0 0 8px var(--tah-sky-2);
+}
+
+/* The sheet of buttons, above its category; a little padding below keeps the hover alive on the way up */
+.gm-tah__panel {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(560px, max(100%, 50vw));
+  box-sizing: border-box;
+}
+.gm-tah__group:hover .gm-tah__panel,
+.gm-tah__group.is-open .gm-tah__panel { display: flex; }
+.gm-tah__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 8px 0;
+  z-index: -1;
+  border: 1px solid var(--tah-sky-2);
+  border-radius: 10px;
+  background: var(--tah-crystal);
+  box-shadow: 0 4px 16px #0007;
+}
+.gm-tah__panel { padding: 6px 6px 14px; }
+
+.gm-tah__act {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  max-width: 200px;
+  padding: 0 10px 0 3px;
+  border: 1px solid var(--tah-crystal-3);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tah-ink);
+  font-family: "Gelasio", "Georgia", serif;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+.gm-tah__act img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.gm-tah__act span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-tah__act:hover {
+  border-color: var(--tah-sky);
+  background: #f4f9ff;
+  box-shadow: 0 0 6px var(--tah-sky-2);
+}
+.gm-tah__act.is-armed { border-color: var(--tah-violet); box-shadow: inset 0 0 0 1px var(--tah-violet); }
+.gm-tah__act.is-armed span { color: var(--tah-violet); }
+.gm-tah__act.is-poor { opacity: 0.55; }
+.gm-tah__act.is-poor:hover { opacity: 0.85; }

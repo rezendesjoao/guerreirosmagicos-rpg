@@ -1701,7 +1701,10 @@
       "spent": "Gastos",
       "raise": "Subir de ranque",
       "short": "{disc} precisa de {missing} XP para o ranque {grade} (livres: {free}).",
-      "confirm": "Subir {disc} de {from} para {to} por {cost} XP? Restam {left}. Não dá para desfazer."
+      "confirm": "Subir {disc} de {from} para {to} por {cost} XP? Restam {left}. Não dá para desfazer.",
+      "adjust": "Ajustar XP",
+      "adjustTip": "Ajustar o XP livre (só o mestre). Fica no histórico da ficha.",
+      "adjustText": "XP livre de {name}: {free} (gastos: {spent}). Novo valor do XP livre:"
     },
     "Grimoire": {
       "locked": "O mestre ainda não liberou este grimório.",
@@ -1742,7 +1745,8 @@
       "rank": "{disc} {from} → {to} ({cost} XP)",
       "fruit": "Comeu {fruit}: {point}",
       "learn": "Aprendeu {names} ({disc})",
-      "xp": "Recebeu {n} XP do mestre"
+      "xp": "Recebeu {n} XP do mestre",
+      "xpSet": "O mestre ajustou o XP livre: {from} → {to}"
     },
     "Lock": {
       "blank": "Crie o personagem no assistente primeiro.",
@@ -1986,6 +1990,15 @@
       "otherSide": "Escolha um espaço do outro lado do alvo.",
       "pierceWho": "Perfurar: atingir também quem está no caminho?",
       "twinWho": "Flechas Gêmeas: o segundo alvo"
+    },
+    "TokenActions": {
+      "attacks": "Ataques",
+      "spells": "Magias",
+      "techniques": "Técnicas",
+      "maneuvers": "Manobras",
+      "grappleTip": "Ataque desarmado contra a Defesa do alvo marcado (adjacente)",
+      "rank": "Ranque",
+      "difficulty": "Dif."
     }
   }
 }

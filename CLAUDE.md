@@ -31,6 +31,9 @@ ortografia corrigida.
 - O que cresce a ficha passa `{ gmRule: true }` nas options (objeto novo a cada chamada: o Foundry escreve nele). O mestre é
   livre e destrava a edição na ficha com `flags.livre`. Criaturas e invocações ficam fora (`isRuled`).
 - `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
+- XP pelo mestre (2026-12-07, pedido do usuário): na aba Maestria (o antigo Boletim), o lápis ao lado do XP livre
+  (`adjustXp` em sheets.mjs, só `game.user.isGM`, ficha regrada e já criada) pergunta o novo XP livre e grava por `log`
+  (`GM.Log.xpSet`). Continuam valendo o campo com a ficha destravada e o botão XP da lista de Atores (`giveXP`).
 - Configurações do mundo: `criacaoExp` (70, decisão do usuário), `criacaoArmas` (2), `criacaoZodia` (0), `tecnicasPorRanque` (1), `criacaoMestre`.
   ESCOLHAS MINHAS a confirmar com o mestre: essas quantias iniciais, 1 técnica por ranque, todas as 17 manobras para todos,
   Fruto da Maestria = 10 XP.
@@ -68,6 +71,13 @@ ortografia corrigida.
   `mainColor`, lida dos pixels da imagem). Botão no Token HUD (`chooseColor`). Com outro anel escolhido nas configurações,
   só as criaturas são cortadas.
 
+- Recortes (2026-12-07, pedido do usuário: tokens cortados errado, ex. Lobo Gigante sem cabeça): o shader encaixa o lado
+  menor no círculo, então imagem larga perdia as pontas. `python -I tools/tokens.py [--sheet <pasta>] [--only <id|nome>]`
+  grava `assets/tokens/recortes/<id>.webp` (512², quadrado no que está desenhado: fundo = cor da borda; largo ou pouco alto =
+  inteiro no círculo; alto = do topo, mais aperto quanto mais alto; pintura sem fundo = quadrado do lado menor). `FRAMES`
+  corrige à mão. `tokenImage` no build usa o recorte no token (a ficha fica com a imagem inteira); `useCutPictures`
+  troca uma vez por mundo (configuração `recortesTokens`) nos atores e tokens já importados. Rode de novo se entrar imagem nova.
+
 ## Barras e nome dos tokens (1.1.4, pedido de 2026-12-03)
 - `module/token-barras.mjs`: `CONFIG.Token.objectClass` = `GuerreirosToken` (estende o que já estiver lá). Três barras empilhadas
   ACIMA do token, de cima para baixo: Barreira (só com valor > 0; não é barra do Foundry, redesenhada nos hooks
@@ -76,6 +86,16 @@ ortografia corrigida.
   forçam `TOKEN_DEFAULTS` (displayName ALWAYS, bar1 energia, bar2 mana; displayBars NONE vira OWNER); `setOldTokens` acerta
   atores e tokens do mundo uma vez (configuração `barrasTokens`). O `guerreiros.mjs` é CRLF: edição por script com `
 ` não casa.
+
+## Barra de ações do token (2026-12-07, pedido do usuário: "estilo Token Action HUD")
+- `module/token-acoes.mjs` (`registerTokenActions` no init) + `styles/token-acoes.css` + `GM.TokenActions` no lang: com UM
+  token de `character` controlado e `actor.isOwner` (mestre sempre), um `<section id="gm-token-actions">` dentro do
+  `#ui-bottom`, no lugar da hotbar de macros do Foundry, que o CSS esconde (`#hotbar { display: none }`, pedido do
+  usuário: "use essa nova no lugar"; os atalhos 1–0 de macro seguem funcionando). Os painéis abrem sobre a barra
+  inteira, a partir da borda esquerda. Categorias Ataques (armas sem a flag
+  `desarmado`, Ataque Desarmado, Agarrar), Magias, Técnicas (`techniquesView(...).active`) e Manobras (`maneuversView`);
+  vazias somem. Passar o mouse abre o painel, clicar na categoria fixa. Clique = `item.use()`, `unarmed(actor).use()`
+  ou `grapple(actor)`, iguais à ficha. Redesenha (debounce) em controlToken e nas mudanças do ator, itens e efeitos.
 
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,

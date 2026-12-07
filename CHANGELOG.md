@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- **Barra de ações do token**: ao selecionar o token de um personagem, uma barra no pé da tela (no lugar da barra de
+  macros do Foundry, que foi escondida) traz os Ataques (armas, Ataque Desarmado e Agarrar), as Magias, as Técnicas
+  usáveis e as Manobras. Cada botão faz o mesmo que o da ficha. Só aparece para o dono do personagem e para o mestre.
+- **XP pelo mestre**: na aba Maestria, o lápis ao lado do XP livre deixa o mestre definir o XP livre da ficha; a
+  mudança vai para o histórico.
+- **Recortes dos tokens**: as imagens dos tokens do Bestiário e dos Personagens foram recortadas de novo, para que o
+  círculo mostre o que importa (o Lobo Gigante, por exemplo, não perde mais a cabeça). A ficha continua com a imagem
+  inteira. Num mundo que já importou essas fichas, os tokens trocam sozinhos uma vez, quando o mestre entra.
+
 ## 1.1.4
 
 - **Barras dos tokens**: três barras acima do token, de cima para baixo: Barreira (só aparece quando há pontos de

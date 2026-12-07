@@ -2,7 +2,7 @@
   "id": "guerreirosmagicos",
   "title": "Guerreiros Mágicos RPG",
   "description": "Guerreiros Mágicos RPG para o Foundry VTT: a ficha do Guerreiro Mágico (atributos, Maestria, armas, magias e inventário), testes com crítico de dados iguais e os compêndios de Heranças, Magias, Maestrias, Armas, Bestiário, Materiais, Grimórios e Legados.",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.367"
@@ -21,7 +21,8 @@
     "styles/fonts.css",
     "styles/guerreiros.css",
     "styles/chat.css",
-    "styles/criacao.css"
+    "styles/criacao.css",
+    "styles/token-acoes.css"
   ],
   "languages": [
     {
@@ -262,7 +263,7 @@
   "secondaryTokenAttribute": "mana",
   "url": "https://github.com/rezendesjoao/guerreirosmagicos-rpg",
   "manifest": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/latest/download/system.json",
-  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v1.1.4/guerreirosmagicos.zip",
+  "download": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/releases/download/v1.2.0/guerreirosmagicos.zip",
   "bugs": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/issues",
   "readme": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/README.md",
   "changelog": "https://github.com/rezendesjoao/guerreirosmagicos-rpg/blob/main/CHANGELOG.md",
