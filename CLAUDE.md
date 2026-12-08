@@ -333,6 +333,9 @@ ortografia corrigida.
 - `styles/guerreiros.css`: ficha e itens; `styles/chat.css`: os cartões (mensagens com a classe `gm-message`, posta no `renderChatMessageHTML` de `rolls.mjs`). `styles/fonts.css`: Cinzel e Cormorant Garamond (Google Fonts), Gelasio embutida.
 
 ## Regras de código
+- Todo `DialogV2` do sistema leva `classes: ["guerreirosmagicos", "gm-dialog"]` (cristal e céu da ficha em guerreiros.css;
+  sem a classe `gm-dialog`, a tinta azul-marinho da ficha cai no fundo escuro do Foundry e fica ilegível). Escolhas lado a
+  lado: `<div class="gm-picks"><label class="gm-pick"><input type="checkbox">…</label></div>`.
 - Código e comentários em inglês; interface em `lang/pt-BR.json` (registrado também para `en`).
 - Um campo `name` aparece uma vez só no formulário inteiro (as abas são partes do mesmo `<form>`).
 - `<prose-mirror>` só quando dá para editar (com `toggled`); sem edição, `<div class="gm-prose">` com o HTML

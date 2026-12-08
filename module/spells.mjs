@@ -1294,7 +1294,7 @@ def("Espadas Prismáticas", {
 async function splitSwords(C, list, n) {
   if (list.length === 1) return [n];
   const rows = list.map((t, i) => `<div class="form-group"><label>${escape(t.name)}</label><input type="number" name="t${i}" value="${i === 0 ? n : 0}" min="0" max="${n}"></div>`).join("");
-  const out = await foundry.applications.api.DialogV2.prompt({
+  const out = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: C.name }, content: `<p>${F("GM.Spell.splitSwords", { n })}</p>${rows}`,
     ok: { label: L("GM.Spell.ok"), callback: (ev, b) => list.map((t, i) => Math.max(0, Number(b.form.elements[`t${i}`].value) || 0)) }, rejectClose: false
   }).catch(() => null);
@@ -1901,7 +1901,7 @@ def("Energias Proliferantes", {
     const mine = positives(C.caster).filter(e => EFFECTS[statusOf(e)].kind === "pos");
     if (!mine.length) return void C.note(L("GM.Spell.nothingToGive"));
     const rows = mine.map((e, i) => `<div class="form-group"><label>${escape(e.name)}</label><input type="number" name="e${i}" value="0" min="0" max="${Math.max(1, e.getFlag(SYSTEM_ID, "stacks") ?? 1)}"></div>`).join("");
-    const out = await foundry.applications.api.DialogV2.prompt({
+    const out = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
       window: { title: C.name }, content: `<p>${F("GM.Spell.give", { name: escape(t.name) })}</p>${rows}`,
       ok: { label: L("GM.Spell.ok"), callback: (ev, b) => mine.map((e, i) => Math.max(0, Number(b.form.elements[`e${i}`].value) || 0)) }, rejectClose: false
     }).catch(() => null);

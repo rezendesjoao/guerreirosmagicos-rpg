@@ -8,6 +8,13 @@ const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
 const escape = s => foundry.utils.escapeHTML(String(s ?? ""));
 
+/** A spell card's numbers as a row of small blocks, and its effect as a band under them. */
+export function spellBlocks(pairs, effect) {
+  const blocks = pairs.filter(([, v]) => (v !== "") && (v !== null) && (v !== undefined))
+    .map(([k, v]) => `<div class="gm-block"><span>${escape(k)}</span><b>${escape(v)}</b></div>`).join("");
+  return (blocks ? `<div class="gm-blocks">${blocks}</div>` : "") + (effect ? `<div class="gm-effect">${escape(effect)}</div>` : "");
+}
+
 /** Word typed in a formula → the attribute key it names. */
 const NAME_TO_KEY = Object.fromEntries(Object.entries(FORMULA_NAMES).flatMap(([key, names]) => names.map(n => [n, key])));
 
@@ -499,10 +506,10 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
   }
 
   const facts = [
-    [L("GM.Magic.custo"), cost], [L("GM.Magic.arcano"), arcano],
+    [L("GM.Magic.custo"), cost || ""], [L("GM.Magic.arcano"), arcano],
     [L("GM.Magic.conjuracao"), [sys.conjuracao, sys.reacao ? L("GM.Magic.reacaoShort") : ""].filter(Boolean).join(" · ")],
-    [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldade"), dificuldade || L("GM.Magic.noTest")]
-  ].filter(([, v]) => (v !== "") && (v !== null) && (v !== undefined)).map(([k, v]) => `<dt>${k}</dt><dd>${escape(v)}</dd>`).join("");
+    [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldadeShort"), dificuldade || L("GM.Magic.noTest")]
+  ];
   // A spell of Novato or Aprendiz still comes out when the test fails; from Experiente on it does not
   const lost = !!accident && !/novato|aprendiz/i.test(sys.nivel ?? "");
   const info = { accident: lost ? accident : null, cost, fio: mods.fio, arcano: sys.arcano, crit: castCrit, roll };
@@ -517,7 +524,7 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
     <header><img src="${escape(item.img)}" alt=""><div><small>${L("TYPES.Item.magia")}${sys.ranque ? ` · ${L("GM.Magic.ranque")} ${escape(sys.ranque)}` : ""}</small><h3>${escape(item.name)}</h3></div></header>
     ${sys.frase ? `<p class="gm-frase">“${escape(sys.frase)}”</p>` : ""}
     ${test}
-    ${facts ? `<dl>${facts}</dl>` : ""}
+    ${spellBlocks(facts, sys.efeito)}
     ${mods.notes.length ? `<ul class="gm-auto">${mods.notes.map(n => `<li>${n}</li>`).join("")}</ul>` : ""}
     ${sys.descricao ? `<p>${escape(sys.descricao).replace(/\n/g, "<br>")}</p>` : ""}
     ${accidentButton ? `<div class="gm-card__buttons">${accidentButton}</div>` : ""}

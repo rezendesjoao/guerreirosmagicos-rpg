@@ -193,7 +193,7 @@ const { DialogV2 } = foundry.applications.api;
 
 /** Pick one of some options (buttons). Returns the value or null. */
 export async function choose(title, options, text = "") {
-  return DialogV2.wait({
+  return DialogV2.wait({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title }, content: text ? `<p>${text}</p>` : "",
     buttons: options.map((o, i) => ({ action: String(o.value), label: o.label, default: i === 0 })),
     rejectClose: false
@@ -202,7 +202,7 @@ export async function choose(title, options, text = "") {
 
 /** Ask for a number. */
 export async function askNumber(title, label, { min = 0, max = 99, value = min } = {}) {
-  const r = await DialogV2.prompt({
+  const r = await DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title },
     content: `<div class="form-group"><label>${label}</label><input type="number" name="n" value="${value}" min="${min}" max="${max}" step="1" autofocus></div>`,
     ok: { label: L("GM.Spell.ok"), callback: (ev, button) => Number(button.form.elements.n.value) },
@@ -214,7 +214,7 @@ export async function askNumber(title, label, { min = 0, max = 99, value = min }
 
 /** Ask for a text (with a word limit). */
 export async function askText(title, label, words = 30) {
-  const r = await DialogV2.prompt({
+  const r = await DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title },
     content: `<div class="form-group stacked"><label>${label}</label><textarea name="t" rows="3" autofocus></textarea></div>`,
     ok: { label: L("GM.Spell.ok"), callback: (ev, button) => button.form.elements.t.value },
@@ -230,7 +230,7 @@ export async function askText(title, label, words = 30) {
 export async function pickFrom(title, label, entries) {
   if (!entries.length) return null;
   const options = entries.map(e => `<option value="${escape(e.value)}">${escape(e.label)}</option>`).join("");
-  return DialogV2.prompt({
+  return DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title }, content: `<div class="form-group"><label>${label}</label><select name="v">${options}</select></div>`,
     ok: { label: L("GM.Spell.ok"), callback: (ev, button) => button.form.elements.v.value },
     rejectClose: false

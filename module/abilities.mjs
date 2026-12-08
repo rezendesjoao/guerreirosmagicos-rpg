@@ -347,7 +347,7 @@ async function shards(actor) {
 /** Escamas Inflexíveis: a Sauro may be Grande (or Médio again). */
 async function saurianSize(actor) {
   const big = actor.system.details.tamanho === "grande";
-  const ok = await DialogV2.confirm({ window: { title: abilityName("inflexiveis") }, content: `<p>${L(big ? "GM.Class.sauroMedium" : "GM.Class.sauroBig")}</p>`, rejectClose: false });
+  const ok = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"], window: { title: abilityName("inflexiveis") }, content: `<p>${L(big ? "GM.Class.sauroMedium" : "GM.Class.sauroBig")}</p>`, rejectClose: false });
   return ok ? actor.update({ "system.details.tamanho": big ? "medio" : "grande" }, { gmRule: true }) : null;
 }
 
@@ -1134,7 +1134,7 @@ export function registerAbilities() {
   Hooks.on("createItem", async (item, options, userId) => {
     if ((userId !== game.user.id) || options?.gmRule || (item.type !== "arma") || !(item.parent instanceof Actor)) return;
     if (item.parent.getFlag(SYSTEM_ID, "criatura") || !special(item.parent) || bodyWeapon(item) || item.getFlag(SYSTEM_ID, "usoUnico")) return;
-    const fits = await DialogV2.confirm({ window: { title: item.name }, content: `<p>${F("GM.Class.madeFor", { name: escape(item.parent.name) })}</p>`, rejectClose: false });
+    const fits = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"], window: { title: item.name }, content: `<p>${F("GM.Class.madeFor", { name: escape(item.parent.name) })}</p>`, rejectClose: false });
     if (!fits) await item.setFlag(SYSTEM_ID, "foraDeMedida", true);
   });
   onTrigger("weaponGate", (ok, actor, item) => {

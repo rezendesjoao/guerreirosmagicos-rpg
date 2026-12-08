@@ -170,7 +170,7 @@ export async function spendTurnAction(actor, kind, label = "") {
     return false;
   }
   if (short) {
-    const go = await DialogV2.confirm({
+    const go = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"],
       window: { title: L("GM.Action.title") }, content: `<p>${F("GM.Action.none", { name: escape(actor.name), action: need.map(k => ACTIONS[k]).join(" + "), what: escape(label) })}</p>`, rejectClose: false
     });
     if (!go) return false;
@@ -446,7 +446,7 @@ async function giveXP() {
 async function fall() {
   const tokens = (canvas?.tokens?.controlled ?? []).map(t => t.document).filter(t => t.actor);
   if (!tokens.length) return ui.notifications.warn(L("GM.Table.selectTokens"));
-  const n = await DialogV2.prompt({
+  const n = await DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: L("GM.Table.fall") }, content: `<div class="form-group"><label>${L("GM.Table.fallHow")}</label><input type="number" name="n" value="3" min="1" step="1"></div>`, rejectClose: false,
     ok: { label: L("GM.Spell.ok"), callback: (ev, button) => Number(button.form.elements.n.value) || 0 }
   }).catch(() => 0);

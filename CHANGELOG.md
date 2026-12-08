@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1
+
+- **Cartão de magia no chat** mais legível: o ranque vai no cabeçalho, a frase de conjuração logo abaixo do título,
+  Custo, Conjuração, Alcance e Dificuldade em blocos lado a lado (o custo só com o número: pode ser pago com Mana ou
+  Energia Vital) e o efeito numa faixa própria. Números, efeito e descrição na fonte Alegreya Sans. Vale ao mandar a
+  magia ao chat e ao conjurar.
+- **Janelas de escolha e de confirmação** (heranças, combate, magias, divindades, monstros, troca…) no visual da ficha:
+  fundo de cristal, faixa de céu no título, opções em botões que acendem ao marcar e botões em pílula. O texto escuro
+  sobre o fundo escuro do Foundry, que ficava ilegível, acabou.
+
 ## 1.4.0
 
 - **Manutenção**: agora é uma fase entre as rodadas em que ninguém age. A última vez da rodada termina nela; os efeitos

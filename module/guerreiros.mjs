@@ -5,7 +5,7 @@
 import * as CONFIG_GM from "./config.mjs";
 import { CharacterData, ITEM_MODELS } from "./data.mjs";
 import { CharacterSheet, ItemSheet } from "./sheets.mjs";
-import { castMagic, registerChatButtons, rollAttack, rollTest, useManeuver } from "./rolls.mjs";
+import { castMagic, registerChatButtons, rollAttack, rollTest, spellBlocks, useManeuver } from "./rolls.mjs";
 import { EFFECTS, DAMAGE_TYPES, addStacks, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, registerCombatHooks, registerEffectHooks, registerEffects, registerSocket, setStacks } from "./effects.mjs";
 import { registerGridHooks } from "./grid.mjs";
 import { ABILITIES, registerAbilities, useAbility } from "./abilities.mjs";
@@ -82,7 +82,6 @@ class GuerreirosItem extends Item {
     const L = k => game.i18n.localize(k);
     const facts = {
       arma: [["GM.Weapon.acerto", sys.acerto], ["GM.Weapon.dano", sys.dano], ["GM.Weapon.alcance", sys.alcance]],
-      magia: [["GM.Magic.frase", sys.frase], ["GM.TokenActions.rank", sys.ranque], ["GM.Magic.custo", `${sys.custo ?? 0} Mana`], ["GM.Magic.conjuracao", sys.conjuracao], ["GM.Magic.alcance", sys.alcance], ["GM.Magic.dificuldadeShort", sys.dificuldade || ""], ["GM.Magic.efeito", sys.efeito]],
       objeto: [["GM.Object.quantidade", sys.quantidade]],
       tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]], ["GM.Technique.ranque", sys.ranque], ["GM.Technique.tipo", TECHNIQUE_KINDS[sys.tipo]], ["GM.Technique.custo", sys.custo ? `${sys.custo} ${sys.recurso === "recurso" ? game.i18n.localize("GM.Technique.recursos") : "PEV"}` : ""]],
       heranca: [["GM.Heritage.chave", sys.chave]],
@@ -94,6 +93,15 @@ class GuerreirosItem extends Item {
     const html = ["heranca", "linhagem"].includes(this.type);
     const body = html ? (sys.descricao ? `<div class="gm-card__text">${sys.descricao}</div>` : "")
       : (sys.descricao ? `<p>${escape(sys.descricao).replace(/\n/g, "<br>")}</p>` : "");
+    if (this.type === "magia") {
+      const content = `<div class="gm-card gm-card--magic">
+        <header><img src="${escape(this.img)}" alt=""><div><small>${L("TYPES.Item.magia")}${sys.ranque ? ` · ${L("GM.Magic.ranque")} ${escape(sys.ranque)}` : ""}</small><h3>${escape(this.name)}</h3></div></header>
+        ${sys.frase ? `<p class="gm-frase">“${escape(sys.frase)}”</p>` : ""}
+        ${spellBlocks([[L("GM.Magic.custo"), sys.custo || ""], [L("GM.Magic.conjuracao"), sys.conjuracao], [L("GM.Magic.alcance"), sys.alcance], [L("GM.Magic.dificuldadeShort"), sys.dificuldade || ""]], sys.efeito)}
+        ${body}
+      </div>`;
+      return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: this.actor }), content });
+    }
     const content = `<div class="gm-card">
       <header><img src="${escape(this.img)}" alt=""><div><small>${L(`TYPES.Item.${this.type}`)}</small><h3>${escape(this.name)}</h3></div></header>
       ${rows ? `<dl>${rows}</dl>` : ""}

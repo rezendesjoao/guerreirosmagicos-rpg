@@ -726,7 +726,7 @@ export async function beginAction(actor, kind, info = {}) {
   if ((kind === "spell") && s.silencio) return no("GM.Auto.noActSilence");
   if ((kind === "attack") && outOfTurn && s.desorientar) return no("GM.Auto.noActDisoriented");
   if ((kind === "attack") && s.voador && (((info.reach ?? 1) <= 1) || outOfTurn)) {
-    const leave = await foundry.applications.api.DialogV2.confirm({
+    const leave = await foundry.applications.api.DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"],
       window: { title: EFFECTS.voador.name }, content: `<p>${F("GM.Auto.leaveFlight", { name: escape(name) })}</p>`, rejectClose: false
     });
     if (!leave) return false;

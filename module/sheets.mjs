@@ -575,7 +575,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     if (!item) return;
     if (!event.shiftKey) {
-      const ok = await DialogV2.confirm({
+      const ok = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"],
         window: { title: L("GM.Item.delete") },
         content: `<p>${F("GM.Item.deleteConfirm", { name: foundry.utils.escapeHTML(item.name) })}</p>`
       });

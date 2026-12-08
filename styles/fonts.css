@@ -2,9 +2,10 @@
  * Fontes.
  * - Cormorant Garamond (nomes e títulos) e Cinzel (rótulos em versalete), carregadas do Google Fonts pelo navegador
  *   de cada jogador; sem internet, caem para a Gelasio.
+ * - Alegreya Sans (cartões de magia: números, efeito e descrição), também do Google Fonts.
  * - Gelasio (texto e números), embutida no sistema, sob a SIL Open Font License 1.1 (assets/fonts/gelasio/OFL.txt).
  */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
 
 @font-face {
   font-family: "Gelasio";

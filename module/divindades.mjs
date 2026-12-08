@@ -173,7 +173,7 @@ export async function spendSand(actor) {
   const content = `<div class="form-group"><label>${L("GM.Areia.howMany")}</label><input type="number" name="n" value="1" min="1" max="${pool.value}" autofocus></div>
     <div class="form-group"><label>${L("GM.Areia.why")}</label><input type="text" name="why" placeholder="${esc(L("GM.Areia.whyHint"))}"></div>
     <p class="hint">${F("GM.Areia.left", { n: pool.value, max: pool.max })}${key ? "" : ` ${L("GM.Areia.noDeity")}`}</p>`;
-  const data = await foundry.applications.api.DialogV2.prompt({
+  const data = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: L("GM.Areia.spend"), icon: "fa-solid fa-hourglass-half" }, content,
     ok: { label: L("GM.Areia.spend"), callback: (event, button) => ({ n: Number(button.form.elements.n.value) || 1, why: button.form.elements.why.value }) },
     rejectClose: false

@@ -820,10 +820,77 @@
 .gm-item-sheet .gm-itemsheet__desc prose-mirror { display: block; min-height: 200px; padding: 6px 10px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 13px; line-height: 1.45; }
 .gm-item-sheet .gm-itemsheet__desc prose-mirror :is(h3, h4) { margin: 10px 0 4px; font-family: var(--gm-title); font-weight: 700; font-size: 16px; color: var(--gm-sky-deep); border: none; }
 
-/* Diálogo das escolhas da herança */
-.gm-dialog .gm-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; margin-bottom: 8px; }
-.gm-dialog .gm-pick { display: flex; align-items: center; gap: 6px; }
+/* Os diálogos do sistema (classe gm-dialog): a mesma página de cristal sob o céu da ficha, para não herdar o fundo
+   escuro do Foundry com a tinta azul-marinho da ficha (pedido de 2026-12-08: texto ilegível) */
+.application.guerreirosmagicos.gm-dialog {
+  --background: var(--gm-crystal);
+  --color-text-primary: var(--gm-ink);
+  --color-text-secondary: var(--gm-ink-2);
+  --color-text-emphatic: var(--gm-ink);
+  --color-form-label: var(--gm-ink-2);
+  --color-form-hint: var(--gm-ink-3);
+  --input-background-color: #ffffff;
+  --input-border-color: var(--gm-hair-2);
+  --input-text-color: var(--gm-ink);
+  --input-placeholder-color: var(--gm-ink-3);
+  --checkbox-background-color: #ffffff;
+  --checkbox-border-color: var(--gm-hair-2);
+  --checkbox-checked-color: var(--gm-sky-deep);
+  --button-background-color: #ffffff;
+  --button-border-color: var(--gm-hair-2);
+  --button-text-color: var(--gm-sky-deep);
+  --button-hover-background-color: var(--gm-sky);
+  --button-hover-border-color: var(--gm-sky-deep);
+  --button-hover-text-color: #ffffff;
+  min-width: 340px;
+  background: radial-gradient(60% 50% at 100% 100%, #7a5cd014, transparent 70%), linear-gradient(180deg, var(--gm-frost), var(--gm-crystal));
+  border: 1px solid #0d1d44;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #00000040, 0 20px 56px #0a173a80;
+  color: var(--gm-ink);
+}
+.application.guerreirosmagicos.gm-dialog > .window-header {
+  background: var(--gm-sparkles), linear-gradient(115deg, var(--gm-sky-night) 0%, var(--gm-sky-deep) 60%, #4e3a9a 100%);
+  border-bottom: 1px solid #ffffff26;
+  color: #e6efff;
+  padding: 4px 10px;
+}
+.application.guerreirosmagicos.gm-dialog > .window-header .window-title { font-family: var(--gm-title); font-weight: 700; font-size: 17px; letter-spacing: .03em; color: #fff; text-shadow: 0 0 8px #9fd0ff66; }
+.application.guerreirosmagicos.gm-dialog > .window-header :is(button, .header-control) { color: #dbe7ff; --button-text-color: #dbe7ff; --button-background-color: transparent; --button-border-color: transparent; }
+.application.guerreirosmagicos.gm-dialog > .window-content { padding: 12px 14px 12px; background: transparent; color: var(--gm-ink); font-family: var(--gm-serif); font-size: 14px; line-height: 1.45; }
+.guerreirosmagicos.gm-dialog .window-content :is(p, label, li, span, div) { color: inherit; }
+.guerreirosmagicos.gm-dialog .window-content p { margin: 0 0 8px; color: var(--gm-ink); }
+.guerreirosmagicos.gm-dialog .gm-choices > p { font-weight: 600; color: var(--gm-sky-deep); }
+.guerreirosmagicos.gm-dialog .window-content :is(h2, h3, h4) { margin: 0 0 6px; border: none; font-family: var(--gm-title); font-weight: 700; color: var(--gm-sky-deep); }
+.guerreirosmagicos.gm-dialog .window-content :is(input[type="text"], input[type="number"], input:not([type]), select, textarea) {
+  background: #fff; color: var(--gm-ink); border: 1px solid var(--gm-hair-2); border-radius: 5px; font-family: var(--gm-serif); font-size: 14px;
+}
+.guerreirosmagicos.gm-dialog .window-content :is(input, select, textarea):focus { outline: none; border-color: var(--gm-sky); box-shadow: 0 0 0 2px #3d7fd833; }
+.guerreirosmagicos.gm-dialog .window-content :is(input[type="checkbox"], input[type="radio"]) {
+  --checkbox-background-color: #cfdff5; --checkbox-checked-color: var(--gm-sky-deep); --checkbox-checkmark-color: #ffffff; --checkbox-disabled-color: #e1e8f2;
+  --input-focus-outline-color: var(--gm-sky); accent-color: var(--gm-sky-deep);
+}
+.guerreirosmagicos.gm-dialog .window-content .form-group > label { color: var(--gm-ink-2); font-weight: 600; }
+.guerreirosmagicos.gm-dialog .window-content .hint, .guerreirosmagicos.gm-dialog .window-content small { color: var(--gm-ink-3); }
+.guerreirosmagicos.gm-dialog .window-content a { color: var(--gm-sky-deep); }
+/* Escolhas lado a lado (atributos, alvos, opções) */
+.gm-dialog .gm-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 8px; margin-bottom: 10px; }
+.gm-dialog .gm-pick { display: flex; align-items: center; gap: 7px; padding: 4px 8px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); color: var(--gm-ink); cursor: pointer; }
+.gm-dialog .gm-pick:hover { background: #fff; box-shadow: inset 0 0 0 1px var(--gm-sky-2); }
+.gm-dialog .gm-pick:has(input:checked) { background: var(--gm-sky-pale); box-shadow: inset 0 0 0 1px var(--gm-sky); color: var(--gm-sky-night); font-weight: 600; }
 .gm-dialog select { width: 100%; }
+/* Botões do rodapé: pílulas de cristal que acendem em azul */
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) { gap: 6px; margin-top: 4px; }
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button {
+  height: auto; min-height: 34px; padding: 5px 12px; border: none; border-radius: 17px;
+  background: linear-gradient(180deg, #ffffff, #e6f0fd); box-shadow: inset 0 0 0 1px #3d7fd877, 0 2px 4px -2px #1d3d8466;
+  color: var(--gm-sky-deep); font-family: var(--gm-caps); font-size: 13px; font-weight: 600; letter-spacing: .06em;
+}
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button i { color: var(--gm-sky); }
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button:hover { background: linear-gradient(180deg, #5b97e2, var(--gm-sky-deep)); color: #fff; box-shadow: 0 0 10px #7db6f188; }
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button:hover i { color: #fff; }
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button.default, .guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button[autofocus] { background: linear-gradient(180deg, #5b97e2, var(--gm-sky-deep)); color: #fff; }
+.guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button.default i, .guerreirosmagicos.gm-dialog .window-content :is(.form-footer, footer) button[autofocus] i { color: #fff; }
 
 /* Cartão de rolagem */
 .gm-card--roll .gm-roll-line { display: flex; align-items: center; gap: 8px; }

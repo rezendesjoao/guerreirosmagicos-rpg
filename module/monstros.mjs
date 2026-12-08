@@ -58,7 +58,7 @@ export async function editCreatureTypes(actor) {
   const content = `<p class="hint">${L("GM.Creature.editHint")}</p>${Object.entries(CREATURE_TYPES).map(([k, t]) => `
     <label class="gm-ctype-pick" data-tooltip="${esc(strip(t.html))}"><input type="checkbox" name="${k}" ${now.has(k) ? "checked" : ""}> <img src="${esc(t.icon)}" alt="" width="22" height="22"> ${esc(t.name)}</label>`).join("")}
     <label class="gm-ctype-pick"><input type="checkbox" name="__auto" ${markedTypes(actor) ? "" : "checked"}> ${L("GM.Creature.auto")}</label>`;
-  const picked = await foundry.applications.api.DialogV2.prompt({
+  const picked = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: F("GM.Creature.editTitle", { name: actor.name }), icon: "fa-solid fa-dragon" }, content,
     ok: { label: L("GM.Creature.save"), callback: (event, button) => Object.fromEntries([...button.form.elements].filter(e => e.type === "checkbox").map(e => [e.name, e.checked])) },
     rejectClose: false
@@ -98,7 +98,7 @@ export async function createMonster() {
   const content = `<div class="form-group"><label>${L("GM.Creature.name")}</label><input type="text" name="name" value="${esc(L("GM.Creature.newName"))}" autofocus></div>
     <div class="form-group"><label>${L("GM.Details.tamanho")}</label><select name="size">${Object.entries(SIZES).map(([k, v]) => `<option value="${k}" ${k === "medio" ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
     <fieldset><legend>${L("GM.Creature.types")}</legend>${Object.entries(CREATURE_TYPES).map(([k, t]) => `<label class="gm-ctype-pick" data-tooltip="${esc(strip(t.html))}"><input type="checkbox" name="t-${k}"> <img src="${esc(t.icon)}" alt="" width="22" height="22"> ${esc(t.name)}</label>`).join("")}</fieldset>`;
-  const data = await foundry.applications.api.DialogV2.prompt({
+  const data = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: L("GM.Creature.create"), icon: "fa-solid fa-dragon" }, content,
     ok: { label: L("GM.Creature.createOk"), callback: (event, button) => {
       const f = button.form.elements;
