@@ -19,30 +19,45 @@
     {{#each fruits as |f|}}<div class="gm-item" data-item-id="{{f.id}}"><img src="{{f.img}}" alt=""><span><strong>{{f.name}}</strong><small>{{f.label}}</small></span>{{#if @root.editable}}<button type="button" data-action="eatFruit">{{localize "GM.Fruit.eat"}}</button>{{/if}}</div>{{/each}}
   </div>
   {{/if}}
-  <header class="gm-head"><h3>{{localize "GM.Tab.inventario"}}</h3>
+  {{#*inline "gm-object-row"}}
+    <div class="gm-table__row gm-item {{#if o.color}}gm-prod{{/if}}" data-item-id="{{o.id}}" {{#if o.color}}style="--prod:{{o.color}}"{{/if}}>
+      <a class="gm-thumb" data-action="itemUse" data-tooltip="{{#if o.info}}{{localize 'GM.Object.useIt'}}{{else}}{{localize 'GM.Item.chat'}}{{/if}}"><img src="{{o.img}}" alt=""></a>
+      <span class="gm-objname" {{#if o.tip}}data-tooltip="{{o.tip}}" data-tooltip-direction="UP"{{/if}}><input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">{{#if o.system.valor}}<small class="gm-price">{{o.system.valor}}</small>{{/if}}</span>
+      {{#if o.info}}<span class="gm-desc gm-desc--fx" data-tooltip="{{o.tip}}" data-tooltip-direction="UP"><strong>{{o.info.effect}}</strong> <em>{{o.info.use}}</em></span>
+      {{else}}<input class="gm-desc" type="text" data-item-field="system.descricao" value="{{o.system.descricao}}" placeholder="…" {{#if o.tip}}data-tooltip="{{o.tip}}"{{/if}}>{{/if}}
+      <span class="gm-qty">
+        {{#if editable}}<a data-action="quantity" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+        <input class="gm-select" type="number" min="0" data-item-field="system.quantidade" value="{{o.system.quantidade}}">
+        {{#if editable}}<a data-action="quantity" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      </span>
+      <span class="gm-row-acts">
+        {{#if o.grimoire}}{{#if isGM}}<a data-action="release" class="{{#if o.released}}is-on{{/if}}" data-tooltip="{{localize 'GM.Grimoire.release'}}"><i class="fa-solid {{#if o.released}}fa-lock-open{{else}}fa-lock{{/if}}"></i></a>{{/if}}<a data-action="learn" data-tooltip="{{localize 'GM.Grimoire.learn'}}"><i class="fa-solid fa-book-open-reader"></i></a>{{/if}}
+        {{#if editable}}<a data-action="toggleConsumable" data-tooltip="{{#if o.consumable}}{{localize 'GM.Object.toKey'}}{{else}}{{localize 'GM.Object.toConsumable'}}{{/if}}"><i class="fa-solid {{#if o.consumable}}fa-key{{else}}fa-flask{{/if}}"></i></a>{{/if}}
+        <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
+        {{#if editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </span>
+    </div>
+  {{/inline}}
+  <header class="gm-head"><h3><i class="fa-solid fa-flask"></i> {{localize "GM.Object.consumables"}}</h3>
+    {{#if editable}}{{#if trade}}<a class="gm-head__link" data-action="trade"><i class="fa-solid fa-right-left"></i> {{localize "GM.Trade.open"}}</a>{{/if}}{{/if}}
+    {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="objeto" data-consumable="1" data-tooltip="{{localize 'GM.Object.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
+  </header>
+  <div class="gm-table gm-table--objects">
+    <div class="gm-table__head">
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Object.effect"}}</span><span class="gm-c">{{localize "GM.Object.quantidade"}}</span><span></span>
+    </div>
+    {{#each consumables as |o|}}{{> gm-object-row o=o editable=@root.editable isGM=@root.isGM}}{{else}}
+    <p class="gm-empty">{{localize "GM.Object.noConsumables"}}</p>
+    {{/each}}
+  </div>
+  <header class="gm-head"><h3><i class="fa-solid fa-key"></i> {{localize "GM.Object.keyItems"}}</h3>
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="objeto" data-tooltip="{{localize 'GM.Object.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
   <div class="gm-table gm-table--objects">
     <div class="gm-table__head">
       <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Item.descricao"}}</span><span class="gm-c">{{localize "GM.Object.quantidade"}}</span><span></span>
     </div>
-    {{#each objects as |o|}}
-    <div class="gm-table__row gm-item" data-item-id="{{o.id}}">
-      <a class="gm-thumb" data-action="itemUse" data-tooltip="{{localize 'GM.Item.chat'}}"><img src="{{o.img}}" alt=""></a>
-      <span class="gm-objname"><input class="gm-strong" type="text" data-item-field="name" value="{{o.name}}">{{#if o.system.valor}}<small class="gm-price">{{o.system.valor}}</small>{{/if}}</span>
-      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{o.system.descricao}}" placeholder="…">
-      <span class="gm-qty">
-        {{#if @root.editable}}<a data-action="quantity" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
-        <input class="gm-select" type="number" min="0" data-item-field="system.quantidade" value="{{o.system.quantidade}}">
-        {{#if @root.editable}}<a data-action="quantity" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
-      </span>
-      <span class="gm-row-acts">
-        {{#if o.grimoire}}{{#if @root.isGM}}<a data-action="release" class="{{#if o.released}}is-on{{/if}}" data-tooltip="{{localize 'GM.Grimoire.release'}}"><i class="fa-solid {{#if o.released}}fa-lock-open{{else}}fa-lock{{/if}}"></i></a>{{/if}}<a data-action="learn" data-tooltip="{{localize 'GM.Grimoire.learn'}}"><i class="fa-solid fa-book-open-reader"></i></a>{{/if}}
-        <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
-        {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
-      </span>
-    </div>
-    {{else}}
+    {{#each keyItems as |o|}}{{> gm-object-row o=o editable=@root.editable isGM=@root.isGM}}{{else}}
     <p class="gm-empty">{{localize "GM.Object.empty"}}</p>
     {{/each}}
   </div>

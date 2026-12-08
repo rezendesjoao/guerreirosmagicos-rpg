@@ -60,6 +60,26 @@ ortografia corrigida.
   Proibidas, `ctx.negative` e descanso; dreno de vida de vampiro (se passar por applyHealing) também fere; o segundo
   "Montaria" da lista do usuário (bilhetes e objetos leves) virou "Mensageiro"; Réptil sem regra mecânica (o texto não deu).
 
+## Pedido de 2026-12-08 (1.4.0) — segunda metade do `Downloads/o_que_fazer_gm.txt`
+- Manutenção = fase entre rodadas: `GuerreirosCombat.nextRound` sobe a rodada com `turn: null` (`inMaintenance` em
+  combat.mjs); o hook de rodada nova roda a `maintenance` como antes; sair = `nextTurn` (turno 0 da mesma rodada).
+  `beginAction` nega ação na Manutenção; banner no `renderCombatTracker`; cartão público.
+- Estados: limiar < 50%, quasemorto ≤ 10, inconsciente (nome "Abatido") ≤ −1 (Vingador −10), atordoado = 0.
+- Descanso: `copiesOf` (ficha + tokens não vinculados). Personagem de jogador ganha `actorLink` (token-barras,
+  `barrasTokens` versão 2, que também põe `displayBars: ALWAYS` em tudo). Diagonal: `core.gridDiagonals` = RECTILINEAR.
+- Arma em mãos: flag `emMaos` (ids) no ator, `drawWeapon`/`handsOf` em weapons.mjs, gatilho `weaponGate` (primeira é de
+  graça). Não bloqueia nada além de cobrar a Ação de Movimento.
+- `spellTip` (rolls.mjs) = texto inteiro da magia; `toChat` de magia ganhou os números. Virar token: `flipTokens`, tecla H.
+  Ícones no hover: `showEffects` (token-barras), estados bons em `GOOD_STATES`.
+- Shanti: `spendMana` pergunta de quem sai; Tocha fora do compartilhamento. Interpor: botão só para aliado, revalidado.
+- Manobras para todos: `ensureManeuvers` (createActor + uma vez por mundo, `manobrasTodas`).
+- Alquimia: `RECIPE_EFFECT`, `recipeColor`, `productInfo`, `isConsumable`, `ingredientColor` em alchemy.mjs (cores dos
+  ingredientes INVENTADAS POR MIM; kombucha usa a cor do nome). Inventário em Consumíveis/Itens-Chave (flag `consumivel`
+  manual vence). Troca: `module/troca.mjs` (`openTrade`, gmOp `tradeGive`).
+- Cartas do Destino: `module/taros-arte.mjs` (cores/emblema FA por carta, MEUS) no wizard e no diário "Cartas do
+  Destino" (build). Itens de legado: `module/legados-itens.mjs` (textos MEUS). Ordem das heranças: `HERITAGE_ORDER`.
+- A confirmar: "Abatido" = o antigo Inconsciente; Atordoado ficou só no 0; troca é só "dar" (sem aceite do outro).
+
 ## Criação e crescimento (2026-12-02, pedido do usuário: "bem rígido")
 - `module/criacao/`: `rules.mjs` (puro: `pointState`, `poolFor`, `denyValue`, `openSlots`, `isBlank`, `isRuled`), `wizard.mjs`
   (motor do Império/Eternia com cara própria: céu em tela cheia, astrolábio; `frame: false`, `styles/criacao.css`,
@@ -69,7 +89,9 @@ ortografia corrigida.
   livre e destrava a edição na ficha com `flags.livre`. Criaturas e invocações ficam fora (`isRuled`).
 - Baixar atributo (2026-12-07, pedido do usuário): botão − em cada atributo da ficha regrada (`refundPoint` em lock.mjs,
   para o dono e o mestre): o ponto volta ao conjunto de onde saiu (o livre do fruto primeiro, depois o do grupo, senão a
-  criação), com linha no histórico. Digitar um número menor continua barrado.
+  criação), com linha no histórico. Digitar um número menor continua barrado. Depois (mesmo dia) o atributo virou
+  "− número +" sempre visível (`step` no contexto; o + fica apagado sem ponto); em ficha livre (criatura ou destravada
+  pelo mestre) os dois só somam/tiram 1 (`#stepAttr`), sem perguntar.
 - `pontosGastos` separa o que saiu de fruto; a criação (7/7/7) é contada sem ele. XP ganho = livre + gasto (derivado).
 - XP pelo mestre (2026-12-07, pedido do usuário): na aba Maestria (o antigo Boletim), o lápis ao lado do XP livre
   (`adjustXp` em sheets.mjs, só `game.user.isGM`, ficha regrada e já criada) pergunta o novo XP livre e grava por `log`

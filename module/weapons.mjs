@@ -20,7 +20,7 @@ import { GRADES, RANK_PENALTY, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import {
   ATTACK_TARGET_MODS, CHAT_ACTIONS, EFFECTS, applyDamage, applyEffect, applyHealing, applyBarrier, beginAction, gainMana, gmOp, onTrigger,
-  push, registerGMOp, report, resist, setStacks, write
+  filter, push, registerGMOp, report, resist, setStacks, write
 } from "./effects.mjs";
 import { adjacent, allies, foes, squares } from "./grid.mjs";
 import { spendTurnAction } from "./combat.mjs";
@@ -255,8 +255,48 @@ async function splash(victim, ctx, item, attacker) {
 /*  Registering                                 */
 /* -------------------------------------------- */
 
+/* -------------------------------------------- */
+/*  Weapons in hand                             */
+/* -------------------------------------------- */
+
+/** A weapon that is held (not the unarmed attack nor a natural weapon). */
+const holdable = item => isWeapon(item) && !item.getFlag(SYSTEM_ID, "desarmado") && !item.getFlag(SYSTEM_ID, "natural");
+/** The weapons in the character's hands (flag `emMaos`: ids, at most two hands' worth). */
+export const handsOf = actor => (actor?.getFlag(SYSTEM_ID, "emMaos") ?? []).filter(id => holdable(actor.items.get(id)));
+/** The weapons a new one leaves in hand: a two-handed one alone; a one-handed one with the last one-handed one. */
+function handsWith(actor, item) {
+  if (!oneHanded(item)) return [item.id];
+  const keep = handsOf(actor).filter(id => oneHanded(actor.items.get(id))).slice(-1);
+  return [...keep, item.id];
+}
+/**
+ * Swap weapons (user's request, 2026-12-08): told in the chat and paid with the Ação de Movimento in one's turn of a
+ * combat. Returns false when the swap was given up. `first`: the first weapon taken up costs nothing.
+ */
+export async function drawWeapon(actor, item, { first = false } = {}) {
+  if (!actor || !holdable(item)) return true;
+  const before = handsOf(actor);
+  if (before.includes(item.id)) return true;
+  if (!first && !(await filter("spendAction", true, actor, "swap", { acao: "movimento", item }))) return false;
+  const after = handsWith(actor, item);
+  await write(actor, { [`flags.${SYSTEM_ID}.emMaos`]: after });
+  const away = before.filter(id => !after.includes(id)).map(id => actor.items.get(id)?.name).filter(Boolean);
+  if (first) return true;
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<div class="gm-card gm-card--auto"><header><img src="${foundry.utils.escapeHTML(item.img)}" alt=""><div><small>${W("swapLabel")}</small><h3>${foundry.utils.escapeHTML(actor.name)}</h3></div></header><p>${W(away.length ? "swapped" : "drawn", { name: foundry.utils.escapeHTML(actor.name), weapon: foundry.utils.escapeHTML(item.name), away: foundry.utils.escapeHTML(away.join(", ")) })}</p></div>`
+  });
+  return true;
+}
+
 export function registerWeapons() {
   CONFIG.GM.weaponMods = weaponMods;
+
+  // Attacking with a weapon that is not in hand swaps to it first (the very first one is free)
+  onTrigger("weaponGate", async (ok, actor, item, opts = {}) => {
+    if (!ok || !holdable(item) || opts.second || stateOf(item, "quebrada") || stateOf(item, "arremessada") || stateOf(item, "descarregada")) return ok;
+    return drawWeapon(actor, item, { first: !handsOf(actor).length });
+  });
 
   /* ---------- Before an attack ---------- */
   onTrigger("weaponGate", async (ok, actor, item, opts = {}) => {

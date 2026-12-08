@@ -2,6 +2,13 @@
 import { ARCANOS, SYSTEM_ID } from "../config.mjs";
 
 let cache = null;
+/** The order the heritages are shown in (user's request, 2026-12-08); any other one comes after, by name. */
+const HERITAGE_ORDER = ["morleniano", "dracun squama", "folkas", "deva", "tita", "marebito", "vathal", "eranko", "ta-ur"];
+const heritageRank = name => {
+  const k = String(name ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const i = HERITAGE_ORDER.indexOf(k);
+  return (i < 0) ? HERITAGE_ORDER.length : i;
+};
 export const resetCatalog = () => { cache = null; };
 
 const pack = name => game.packs.get(`${SYSTEM_ID}.${name}`);
@@ -20,7 +27,7 @@ export async function loadCatalog() {
   const plain = html => String(html ?? "").replace(/<\/p>\s*<p>/g, "\n").replace(/<[^>]+>/g, "").trim();
   cache = {
     byUuid,
-    herancas: herancas.filter(d => (d.type === "heranca") && !d.getFlag(SYSTEM_ID, "tipoCriatura")).sort((a, b) => a.name.localeCompare(b.name))
+    herancas: herancas.filter(d => (d.type === "heranca") && !d.getFlag(SYSTEM_ID, "tipoCriatura")).sort((a, b) => (heritageRank(a.name) - heritageRank(b.name)) || a.name.localeCompare(b.name))
       .map(doc => ({ doc, tipos: types.filter(t => t.system.heranca === doc.name).sort((a, b) => a.sort - b.sort) })),
     legados: legados.filter(d => d.type === "legado").sort((a, b) => a.sort - b.sort),
     armas: armas.filter(d => d.type === "arma").sort((a, b) => a.name.localeCompare(b.name)),

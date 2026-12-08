@@ -16,6 +16,8 @@
 import { ATTRIBUTES, DISCIPLINES, DISCIPLINE_NAMES, GODS, GRADES, MAGICAL, PHYSICAL, SYSTEM_ID } from "../config.mjs";
 import { fromPack, loadCatalog, pickedSpell, resetCatalog } from "./catalog.mjs";
 import { DEITIES, deityCard, deityKey, runeSVG } from "../divindades.mjs";
+import { tarotArt } from "../taros-arte.mjs";
+import { legacyItemText } from "../legados-itens.mjs";
 import { LANGUAGES, denyValue, isBlank, languageCount, nextRank, openSlots, pointState, spellCount, spellSlots, SPELL_RANKS } from "./rules.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -253,7 +255,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       }
       case "destino": {
         const cards = this.#cards();
-        return { drawn: cards.length > 0, cartas: (cards.length ? cards : [1, 2, 3].map(() => null)).map((c, i) => ({ i, name: c?.name, text: c?.text, num: ["I", "II", "III"][i], out: d.descarte === i, kept: (d.descarte !== null) && (d.descarte !== i) })) };
+        return { drawn: cards.length > 0, cartas: (cards.length ? cards : [1, 2, 3].map(() => null)).map((c, i) => ({ i, name: c?.name, text: c?.text, num: c ? tarotArt(c.name).num : ["I", "II", "III"][i], art: c ? tarotArt(c.name) : null, out: d.descarte === i, kept: (d.descarte !== null) && (d.descarte !== i) })) };
       }
       case "maestria": return this.#masteryContext();
       case "arsenal": {
@@ -649,7 +651,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     lin.system.escolhidos = d.attrs;
     if (d.opcaoTipo) lin.system.escolha.chosen = d.opcaoTipo;
     items.push(her, lin, fromPack(legacy));
-    for (const item of legacy.system.itens) items.push({ name: item, type: "objeto", system: { quantidade: 1, descricao: F("GM.Legacy.from", { name: legacy.name }) } });
+    for (const item of legacy.system.itens) items.push({ name: item, type: "objeto", system: { quantidade: 1, descricao: [legacyItemText(item), F("GM.Legacy.from", { name: legacy.name })].filter(Boolean).join(" ") } });
     for (const uuid of d.armas) items.push(fromPack(this.#cat.byUuid.get(uuid)));
     for (const chave of [...this.#known(), ...d.linguas]) {
       const t = this.#cat.tecnicas.find(x => x.chave === chave);
@@ -660,7 +662,9 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       if (m) items.push(pickedSpell(m));
     }
     // The Mana maneuvers are everybody's
-    for (const m of this.#cat.manobras) items.push(fromPack(m));
+    // (a sheet may already have them: every new character gets them when it is made)
+    const known = new Set(actor.items.filter(i => i.type === "manobra").map(i => i.name));
+    for (const m of this.#cat.manobras) if (!known.has(m.name)) items.push(fromPack(m));
 
     const card = i => ({ nome: cards[i]?.name ?? "", descricao: cards[i]?.text ?? "" });
     const historia = lines(d.historia).map(p => `<p>${escape(p)}</p>`).join("");

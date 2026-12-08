@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.4.0
+
+- **Manutenção**: agora é uma fase entre as rodadas em que ninguém age. A última vez da rodada termina nela; os efeitos
+  são ativados e perdem um acúmulo (cartão no chat para todos) e o rastreador de combate mostra "Manutenção — ninguém
+  age". A rodada seguinte começa quando o mestre clica em "Encerrar a Manutenção" (ou em Próximo).
+- **Estados de vida**: Quase Morto com 10 PEVs ou menos; Limiar da Morte abaixo de 50%; **Abatido** (antes
+  Inconsciente) com −1 ou menos; Atordoado com 0.
+- **Descanso** corrigido: os PEVs não subiam porque o combate acontecia na cópia do token (não vinculado). O descanso e o
+  fim de cena agora valem para a ficha e para todos os tokens dela; personagens de jogadores passam a ter o token
+  vinculado à ficha.
+- **Barras sempre visíveis para todos**: os jogadores veem Energia Vital, Mana e Barreira dos inimigos.
+- **Diagonal = 2** em todos os mapas (régua e movimento do Foundry).
+- **Troca de arma**: botão de empunhar na aba Arsenal (a mão acesa marca a arma em mãos); atacar com uma arma que não
+  está em mãos faz a troca primeiro. A troca aparece no chat e gasta a Ação de Movimento.
+- **Virar o token** para a esquerda/direita: tecla **H** ou botão no HUD do token.
+- **Efeitos ao passar o mouse** num token: os ícones dos efeitos, negativos em fundo vermelho e positivos em verde, com os
+  acúmulos.
+- **Frágil e Veneno** avisam no chat o dano adicional que causaram.
+- **Magias**: passar o mouse no nome (Arsenal) ou na barra do token mostra o texto inteiro; o botão de balão (ou clique
+  direito na barra) manda a magia ao chat só para consulta, sem conjurar.
+- **Pequena Chama**: alcance do arremesso 3, e arremessar consome a Tocha inteira. **Plumas de Fênix**: cada uma das três
+  esferas rola o próprio acerto e o próprio dano. **Interpor** só para aliados adjacentes (nunca o atacante).
+- **Shanti**: a Tocha não passa pelo elo; com Mana dos dois lados, quem gasta escolhe de quem sai (sua, do parceiro ou
+  dividida).
+- **Barra do token**: grupo **Habilidades** (as habilidades da herança, que não apareciam para o jogador) e **Trocar**.
+- **Manobras de Mana em todas as fichas** (criaturas, NPCs e as já existentes recebem as que faltam).
+- **Inventário** dividido em **Consumíveis** e **Itens-Chave** (botão para mover um item de lista). Kombuchas, perfumes,
+  bombas e tóxicos têm a cor dos ingredientes de que são feitos e o efeito completo escrito na linha e ao passar o mouse
+  (também na bancada de Alquimia e na barra do token).
+- **Troca entre jogadores**: botão "Trocar" no Inventário (e na barra do token) para dar itens e Zodia a outro jogador,
+  só com os tokens adjacentes; a entrega aparece no chat.
+- **Criação**: heranças na ordem Morleniano, Dracun Squama, Folkas, Deva, Titã, Marebito, Vathal, Eranko, Ta-Ur; as
+  **Cartas do Destino** ganharam faces próprias (cores e emblema) no assistente e um diário no compêndio Regras.
+- **Itens de legado** com uma pequena descrição cada.
+- **Leitura**: letras miúdas da ficha e do chat maiores e com mais contraste.
+
 ## 1.3.1
 
 - **Baixar atributo**: cada atributo da ficha tem um botão − (ao lado do +). Ele tira 1 ponto e o devolve para ser

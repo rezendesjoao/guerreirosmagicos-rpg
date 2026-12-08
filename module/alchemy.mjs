@@ -148,7 +148,8 @@ async function addProduct(actor, cat, recipe, extra = {}) {
   const head = r.label.startsWith(CAT_LABEL[cat]) && (cat === "kombucha") ? "" : `${CAT_LABEL[cat]}: `;
   return actor.createEmbeddedDocuments("Item", [{
     name: `${head}${r.label}${second}`, type: "objeto", img: CAT_ICON[cat],
-    system: { quantidade: 1, descricao: T(`alc.desc.${cat}`) }, flags: { [SYSTEM_ID]: { alquimia: { cat, recipe, second: extra.second ?? null } } }
+    system: { quantidade: 1, descricao: `${[RECIPE_EFFECT[cat]?.[recipe], extra.second ? RECIPE_EFFECT[cat]?.[extra.second] : null].filter(Boolean).join(" ")} ${USE_TEXT[cat] ?? T(`alc.desc.${cat}`)}`.trim() },
+    flags: { [SYSTEM_ID]: { alquimia: { cat, recipe, second: extra.second ?? null }, cor: recipeColor(cat, recipe) } }
   }]);
 }
 async function spendProduct(item) {
@@ -546,6 +547,108 @@ export async function taintedBlood(me, attacker) {
 }
 
 export const ALCHEMY_BOOKS = BOOKS;
+
+/** The effect of each recipe, as the handouts write it. */
+export const RECIPE_EFFECT = {
+  kombucha: {
+    vermelha: "Recupera uma pequena quantidade de PV: 10 PEVs.", rosada: "Recupera uma quantidade moderada de PV: 20 PEVs.",
+    rubra: "Recupera uma grande quantidade de PV: 40 PEVs.", escarlate: "Recupera uma enorme quantidade de PV: 80 PEVs.",
+    verde: "Solução efervescente que cura perjúrios: remove 1 efeito negativo simples.",
+    oliva: "Solução pra lá de efervescente que cura grandes perjúrios: remove 1 efeito negativo complexo ou até 3 simples.",
+    amarela: "Concede 1 Ação de Movimento, resolvida imediatamente.", ocre: "Concede 1 Ação Rápida, resolvida imediatamente.",
+    azul: "Recebe até 2 de Mana.", cobalto: "Recebe até 4 de Mana.", prussia: "Recupera até 10 de Mana.",
+    lilas: "Recupera fadiga mental e física: 8 PEVs e 1 Mana.", roxa: "Recupera significativa fadiga mental e física: 30 PEVs e 4 Mana.",
+    violeta: "Recupera grande fadiga mental e física: 20 PEVs e 6 Mana.", fucsia: "Recupera uma quantidade enorme de fadiga mental e física: 50 PEVs e 10 Mana."
+  },
+  perfume: {
+    revigorante: "Recupera 3d8 + Precisão×2 PEVs dos alvos na área. Dura 3 rodadas.",
+    furia: "Aplica 3× Fúria na área a quem falhar num teste de Mente. Dura 3 rodadas.",
+    surto: "Os alvos recuperam 3 de Mana imediatamente.",
+    entorpecente: "Aplica 3× Sono na área a quem falhar num teste de Mente. Dura 2 rodadas.",
+    estimulante: "Concede 3× Celeridade na área. Efeito imediato."
+  },
+  bomba: {
+    incendiaria: "Aplica 2× Queimadura a quem falhar num teste de Corpo. Causa 2d8 + Precisão.",
+    criogenica: "Aplica 2× Geladura a quem falhar num teste de Corpo. Causa 2d8 + Precisão.",
+    caustica: "Aplica 2× Frágil a quem falhar num teste de Corpo. Causa 2d8 + Precisão.",
+    hidraulica: "Cria uma área molhada que aplica 3× Molhado a todos; a área vira um corpo de água para magias como Míssil Aquático.",
+    adesiva: "Aplica 1× Enraizado a quem falhar num teste de Corpo. Causa 1d12 + Precisão."
+  },
+  toxico: {
+    miotico: "Aplica 2× Covardia ao alvo atingido que falhar num teste de Mente.",
+    encefalotoxico: "Aplica 2× Tolice ao alvo atingido que falhar num teste de Mente.",
+    necrosante: "Aplica 4× Veneno ao alvo atingido que falhar num teste de Mente.",
+    alucinogeno: "Aplica 2× Azarado ao alvo atingido que falhar num teste de Mente.",
+    manafagico: "Rouba 1d4 de Mana do alvo para si.",
+    catalizador: "Aumenta os efeitos de outros tóxicos em +2 acúmulos."
+  },
+  revestimento: {
+    neurotoxico: "Os próximos 3 acertos aplicam 2× Lentidão.", hemolitico: "Os próximos 3 acertos aplicam 2× Anti-Cura.",
+    irritante: "Os próximos 3 acertos aplicam 2× Espirro.", acido: "Os próximos 3 acertos aplicam 2× Frágil.",
+    corrosivo: "Os próximos 3 acertos tiram 5 de Barreira."
+  }
+};
+
+/** The color of each ingredient (the products take the colors of what they are made of: user's request, 2026-12-08). */
+const INGREDIENT_COLOR = {
+  "Erva de Sangue": "#c0262d", "Erva Vital": "#3fa34d", "Erva Tenebra": "#2b3f9e", "Maçã": "#d33b2f", "Pêzura": "#e2a04a",
+  "Romavinha": "#a3214a", "Sangaurora": "#e8552a", "Flynx": "#f2a7c9", "Aretana": "#b5c53a", "Mussurana": "#6b3a2a",
+  "Gramosela": "#e5d04a", "Laranília": "#f08c2e", "Solpluma": "#ffd23f", "Nevrana": "#8fd3f0", "Hidroperla": "#2e86c1",
+  "Melonana": "#9bd47a", "Garraselva": "#4c7a2a", "Burnessa": "#e0662a", "Zenoa": "#8e6fd8", "Sarabí": "#f5d76e",
+  "Lírio Escarlate": "#c1121f", "Névria": "#6c5b7b", "Nóxium": "#3d5a1e", "Delirium": "#b05cc7", "Sifória": "#4a6fd1",
+  "Baba de Cadáver": "#7d8b5a", "Verônica": "#6a5acd", "Quellcrista": "#f2c14e"
+};
+/** A kombucha is named after the color its herbs and fruit give it. */
+const KOMBUCHA_COLOR = {
+  vermelha: "#d1242f", rosada: "#f472b6", rubra: "#9f1239", escarlate: "#ff2400", verde: "#22a34a", oliva: "#6b7c23",
+  amarela: "#facc15", ocre: "#cc7722", azul: "#2f6fde", cobalto: "#0047ab", prussia: "#1d4e89", lilas: "#c8a2c8",
+  roxa: "#7e3fb5", violeta: "#8f00ff", fucsia: "#e11d8f"
+};
+/** The color of a recipe: the kombucha's own, or the blend of its ingredients (weighed by how many go in). */
+export function recipeColor(cat, key) {
+  if (cat === "kombucha") return KOMBUCHA_COLOR[key] ?? "#c2410c";
+  const r = BOOKS[cat]?.[key];
+  const mats = (r?.mats ?? []).filter(([name]) => INGREDIENT_COLOR[name]);
+  if (!mats.length) return "#888888";
+  const { Color } = foundry.utils;
+  let total = 0;
+  const sum = [0, 0, 0];
+  for (const [name, n] of mats) {
+    const c = Color.from(INGREDIENT_COLOR[name]).rgb;
+    c.forEach((v, i) => { sum[i] += v * n; });
+    total += n;
+  }
+  return Color.fromRGB(sum.map(v => v / total)).css;
+}
+/** An alchemy ingredient (a material the recipes spend): its color, or null. */
+export const ingredientColor = name => INGREDIENT_COLOR[Object.keys(INGREDIENT_COLOR).find(k => plain(k) === plain(name))] ?? null;
+/**
+ * Is this object a consumable (user's request, 2026-12-08: the inventory splits consumables and key items)? Products,
+ * scrolls, improvised items and ingredients are; the flag `consumivel` set by hand wins.
+ */
+export function isConsumable(item) {
+  if (item?.type !== "objeto") return false;
+  const own = item.getFlag(SYSTEM_ID, "consumivel");
+  if (typeof own === "boolean") return own;
+  return isProduct(item) || !!item.getFlag(SYSTEM_ID, "pergaminho") || !!item.getFlag(SYSTEM_ID, "improvisado") || !!ingredientColor(item.name);
+}
+
+/** How each book is used (for the descriptions). */
+const USE_TEXT = {
+  kombucha: "Beber ou arremessar num aliado a até 3 espaços: Ação de Movimento.",
+  perfume: "Usar: Ação de Movimento. Nuvem 3×3 com você no centro.",
+  bomba: "Arremessar a até 3 espaços: Ação de Movimento. Explosão 2×2.",
+  toxico: "Aplicar numa arma: Ação de Movimento. Vale no próximo acerto (basta acertar, sem precisar causar dano).",
+  revestimento: "Aplicar numa arma: Ação de Movimento."
+};
+/** What a consumable does, for its description and tooltip: { cat, color, effect, use, text }. */
+export function productInfo(item) {
+  const f = item?.getFlag?.(SYSTEM_ID, "alquimia");
+  if (!f?.cat || !BOOKS[f.cat]?.[f.recipe]) return null;
+  const effect = [RECIPE_EFFECT[f.cat]?.[f.recipe], f.second ? RECIPE_EFFECT[f.cat]?.[f.second] : null].filter(Boolean).join(" ");
+  const use = USE_TEXT[f.cat] ?? "";
+  return { cat: f.cat, color: recipeColor(f.cat, f.recipe), effect, use, text: `${effect} ${use}`.trim() };
+}
 
 /* -------------------------------------------- */
 /*  The alchemy bench and the consumables       */

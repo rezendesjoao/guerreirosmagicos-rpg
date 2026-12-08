@@ -942,7 +942,8 @@ export function registerAbilities() {
     }
     // Shanti: every effect is shared with the partner
     const partner = partnerOf(target);
-    if (partner && !ctx.shared && kind && (kind !== "state")) {
+    // The Tocha is the caster's own flame: it does not cross the link (user's request, 2026-12-08)
+    if (partner && !ctx.shared && kind && (kind !== "state") && (id !== "tocha")) {
       await applyEffect(partner, id, gained, { shared: true, fromAbility: true, quiet: true });
       lines.push(F("GM.Ability.shanti.shared", { name: who(partner), effect: EFFECTS[id].name, n: gained }));
     }

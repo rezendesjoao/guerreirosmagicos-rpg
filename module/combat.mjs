@@ -1,8 +1,8 @@
 /**
  * The table's rules around the fight (the GM's answers of 2026-12-02):
  * - Initiative: 3d6 + Agilidade, once per combat; ties go to the higher Agilidade, then to who rolled first.
- * - States kept in step with the pools: Limiar da Morte (half the Energia Vital or less), Atordoado (0 to −4: one action
- *   only), Quase Morto (negative), Inconsciente (−5; −10 for a Vingador), Morto (negative equal to the maximum) and
+ * - States kept in step with the pools: Limiar da Morte (below half the Energia Vital), Atordoado (0, or below 0 for a
+ *   Vingador until −10: one action only), Quase Morto (10 or less), Abatido (id inconsciente: −1; −10 for a Vingador), Morto (negative equal to the maximum) and
  *   Exaurido (negative Mana). Who comes back from Inconsciente rolls the initiative again.
  * - Actions of a turn (Padrão, Rápida, Movimento): counted and switched off as they are used; an attack in one's turn
  *   asks whether it is Rápido (one weapon, no Mana) or Padrão (two weapons, Mana allowed).
@@ -63,10 +63,11 @@ export function poolStates(actor) {
   const { energia, mana } = actor.system;
   const out = new Set();
   if (mana.value < 0) out.add("exaurido");
-  if ((energia.value * 2) <= energia.max) out.add("limiar");
+  // Table rule (2026-12-08): Limiar below 50%, Quase Morto at 10 or less, Abatido at -1 or less, Atordoado at exactly 0
+  if ((energia.value * 2) < energia.max) out.add("limiar");
   if (energia.value <= -Math.max(1, energia.max)) return out.add("morto");
-  const down = CONFIG.GM?.hardToDown?.(actor) ? -10 : -5;
-  if (energia.value < 0) out.add("quasemorto");
+  const down = CONFIG.GM?.hardToDown?.(actor) ? -10 : -1;
+  if (energia.value <= 10) out.add("quasemorto");
   if (energia.value <= down) out.add("inconsciente");
   else if (energia.value <= 0) out.add("atordoado");
   return out;
@@ -383,9 +384,23 @@ async function askParty(title, extra = "", text = "") {
 }
 const tell = (title, lines) => ChatMessage.create({ content: `<div class="gm-card gm-card--auto"><header><div><small>${L("GM.Table.label")}</small><h3>${escape(title)}</h3></div></header><ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul></div>` });
 
+/** The sheet and every unlinked token of it on the scenes: the fight may have happened on a token's own copy. */
+const copiesOf = actor => {
+  const out = [actor];
+  if (actor.isToken) return out;
+  for (const scene of game.scenes) {
+    for (const t of scene.tokens) if ((t.actorId === actor.id) && !t.actorLink && t.actor) out.push(t.actor);
+  }
+  return out;
+};
 /** Descanso: every PEV back, Mana and Barreira to zero. */
 export async function rest(actors) {
-  for (const a of actors) await a.update({ "system.energia.value": a.system.energia.max, "system.mana.value": 0, "system.barreira.value": 0 });
+  for (const a of actors) {
+    for (const c of copiesOf(a)) {
+      await c.update({ "system.energia.value": c.system.energia.max, "system.mana.value": 0, "system.barreira.value": 0 });
+      await syncStates(c);
+    }
+  }
   if (actors.length) await tell(L("GM.Table.rest"), [F("GM.Table.restDone", { names: actors.map(who).join(", ") })]);
 }
 /** What a scroll left on the sheet goes at the end of the scene. */
@@ -395,7 +410,7 @@ const dropSpent = async actor => {
 };
 /** Fim de cena (cena, capítulo, fase): PEVs and Areia Divina back, 1 Capital, the abilities and techniques renewed. */
 export async function endScene(actors) {
-  for (const a of actors) {
+  for (const a of actors.flatMap(copiesOf)) {
     const sys = a.system;
     await dropSpent(a);
     await a.update({
@@ -515,7 +530,25 @@ export const releaseGrimoire = item => item.setFlag(SYSTEM_ID, "liberado", !item
 /*  The combat document                         */
 /* -------------------------------------------- */
 
+/**
+ * The Manutenção (user's rule, 2026-12-08): a phase between two rounds where nobody acts. The last turn of a round
+ * ends in it: the round number goes up with nobody's turn (turn null), and the new round's maintenance runs then (the
+ * effects act and lose a stack, the zones tick). The round's first turn begins when the GM leaves it.
+ */
+export const inMaintenance = (combat = game.combat) => !!combat?.started && (combat.round >= 1) && (combat.turn === null) && (combat.turns.length > 0);
+
 class GuerreirosCombat extends Combat {
+  /** @override: the end of the last turn goes into the Manutenção; in the Manutenção, "next round" leaves it */
+  async nextRound() {
+    if (inMaintenance(this)) return this.nextTurn();
+    if (!this.started || (this.turn === null)) return super.nextRound();
+    const updateData = { round: this.round + 1, turn: null };
+    const updateOptions = { direction: 1, worldTime: { delta: this.getTimeDelta(this.round, this.turn, this.round + 1, null) } };
+    Hooks.callAll("combatRound", this, updateData, updateOptions);
+    await this.update(updateData, updateOptions);
+    return this;
+  }
+
   /** Initiative, then Agilidade, then who rolled first. */
   _sortCombatants(a, b) {
     const ia = Number.isNumeric(a.initiative) ? a.initiative : -Infinity;
@@ -672,6 +705,22 @@ export function registerCombat() {
       else if (gain && !((key === "livre") && options.gmXp)) lines.push(F("GM.XP.note", { name: who(actor), disc: key === "livre" ? L("GM.XP.free") : DISCIPLINE_NAMES[key], n: gain > 0 ? `+${gain}` : `${gain}` }));
     }
     if (lines.length) tell(L("GM.Table.xp"), lines);
+  });
+
+  // The Manutenção shows on the tracker, with the GM's button to leave it
+  Hooks.on("renderCombatTracker", (app, html) => {
+    const root = html instanceof HTMLElement ? html : html?.[0];
+    if (!root) return;
+    root.querySelector(".gm-maint-banner")?.remove();
+    const combat = app.viewed ?? game.combat;
+    if (!inMaintenance(combat)) return;
+    const banner = document.createElement("div");
+    banner.className = "gm-maint-banner";
+    banner.innerHTML = `<i class="fa-solid fa-hourglass-half"></i> <strong>${L("GM.Maintenance.banner")}</strong>${game.user.isGM ? `<button type="button"><i class="fa-solid fa-forward-step"></i> ${L("GM.Maintenance.leave")}</button>` : ""}`;
+    banner.querySelector("button")?.addEventListener("click", () => combat.nextTurn());
+    const list = root.querySelector("ol.combat-tracker, .combat-tracker");
+    if (list) list.before(banner);
+    else root.prepend(banner);
   });
 
   // The GM's buttons on the Actors directory

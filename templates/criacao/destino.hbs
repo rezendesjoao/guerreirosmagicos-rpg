@@ -2,7 +2,7 @@
   {{#each cartas as |c|}}
   <a class="gm-ceu__carta {{#if c.out}}fora{{/if}} {{#if c.kept}}fica{{/if}}" data-action="{{#if ../drawn}}descartar{{else}}puxar{{/if}}" data-i="{{c.i}}">
     <span class="verso"><i class="fa-solid fa-sun"></i></span>
-    <span class="frente"><small>{{c.num}}</small><strong>{{c.name}}</strong><span class="txt">{{c.text}}</span>{{#if c.out}}<em>{{localize "GM.Wizard.discarded"}}</em>{{/if}}</span>
+    <span class="frente" {{#if c.art}}style="--t1:{{c.art.top}};--t2:{{c.art.bottom}};--tg:{{c.art.glow}}"{{/if}}>{{#if c.art}}<i class="fa-solid {{c.art.icon}} emblema" aria-hidden="true"></i>{{/if}}<small>{{c.num}}</small><strong>{{c.name}}</strong><span class="txt">{{c.text}}</span>{{#if c.out}}<em>{{localize "GM.Wizard.discarded"}}</em>{{/if}}</span>
   </a>
   {{/each}}
 </div>

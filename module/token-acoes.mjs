@@ -9,10 +9,14 @@ import { SYSTEM_ID } from "./config.mjs";
 import { grapple, unarmed } from "./combat.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
-import { isProduct } from "./alchemy.mjs";
+import { abilitiesView, useAbility } from "./abilities.mjs";
+import { isProduct, productInfo } from "./alchemy.mjs";
+import { openTrade, tradePartners } from "./troca.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
 import { spendSand, sandPool } from "./divindades.mjs";
 import { previewTooltip } from "./previa.mjs";
+import { spellTip } from "./rolls.mjs";
+import { handsOf } from "./weapons.mjs";
 import { canUndo, undoLast, undoLabel } from "./desfazer.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -40,7 +44,8 @@ async function groupsOf(actor) {
   const weapons = items("arma").filter(i => !i.getFlag(SYSTEM_ID, "desarmado")).map(w => {
     const s = w.system;
     const broken = w.getFlag(SYSTEM_ID, "quebrada") || w.getFlag(SYSTEM_ID, "descarregada") || w.getFlag(SYSTEM_ID, "arremessada");
-    return { action: "item", id: w.id, name: w.name, img: w.img, tip: previewTooltip(w), html: true, cls: broken ? "is-poor" : "" };
+    const held = handsOf(actor).includes(w.id);
+    return { action: "item", id: w.id, name: w.name, img: w.img, tip: previewTooltip(w), html: true, cls: [broken && "is-poor", held && "is-armed"].filter(Boolean).join(" ") };
   });
   const attacks = [
     ...weapons,
@@ -48,12 +53,17 @@ async function groupsOf(actor) {
     { action: "grapple", name: L("GM.Grab.title"), img: "icons/skills/melee/hand-grip-staff-blue.webp", tip: L("GM.TokenActions.grappleTip") }
   ];
   const spells = items("magia").map(m => ({
-    action: "item", id: m.id, name: m.name, img: m.img, cls: `gm-arc gm-arc--${m.system.arcano}`,
-    tip: [m.system.ranque && `${L("GM.TokenActions.rank")} ${m.system.ranque}`, m.system.custo && `${m.system.custo} Mana`, m.system.dificuldade && `${L("GM.TokenActions.difficulty")} ${m.system.dificuldade}`, plain(m.system.efeito)].filter(Boolean).join(" · ")
+    action: "item", id: m.id, name: m.name, img: m.img, cls: `gm-arc gm-arc--${m.system.arcano}`, html: true, tipClass: "gm-spell-tip",
+    tip: `${spellTip(m)}<hr><small>${L("GM.TokenActions.rightChat")}</small>`
   }));
   const techniques = techniquesView(actor).filter(t => t.active).map(t => ({
     action: "item", id: t.id, name: t.name, img: actor.items.get(t.id)?.img, cls: t.armed ? "is-armed" : "",
     tip: [t.kindLabel, t.costLabel, plain(t.tip)].filter(Boolean).join(" · ")
+  }));
+  // The abilities of the heritage that are used by a click (user's request, 2026-12-08: the players did not see them)
+  const abilities = abilitiesView(actor).filter(a => a.usable).map(a => ({
+    action: "ability", id: a.id, name: a.name, img: "icons/magic/symbols/runes-star-pentagon-blue.webp", cls: a.ready ? "" : "is-poor",
+    tip: [a.kindLabel, a.state, a.text].filter(Boolean).join(" · ")
   }));
   const maneuvers = (await maneuversView(actor)).flatMap(g => g.list).map(m => ({
     action: "item", id: m.id, name: m.name, img: actor.items.get(m.id)?.img, cls: [m.armed && "is-armed", m.poor && "is-poor"].filter(Boolean).join(" "),
@@ -61,17 +71,20 @@ async function groupsOf(actor) {
   }));
   // Usar item: the consumables (alchemy products, scrolls, improvised items), the alchemy bench and the Areia Divina
   const usable = items("objeto").filter(o => isProduct(o) || o.getFlag(SYSTEM_ID, "pergaminho") || o.getFlag(SYSTEM_ID, "improvisado")).map(o => ({
-    action: "item", id: o.id, name: `${o.name}${(o.system.quantidade ?? 1) > 1 ? ` ×${o.system.quantidade}` : ""}`, img: o.img, tip: plain(o.system.descricao) || L("GM.TokenActions.useItem")
+    action: "item", id: o.id, name: `${o.name}${(o.system.quantidade ?? 1) > 1 ? ` ×${o.system.quantidade}` : ""}`, img: o.img,
+    tip: productInfo(o)?.text || plain(o.system.descricao) || L("GM.TokenActions.useItem"), color: productInfo(o)?.color
   }));
   const sand = sandPool();
   const things = [
     ...usable,
+    ...(tradePartners(actor).length ? [{ action: "trade", name: L("GM.Trade.open"), img: "icons/skills/social/trading-justice-scale-yellow.webp", tip: L("GM.Trade.tip") }] : []),
     { action: "bench", name: L("GM.Bench.title"), img: "icons/tools/laboratory/mortar-powder-green.webp", tip: L("GM.Bench.tip") },
     { action: "sand", name: `${L("GM.Areia.label")} (${sand.value}/${sand.max})`, img: "icons/commodities/materials/bowl-powder-gold.webp", tip: L("GM.Areia.spendTip"), cls: sand.value ? "" : "is-poor" }
   ];
   return [
     { id: "attacks", label: L("GM.TokenActions.attacks"), icon: "fa-solid fa-hand-fist", actions: attacks },
     { id: "spells", label: L("GM.TokenActions.spells"), icon: "fa-solid fa-wand-sparkles", actions: spells },
+    { id: "abilities", label: L("GM.TokenActions.abilities"), icon: "fa-solid fa-dna", actions: abilities },
     { id: "techniques", label: L("GM.TokenActions.techniques"), icon: "fa-solid fa-star", actions: techniques },
     { id: "maneuvers", label: L("GM.TokenActions.maneuvers"), icon: "fa-solid fa-bolt", actions: maneuvers },
     { id: "items", label: L("GM.TokenActions.items"), icon: "fa-solid fa-flask", actions: things }
@@ -96,7 +109,7 @@ async function render() {
     <div class="gm-tah__group ${pinned === g.id ? "is-open" : ""}" data-group="${g.id}">
       <button type="button" class="gm-tah__cat" data-tah="group"><i class="${g.icon}"></i> ${esc(g.label)}</button>
       <div class="gm-tah__panel">${g.actions.map(a => `
-        <button type="button" class="gm-tah__act ${a.cls ?? ""}" data-tah="${a.action}" ${a.id ? `data-item-id="${a.id}"` : ""} data-tooltip="${esc(a.tip)}" ${a.html ? 'data-tooltip-class="gm-preview-tip"' : ""}>
+        <button type="button" class="gm-tah__act ${a.cls ?? ""}" ${a.color ? `style="--prod:${a.color}"` : ""} data-tah="${a.action}" ${a.id ? `data-item-id="${esc(a.id)}"` : ""} data-tooltip="${esc(a.tip)}" ${a.html ? `data-tooltip-class="${a.tipClass ?? "gm-preview-tip"}"` : ""}>
           <img src="${esc(a.img || "icons/svg/item-bag.svg")}" alt=""><span>${esc(a.name)}</span>
         </button>`).join("")}
       </div>
@@ -112,6 +125,13 @@ function makeBar() {
   el.className = "gm-tah";
   el.hidden = true;
   el.addEventListener("click", onClick);
+  // Right click: the item's card in the chat, to read it, without using it
+  el.addEventListener("contextmenu", event => {
+    const button = event.target.closest("[data-tah=item]");
+    if (!button || !shown) return;
+    event.preventDefault();
+    shown.items.get(button.dataset.itemId)?.toChat();
+  });
   // Where the hotbar was (between the players list and the chat), or fixed on the page without that column
   const column = document.getElementById("ui-bottom");
   el.classList.toggle("gm-tah--fixed", !column);
@@ -133,8 +153,10 @@ async function onClick(event) {
   if (kind === "unarmed") return (await unarmed(actor))?.use();
   if (kind === "grapple") return grapple(actor);
   if (kind === "bench") return AlchemyBench.open(actor);
+  if (kind === "trade") return openTrade(actor);
   if (kind === "sand") return spendSand(actor);
   if (kind === "undo") return undoLast();
+  if (kind === "ability") return useAbility(actor, button.dataset.itemId);
   return actor.items.get(button.dataset.itemId)?.use();
 }
 

@@ -11,6 +11,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CREATURE_TYPES } from "../module/monstros-data.mjs";
+import { tarotFaceHTML } from "../module/taros-arte.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "src", "data");
@@ -126,7 +127,15 @@ function effectPages() {
   ];
 }
 const pagesOf = j => ((j.name === "Armas") ? weaponPages() : ((j.name === EFFECT_JOURNAL) ? effectPages() : j.pages));
-const journals = read("regras.json").map((j, i) => {
+// The Tarôs do Destino also have a journal of their own, one page per card with its face (user's request, 2026-12-08)
+const tarotJournal = {
+  name: "Cartas do Destino",
+  pages: [
+    { name: "Sobre as Cartas", html: "<p>Os Tarôs do Destino são tirados <strong>apenas na criação do personagem</strong>: três cartas, uma descartada. Servem ao background e à história de introdução. No assistente de criação, as cartas aparecem com estas mesmas faces.</p>" },
+    ...read("taros.json").map(c => ({ name: c.name, html: tarotFaceHTML(c.name, c.texto) }))
+  ]
+};
+const journals = [...read("regras.json"), tarotJournal].map((j, i) => {
   const jid = id(`journal:${j.name}`);
   return {
     _id: jid, _key: `!journal!${jid}`, name: j.name, folder: null, sort: (i + 1) * 1000, flags: {},

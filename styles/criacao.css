@@ -264,3 +264,9 @@
 .gm-deus { grid-template-columns: 72px minmax(0, 1fr); }
 .gm-deus__runa svg { width: 72px; height: 72px; }
 .gm-deus dl { grid-template-columns: max-content minmax(0, 1fr); }
+
+/* The face of each Tarô do Destino: its colors and its emblem, big and faint behind the text (2026-12-08) */
+.gm-ceu__carta .frente[style*="--t1"] { background: linear-gradient(180deg, var(--t1), var(--t2)); border-color: var(--tg); box-shadow: inset 0 0 0 6px #ffffff66, 0 0 22px color-mix(in srgb, var(--tg) 45%, transparent); }
+.gm-ceu__carta .frente .emblema { position: absolute; right: -14px; bottom: -22px; font-size: 210px; color: var(--tg); opacity: .17; pointer-events: none; }
+.gm-ceu__carta .frente[style*="--t1"] small { color: var(--tg); letter-spacing: 2px; }
+.gm-ceu__carta .frente > :not(.emblema) { position: relative; }

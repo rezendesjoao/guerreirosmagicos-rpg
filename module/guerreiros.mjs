@@ -25,6 +25,7 @@ import { isProduct, useProduct } from "./alchemy.mjs";
 import { registerDeities } from "./divindades.mjs";
 import { registerUndo } from "./desfazer.mjs";
 import { registerMonsters } from "./monstros.mjs";
+import { registerTrade } from "./troca.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
@@ -81,6 +82,7 @@ class GuerreirosItem extends Item {
     const L = k => game.i18n.localize(k);
     const facts = {
       arma: [["GM.Weapon.acerto", sys.acerto], ["GM.Weapon.dano", sys.dano], ["GM.Weapon.alcance", sys.alcance]],
+      magia: [["GM.Magic.frase", sys.frase], ["GM.TokenActions.rank", sys.ranque], ["GM.Magic.custo", `${sys.custo ?? 0} Mana`], ["GM.Magic.conjuracao", sys.conjuracao], ["GM.Magic.alcance", sys.alcance], ["GM.Magic.dificuldadeShort", sys.dificuldade || ""], ["GM.Magic.efeito", sys.efeito]],
       objeto: [["GM.Object.quantidade", sys.quantidade]],
       tecnica: [["GM.Technique.disciplina", DISCIPLINE_NAMES[sys.disciplina]], ["GM.Technique.ranque", sys.ranque], ["GM.Technique.tipo", TECHNIQUE_KINDS[sys.tipo]], ["GM.Technique.custo", sys.custo ? `${sys.custo} ${sys.recurso === "recurso" ? game.i18n.localize("GM.Technique.recursos") : "PEV"}` : ""]],
       heranca: [["GM.Heritage.chave", sys.chave]],
@@ -116,6 +118,7 @@ Hooks.once("init", () => {
   registerDeities();
   registerUndo();
   registerMonsters();
+  registerTrade();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();

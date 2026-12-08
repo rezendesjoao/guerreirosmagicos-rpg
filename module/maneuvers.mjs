@@ -213,6 +213,10 @@ CHAT_ACTIONS.interpose = {
     const me = fromUuidSync(button.dataset.actor);
     const item = maneuverOf(me, "interpor");
     if (!item) return null;
+    // Only for an ally (checked again: the tokens may have moved since the card)
+    const other = button.dataset.target ? fromUuidSync(button.dataset.target) : null;
+    const mine = tokenOfActor(me), theirs = other && tokenOfActor(other);
+    if (other && (!mine || !theirs || !allies(mine, theirs) || !adjacent(mine, theirs))) return ui.notifications.warn(L("GM.Maneuver.interposeAlly"));
     const ok = await useManeuver(item, { fromCard: true });
     if (!ok) return null;
     const key = button.dataset.key;
@@ -267,7 +271,33 @@ export async function maneuversView(actor) {
 /*  Triggers                                    */
 /* -------------------------------------------- */
 
+/** Every sheet has the Mana maneuvers (user's request, 2026-12-08): the missing ones come from the compendium. */
+export async function ensureManeuvers(actor) {
+  if ((actor?.type !== "character") || actor.getFlag(SYSTEM_ID, "summon")) return;
+  const pack = game.packs.get(`${SYSTEM_ID}.manobras`);
+  if (!pack) return;
+  const have = new Set(actor.items.filter(i => i.type === "manobra").map(i => maneuverKey(i)));
+  const missing = (await pack.getDocuments()).filter(d => (d.type === "manobra") && !have.has(maneuverKey(d)));
+  if (!missing.length) return;
+  await actor.createEmbeddedDocuments("Item", missing.map(d => {
+    const data = d.toObject();
+    delete data._id;
+    return data;
+  }), { gmRule: true });
+}
+
 export function registerManeuvers() {
+  // Every character gets the maneuvers: new sheets when made (the active GM does it), the old ones once per world
+  game.settings.register(SYSTEM_ID, "manobrasTodas", { scope: "world", config: false, type: Number, default: 0 });
+  Hooks.on("createActor", actor => {
+    if (game.users.activeGM?.isSelf) setTimeout(() => ensureManeuvers(actor), 500);
+  });
+  Hooks.once("ready", async () => {
+    if (!game.users.activeGM?.isSelf || (game.settings.get(SYSTEM_ID, "manobrasTodas") >= 1)) return;
+    for (const actor of game.actors) await ensureManeuvers(actor);
+    for (const scene of game.scenes) for (const t of scene.tokens) if (!t.actorLink && t.actor) await ensureManeuvers(t.actor);
+    await game.settings.set(SYSTEM_ID, "manobrasTodas", 1);
+  });
   // The cards look a maneuver up by its name
   for (const [label, key] of Object.entries(KEYS)) if (MANEUVER_RUN[key]) MANEUVER_RUN[label] = MANEUVER_RUN[key];
 
@@ -333,8 +363,9 @@ export function registerManeuvers() {
       const tTok = tokenOfActor(r.actor);
       if (!tTok) continue;
       for (const t of canvas.scene?.tokens.contents ?? []) {
-        if (!t.actor || (t.actor === r.actor) || !allies(tTok, t) || !adjacent(tTok, t) || !maneuverOf(t.actor, "interpor")) continue;
-        out += `<button type="button" data-gm-action="interpose" data-actor="${t.actor.uuid}" data-key="${String(r.uuid).replaceAll(".", "_")}" data-name="${escape(r.name)}"><i class="fa-solid fa-shield"></i> ${F("GM.Maneuver.interposeButton", { name: escape(t.actor.name), other: escape(r.name) })}</button>`;
+        // Only an ally of the one hit (same side, never neutral, never the attacker) (user's rule, 2026-12-08)
+        if (!t.actor || (t.actor === r.actor) || (t.actor === attacker) || !allies(tTok, t) || !adjacent(tTok, t) || !maneuverOf(t.actor, "interpor")) continue;
+        out += `<button type="button" data-gm-action="interpose" data-target="${r.actor.uuid}" data-actor="${t.actor.uuid}" data-key="${String(r.uuid).replaceAll(".", "_")}" data-name="${escape(r.name)}"><i class="fa-solid fa-shield"></i> ${F("GM.Maneuver.interposeButton", { name: escape(t.actor.name), other: escape(r.name) })}</button>`;
       }
     }
     return out;

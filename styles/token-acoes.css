@@ -160,3 +160,19 @@
 .gm-preview li.is-off { opacity: .7; }
 .gm-preview li.is-off b { color: #ff9aa8; }
 .gm-preview small { opacity: .8; }
+
+/* The whole text of a spell (sheet and bar) */
+#tooltip.gm-spell-tip, .locked-tooltip.gm-spell-tip { max-width: 440px; text-align: left; line-height: 1.35; }
+#tooltip.gm-spell-tip hr, .locked-tooltip.gm-spell-tip hr { margin: 0.35em 0; border-color: rgba(255, 255, 255, 0.25); }
+
+/* The effects of a hovered token: harm on red, help on green */
+#gm-token-fx { position: fixed; z-index: 60; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 320px; pointer-events: none; }
+#gm-token-fx[hidden] { display: none; }
+#gm-token-fx .gm-fx { position: relative; display: flex; flex-direction: column; align-items: center; width: 46px; padding: 3px 2px 2px; border-radius: 6px; font-size: 10px; line-height: 1.1; color: #fff; text-shadow: 0 1px 2px #000; }
+#gm-token-fx .gm-fx--bad { background: rgba(200, 30, 40, 0.45); border: 1px solid rgba(255, 90, 90, 0.85); }
+#gm-token-fx .gm-fx--good { background: rgba(30, 170, 70, 0.45); border: 1px solid rgba(110, 240, 140, 0.85); }
+#gm-token-fx .gm-fx img { width: 28px; height: 28px; border: 0; filter: drop-shadow(0 1px 2px #000); }
+#gm-token-fx .gm-fx b { position: absolute; top: 1px; right: 3px; font-size: 11px; }
+#gm-token-fx .gm-fx small { max-width: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-tah__act[style*="--prod"] { box-shadow: inset 3px 0 0 var(--prod); }
+.gm-tah__act[style*="--prod"] img { background: var(--prod); border-radius: 5px; }

@@ -186,6 +186,12 @@ export async function setImpeto(actor, on) {
 
 /** Movement rules: on the client that moves, before the move happens. */
 export function registerGridHooks() {
+  // Every map counts a diagonal as two squares (table rule; user's request, 2026-12-08): Foundry's rulers and the
+  // movement measure the same way the system does
+  Hooks.once("ready", () => {
+    const want = CONST.GRID_DIAGONALS.RECTILINEAR;
+    if (game.user.isGM && (game.settings.get("core", "gridDiagonals") !== want)) game.settings.set("core", "gridDiagonals", want);
+  });
   Hooks.on("preMoveToken", (doc, movement, operation) => {
     if (operation?.gmForced || !doc.actor) return;
     const block = moveBlock(doc.actor);

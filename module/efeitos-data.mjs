@@ -757,7 +757,7 @@ export default {
    "name": "Atordoado",
    "kind": "state",
    "mods": {},
-   "html": "<p>O alvo só pode realizar <strong>uma</strong> de suas ações (seja qual for) e o turno dele acaba.</p><p>É o estado de quem está com 0 PEVs ou negativo até −4.</p>",
+   "html": "<p>O alvo só pode realizar <strong>uma</strong> de suas ações (seja qual for) e o turno dele acaba.</p><p>É o estado de quem está com exatamente 0 PEVs (o Vingador, de 0 a −9).</p>",
    "icon": "icons/svg/daze.svg",
    "stackable": false
   },
@@ -766,16 +766,16 @@ export default {
    "name": "Quase Morto",
    "kind": "state",
    "mods": {},
-   "html": "<p>Os PEVs do personagem estão negativos. De −1 a −4 ele age como Atordoado; a partir de −5 fica Inconsciente; quando o negativo iguala os PEVs máximos, ele morre.</p>",
+   "html": "<p>O personagem está com 10 PEVs ou menos. Com 0 fica Atordoado; com −1 ou menos é Abatido; quando o negativo iguala os PEVs máximos, ele morre.</p>",
    "icon": "icons/svg/degen.svg",
    "stackable": false
   },
   {
    "id": "inconsciente",
-   "name": "Inconsciente",
+   "name": "Abatido",
    "kind": "state",
    "mods": {},
-   "html": "<p>Com −5 PEVs ou menos o personagem não age, não reage e não se move. Uma cura que o deixe com PEVs positivos o traz de volta: ele rola a iniciativa de novo e reentra no combate.</p>",
+   "html": "<p>Com −1 PEV ou menos (o Vingador, −10) o personagem é abatido: não age, não reage e não se move. Uma cura que o deixe com PEVs positivos o traz de volta: ele rola a iniciativa de novo e reentra no combate.</p>",
    "icon": "icons/svg/unconscious.svg",
    "stackable": false
   },
@@ -802,7 +802,7 @@ export default {
    "name": "Limiar da Morte",
    "kind": "state",
    "mods": {},
-   "html": "<p>O personagem está com 50% ou menos da sua Energia Vital máxima.</p>",
+   "html": "<p>O personagem está com menos de 50% da sua Energia Vital máxima.</p>",
    "icon": "icons/svg/blood.svg",
    "stackable": false
   },

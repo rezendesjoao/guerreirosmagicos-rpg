@@ -1,12 +1,16 @@
 import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { deityKey, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
+import { ingredientColor, isConsumable, productInfo } from "./alchemy.mjs";
+import { openTrade } from "./troca.mjs";
+import { legacyItemText } from "./legados-itens.mjs";
 import { creatureTypesView, editCreatureTypes, toggleTraining, trainingsView } from "./monstros.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
 import { abilitiesView, renewAbilities, useAbility } from "./abilities.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
-import { propertyChips } from "./weapons.mjs";
+import { drawWeapon, handsOf, propertyChips } from "./weapons.mjs";
+import { spellTip } from "./rolls.mjs";
 import { effectStacks } from "./data.mjs";
 import { actionsView, grapple, learnGrimoire, releaseGrimoire, toggleAction, unarmed } from "./combat.mjs";
 import { CreationWizard, maybeOpenWizard } from "./criacao/wizard.mjs";
@@ -86,6 +90,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemDelete: CharacterSheet.#onItemDelete,
       itemUse: CharacterSheet.#onItemUse,
       weaponGrip: CharacterSheet.#onWeaponGrip,
+      weaponDraw: CharacterSheet.#onWeaponDraw,
+      itemChat: CharacterSheet.#onItemChat,
+      toggleConsumable: CharacterSheet.#onToggleConsumable,
+      trade: CharacterSheet.#onTrade,
       quantity: CharacterSheet.#onQuantity,
       grade: CharacterSheet.#onGrade,
       roll: CharacterSheet.#onRoll,
@@ -161,8 +169,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         key, label: L(label), base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
         bonusTip: [a.heranca && `${L("GM.Attr.heritageBonus")}: ${signed(a.heranca)}`, a.efeito && `${L("GM.Attr.effectBonus")}: ${signed(a.efeito)}`].filter(Boolean).join(" · "),
         group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max,
-        locked, plus: ruled && !blank && this.isEditable && ((key in PHYSICAL) ? sys.pontos.podeFisico : sys.pontos.podeMental) && (a.base < sys.pontos.max),
-        minus: ruled && !blank && this.isEditable && (a.base > 0)
+        locked, step: this.isEditable && !blank,
+        // A free sheet (a creature, or one the GM unlocked) steps by one; a ruled one spends or gives back a point
+        plus: !locked || (ruled && !blank && ((key in PHYSICAL) ? sys.pontos.podeFisico : sys.pontos.podeMental) && (a.base < sys.pontos.max)),
+        minus: locked ? (a.base > 0) : (a.base > -5)
       };
     };
     const heritage = itemsOf("heranca")[0] ?? null;
@@ -218,7 +228,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
-      weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: propertyChips(w), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() })),
+      weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: propertyChips(w), inHand: handsOf(this.actor).includes(w.id), holdable: !w.getFlag(SYSTEM_ID, "desarmado") && !w.getFlag(SYSTEM_ID, "natural"), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() })),
       maneuvers: itemsOf("manobra").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, grupo: MANEUVER_GROUPS[m.system.grupo] ?? "" })),
       effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
         id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
@@ -230,8 +240,19 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       isGM: game.user.isGM,
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
-      magics: itemsOf("magia"),
-      objects: itemsOf("objeto").map(o => ({ id: o.id, name: o.name, img: o.img, system: o.system, grimoire: !!o.system.grimorio, released: !!o.getFlag(SYSTEM_ID, "liberado"), scroll: !!o.getFlag(SYSTEM_ID, "pergaminho") })),
+      magics: itemsOf("magia").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, tip: spellTip(m) })),
+      ...(() => {
+        // The inventory in two: consumables and key items (user's request, 2026-12-08)
+        const rows = itemsOf("objeto").map(o => {
+          const info = productInfo(o);
+          return {
+            id: o.id, name: o.name, img: o.img, system: o.system, grimoire: !!o.system.grimorio, released: !!o.getFlag(SYSTEM_ID, "liberado"), scroll: !!o.getFlag(SYSTEM_ID, "pergaminho"),
+            consumable: isConsumable(o), info, color: info?.color ?? ingredientColor(o.name) ?? "",
+            tip: info ? `<strong>${foundry.utils.escapeHTML(o.name)}</strong><br>${foundry.utils.escapeHTML(info.effect)}<br><em>${foundry.utils.escapeHTML(info.use)}</em>` : String(o.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+          };
+        });
+        return { objects: rows, consumables: rows.filter(r => r.consumable), keyItems: rows.filter(r => !r.consumable), trade: this.actor.type === "character" };
+      })(),
       bio: { historia: await enrich(sys.biografia.historia), anotacoes: await enrich(sys.biografia.anotacoes) }
     });
     return context;
@@ -378,7 +399,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     delete data._id;
     const old = this.actor.items.filter(i => i.type === "legado").map(i => i.id);
     if (old.length) await this.actor.deleteEmbeddedDocuments("Item", old);
-    return this.actor.createEmbeddedDocuments("Item", [data, ...sys.itens.map(name => ({ name, type: "objeto", system: { quantidade: 1, descricao: F("GM.Legacy.from", { name: item.name }) } }))]);
+    return this.actor.createEmbeddedDocuments("Item", [data, ...sys.itens.map(name => ({ name, type: "objeto", system: { quantidade: 1, descricao: [legacyItemText(name), F("GM.Legacy.from", { name: item.name })].filter(Boolean).join(" ") } }))]);
   }
 
   static #onActionToggle(event, target) {
@@ -419,12 +440,26 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   static #onSpendPoint(event, target) {
+    if (this.#freeAttrs) return this.#stepAttr(target.dataset.key, 1);
     return spendPoint(this.actor, target.dataset.key);
   }
 
   /** One point back from an attribute (to the pool it came from). */
   static #onLowerPoint(event, target) {
+    if (this.#freeAttrs) return this.#stepAttr(target.dataset.key, -1);
     return refundPoint(this.actor, target.dataset.key);
+  }
+
+  /** Attributes typed freely: a creature's sheet, or one the GM unlocked. */
+  get #freeAttrs() {
+    return !isRuled(this.actor) || (game.user.isGM && !!this.actor.getFlag(SYSTEM_ID, "livre"));
+  }
+
+  /** ±1 on an attribute of a free sheet (−5 to 30, as the data allows). */
+  #stepAttr(key, by) {
+    const group = (key in PHYSICAL) ? "fisicos" : "magicos";
+    const value = Math.max(-5, Math.min(30, (this.actor._source.system[group][key] ?? 0) + by));
+    return this.actor.update({ [`system.${group}.${key}`]: value });
   }
 
   static #onEatFruit(event, target) {
@@ -526,6 +561,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if ((type === "magia") && isRuled(this.actor) && !game.user.isGM) return ui.notifications.warn(L("GM.Lock.spell"));
     const data = { type, name: L(`GM.New.${type}`) };
     if (disciplina) data.system = { disciplina };
+    if (target.dataset.consumable) data.flags = { [SYSTEM_ID]: { consumivel: true } };
     const [item] = await this.actor.createEmbeddedDocuments("Item", [data]);
     // Focus the name of the new row so it can be typed right away
     requestAnimationFrame(() => this.element.querySelector(`[data-item-id="${item?.id}"] [data-item-field=name]`)?.select());
@@ -553,6 +589,28 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   /** Versátil: one hand or two. */
+  /** Take the weapon in hand: a swap, told in the chat (Ação de Movimento in one's turn). */
+  static #onWeaponDraw(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    return item ? drawWeapon(this.actor, item) : null;
+  }
+
+  /** Hand items to an adjacent player's character. */
+  static #onTrade() {
+    return openTrade(this.actor);
+  }
+
+  /** Move an object between the consumables and the key items. */
+  static #onToggleConsumable(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    return item?.setFlag(SYSTEM_ID, "consumivel", !isConsumable(item));
+  }
+
+  /** Post an item's card to the chat without using it (to read it). */
+  static #onItemChat(event, target) {
+    return this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId)?.toChat();
+  }
+
   static #onWeaponGrip(event, target) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     return item?.update({ "system.duasMaos": !item.system.duasMaos });

@@ -86,9 +86,11 @@ def("Pequena Chama", {
   },
   acts: {
     async arremessar(C) {
-      const t = one(C, { range: 4 });
+      // User's rule (2026-12-08): range 3, and the throw spends the whole Tocha (every stack)
+      const t = one(C, { range: 3 });
       if (!t) return false;
       await C.hit(t, await C.roll("1d6+Pot", L("GM.Spell.dmg")), { type: "calor" });
+      if (effectOf(C.caster, "tocha")) await setStacks(C.caster, "tocha", 0);
     }
   }
 });
@@ -806,7 +808,21 @@ def("Plumas de Fênix", {
     const t = one(C, { range: 4 });
     if (!t) return false;
     const burning = has(actorOf(t), "queimadura");
-    for (let i = 1; i <= 3; i++) await C.hit(t, await C.roll("1d6+Pot/2", F("GM.Spell.orb", { n: i })), { type: "calor" });
+    // Three spheres, three hits (user's rule, 2026-12-08): the first one uses the casting test, the other two roll
+    // their own aim against the Defesa; each one that lands rolls its own damage
+    const keep = { mine: C.castTotal, data: C.data.castTotal };
+    const id = t.uuid ?? t.id;
+    for (let i = 1; i <= 3; i++) {
+      if (i > 1) {
+        C.checked.delete(id);
+        C.castTotal = null;
+        C.data.castTotal = null;
+      }
+      if (!(await C.beats(t))) continue;
+      await C.hit(t, await C.roll("1d6+Pot/2", F("GM.Spell.orb", { n: i })), { type: "calor" });
+    }
+    C.castTotal = keep.mine;
+    C.data.castTotal = keep.data;
     if (burning) {
       const n = has(actorOf(t), "queimadura") || burning;
       await applyDamage(actorOf(t), n, { source: "dot", type: "calor", quiet: true });

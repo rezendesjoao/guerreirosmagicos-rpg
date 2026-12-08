@@ -460,7 +460,11 @@ export async function applyDamage(actor, amount, ctx = {}) {
   let dmg = Math.round(amount) + (ctx.bonus ?? 0);
   if (type === "eletrico" && s.molhado) dmg += 2 * s.molhado;
   if (type === "calor" && s.molhado) dmg -= 2 * s.molhado;
-  if (direct && type === "fisico" && s.veneno) dmg += 2 * s.veneno;
+  // Veneno and Frágil tell the chat the extra damage they caused (user's request, 2026-12-08)
+  if (direct && type === "fisico" && s.veneno && (dmg > 0)) {
+    dmg += 2 * s.veneno;
+    lines.push(F("GM.Auto.venomExtra", { name: who(actor), n: 2 * s.veneno, s: s.veneno }));
+  }
   if (ctx.opportunity && s.desorientar) dmg += s.desorientar;
   if ((ctx.source === "spell") && s.bolhamagica) dmg -= 2 * s.bolhamagica;
   dmg = Math.max(0, dmg);
@@ -473,7 +477,15 @@ export async function applyDamage(actor, amount, ctx = {}) {
     let rd = actor.system.reducao ?? 0;
     const pen = ctx.penetracao ?? (attacker && (ctx.source === "weapon") ? has(attacker, "penetracao") : 0);
     if ((rd > 0) && pen) rd = Math.max(0, rd - pen);
+    const before = dmg;
     dmg = Math.max(0, dmg - rd);
+    if (s.fragil && before) {
+      // What the same blow would have done without Frágil (1 RD per stack)
+      let whole = rd + s.fragil;
+      if ((whole > 0) && pen) whole = Math.max(0, (actor.system.reducao ?? 0) + s.fragil - pen);
+      const extra = dmg - Math.max(0, before - whole);
+      if (extra > 0) lines.push(F("GM.Auto.fragileExtra", { name: who(actor), n: extra, s: s.fragil }));
+    }
   }
 
   // The final damage is what doubles: Congelado (physical, once) and Peçonha (the next attack); never continuous damage
@@ -653,8 +665,25 @@ export async function spendMana(actor, n) {
   const own = Math.max(0, actor.system.mana.value);
   const other = partner ? Math.max(0, partner.system.mana.value) : 0;
   if (own + other < n) return false;
-  const fromOwn = Math.min(own, n);
-  await write(actor, { "system.mana.value": actor.system.mana.value - fromOwn });
+  let fromOwn = Math.min(own, n);
+  // Shanti: with Mana on both sides, the one who spends says whose pays (user's request, 2026-12-08)
+  if (other > 0) {
+    const L = k => game.i18n.localize(k), F = (k, d) => game.i18n.format(k, d);
+    const options = [];
+    if (own >= n) options.push({ action: "own", label: F("GM.Ability.shanti.payOwn", { n }), default: true });
+    if (other >= n) options.push({ action: "partner", label: F("GM.Ability.shanti.payPartner", { n, name: partner.name }) });
+    if ((own > 0) && ((own < n) || (other < n))) options.push({ action: "split", label: F("GM.Ability.shanti.paySplit", { a: Math.min(own, n), b: n - Math.min(own, n), name: partner.name }) });
+    let pick = options[0]?.action;
+    if (options.length > 1) {
+      pick = await foundry.applications.api.DialogV2.wait({
+        window: { title: L("GM.Ability.shanti.name") }, classes: ["guerreirosmagicos", "gm-dialog"],
+        content: `<p>${F("GM.Ability.shanti.payAsk", { n })}</p>`, buttons: options, rejectClose: false
+      }).catch(() => null);
+      if (!pick) return false;
+    }
+    fromOwn = (pick === "partner") ? 0 : ((pick === "own") ? n : Math.min(own, n));
+  }
+  if (fromOwn) await write(actor, { "system.mana.value": actor.system.mana.value - fromOwn });
   if (n > fromOwn) await write(partner, { "system.mana.value": partner.system.mana.value - (n - fromOwn) });
   return true;
 }
@@ -679,6 +708,9 @@ export async function beginAction(actor, kind, info = {}) {
   const s = effectStacks(actor);
   const name = actor.name;
   const no = key => { ui.notifications.warn(F(key, { name })); return false; };
+  // The Manutenção: nobody acts (reactions included)
+  const combat = game.combat;
+  if (combat?.started && (combat.round >= 1) && (combat.turn === null) && combat.turns.length && combat.combatants.some(c => c.actor === actor)) return no("GM.Maintenance.noAct");
   if (s.morto) return no("GM.Auto.noActDead");
   if (s.inconsciente) return no("GM.Auto.noActDown");
   if (s.sono) return no("GM.Auto.noActAsleep");
@@ -794,9 +826,9 @@ export async function maintenance(combat) {
   }
   await fire("roundStart", combat);
   const title = F(even ? "GM.Maintenance.titleEven" : "GM.Maintenance.title", { round: combat.round });
+  // Everyone sees it: it is the phase of the round where nobody acts
   return ChatMessage.create({
-    content: `<div class="gm-card"><header><div><small>${L("GM.Maintenance.label")}</small><h3>${title}</h3></div></header>${lines.length ? `<ul>${lines.join("")}</ul>` : `<p>${L("GM.Maintenance.nothing")}</p>`}</div>`,
-    whisper: game.users.filter(u => u.isGM).map(u => u.id)
+    content: `<div class="gm-card gm-card--maintenance"><header><div><small>${L("GM.Maintenance.label")}</small><h3>${title}</h3></div></header><p class="gm-maint-note">${L("GM.Maintenance.phase")}</p>${lines.length ? `<ul>${lines.join("")}</ul>` : `<p>${L("GM.Maintenance.nothing")}</p>`}</div>`
   });
 }
 

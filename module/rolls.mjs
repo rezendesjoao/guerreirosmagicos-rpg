@@ -574,6 +574,20 @@ export function rollSpell(item, index, crit = null, cast = {}) {
   });
 }
 
+/** The whole text of a spell for a tooltip (HTML): name, phrase, numbers and description. */
+export function spellTip(item) {
+  const s = item.system ?? {};
+  const esc = v => foundry.utils.escapeHTML(String(v ?? ""));
+  const L = k => game.i18n.localize(k);
+  const facts = [
+    s.ranque && `${L("GM.TokenActions.rank")} ${s.ranque}`, `${s.custo ?? 0} Mana`, s.conjuracao, s.alcance && `${L("GM.Magic.alcance")} ${s.alcance}`,
+    s.dificuldade ? `${L("GM.TokenActions.difficulty")} ${s.dificuldade}` : null, s.reacao ? L("GM.Magic.reacao") : null
+  ].filter(Boolean).map(esc).join(" · ");
+  const raw = String(s.descricao ?? "");
+  const body = /<[a-z][^>]*>/i.test(raw) ? raw : esc(raw).replace(/\n/g, "<br>");
+  return `<strong>${esc(item.name)}</strong>${s.frase ? ` <em>“${esc(s.frase)}”</em>` : ""}<br><small>${facts}</small>${s.efeito ? `<br><strong>${esc(s.efeito)}</strong>` : ""}${body ? `<hr>${body}` : ""}`;
+}
+
 /** A Mana maneuver: pays its cost in Mana (it never gives Mana back), tells the table and offers its effects. */
 /** A maneuver's key from its name ("Golpe Poderoso" → "golpe poderoso"). */
 export const maneuverKey = item => String(item?.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();

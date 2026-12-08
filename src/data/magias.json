@@ -3,7 +3,7 @@
   "name": "Pequena Chama",
   "frase": "Acenda...",
   "custo": 0,
-  "alcance": "0 ou 4",
+  "alcance": "0 ou 3",
   "conjuracao": "Rápida",
   "dificuldade": 0,
   "nivel": "Novato",
@@ -15,7 +15,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
+  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 3 espaços para causar pequenos danos; arremessá-la consome o efeito Tocha (todos os acúmulos).\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "1d6+Pot",
   "ranque": "E",
   "arcano": "sol",

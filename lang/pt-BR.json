@@ -106,7 +106,8 @@
       },
       "lower": "Tirar 1 ponto daqui (ele volta para distribuir)",
       "lowerConfirm": "Baixar {attr} de {from} para {to}? O ponto volta para ser distribuído de novo.",
-      "creation": "Criação"
+      "creation": "Criação",
+      "noneLeft": "Sem pontos para distribuir aqui (frutos dos marcos trazem mais)"
     },
     "Derived": {
       "corpo": "Corpo",
@@ -210,6 +211,7 @@
       "noMana": "Mana insuficiente (você tem {n}).",
       "empty": "Nenhuma magia. Use o + para criar ou arraste uma para a ficha.",
       "frase": "Palavras de conjuração",
+      "toChat": "Mostrar no chat (só para consulta, sem conjurar)",
       "custoTip": "Pago com Mana ou com Energia Vital, à escolha de quem conjura",
       "conjuracao": "Conjuração",
       "reacao": "Pode ser usada como Reação",
@@ -231,8 +233,15 @@
     "Object": {
       "add": "Novo item",
       "quantidade": "Quantidade",
-      "empty": "Inventário vazio. Use o + para criar ou arraste itens para a ficha.",
-      "valor": "Valor"
+      "empty": "Nenhum item-chave. Use o + para criar ou arraste itens para a ficha.",
+      "valor": "Valor",
+      "consumables": "Consumíveis",
+      "keyItems": "Itens-Chave",
+      "effect": "Efeito",
+      "noConsumables": "Nenhum consumível. Kombuchas, perfumes, bombas, tóxicos e ingredientes aparecem aqui.",
+      "toKey": "Mover para os itens-chave",
+      "toConsumable": "Mover para os consumíveis",
+      "useIt": "Usar (Ação de Movimento)"
     },
     "Item": {
       "nome": "Nome",
@@ -295,6 +304,10 @@
     },
     "Maintenance": {
       "label": "Manutenção",
+      "phase": "Ninguém age na Manutenção: os efeitos são ativados e perdem um acúmulo. A rodada começa quando o mestre encerrar a Manutenção.",
+      "noAct": "Manutenção: ninguém age agora ({name} espera a rodada começar).",
+      "banner": "Manutenção — ninguém age",
+      "leave": "Encerrar a Manutenção",
       "title": "Rodada {round}",
       "titleEven": "Rodada {round} (par: +1 Mana)",
       "nothing": "Nada a resolver.",
@@ -348,6 +361,7 @@
       "counterWho": "Mire quem te atacou (ou use o botão no cartão do ataque).",
       "outOfReach": "Quem atacou está fora do alcance da sua arma.",
       "critIgnores": "Acertos Críticos ignoram Interpor.",
+      "interposeAlly": "Interpor só vale para um aliado adjacente (a diagonal não conta).",
       "interposed": "{name} se interpõe e recebe o dano no lugar de {other}.",
       "ignoreWho": "Mire os alvos que a magia deve ignorar.",
       "ignored": "Ignorar Alvo: a magia não atinge {names} ({n} de Mana).",
@@ -448,6 +462,8 @@
       "petrifyCount": "Petrificação de {name}: faltam {n} ações.",
       "frozenHit": "Congelado: {name} recebe o dobro do dano físico e descongela.",
       "venomHit": "Peçonha: {name} recebe o dobro do dano.",
+      "venomExtra": "Veneno ×{s}: {name} recebe +{n} de dano adicional.",
+      "fragileExtra": "Frágil ×{s}: {name} recebe +{n} de dano adicional.",
       "gaia": "Gaia: {name} se mantém de pé com {n} PEV.",
       "grace": "Graça: {name} volta com {n} PEV.",
       "seen": "{name} recebeu dano e deixou de estar Invisível.",
@@ -677,7 +693,11 @@
         "text": "Liga-se ao alvo: efeitos são compartilhados, curas e barreiras passam pela metade e a Mana é uma só. Acaba por vontade, PEV abaixo de −1, falha em teste de Mente ou se um sair da cena.",
         "start": "Shanti: {name} e {other} estão ligados.",
         "end": "Shanti entre {name} e {other} acabou ({why}).",
-        "shared": "Shanti: {name} também recebe {effect} ×{n}."
+        "shared": "Shanti: {name} também recebe {effect} ×{n}.",
+        "payAsk": "Gastar {n} de Mana de onde?",
+        "payOwn": "Minha Mana ({n})",
+        "payPartner": "Mana de {name} ({n})",
+        "paySplit": "{a} minha + {b} de {name}"
       },
       "nirvana": {
         "name": "Nirvana",
@@ -1557,6 +1577,11 @@
       }
     },
     "Arms": {
+      "swapLabel": "Troca de arma · Ação de Movimento",
+      "swapped": "{name} guarda {away} e empunha {weapon}.",
+      "drawn": "{name} empunha {weapon}.",
+      "inHand": "Em mãos",
+      "toHand": "Empunhar (troca de arma: Ação de Movimento)",
       "label": "Propriedades da arma",
       "aboveGrade": "Arma de ranque {rank}: sua Maestria em {disc} é {grade} (−{n} de acerto e dano).",
       "acrobatic": "{name} salta para trás de {target} (Acrobática)",
@@ -2008,10 +2033,31 @@
       "pierceWho": "Perfurar: atingir também quem está no caminho?",
       "twinWho": "Flechas Gêmeas: o segundo alvo"
     },
+    "Trade": {
+      "open": "Trocar",
+      "label": "Troca de itens",
+      "title": "Dar itens — {name}",
+      "to": "Para",
+      "hint": "Escolha quantos de cada item vão para o outro jogador. Só funciona com os tokens adjacentes (a diagonal não conta).",
+      "give": "Entregar",
+      "noItems": "Nenhum item para dar.",
+      "nothing": "Você não tem itens nem Zodia para dar.",
+      "noneAdjacent": "Fique adjacente ao token de outro jogador para trocar itens (a diagonal não conta).",
+      "coins": "{n} Zodia",
+      "done": "{from} entrega a {to}: {what}.",
+      "tip": "Dar itens a um jogador adjacente"
+    },
+    "TokenFlip": {
+      "key": "Virar o token (esquerda / direita)",
+      "hint": "Espelha a imagem dos tokens selecionados para o outro lado.",
+      "button": "Virar o token (tecla H)"
+    },
     "TokenActions": {
       "attacks": "Ataques",
       "spells": "Magias",
       "techniques": "Técnicas",
+      "abilities": "Habilidades",
+      "rightChat": "Clique direito: mostrar no chat sem usar",
       "maneuvers": "Manobras",
       "grappleTip": "Ataque desarmado contra a Defesa do alvo marcado (adjacente)",
       "rank": "Ranque",
