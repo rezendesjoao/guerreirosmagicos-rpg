@@ -72,6 +72,12 @@ ortografia corrigida.
   texto do Aparar, Selvageria Lupina sem a restrição (também tirada do `canCast`), nomes de perfumes/bombas
   (`productName`/`renameOldProducts` em alchemy.mjs). A técnica "Erudito" (Conhecimento B) continua com esse nome.
 - Manobras: `maneuverInfo`/`maneuverTip` em maneuvers.mjs; cartão novo em `useManeuver` (rolls.mjs).
+- Fichas TF (mesmo dia): `tools/fichas-tf.mjs` lê `Downloads/Fichas-Jogadores-TF-e-O-Bando.md` → `src/data/fichas-tf.json`
+  (macros já traduzidas voltam ao formato Roll20 e passam por `itemOf`; Boletim = notas da Maestria + técnicas do
+  compêndio pelo nome, as que faltam entram só com o nome; inventário vira `objeto`; Kzar = cópia do Lucien, Camille = do
+  Rosado). `mdToHtml` mudou para roll20.mjs (fichas.json sai idêntico). No pack personagens: pasta "GM - TF" / Jogadores TF
+  (fichas regradas com `flags.criacao`, `pontosExtra.livres` = o que passa de 21, magias com `escolhida`, token aliado) e
+  O Bando (+ Homens de Ghengis Khan), NPCs neutros; "Inventário Comum (TF)" é um ator com os itens do grupo.
 - Atributos: `GM.Attr.what.<chave>` (textos MEUS, tirados do que a ficha calcula). Opções e menu ⋮ brancos em
   guerreiros.css (o ContextMenu do cabeçalho mora dentro da janela e herdava a tinta da ficha).
 

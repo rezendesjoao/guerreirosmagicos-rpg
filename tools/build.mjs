@@ -488,7 +488,7 @@ function actorItems(aid, c, key, weaponIcon) {
     const type = from?.type ?? i.type;
     const base = from ? { name: from.name, img: from.img, system: from.system } : {
       name: i.name, system: i.system,
-      img: type === "arma" ? weaponIcon : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
+      img: i.img ? i.img : type === "objeto" ? "icons/containers/bags/pack-leather-white-tan.webp" : type === "arma" ? weaponIcon : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
     };
     return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: {} };
   }).filter(Boolean);
@@ -544,6 +544,41 @@ for (const c of read("fichas.json")) {
     flags: { guerreirosmagicos: { npc: c.npc } }
   });
 }
+
+// The TF table (tools/fichas-tf.mjs, user's request of 2026-12-10): folder "GM - TF" with the players (ruled sheets,
+// already created, friendly tokens) and O Bando (NPCs, neutral), Homens de Ghengis Khan inside it
+const tfFolders = new Map();
+const tfFolder = parts => {
+  let parent = null;
+  parts.forEach((name, k) => {
+    const key = parts.slice(0, k + 1).join("/");
+    if (!tfFolders.has(key)) {
+      const fid = id(`folder:personagens:${key}`);
+      tfFolders.set(key, fid);
+      personagemDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Actor", folder: parent, sorting: "m", sort: (PEOPLE_FOLDERS.length + tfFolders.size) * 1000, color: k ? null : "#3d7fd8", flags: {} });
+    }
+    parent = tfFolders.get(key);
+  });
+  return parent;
+};
+// A player's spell from the compendium fills a slot of its discipline and rank, as one picked in the wizard
+const DISC_KEY = { "Energia": "energia", "Criação": "criacao", "Cósmica": "cosmica", "Proibida": "proibida" };
+const chosenSpell = item => {
+  if ((item.type !== "magia") || !item.system?.ranque || !ARCANOS[item.system.arcano]) return item;
+  return { ...item, flags: { ...item.flags, guerreirosmagicos: { escolhida: `${DISC_KEY[ARCANOS[item.system.arcano][1]]}.${item.system.ranque}` } } };
+};
+read("fichas-tf.json").forEach((c, n) => {
+  const aid = id(`personagem:${[...c.pasta, c.name].join("/")}`);
+  const img = localImage(PORTRAITS[c.name]) || (c.inventario ? "icons/containers/chest/chest-reinforced-steel-brown.webp" : "icons/svg/mystery-man.svg");
+  personagemDocs.push({
+    _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: tfFolder(c.pasta), sort: (n + 1) * 100,
+    system: c.system, items: c.jogador ? actorItems(aid, c, "personagem", NPC_WEAPON).map(chosenSpell) : actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
+    prototypeToken: { name: c.name, actorLink: true, disposition: c.jogador ? 1 : 0, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: tokenImage(img), fit: "cover" }, ring: { enabled: true } },
+    flags: { guerreirosmagicos: c.jogador
+      ? { criacao: { versao: "roll20", quando: 0, quem: "Roll20 (Jogadores TF)" }, historico: [{ t: Date.UTC(2026, 11, 10), user: "Roll20", k: "criacao", text: "Ficha importada do Roll20 (Jogadores TF)" }] }
+      : { npc: c.npc } }
+  });
+});
 
 // ---------------------------------------------------------------------------------------------------- Mapas
 // The scenes of the campaign (tools/mapas.py): a folder per place, the loose pieces of a Roll20 page as hidden tiles

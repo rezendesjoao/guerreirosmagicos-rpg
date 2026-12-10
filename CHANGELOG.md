@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.1
+
+- **Fichas da mesa TF** no compêndio Personagens, pasta **GM - TF** (do export do Roll20):
+  - **Jogadores TF**: Zafir Al-Marid, Bokuto, Lucien Gauner, Kzar e Grandurim, já criados (sem o assistente), com
+    atributos, Energia Vital, Mana, destinos, a ficha inteira na aba História, ataques, magias, notas e técnicas da
+    Maestria do boletim e o inventário. Token aliado e vinculado. Mais o **Inventário Comum (TF)** com os itens do grupo.
+  - **O Bando**: Canção de Benelavera (o navio), Bumani, Quindle, Ladislava, Kandaki, Férion, Randgrid, Happosai, Linus,
+    Donavan, Shade, Shyra'el, Ghengis Khan, Rosado, Camille e a subpasta **Homens de Ghengis Khan** (Ibi, Sidônio, Adad).
+  - Magias e técnicas que o compêndio tem entram com a versão automatizada dele; as próprias, como foram lidas.
+  - Kzar e Camille são cópias de Lucien e Rosado (o Roll20 tem as fichas idênticas).
+
 ## 1.5.0
 
 - **História do personagem em categorias**: Origem e Passado, Aparência, Personalidade, Objetivos e Sonhos, Laços e

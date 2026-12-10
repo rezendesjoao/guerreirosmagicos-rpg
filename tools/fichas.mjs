@@ -11,79 +11,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { bare, cells, cleanName, escape, fix, itemOf, known, num, plain, stats } from "./roll20.mjs";
+import { PLACEHOLDER, bare, cells, cleanName, escape, fix, itemOf, known, mdToHtml, num, plain, stats, textOf } from "./roll20.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = process.argv[2] ?? path.resolve(ROOT, "..", "fichas-professores-assistentes-alunos.txt");
 const OUT = path.join(ROOT, "src", "data", "fichas.json");
-
-/* -------------------------------------------- */
-/*  Markdown → HTML (what the export uses)      */
-/* -------------------------------------------- */
-
-const inlineMd = s => escape(fix(String(s ?? "").replace(/\\/g, "")))
-  .replace(/\[([^\]]+)\]\((?:https?:)?[^)]*\)/g, "$1")
-  .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
-  .replace(/\*+/g, "").replace(/^#+\s*/, "").replace(/\s{2,}/g, " ").trim();
-const textOf = h => h.replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "x").trim();
-const EMPTY = /^[\s"“”'’.:?\-–—*➤]*$/;
-const PLACEHOLDER = /^(\?+|escolher.*|se houver|-)$/i;
-
-/** A label with nothing after it ("Raça:", "**Divindade:**", "Calor:"). */
-const labelOnly = t => /^[^:]{1,40}:\s*$/.test(t);
-
-function mdToHtml(md) {
-  const out = [];
-  const lines = md.replace(/\r/g, "").split("\n");
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    // Tables
-    if (/^\s*(#+\s*)?\|/.test(line)) {
-      const rows = [];
-      while (i < lines.length && /^\s*(#+\s*)?\|/.test(lines[i])) {
-        const t = lines[i].replace(/^\s*#+\s*(?=\|)/, "");
-        if (!/^\|[\s|:-]+\|?\s*$/.test(t)) rows.push(cells(t).map(c => inlineMd(c.replace(/^#+\s*/, ""))));
-        i++;
-      }
-      const kept = rows.filter(r => r.some(c => !EMPTY.test(textOf(c)) && !PLACEHOLDER.test(textOf(c))));
-      // A table whose only filled row is its header carries nothing
-      if (kept.length > 1 || (kept.length === 1 && kept[0].filter(c => textOf(c)).length >= 2 && rows.length === 1)) {
-        out.push(`<table><tbody>${kept.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
-      }
-      continue;
-    }
-    // Lists
-    if (/^\s*[-•]\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^\s*[-•]\s+/.test(lines[i])) {
-        const h = inlineMd(lines[i].replace(/^\s*[-•]\s+/, ""));
-        if (!EMPTY.test(textOf(h)) && !labelOnly(textOf(h))) items.push(h);
-        i++;
-      }
-      if (items.length) out.push(`<ul>${items.map(h => `<li>${h}</li>`).join("")}</ul>`);
-      continue;
-    }
-    i++;
-    if (/^```/.test(line) || /^---+\s*$/.test(line)) continue;
-    const head = line.match(/^(#{3,6})\s*(.*)$/);
-    const h = inlineMd(head ? head[2] : line);
-    const t = textOf(h).replace(/^➤\s*/, "");
-    if (EMPTY.test(t) || PLACEHOLDER.test(t)) continue;
-    // "Próspero Gosta de:", "Rumores:" title what follows; "Calor:" alone is an empty field (dropped below)
-    if (labelOnly(t)) { out.push(`<h4>${h.replace(/^➤\s*/, "").replace(/:\s*(<\/(strong|em)>)*\s*$/, "$1")}</h4>`); continue; }
-    if (head && t.length < 70 && !/[.!?]["”]?$/.test(t)) out.push(`<h3>${h.replace(/^➤\s*/, "")}</h3>`);
-    else out.push(`<p>${h.replace(/^➤\s*/, "")}</p>`);
-  }
-  // Headings left with nothing under them (the template's empty parts)
-  const clean = [];
-  for (let k = out.length - 1; k >= 0; k--) {
-    const next = clean[0];
-    if (/^<h[34]>/.test(out[k]) && (!next || /^<h[34]>/.test(next))) continue;
-    clean.unshift(out[k]);
-  }
-  return clean.join("");
-}
 
 /* -------------------------------------------- */
 /*  Sheets                                      */

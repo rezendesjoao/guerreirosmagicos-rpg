@@ -1,0 +1,4200 @@
+[
+ {
+  "name": "Inventário Comum (TF)",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": false,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 0,
+    "agilidade": 0,
+    "precisao": 0,
+    "resiliencia": 0
+   },
+   "magicos": {
+    "percepcao": 0,
+    "sabedoria": 0,
+    "disciplina": 0,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 25,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "biografia": {
+    "historia": "<p>O que o grupo carrega em comum (Roll20: Inventário Comum Provisório). Arraste ou troque os itens para as fichas.</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "Inventário",
+   "ranque": "",
+   "nome": "",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "objeto",
+    "name": "Unguento de Escorpião",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Denso e dourado, com partículas que se movem como caudas prontas para atacar.\nAplica 2xVeneno ao alvo se ele falhar em um teste de Corpo 13."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Lágrimas do Oásis Perdido",
+    "system": {
+     "quantidade": 0,
+     "valor": "",
+     "descricao": "Um frasco frio ao toque, mesmo sob calor intenso. O líquido parece… triste.\nCura efeitos negativos como Veneno, Sangramento, Choque e Espirro para cada acúmulo removido recupera 2PEVs."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Pacote de Areias de Memória",
+    "system": {
+     "quantidade": 0,
+     "valor": "",
+     "descricao": "Grãos finos que parecem brilhar com pequenas cenas quando observados de perto.\nAo ser espalhada no chão, revela eventos passados que aconteceram naquele local."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Aurefer",
+    "img": "icons/commodities/stone/ore-pile-grey.webp",
+    "system": {
+     "quantidade": 4,
+     "valor": "60 Zodia",
+     "descricao": "Extraído das entranhas de Cavernas na Floresta de Rhomboro e das Montanhas Cinzentas o o Aurefer é um minério de aparência austera — sua superfície é acinzentada e irregular, pontilhada por pequenas manchas metálicas que lembram orvalho petrificado.\n- Traços\nFácil reparo\nForja Fácil\nPoucos Slots de Runa\nValor: 60 Zodia."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Semente de Benelavera",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Uma semente nascida na flor de benelavera.\nCura ferimentos graves."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Orb de Benelavera",
+    "system": {
+     "quantidade": 0,
+     "valor": "",
+     "descricao": "Uma orb mágica entregue pela própria Benelavera.\nIlumina no desespero."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Cálice de Benelavera",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Balança da Fome",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Foice da Praga",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Espada Bastarda da Guerra",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Arco da Conquista",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Olhos de Thamuriel",
+    "system": {
+     "quantidade": 2,
+     "valor": "",
+     "descricao": "Os olhos do Deva que um dia fora chamado de Thamuriel, guardião da Cripta de Al Kareth."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Valor",
+    "system": {
+     "quantidade": 31000,
+     "valor": "",
+     "descricao": "Itens que, se vendidos, podem equivaler ao total citado em \"Qtd.\""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Escaravelho de Obsidiana",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Um escaravelho que reluz."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Silêncio Azul",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Uma sereia apaixonou-se não por um homem, mas pela voz dos mortais — tão rica em emoções quanto o oceano em marés.\nPara compreender os humanos, ela entregou a própria voz às profundezas e criou um grimório selado em conchas azuis.\nQuem o lê ouve o som do mar dentro da mente — um chamado que promete poder, mas pede o preço daquilo que o leitor mais ama."
+    }
+   }
+  ],
+  "inventario": true
+ },
+ {
+  "name": "Zafir Al-Marid",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": true,
+  "controle": "João",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "M",
+    "idade": "19",
+    "altura": "177cm",
+    "peso": "73kg",
+    "divindade": "",
+    "legado": "",
+    "tipo": "Morleniano",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 1,
+    "precisao": 4,
+    "resiliencia": 5
+   },
+   "magicos": {
+    "percepcao": 5,
+    "sabedoria": 0,
+    "disciplina": 7,
+    "potencia": 4
+   },
+   "energia": {
+    "value": 40,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 5
+   },
+   "zodia": 1120,
+   "maestria": {
+    "laminas": "C",
+    "hastes": "F",
+    "impacto": "F",
+    "vetorial": "D",
+    "escudos": "F",
+    "performatica": "F",
+    "energia": "F",
+    "criacao": "B",
+    "cosmica": "F",
+    "proibida": "F",
+    "busca": "F",
+    "subterfugio": "F",
+    "conhecimento": "F",
+    "alquimia": "F",
+    "influencia": "E",
+    "movimentacao": "F",
+    "animais": "E",
+    "fe": "D",
+    "invocacoes": "F",
+    "autoridade": "E"
+   },
+   "pontosExtra": {
+    "fisicos": 0,
+    "mentais": 0,
+    "livres": 8
+   },
+   "destinos": {
+    "a": {
+     "nome": "O Mago",
+     "descricao": ""
+    },
+    "b": {
+     "nome": "A Lua",
+     "descricao": ""
+    }
+   },
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Alcunha:</strong> <strong>(nome que o personagem será conhecido/apelido pode mudar ao longo da campanha)</strong></li><li><strong>Gênero:</strong> M</li><li><strong>Idade:</strong> 19</li><li><strong>Altura:</strong> 177cm</li><li><strong>Peso:</strong> 73kg</li><li><strong>Local de Nascimento:</strong> Qasamir</li></ul><h3>Sortear 3, remover 1(ficar com 2 a escolha)</h3><ul><li><strong>O Mago</strong></li><li><strong>A Lua</strong></li></ul><h3>Morleniano</h3><ul><li><strong>Nobre:</strong> Sua linhagem vem de uma família que alcançou o status de nobreza, seja por mérito, esforço ou tradição hereditária. Ao nascer, cada nobre Sage passa pelo <strong>\"Batismo\"</strong>, um ritual sagrado onde uma gota do <strong>Sangue do Grande Sábio</strong> é usada, concedendo-lhes grandes capacidades mágicas desde cedo.</li><li><strong>Aristocrata:</strong> Você irradia uma aura de comando e autoconfiança, fruto de uma vida acostumada à pompa e a ter suas ordens obedecidas. Essa presença pode <strong>sobrepujar personagens de nível social ou Ranque de Guerreiro Mágico inferior</strong>, fazendo com que a maioria o veja naturalmente como o líder ou assuma sua liderança. Além disso, seu personagem <strong>já começa com uma montaria</strong>.</li></ul><h3>Herança Sanguínea: (<em>Nome da Herança</em>)</h3><table><tbody><tr><td><strong>Tipo: (<em>Preencher</em>)</strong></td><td><strong>Mag/Art</strong></td><td><strong>Mag/Art</strong></td></tr><tr><td><strong>Magias por Herança</strong>&lt;br&gt;Dracun, Pixie, Deva ou Elf</td><td></td><td></td></tr><tr><td><strong>Artes por Herança</strong>&lt;br&gt;Eranko, Oni ou Titan</td><td></td><td></td></tr></tbody></table><h3>Escolha Livre. Seguir Escolhendo suas Magias</h3><ul><li><strong>Rajada de Bolhas Criar Água:</strong> Cólera do Mar</li><li><strong>Míssil Aquático Faxina das Ondinas:</strong> Selvageria Lupina</li><li><strong>Lufada de Ar Centelha Elétrica Sopro Gelado Frente Fria Pó de Diamante</strong></li></ul><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td><td></td><td></td></tr><tr><td>Adaga</td><td>Parece que possui um espírito da água vivendo dentro dela.</td><td>1</td><td></td><td></td></tr><tr><td>Pistola</td><td></td><td></td><td></td><td></td></tr><tr><td>Vara</td><td></td><td></td><td></td><td></td></tr><tr><td>Picareta Velha da Ferreira</td><td></td><td></td><td></td><td></td></tr><tr><td>Copravel</td><td></td><td>1</td><td></td><td></td></tr><tr><td>Gildar Dourado</td><td></td><td>1</td><td></td><td></td></tr><tr><td>Virideum</td><td></td><td>1</td><td></td><td></td></tr><tr><td>Chave de Ossos e Ouro</td><td>Quem a toca sente um vento.</td><td>1</td><td></td><td></td></tr></tbody></table><h3>Arcanos (boletim)</h3><p>Água (3), Céu (1)</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": null,
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico Adaga",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d4 + Força/2",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua adaga.\nGanha Mana: Causar dano.\nOutras rolagens: 4d4 + Precisão; 1d4 + Força/2."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Desarmado",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d6 + (Força/2 + Potência/2)",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "selo",
+       "n": 1,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Um ataque com sua arma.\nPunho Suave Ao causar dano a inimigos que possuam Mana, drena 1 de Mana do alvo por golpe acertado. Se o alvo estiver sem mana ele recebe 1xSelo. Esse método só pode aplicar até 2 acúmulos de Selo."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Pistola",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Percepção",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua pistola.\nGanha Mana: Causar dano."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Vara",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua vara.\nGanha Mana: Causar dano."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Mana Blade RIPITAIDO SRASHI",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "3d4 + Força",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "molhado",
+       "n": 3,
+       "resist": "corpo",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Um golpe poderoso que converte correntes de água em um golpe de águas turbulentas.\nEspecial: Empurra um alvo 3 espaços caso falhe em um teste de Corpo e aplica Molhado.\nOutras rolagens: 4d4 + Precisão; 3d4 + Força."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Frente Fria"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Sopro Gelado"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Centelha Elétrica"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Lufada de Ar"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Míssil Aquático"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Rajada de Bolhas"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Criar Água"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Faxina das Ondinas"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Pó de Diamante"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Cólera do Mar"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Selvageria Lupina"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Lâmina Guardiã"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Acupuntura"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Corte Duplo"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Tiro de Aviso"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Mira Firme"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "A Palavra Certa no Momento Certo"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Falcoaria"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Mão Estendida"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Coração Firme"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Voz de Comando",
+    "system": {
+     "disciplina": "autoridade",
+     "chave": "",
+     "ranque": "E",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Picareta Velha da Ferreira",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Copravel",
+    "img": "icons/commodities/stone/ore-pile-grey.webp",
+    "system": {
+     "quantidade": 1,
+     "valor": "100 Zodia",
+     "descricao": "Valor: 100 Zodia."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Gildar Dourado",
+    "img": "icons/commodities/stone/ore-pile-grey.webp",
+    "system": {
+     "quantidade": 1,
+     "valor": "2500 Zodia",
+     "descricao": "Um metal dourado vivo, que brilha com tons quentes de ouro, mas cuja luz carrega uma intensidade quase intimidante. O Gildar não é apenas precioso: é temido. Encontrado nas minas secretas dos reinos antigos e nas cavernas onde monstros ancestrais dormem, o metal parece reagir à presença de seres poderosos, amplificando tanto a força quanto a fúria.\nPropriedades Mágicas:\n- Amplifica magias de Luz, Realeza, Dominação e Proteção.\n- Permite forjar armas e armaduras que aumentam status e carisma, impondo respeito e temor.\n- Pode influenciar monstros e criaturas mágicas, atraindo-os ou repelindo-os conforme a vontade do portador.\n- Em excesso ou em mãos indignas, o Gildar pode induzir arrogância, megalomania ou despertar a ferocidade latente da peça.\nCuriosidades:\n- Gildar é extremamente raro, e muitos acreditam que ele se forma apenas onde a realeza humana e a essência de monstros ancestrais coexistem, mesmo que por pouco tempo.\n- Joias feitas com Gildar são usadas em coroas, cetros e armaduras de elite; lendas contam que os reis que o possuíam eram capazes de inspirar lealdade ou medo absoluto.\n- Guerreiros e monstros antigos acreditavam que o metal “guardava” a alma de reis e bestas lendárias, tornando cada peça única e quase consciente.\nValor: 2500 Zodia."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Virideum",
+    "img": "icons/commodities/stone/ore-pile-grey.webp",
+    "system": {
+     "quantidade": 1,
+     "valor": "150 Zodia",
+     "descricao": "Brilha em tons esverdeados e metálicos, como se tivesse absorvido o reflexo das florestas ao redor. Suas veias minerais se entrelaçam com traços esbranquiçados, lembrando raízes petrificadas. Quando exposto à luz natural, emite um leve aroma terroso e um vapor sutil — sinal de sua ligação com o ciclo vital da natureza.\nSintonizado com a energia da Vida e Cura, o Virídeum canaliza e distribui mana de forma equilibrada. É considerado um metal “vivo”, reagindo à presença de criaturas e plantas próximas.\nOs druidas afirmam que, se enterrado em solo fértil, um fragmento de Virídeum brota pequenas hastes cristalinas — “sementes de metal”, usadas em feitiços de renascimento.\nValor: 150 Zodia."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Chave de Ossos e Ouro",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Quem a toca sente um vento."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Bokuto",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": true,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "Masculino",
+    "idade": "44",
+    "altura": "1,90",
+    "peso": "82kg",
+    "divindade": "",
+    "legado": "Pioneiro",
+    "tipo": "Morleniano - Plebeu",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 7,
+    "agilidade": 3,
+    "precisao": 7,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 3,
+    "sabedoria": 6,
+    "disciplina": 0,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 39,
+    "bonus": 5
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "maestria": {
+    "laminas": "C",
+    "hastes": "F",
+    "impacto": "F",
+    "vetorial": "F",
+    "escudos": "F",
+    "performatica": "F",
+    "energia": "F",
+    "criacao": "F",
+    "cosmica": "D",
+    "proibida": "F",
+    "busca": "F",
+    "subterfugio": "F",
+    "conhecimento": "D",
+    "alquimia": "F",
+    "influencia": "F",
+    "movimentacao": "F",
+    "animais": "F",
+    "fe": "B",
+    "invocacoes": "E",
+    "autoridade": "E"
+   },
+   "pontosExtra": {
+    "fisicos": 0,
+    "mentais": 0,
+    "livres": 8
+   },
+   "destinos": {
+    "a": {
+     "nome": "As Tecelãs",
+     "descricao": "Esta carta demonstra a três figuras femininas tecendo em um roca juntas. Atreladas ao destino diferentes pessoas regem e influenciam seu destino de forma nem sempre uniforme. De toda maneira e sorte essas entidades brincam com seu destino o tornando uma verdadeira reviravolta girando o seu fio da vida na roda da eternidade. De tempos em tempos sua vida tomará um rumo totalmente imprevisto e inesperado, um novo vilão aparecerá ou você receberá o auxílio de um grande aliado, você perderá tudo ou ganhará tudo na mesma proporção. A vida é uma roda, um momento você está por cima e outro por baixo, cabe a você fazer bom proveito de ambas."
+    },
+    "b": {
+     "nome": "O Carro",
+     "descricao": "Feitos um para o outro vocês caminham, juntos como um só. Desde pequeno um elo foi formado, um laço verdadeiro e legítimo, similar a aqueles que lemos nos mais formidáveis contos de fada. Essa ligação no entanto não é com homem ou mulher, mas sim com um criatura. Um cavalo caramelo, um cabrito montês, uma embarcação, pode ter asas ou não, velejar ou não, ser apenas seu companheiro inanimado sem dizer uma só palavra, este não é apenas um meio de transporte é algo importante para você, implicando grande dor e remorso caso seja perdida, e bons momentos caso mantida."
+    }
+   },
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Nome</strong>: Bokuto</li><li><strong>Gênero</strong>: Masculino</li><li><strong>Idade</strong>: 44</li><li><strong>Altura</strong>: 1,90</li><li><strong>Peso</strong>: 82kg</li><li><strong>Peça</strong>: 21</li><li><strong>Local de Nascimento</strong>: Andarilho</li><li><strong>Raça</strong>: Morleniano - Plebeu</li><li><strong>Legado</strong>: Pioneiro</li></ul><p>\"Inserte aqui.\"</p><p>\"- <em>Ei irmão, quando poderemos sair daqui? Ouvi dizer que as terras deste mundo são fabulosas</em>.</p><ul><li><em>Idiota, somos Bokuto. É nosso dever aprendermos com os mais velhos, só sairemos daqui quando estivermos prontos</em>.</li><li><em>Mas irmão</em>.</li><li><em>Sem mas</em>.</li></ul><p>Um pequeno e um alto, um curioso e um centrado, irmãos que desde o berço se opunham um contra o outro com cada átomo de seu ser. Ainda que como sol e a lua, inseparáveis. Juntos e como um só, viviam como Bokuto, aprendizes de assassinos samurai, treinados para que sucedessem os Katana, alto esquadrão na pequena Ilha de Algoz.</p><p>O dia do julgamento era inevitável, um grande evento que separavam os ineptos daqueles fadados à grandiosidade, como assassinos contratantes do submundo. Batalhas contra aquilo que conectavam Bokutos à sua humanidade, um corte limpo em integridade e a separação do antigo ser, o julgamento que os fariam Katana. Um dia antes, um certo e um aflito.</p><ul><li><em>Ei irmão, eles nos farão lutar, não farão</em>?</li><li><em>O que nós faremos, irmão</em>?</li><li><em>Faremos como nosso destino manda. Se assim for decidido, lutaremos</em>.</li></ul><p>Ainda que frio por fora, o pequeno irmão enxergava através do gelo, um coração quente e também preocupado com o futuro. O dia chegara.</p><p>Silêncio, lâminas e sangue do mesmo sangue, os Bokuto, empunhavam suas armas um contra o outro em seu julgamento. Um último corte, um corte que... não, o corte não vinha. O pequeno Bokuto não podia cortar seu irmão e, portanto, fugira.</p><ul><li><em>Ele... me poupou? Isso é.. pena</em>.\"</li></ul><p>Rancor é aquilo que no mais velho se construíra ao passar dos futuros anos, enquanto que crescera como Katana. Enquanto que o pequeno, buscando sua liberdade, fugiu pelas Terras Fabulosas, largando seu passado, ainda que Bokuto.\"</p><h3>Destinos</h3><ul><li><strong>21 - As Tecelãs:</strong> Esta carta demonstra a três figuras femininas tecendo em um roca juntas. Atreladas ao destino diferentes pessoas regem e influenciam seu destino de forma nem sempre uniforme. De toda maneira e sorte essas entidades brincam com seu destino o tornando uma verdadeira reviravolta girando o seu fio da vida na roda da eternidade. De tempos em tempos sua vida tomará um rumo totalmente imprevisto e inesperado, um novo vilão aparecerá ou você receberá o auxílio de um grande aliado, você perderá tudo ou ganhará tudo na mesma proporção. A vida é uma roda, um momento você está por cima e outro por baixo, cabe a você fazer bom proveito de ambas.</li><li><strong>8 - O Carro:</strong> Feitos um para o outro vocês caminham, juntos como um só. Desde pequeno um elo foi formado, um laço verdadeiro e legítimo, similar a aqueles que lemos nos mais formidáveis contos de fada. Essa ligação no entanto não é com homem ou mulher, mas sim com um criatura. Um cavalo caramelo, um cabrito montês, uma embarcação, pode ter asas ou não, velejar ou não, ser apenas seu companheiro inanimado sem dizer uma só palavra, este não é apenas um meio de transporte é algo importante para você, implicando grande dor e remorso caso seja perdida, e bons momentos caso mantida.</li></ul><h3>Morleniano</h3><ul><li><strong>Plebeu:</strong> Você não nasceu em meio à riqueza ou privilégio, mas cresceu nas ruas, independentemente de sua cidade natal. Essa vida de dificuldades, no entanto, forjou uma <strong>resistência inabalável</strong> às desigualdades e desafios da vida.</li><li><strong>Vida Dura:</strong> Você pode usar seu Vislumbre Estratégico para atrapalhar as rolagens de seu inimigo, diminuindo suas rolagens na proporção 2 de Mana para 1 de redução em um dado a sua escolha do alvo.</li></ul><p>Caso essa habilidade cause a rolagem do inimigo ser 111, não resulta em uma falha crítica.</p><ul><li><strong>Vislumbre Estratégico:</strong> <strong>Você pode gastar seus Pontos de Mana para alterar valores nos dados na proporção 2 de Mana para 1 no valor do dado tanto para aumentar quanto para diminuir o valor individual de cada dado.</strong></li></ul><p>Acertos Críticos conseguidos dessa forma, não causam dobro de dano ou dobram o valor de acúmulos, porém ainda acertam automaticamente e ignora defesa/redução de dano.</p><ul><li><strong>Apontar Fraqueza:</strong> <strong>Ao olhar um alvo você pode determinar sua fraqueza facilmente, observando vários pontos de sua anatomia e comportamento para adquirir uma informação sobre ela.</strong></li></ul><h3>Herança Sanguínea: (<em>Nome da Herança</em>)</h3><table><tbody><tr><td><strong>Tipo: (<em>Preencher</em>)</strong></td><td><strong>Mag/Art</strong></td><td><strong>Mag/Art</strong></td></tr><tr><td><strong>Magias por Herança</strong>&lt;br&gt;Dracun, Pixie, Deva ou Elf</td><td></td><td></td></tr><tr><td><strong>Artes por Herança</strong>&lt;br&gt;Eranko, Oni ou Titan</td><td>Catana de Trevas Absoluta</td><td>Animus Clemente</td></tr></tbody></table><h3>Escolha Livre. Seguir Escolhendo suas Magias</h3><table><tbody><tr><td><strong>Magias</strong></td><td><strong>Descrição 1</strong></td><td><strong>Descrição 2</strong></td></tr></tbody></table><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td></tr><tr><td>Unguento de Happosai</td><td>Um unguento feito manualmente por Happosai.</td><td>1</td></tr><tr><td>Bússola simples</td><td>Uma bússola barata, mas eficaz.</td><td>1</td></tr><tr><td>Rações secas</td><td>Mantimentos.</td><td>2 (dias)</td></tr><tr><td>Manta de viagem</td><td>Uma manta feita para viagens.</td><td>1</td></tr><tr><td>Cantil</td><td>Um cantil bastante resistente.</td><td>1</td></tr><tr><td>Corda</td><td>Longa e sempre confiável.</td><td>10 (metros)</td></tr><tr><td>Anel do Reflexo Torto</td><td></td><td></td></tr><tr><td>Ervas</td><td></td><td></td></tr><tr><td>Coração de Madre Harlot</td><td></td><td>1</td></tr><tr><td>Laranílias</td><td></td><td>13</td></tr></tbody></table>",
+    "anotacoes": ""
+   }
+  },
+  "npc": null,
+  "items": [
+   {
+    "type": "arma",
+    "name": "Kodachi",
+    "system": {
+     "acerto": "5d4 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "1",
+     "critico": 5,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Kodachi Bushido",
+    "system": {
+     "acerto": "5d4 + Precisão",
+     "dano": "1d8 + Força",
+     "alcance": "1",
+     "critico": 5,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Shuriken",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1 + Força",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Shuriken Intrujona",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1 + Força + Precisão",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Tridente",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d4 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Tridente Versátil",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "3d4 + Força + Força/2",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Pequena Chama"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Plumas de Fênix"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Imolação",
+    "system": {
+     "frase": "Devastação flamejante, eu ofereço o meu corpo a ti!",
+     "custo": 6,
+     "alcance": "0",
+     "conjuracao": "Normal",
+     "reacao": false,
+     "dificuldade": 14,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "calor",
+     "efeitos": [
+      {
+       "id": "ignicao",
+       "n": 3,
+       "resist": "",
+       "dc": "",
+       "self": true
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Ateia chamas sobre si mesmo, perdendo 10 de sua Energia Vital toda rodada após a primeira, causando dano a si mesmo aplicando 3xIgnição. Em troca, permite atacar mais uma vez com a arma em mãos. - Efeitos que removem Queimadura, também removem este efeito. - O conjurador pode cancelar o efeito com uma ação rápida.\nAcerto: 3d6 + Disciplina"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Muro de Fogo"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Lâmina Precisa"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Riposte"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Corte Duplo"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Brilho Focado"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Sutura Espiã"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Embolsar"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Cultura Geral",
+    "system": {
+     "disciplina": "conhecimento",
+     "chave": "",
+     "ranque": "D",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Decifrar",
+    "system": {
+     "disciplina": "conhecimento",
+     "chave": "",
+     "ranque": "D",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Pequena Prece"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Benesse"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Juramento",
+    "system": {
+     "disciplina": "fe",
+     "chave": "",
+     "ranque": "B",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Paladino"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Mesalfo"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Postura de Comando",
+    "system": {
+     "disciplina": "autoridade",
+     "chave": "",
+     "ranque": "E",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Unguento de Happosai",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Um unguento feito manualmente por Happosai."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Bússola simples",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Uma bússola barata, mas eficaz."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Rações secas",
+    "system": {
+     "quantidade": 2,
+     "valor": "",
+     "descricao": "Mantimentos.\nQuantidade: 2 (dias)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Manta de viagem",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Uma manta feita para viagens."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Cantil",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": "Um cantil bastante resistente."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Corda",
+    "system": {
+     "quantidade": 10,
+     "valor": "",
+     "descricao": "Longa e sempre confiável.\nQuantidade: 10 (metros)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Anel do Reflexo Torto",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Ervas",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Coração de Madre Harlot",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "Laranílias",
+    "system": {
+     "quantidade": 13,
+     "valor": "",
+     "descricao": ""
+    }
+   }
+  ]
+ },
+ {
+  "name": "Lucien Gauner",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": true,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "-----",
+    "genero": "Masculino",
+    "idade": "29 anos",
+    "altura": "1,78 metros",
+    "peso": "79 quilos",
+    "divindade": "",
+    "legado": "Marginal",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 5,
+    "agilidade": 2,
+    "precisao": 5,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 0,
+    "disciplina": 5,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 34,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 3
+   },
+   "zodia": 0,
+   "maestria": {
+    "laminas": "C",
+    "hastes": "D",
+    "impacto": "F",
+    "vetorial": "F",
+    "escudos": "F",
+    "performatica": "F",
+    "energia": "F",
+    "criacao": "F",
+    "cosmica": "D",
+    "proibida": "F",
+    "busca": "F",
+    "subterfugio": "C",
+    "conhecimento": "F",
+    "alquimia": "F",
+    "influencia": "F",
+    "movimentacao": "D",
+    "animais": "F",
+    "fe": "F",
+    "invocacoes": "F",
+    "autoridade": "F"
+   },
+   "pontosExtra": {
+    "fisicos": 0,
+    "mentais": 0,
+    "livres": 1
+   },
+   "destinos": {
+    "a": {
+     "nome": "A Força",
+     "descricao": ""
+    },
+    "b": {
+     "nome": "As Tecelãs",
+     "descricao": ""
+    }
+   },
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Alcunha:</strong> -----</li><li><strong>Gênero:</strong> <strong>Masculino</strong></li><li><strong>Idade:</strong> <strong>29 anos</strong></li><li><strong>Altura:</strong> <strong>1,78 metros</strong></li><li><strong>Peso:</strong> <strong>79 quilos</strong></li><li><strong>Legado:</strong> <strong>Marginal</strong></li></ul><h3>Sortear 3, remover 1(ficar com 2 a escolha)</h3><ul><li><strong>11 - A Força</strong></li><li><strong>21 - As Tecelãs</strong></li></ul><h3>Morleniano - Plebeu</h3><ul><li><strong>Vida Dura</strong></li><li><strong>Você pode usar seu Vislumbre Estratégico para atrapalhar as rolagens de seu inimigo, diminuindo suas rolagens na proporção 2 de Mana para 1 de redução em um dado a sua escolha do alvo. Caso essa habilidade cause a rolagem do inimigo ser 111, não resulta em uma falha crítica.</strong></li></ul><h3>Herança Sanguínea: (<em>Morleniano</em>)</h3><table><tbody><tr><td><strong>Tipo: (<em>Livre</em>)</strong></td><td><strong>Mag/Art</strong></td><td><strong>Mag/Art</strong></td></tr><tr><td><strong>Magias por Herança</strong>&lt;br&gt;-----</td><td></td><td></td></tr><tr><td><strong>Artes por Herança</strong></td><td></td><td></td></tr></tbody></table><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td></tr><tr><td>3200 zoldias</td><td></td><td></td></tr></tbody></table>",
+    "anotacoes": ""
+   }
+  },
+  "npc": null,
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d8 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Adaga",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Força/2",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Uma apunhalada justo onde dói. DUAS VEZES!!\nClandestina: Seu primeiro ataque com essa arma é um acerto garantido.\nDano: 1d4 + Força/2; 1d4 + Força/2"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Sabre",
+    "system": {
+     "acerto": "2d8 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: O manuseia seu Sabre para atacar!!\nCompanheira: Ao ser utilizada juntamente com outra arma, ela se torna da mesma Categoria de sua companheira.\nAcrobática: Sempre que atingir um alvo com a mesma categoria de tamanho que a sua, ou menor, salta para trás do alvo se for possível e tiver espaço.\nDano: 1d6 + Força"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Azagaia",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "2",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um investida com sua Azagaia\nArremessável: Essa arma pode ser arremessada 4 espaços abdicando-se dela até ser recuperada. Armas arremessadas por Guerreiros Mágicos retornam a suas mãos durante a manutenção."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Força Umbra"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Apagar"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Troca"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Lâmina Precisa"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Acupuntura"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Corte Duplo"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Perfurar"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Fluxo Hídrico"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Passo Silencioso",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Desaparecer na Multidão",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "das Sombras",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Acrobacia"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Passo Evasivo",
+    "system": {
+     "disciplina": "movimentacao",
+     "chave": "",
+     "ranque": "D",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "3200 zoldias",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   }
+  ]
+ },
+ {
+  "name": "Kzar",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": true,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "-----",
+    "genero": "Masculino",
+    "idade": "29 anos",
+    "altura": "1,78 metros",
+    "peso": "79 quilos",
+    "divindade": "",
+    "legado": "Marginal",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 5,
+    "agilidade": 2,
+    "precisao": 5,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 0,
+    "disciplina": 5,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 34,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 3
+   },
+   "zodia": 0,
+   "maestria": {
+    "laminas": "C",
+    "hastes": "D",
+    "impacto": "F",
+    "vetorial": "F",
+    "escudos": "F",
+    "performatica": "F",
+    "energia": "F",
+    "criacao": "F",
+    "cosmica": "D",
+    "proibida": "F",
+    "busca": "F",
+    "subterfugio": "C",
+    "conhecimento": "F",
+    "alquimia": "F",
+    "influencia": "F",
+    "movimentacao": "D",
+    "animais": "F",
+    "fe": "F",
+    "invocacoes": "F",
+    "autoridade": "F"
+   },
+   "pontosExtra": {
+    "fisicos": 0,
+    "mentais": 0,
+    "livres": 1
+   },
+   "destinos": {
+    "a": {
+     "nome": "A Força",
+     "descricao": ""
+    },
+    "b": {
+     "nome": "As Tecelãs",
+     "descricao": ""
+    }
+   },
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Alcunha:</strong> -----</li><li><strong>Gênero:</strong> <strong>Masculino</strong></li><li><strong>Idade:</strong> <strong>29 anos</strong></li><li><strong>Altura:</strong> <strong>1,78 metros</strong></li><li><strong>Peso:</strong> <strong>79 quilos</strong></li><li><strong>Legado:</strong> <strong>Marginal</strong></li></ul><h3>Sortear 3, remover 1(ficar com 2 a escolha)</h3><ul><li><strong>11 - A Força</strong></li><li><strong>21 - As Tecelãs</strong></li></ul><h3>Morleniano - Plebeu</h3><ul><li><strong>Vida Dura</strong></li><li><strong>Você pode usar seu Vislumbre Estratégico para atrapalhar as rolagens de seu inimigo, diminuindo suas rolagens na proporção 2 de Mana para 1 de redução em um dado a sua escolha do alvo. Caso essa habilidade cause a rolagem do inimigo ser 111, não resulta em uma falha crítica.</strong></li></ul><h3>Herança Sanguínea: (<em>Morleniano</em>)</h3><table><tbody><tr><td><strong>Tipo: (<em>Livre</em>)</strong></td><td><strong>Mag/Art</strong></td><td><strong>Mag/Art</strong></td></tr><tr><td><strong>Magias por Herança</strong>&lt;br&gt;-----</td><td></td><td></td></tr><tr><td><strong>Artes por Herança</strong></td><td></td><td></td></tr></tbody></table><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td></tr><tr><td>3200 zoldias</td><td></td><td></td></tr></tbody></table>",
+    "anotacoes": ""
+   }
+  },
+  "npc": null,
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d8 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Adaga",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Força/2",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Uma apunhalada justo onde dói. DUAS VEZES!!\nClandestina: Seu primeiro ataque com essa arma é um acerto garantido.\nDano: 1d4 + Força/2; 1d4 + Força/2"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Sabre",
+    "system": {
+     "acerto": "2d8 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: O manuseia seu Sabre para atacar!!\nCompanheira: Ao ser utilizada juntamente com outra arma, ela se torna da mesma Categoria de sua companheira.\nAcrobática: Sempre que atingir um alvo com a mesma categoria de tamanho que a sua, ou menor, salta para trás do alvo se for possível e tiver espaço.\nDano: 1d6 + Força"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Azagaia",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "2",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um investida com sua Azagaia\nArremessável: Essa arma pode ser arremessada 4 espaços abdicando-se dela até ser recuperada. Armas arremessadas por Guerreiros Mágicos retornam a suas mãos durante a manutenção."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Força Umbra"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Apagar"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Troca"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Lâmina Precisa"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Acupuntura"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Corte Duplo"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Perfurar"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Fluxo Hídrico"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Passo Silencioso",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Desaparecer na Multidão",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "das Sombras",
+    "system": {
+     "disciplina": "subterfugio",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Acrobacia"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Passo Evasivo",
+    "system": {
+     "disciplina": "movimentacao",
+     "chave": "",
+     "ranque": "D",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "type": "objeto",
+    "name": "3200 zoldias",
+    "system": {
+     "quantidade": 1,
+     "valor": "",
+     "descricao": ""
+    }
+   }
+  ]
+ },
+ {
+  "name": "Grandurim",
+  "pasta": [
+   "GM - TF",
+   "Jogadores TF"
+  ],
+  "jogador": true,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "Cozinheiro",
+    "tipo": "Dvergar: Os Titãs Encolhidos",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 4,
+    "agilidade": 1,
+    "precisao": 3,
+    "resiliencia": 4
+   },
+   "magicos": {
+    "percepcao": 1,
+    "sabedoria": 3,
+    "disciplina": 1,
+    "potencia": 1
+   },
+   "energia": {
+    "value": 37,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "maestria": {
+    "laminas": "F",
+    "hastes": "F",
+    "impacto": "C",
+    "vetorial": "F",
+    "escudos": "C",
+    "performatica": "F",
+    "energia": "F",
+    "criacao": "F",
+    "cosmica": "F",
+    "proibida": "F",
+    "busca": "F",
+    "subterfugio": "F",
+    "conhecimento": "F",
+    "alquimia": "F",
+    "influencia": "D",
+    "movimentacao": "D",
+    "animais": "F",
+    "fe": "F",
+    "invocacoes": "F",
+    "autoridade": "F"
+   },
+   "pontosExtra": {
+    "fisicos": 0,
+    "mentais": 0,
+    "livres": 0
+   },
+   "destinos": {
+    "a": {
+     "nome": "A Força",
+     "descricao": ""
+    },
+    "b": {
+     "nome": "O Sol",
+     "descricao": ""
+    }
+   },
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Alcunha</strong></li><li><strong>Gênero</strong></li><li><strong>Idade</strong></li><li><strong>Altura</strong></li><li><strong>Peso</strong></li><li><strong>Legado:</strong> Cozinheiro</li></ul><h3>Sortear 3, remover 1(ficar com 2 a escolha)</h3><ul><li><strong>A Força</strong></li><li><strong>O Sol</strong></li></ul><h3>Herança Sanguínea</h3><p>Escolha Livre.</p><ul><li><strong>Tipo de Herança:</strong> <strong>Dvergar: Os Titãs Encolhidos</strong></li><li><strong>Passiva</strong></li></ul><h3>Arcanos</h3><table><tbody><tr><td><strong>🧡Sol</strong></td><td><strong>🩵Céu</strong></td><td><strong>🤎Terra</strong></td><td><strong>💙Água</strong></td><td><strong>🩶Lua</strong></td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td><strong>💛Estrela</strong></td><td><strong>🖤Proibida</strong></td><td><strong>💚Cura</strong></td><td><strong>🤍Proteção</strong></td><td><strong>💜Ruína</strong></td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td></tr></tbody></table>",
+    "anotacoes": ""
+   }
+  },
+  "npc": null,
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d8 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua arma."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Machado",
+    "system": {
+     "acerto": "2d8 + Precisão",
+     "dano": "1d10 + Força + 1d2",
+     "alcance": "4",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": ""
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Estilingue",
+    "system": {
+     "acerto": "5d4 + Precisão",
+     "dano": "2d2 + Força",
+     "alcance": "2-3-4",
+     "critico": 5,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Vetorial"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Escudo",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": ""
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Primeiros Socorros"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Remédio"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Barreira Mágica"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Recuperar Postura"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Golpe Carregado"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Peão Esmagador"
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Apartar"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Solidariedade",
+    "system": {
+     "disciplina": "escudos",
+     "chave": "",
+     "ranque": "C",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+    }
+   },
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Investida Blindada"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Canção de Benelavera",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 0,
+    "agilidade": 0,
+    "precisao": 0,
+    "resiliencia": 0
+   },
+   "magicos": {
+    "percepcao": 0,
+    "sabedoria": 0,
+    "disciplina": 0,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 25,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Guerreiro Mágico</h3><ul><li><strong>Alcunha:</strong> <strong>(nome que o personagem será conhecido/apelido pode mudar ao longo da campanha)</strong></li><li><strong>Gênero</strong></li><li><strong>Idade</strong></li><li><strong>Altura</strong></li><li><strong>Peso</strong></li><li><strong>Legado:</strong> escolher em Opções de Legado</li></ul><h3>Herança Sanguínea</h3><p>Escolha Livre.</p><h3>Herança Sanguínea: (<em>Nome da Herança</em>)</h3><table><tbody><tr><td><strong>Tipo: (<em>Preencher</em>)</strong></td><td><strong>Mag/Art</strong></td><td><strong>Mag/Art</strong></td></tr><tr><td><strong>Magias por Herança</strong>&lt;br&gt;Dracun, Pixie, Deva ou Elf</td><td></td><td></td></tr><tr><td><strong>Artes por Herança</strong>&lt;br&gt;Eranko, Oni ou Titan</td><td></td><td></td></tr></tbody></table><h3>Escolha Livre. Seguir Grimórios TF</h3><table><tbody><tr><td><strong>Magias</strong></td><td><strong>Descrição 1</strong></td><td><strong>Descrição 2</strong></td></tr></tbody></table><h3>Inventário</h3><p>Inicial: 5 espaços + 1 espaços por Força.</p><table><tbody><tr><td><strong>Nome</strong></td><td><strong>Descrição</strong></td><td><strong>Quantidade</strong></td></tr></tbody></table>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "magia",
+    "name": "Canhão Principal 10mts",
+    "system": {
+     "frase": "",
+     "custo": 4,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d400",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um disparo de canhão carregado\nRestrição: Carrega na manutenção!\nPrecisão<83%: Acerto1d100%\nDano: 1d400"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Canhão Secundário 8mts",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d200",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um disparo com o canhão mais fraco, mas que pode ser carregado mais facilmente.\nPrecisão<80%: Acerto1d100%\nDano: 1d200"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Torpedo Leve 15mts",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d600",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um torpedo caçador é lançado ao céu, tem 100% de acerto, mas atinge o alvo na manutenção.\nPrecisão<100%: Acerto1d100%\nDano: 1d600"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Canhão de Mana Vidro Especial Mp",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: A figura na proa do navio junta sua mãos e carrega um orbe de energia intensa e poderosa.\nRestrição: Pode ser usada apenas em momentos especiais...\nPrecisão: NÃO TEM COMO ERRAR!!\nDano: 1000"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Leves Reparos",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Avarias Reparadas",
+       "formula": "1d4",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Cada tripulante pega um martelo e começa a reparar.\nAvarias Reparadas: 1d4"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Manobras Evasivas",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Reduz o dano em",
+       "formula": "1d6",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Instrui o timoneiro a virar o barco de forma que ele tome menos dano.\nReduz o dano em: 1d6"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Turbo",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Aciona a turbina principal para impulsionar o navio.\nBenefício: Aumenta deslocamento em +4\nRestrição: Curvas gastam o dobro de deslocamento."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Bumani",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "35",
+    "altura": "",
+    "peso": "",
+    "divindade": "Leharim",
+    "legado": "",
+    "tipo": "Morleniano - Plebeu",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 0,
+    "precisao": 3,
+    "resiliencia": 5
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 1,
+    "disciplina": 1,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 46,
+    "bonus": 6
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Khezu Bumani</li><li><strong>Idade:</strong> 35</li><li><strong>Tipo:</strong> Combatente</li><li><strong>Raça:</strong> Morleniano - Plebeu</li><li><strong>Filiação:</strong> Mercenário da Casa Al-Marid</li><li><strong>Divindade:</strong> Leharim</li><li><strong>Afinidade:</strong> Espada e Escudo</li></ul><h4>Decrição</h4><p><em>\"</em> Khezu é um homem Bumani alto e maciço, pele escura como madeira queimada e olhos dourados que quase nunca piscam. Ele fala raramente, e quando fala usa apenas uma frase curta.</p><p>Conheceu Zafir numa caravana atacada por saqueadores. Enquanto todos fugiam, Zafir ficou para ajudar os feridos. Khezu viu aquilo… e decidiu que aquele homem precisava continuar vivo.</p><p>Desde então ele segue Zafir como uma muralha ambulante.</p><p>Não pergunta sobre o passado.</p><p>Não exige pagamento.</p><p>Apenas fica ali.</p><p>Sempre um passo atrás e meio à direita. \"</p><p><strong>Habilidades</strong></p><ul><li><strong>Afastar:</strong> Sobrepuja com seu corpo um inimigo corpo-a-corpo que o move 1 espaço para trás caso ele falhe em um teste de Corpo.</li><li><strong>Sem arma:</strong> Personagem está temporariamente sem arma</li></ul><p><strong>Passivas</strong></p><ul><li><strong>Cobertura Anti-Disparos:</strong> <strong>Gastando 1 de Mana, protege um aliado de um ataque físico a distância reduzindo seu dano pela metade.</strong></li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Khezu Bumani",
+   "cargo": "",
+   "filiacao": "Mercenário da Casa Al-Marid",
+   "arma": "Espada e Escudo",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Cobertura Anti Disparos",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, protege um aliado de um ataque físico a distância reduzindo seu dano pela metade."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d8 + Força + 3",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Manuseia sua lança para perfurar o alvo."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Afastar",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d4 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Sobrepuja com seu corpo um inimigo corpo-a-corpo que o move 1 espaço para trás caso ele falhe em um teste de Corpo."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Trampolim",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Descritivo: Usando uma Ação Normal para se agachar e colocar seu escudo torre sobre sua cabeça. Aliados que se moverem adjacentes a este espaço pode ser lançados, com seu consentimento, até 3 espaços em qualquer direção. Se o aliado lançado cai adjacente a um inimigo ele pode atacar com um ataque básico com a arma empunhada de sua escolha.\nAdiciona +2 de Dano e +2 de Acerto."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Quindle",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "17 anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Benelavera / Mordecai",
+    "legado": "",
+    "tipo": "Morleniano - Nobre",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 0,
+    "agilidade": 2,
+    "precisao": 1,
+    "resiliencia": 1
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 2,
+    "disciplina": 4,
+    "potencia": 4
+   },
+   "energia": {
+    "value": 25,
+    "bonus": -3
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome: Q</strong>uindle Busterflame</li><li><strong>Idade:</strong> 17 anos</li><li><strong>Tipo:</strong> Feiticeiro</li><li><strong>Raça:</strong> Morleniano - Nobre</li><li><strong>Filiação:</strong> Mercenário da Casa Al-Marid</li><li><strong>Divindade:</strong> Benelavera / Mordecai</li><li><strong>Afinidade:</strong> Magia do Sol / Céu</li></ul><h4>Descrição</h4><p>&gt; \"Quindle Busterflame é o tipo de homem que entra em uma taverna como se fosse um festival. Cabelos escuros com um lenço amarrado vermelho, sorriso sempre largo e um olhar que parece estar sempre dois passos à frente de qualquer problema.</p><p>&gt;</p><p>&gt; Ele conjura fogo com facilidade absurda, equilibrando pequenas chamas nas mãos como se fossem brinquedos.</p><p>&gt;</p><p>&gt; Conheceu Zafir em Zar-Qadim depois de uma briga que terminou com metade de uma estalagem pegando fogo… tecnicamente não foi culpa dele.</p><p>&gt;</p><p>&gt; Desde então, decidiu acompanhar o grupo porque:</p><p>&gt;</p><p>&gt; “Vocês têm cara de gente que vai se meter em problemas interessantes.”</p><p>Mas o verdadeiro alvo das provocações dele é Kandaki. \"</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Faísca Improvisada:</strong> Quindle manipula pequenas chamas para resolver problemas rapidamente.</li></ul><h4><strong>Efeito</strong></h4><p>Pode gastar <strong>1 Mana</strong> para criar uma Pequena Chama.</p><p><strong>Habilidades</strong></p><ul><li><strong>Plumas de Fênix</strong></li><li><strong>Raio da Fenda</strong></li><li><strong>Gume de Borus</strong></li></ul><p><strong>Passivas</strong></p><ul><li><strong>Suporte Mágico:</strong> Caso um aliado tenha conjurado um feitiço próximo a você. Acompanha do dano com um Dardo Arcano caso possua 1 de Mana.</li><li><strong>Contra-Ataque Mágico:</strong> Ao receber dano, caso possua 1 de Mana, a consoem para contra atacar um alvo com Dardo Arcano.</li></ul><h2>Notas do Mestre</h2><p>“Calma, calma… se tudo der errado eu explodo alguma coisa.”</p><p><strong>AO ACORDAR</strong></p><h4>Quindle</h4><p>“Bom dia, Kandaki. Já brigou com alguém hoje ou ainda está se aquecendo?”</p><h4>Kandaki</h4><p>“Um dia eu te jogo num poço.”</p><h4>Quindle</h4><p>“Promete que vai acender uma tocha primeiro?”</p><p><strong>EM BATALHA</strong></p><p>Kandaki derruba um inimigo com um soco brutal.</p><p>Quindle estala os dedos e uma chama surge na mão.</p><p>“Viu? Você abre o caminho e eu faço o espetáculo.”</p><h4>Kandaki rosna</h4><p>“Você fala demais.”</p><h4>Quindle sorri</h4><p>“E você soca demais. Equilíbrio perfeito.”</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Quindle Busterflame",
+   "cargo": "",
+   "filiacao": "Mercenário da Casa Al-Marid",
+   "arma": "Magia do Sol / Céu",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Dardo Arcano"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Pluma de Fênix",
+    "system": {
+     "frase": "",
+     "custo": 3,
+     "alcance": "4",
+     "conjuracao": "Normal",
+     "reacao": false,
+     "dificuldade": 12,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "calor",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d4 + Potência/2",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Cria 3 esferas flamejantes e as lança sobre o inimigo no caminho.\nEspecial: Ativa o efeito de Queimadura do alvo por bola de fogo.\nAcerto: 3d6 + Disciplina; 3d6 + Disciplina; 3d6 + Disciplina\nDano: 1d4 + Potência/2; 1d4 + Potência/2; 1d4 + Potência/2\nAtaca 3 vezes."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Raio da Fenda"
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Gume de Borus"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Suporte Mágico Flamejante",
+    "system": {
+     "frase": "",
+     "custo": 1,
+     "alcance": "1",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "calor",
+     "efeitos": [
+      {
+       "id": "queimadura",
+       "n": 3,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Nota: Aplica 3xQueimadura ao atacante."
+    }
+   },
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Incêndio"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Faísca Improvisada",
+    "system": {
+     "frase": "Acenda...",
+     "custo": 1,
+     "alcance": "0 ou 4",
+     "conjuracao": "Rápida",
+     "reacao": false,
+     "dificuldade": 9,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "calor",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d6 + Potência",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou cria uma chama tremulante aparece na sua mão concedendo o efeito Tocha. A chama permanece ai pela duração e não machuca nem você nem seu equipamento.\nEspecial: Com uma ação rápida, a chama pode ser arremessada a até 4 espaços para causar pequenos danos.\nDano: 1d6 + Potência"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Manto de Benu",
+    "system": {
+     "frase": "",
+     "custo": 3,
+     "alcance": "4",
+     "conjuracao": "Normal",
+     "reacao": false,
+     "dificuldade": 13,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "calor",
+     "efeitos": [
+      {
+       "id": "regeneracao",
+       "n": 4,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Uma poderosa chama cauterizante cobre os ombros do alvo e aplica cura imediata e reativa a produção das capacidades regenerativas.\nAplica 4xRegeneração a 1 alvo.\nEspecial: Transforma acúmulos de Queimadura em acúmulos de Regeneração."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ladislava",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "20 anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Gloandi",
+    "legado": "",
+    "tipo": "Dracun Squama - Sauro",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 6,
+    "agilidade": 0,
+    "precisao": 3,
+    "resiliencia": 4
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 1,
+    "disciplina": 1,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 43,
+    "bonus": 6
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Ladislava</li><li><strong>Idade:</strong> 20 anos</li><li><strong>Raça:</strong> Dracun Squama - Sauro</li><li><strong>Filiação:</strong> Mercenário da Casa Al-Marid</li><li><strong>Divindade:</strong> Gloandi</li><li><strong>Afinidade:</strong> Clava</li></ul><h4>Decrição</h4><p><em>\"</em>Ladislava é uma Saura alta e musculosa, coberta por escamas ocres e vermelhas. O focinho é alongado, os olhos dourados e atentos, e sua cauda pesada balança lentamente quando ela está irritada.</p><p>Carrega sempre uma enorme clava de madeira fossilizada, tão grande que poucos humanos conseguiriam levantá-la com uma mão.</p><p>Ela entrou para o grupo depois de impedir um ataque de salteadores contra Zafir e Khezu numa estrada de pedra branca. Não pediu pagamento. Apenas disse:</p><p>“Vocês parecem gente que precisa de alguém para cuidar.”</p><p>Desde então ela se autodeclarou “protetora oficial do grupo”</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Coração Pegajoso:</strong> Aliados recuperam <strong>mais recursos quando descansam</strong> quando Ladislava está presente (mesmo que às vezes seja… um pouco sufocante).</li></ul><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p><ul><li><strong>Instinto Protetor:</strong> Se um aliado adjacente cair abaixo de <strong>50% de seus PEVs</strong>, Ladislava ganha <strong>2x Bravura e 2x Fortificar</strong> até o fim da rodada.</li><li><strong>Cobertura Pesada:</strong> Gastando 1 de Mana, protege até 2 aliados de um ataque em área.</li></ul><h2>Notas do Mestre</h2><h4>Algumas frases clássicas dela</h4><ul><li>“Meu ex dizia que eu era ‘emocionalmente esmagadora’... mas ele também era muito frágil.”</li><li>“Outro terminou comigo porque eu queria dormir abraçada toda noite. Não vejo o problema.”</li><li>“Relacionamentos são como combate. Você segura firme e não solta.”</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Ladislava",
+   "cargo": "",
+   "filiacao": "Mercenário da Casa Al-Marid",
+   "arma": "Clava",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Cobertura Pesada",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, protege até 2 aliados de um ataque em área."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Tridente",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d4 + Força",
+     "alcance": "2",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "enraizado",
+       "n": 1,
+       "resist": "corpo",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Manuseia seu tridente para perfurar o alvo.\nAncoradora: Ao causar dano a um alvo, aplica 1xEnraizado caso o alvo falhe em um teste de Corpo."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Proteger Aliados",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Você pode proteger um aliado que esteja adjacente a você ou diagonal com seu escudo, recebendo então o dano destinado a ele, seu valor de RD do Escudo é dobrado durante essa manobra."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Instinto Protetor",
+    "system": {
+     "disciplina": "",
+     "chave": "criatura.instinto-protetor",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Se um aliado adjacente cair abaixo de 50% de seus PEVs, Ladislava ganha 2xBravura e 2xFortificar até o fim da rodada."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Clava",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d8 + Força",
+     "alcance": "1-Cruz",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Manuseia sua clava para atacar uma área.\nEspecial: Causa menos dano a alvos adjacentes ao principal\nOutras rolagens: 1d4 + Força."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Kandaki",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "17 anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Nenhuma",
+    "legado": "",
+    "tipo": "Oni-kin - Oni",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 5,
+    "agilidade": 2,
+    "precisao": 3,
+    "resiliencia": 2
+   },
+   "magicos": {
+    "percepcao": 1,
+    "sabedoria": 2,
+    "disciplina": 0,
+    "potencia": 1
+   },
+   "energia": {
+    "value": 31,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Kandaki Oni</li><li><strong>Idade:</strong> 17 anos</li><li><strong>Tipo:</strong> Capanga</li><li><strong>Raça:</strong> Oni-kin - Oni</li><li><strong>Filiação:</strong> Amigo de Zafir e Quindle</li><li><strong>Divindade:</strong> Nenhuma</li><li><strong>Afinidade:</strong> Machado / Lâminas Orientais</li></ul><h4>Descrição</h4><p>&gt; \" Kandaki é um jovem oni-kin de corpo marcado por tatuagens tribais que parecem veias de magma correndo pela pele. Seus chifres escuros curvam para trás e os olhos dourados raramente demonstram calma.</p><p>&gt;</p><p>&gt; Ele luta principalmente com um machado, usando golpes diretos e devastadores que parecem querer partir o crânio de quem se opor em dois.</p><p>&gt;</p><p>&gt; Mas sempre carrega uma kodachi presa à cintura. Não é sua arma favorita. É sua arma séria.</p><p>&gt;</p><p>&gt; Quando Kandaki saca a lâmina curta, significa que a luta deixou de ser uma briga… e virou um julgamento.</p><p>&gt;</p><p>&gt; Apesar do temperamento explosivo, Kandaki tem um coração surpreendentemente leal. Ele protege o grupo como se fossem irmãos de batalha, mesmo que nunca admita isso em voz alta.</p><p>&gt;</p><p>&gt; Quindle vive testando sua paciência.</p><p>&gt;</p><p>&gt; Quase sempre sobrevive por pouco.\"</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Lâmina do Julgamento:</strong> Quando saca sua Kodachi e encara a luta a sério IMEDIATAMENTE ganha uma ação completa extra e +10 de Iniciativa.</li></ul><p><strong>Habilidades</strong></p><ul><li><strong>Iaijutsu:</strong> <strong>Apenas Lâminas Orientais</strong></li></ul><p>No começo da manutenção, fecha os olhos e se concentra. Nesse período pode trocar até 10 de Iniciativa por acúmulos de: Bravura e/ou Penetração distribuindo 1:1 livremente entre esse efeitos.</p><p><strong>Passivas</strong></p><ul><li><strong>Fragilizar:</strong> <strong>Apenas Machado</strong></li></ul><p>Aplica 2x acúmulos de Frágil caso o inimigo seja atingido por um golpe corpo-a-corpo e falhe em um teste de Corpo.</p><ul><li><strong>Presente de Partida:</strong> Durante a manutenção se estiver adjacente a um inimigo, executa um ataque básico. Este ataque não ativa efeitos secundários.</li></ul><table><tbody><tr><td><strong>Inventário</strong></td><td><strong>Descrição</strong></td><td><strong>QTD.</strong></td></tr><tr><td>Kodachi</td><td>Uma lâmina novata comumente empregada nos 3 Reinos.</td><td>x1</td></tr><tr><td>Machado</td><td>Um tipo de lâmina novata comumente usada por povos bárbaros.</td><td>x1</td></tr></tbody></table><h2>Notas do Mestre</h2><p><strong>Ao ABATER UM INIMIGO</strong></p><h4>Quindle</h4><p>“Você já tentou resolver algo sem violência?”</p><h4>Kandaki</h4><p>“Já. Não funcionou.”</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Kandaki Oni",
+   "cargo": "",
+   "filiacao": "Amigo de Zafir e Quindle",
+   "arma": "Machado / Lâminas Orientais",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Presente de Partida",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Durante a manutenção se estiver adjacente a um inimigo, executa um ataque básico."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Kodachi",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d6 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua Kodachi."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Iaijutsu",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: No começo da manutenção, fecha os olhos e se concentra. Nesse período pode trocar até 10 de Iniciativa por acúmulos de: Bravura e/ou Penetração distribuindo 1:1 livremente entre esse efeitos."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Machado",
+    "system": {
+     "acerto": "2d8 + Precisão + 1",
+     "dano": "1d8 + Força + 6",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 2,
+       "resist": "corpo",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Uma talhada com seu machado de arremesso.\nFrágilx2: Se o alvo Falha em um teste de Corpo."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Férion",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "5 Anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Leharim e Okagi",
+    "legado": "",
+    "tipo": "Eranko",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 2,
+    "agilidade": 4,
+    "precisao": 4,
+    "resiliencia": 0
+   },
+   "magicos": {
+    "percepcao": 5,
+    "sabedoria": 3,
+    "disciplina": 2,
+    "potencia": 1
+   },
+   "energia": {
+    "value": 25,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Férion</li><li><strong>Idade:</strong> 5 Anos</li><li><strong>Tipo:</strong> Batedor</li><li><strong>Raça:</strong> Eranko</li><li><strong>Filiação:</strong> Mercenário da Casa Al-Marid</li><li><strong>Divindade:</strong> Leharim e Okagi</li><li><strong>Afinidade:</strong> Adagas</li></ul><h4>Descrição</h4><p>Férion é um eranko de pelagem branca, orelhas longas sempre erguidas e olhos atentos que nunca param de observar o ambiente. Pequeno e ágil, ele raramente é visto andando em linha reta. Sempre pula muros, escala pedras ou desaparece entre as dunas.</p><p>Ele atua como batedor da companhia, indo sempre à frente para sondar perigos, emboscadas ou caminhos seguros.</p><p>Férion gosta do grupo porque, segundo ele:</p><p>“Vocês são perigosos, mas do tipo divertido.”</p><p>Ele costuma retornar de explorações trazendo informações… ou problemas. \"</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Esgueirar:</strong> Férion se move quase sem fazer barulho. Em combate, desloca-se um espaço durante a Manutenção, esta movimentação pode provocar Ataques de Oportunidade.</li></ul><p><strong>Habilidades</strong></p><ul><li><strong>Pilhagem:</strong> Tenta roubar um item(não arma ou artefato) ou Zodia de um alvo. Um teste de Reação do atacante deve ser feito contra a Percepção do alvo. Em caso de falha nada acontece.</li><li><strong>Agilidade:</strong> Gastando 2 de Mana, recebe +2 a sua Defesa até ser atingido.</li></ul><p>Não acumulável.</p><p><strong>Passivas</strong></p><ul><li><strong>Afanar Mana:</strong> Incapacita a si de regenerar Mana normalmente.</li></ul><p>Ao atacar um alvo retira até 2 de Mana dele e adiciona a si ou esquadrão.</p><ul><li><strong>Orelhas de Leporino:</strong> Concede +2 de Percepção.</li></ul><h2>Notas do Mestre</h2><h3>QUANDO SAI PARA PATRULHAR/fazer reconhecimento</h3><p>“Se eu não voltar… significa que achei algo interessante.”</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Férion",
+   "cargo": "",
+   "filiacao": "Mercenário da Casa Al-Marid",
+   "arma": "Adagas",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Afanar Mana",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Especial: Incapacita a si de regenerar Mana normalmente.\nAo atacar um alvo retira até 2 de Mana dele e adiciona a si ou esquadrão."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Adaga",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d4 + Força/2",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com sua adaga.\nDano: 1d4 + Força/2; 1d4 + Força/2"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Grizelda Anti Undead",
+    "system": {
+     "acerto": "4d4 + Precisão + 2",
+     "dano": "1d6 + Força + 1",
+     "alcance": "1-2-3",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com sua adaga."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Pilhagem",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Teste",
+       "formula": "3d6 + Percepção",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Tenta roubar um item(não arma ou artefato) ou Zodia de um alvo.\nTeste: Um teste de Reação do atacante deve ser feito contra a Percepção do alvo. Em caso de falha nada acontece."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Agilidade",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Recebe +2 a sua Defesa até ser atingido."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Passo Silencioso",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Férion se move quase sem fazer barulho. Em combate, desloca-se um espaço durante a Manutenção, esta movimentação pode provocar Ataques de Oportunidade."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Randgrid",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "18 anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Benelavera",
+    "legado": "",
+    "tipo": "Morleniana - Plebéia",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 1,
+    "agilidade": 3,
+    "precisao": 2,
+    "resiliencia": 1
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 4,
+    "disciplina": 4,
+    "potencia": 2
+   },
+   "energia": {
+    "value": 20,
+    "bonus": -8
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Randgrid Johansdoter</li><li><strong>Idade:</strong> 18 anos</li><li><strong>Tipo:</strong> Irmã (Clériga de Benelavera)</li><li><strong>Raça:</strong> Morleniana - Plebéia</li><li><strong>Filiação:</strong> Ordem de Benelavera</li><li><strong>Divindade:</strong> Benelavera</li><li><strong>Afinidade:</strong> Artefato Mágico</li></ul><h4>Descrição</h4><p>&gt; \" Randgrid é uma irmã de Benelavera, devota da deusa do amor, das águas e das mulheres. Ela cruzou longas extensões do deserto carregando algo aparentemente simples:</p><p>&gt;</p><p>&gt; uma carta. Uma carta escrita por Layla.</p><p>&gt;</p><p>&gt; Depois de semanas de viagem, finalmente encontrou Zafir e entregou a mensagem que ele acreditava nunca receber.</p><p>&gt;</p><p>&gt; Randgrid não pretendia ficar… mas após testemunhar a jornada e o propósito do grupo, decidiu acompanhar a companhia por algum tempo.</p><p>&gt;</p><h4>&gt; Segundo ela</h4><p>&gt;</p><p>&gt; “Benelavera gosta de histórias de amor. Esta ainda não terminou.”</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Palavra Consoladora:</strong> Durante a Manutenção remove efeitos de Covardia, Tolice e Frágil de aliados adjacentes. Se o fizer recupera 1 de Mana.</li></ul><p><strong>Habilidades</strong></p><ul><li><strong>Jorro de Benelavera:</strong> Um fino jato de pura pressão é emitido de seu báculo. Aplica Molhado.</li><li><strong>Cura Clerical:</strong> Recupera 10 pontos de Energia Vital do alvo.</li><li><strong>Socorro Clerical:</strong> Remove 1 efeito simples de um alvo.</li></ul><p><strong>Passivas</strong></p><ul><li><strong>Misericórdia de Benelavera:</strong> Dobra a potencia de auxílios clericais</li><li><strong>Milagre:</strong> Ao receber um dano fatal, retém 1 de Energia Vital este efeito só pode acontecer uma vez por sessão.</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Randgrid Johansdoter",
+   "cargo": "",
+   "filiacao": "Ordem de Benelavera",
+   "arma": "Artefato Mágico",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Cura Clerical"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Jorro de Benelavera",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d6 + Potência",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "magico",
+     "efeitos": [],
+     "descricao": "Nota: Uma luz azulada emitida de seu báculo. Parece meio molhada.."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Palavra Consoladora",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Durante a Manutenção remove efeitos de Covardia, Tolice e Frágil de aliados adjacentes. Se o fizer recupera 1 de Mana."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Happosai",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "65",
+    "altura": "",
+    "peso": "",
+    "divindade": "Mordecai",
+    "legado": "",
+    "tipo": "Morleniano - Plebeu",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 4,
+    "agilidade": 5,
+    "precisao": 4,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 5,
+    "sabedoria": 5,
+    "disciplina": 4,
+    "potencia": 4
+   },
+   "energia": {
+    "value": 34,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": -2
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Happosai</li><li><strong>Idade:</strong> 65</li><li><strong>Tipo:</strong> Asceta</li><li><strong>Raça:</strong> Morleniano - Plebeu</li><li><strong>Filiação:</strong> Ex-Guerreiro Mágico</li><li><strong>Divindade:</strong> Mordecai</li><li><strong>Afinidade:</strong> Combate Desarmado</li></ul><h4>Descrição</h4><p>&gt; \" Happosai é um velho asceta errante, de barba longa e olhar afiado como uma lâmina escondida. Ele já foi um guerreiro mágico em sua juventude, conhecido por dominar técnicas de combate desarmado capazes de derrubar guerreiros armados.</p><p>&gt;</p><p>&gt; Após anos vagando pelo mundo em busca de paz espiritual, encontrou o grupo de Zafir.</p><p>&gt;</p><p>&gt; A energia impetuosa deles o divertiu.</p><p>&gt;</p><p>&gt; E quando Zafir falou sobre desafiar o destino e recuperar o que foi perdido… Happosai decidiu acompanhá-los.</p><p>&gt;</p><h4>&gt; Segundo ele</h4><p>&gt;</p><p>&gt; “Quero ver até onde essa loucura vai.”\"</p><p><strong>Passiva Pessoal</strong></p><ul><li><strong>Corpo Temperado:</strong> Décadas de treinamento endureceram seu corpo. Recebe</li></ul><p>+1 de Redução de dano Natural</p><p>+2 em teste de Corpo</p><p>Resistência a Calor e Frio Natural 1</p><p><strong>Habilidades</strong></p><ul><li><strong>Vigor Místico:</strong> Converte 1 ponto de Mana para recuperar 1 de PEVs de si e ganhar 1xBravura ou 1xFortificar usando uma ação rápida. O Vigor Místico pode ser ativado durante a manutenção.</li></ul><p><strong>Passivas</strong></p><ul><li><strong>Punho Suave:</strong> Ao causar dano a inimigos que possuam Mana, drena 1 de Mana do alvo por golpe acertado. Se o alvo estiver sem mana ele recebe 1xSelo. Esse método só pode aplicar até 2 acúmulos de Selo.</li><li><strong>Fluxo de Combate:</strong> Acertar dois golpes consecutivos regenera +1 de Mana.</li><li><strong>Velho de Guerra:</strong> Pode usar de diversas ações para ajudar aliados com menor idade que ele a desempenhar seus testes caso esteja adjacente ao nas proximidades dele.</li></ul><h2>Notas do Mestre</h2><p>pegou o coração da Madre Harlot, pretende o dar para Randgrid para ela usar e virar princesa</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Happosai",
+   "cargo": "",
+   "filiacao": "Ex-Guerreiro Mágico",
+   "arma": "Combate Desarmado",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico Artes Marciais",
+    "system": {
+     "acerto": "3d6 + Precisão/2",
+     "dano": "1d2 + Força/2",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um verdadeiro espetáculo de acrobacias e com seus golpes com a palma aberta e chutes circulares.\nEspecial: Drena 1 de Mana do alvo por golpe acertado.\nCondição: Se o alvo estiver sem Mana, recebe 1xSelo.\nPassiva Pessoal: Acertar dois golpes em sequência concede +1 de Mana Extra.\nAcerto: 3d6 + Precisão/2; 3d6 + Precisão/2; 3d6 + Precisão/2\nDano: 1d2 + Força/2; 1d2 + Potência/2; 1d1 + Força/2\nEste golpe ataca 3 vezes: use-o uma vez para cada ataque.\nOutros danos: 1d2 + Potência/2; 1d1 + Força/2."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Vigor Místico",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "bravura",
+       "n": 1,
+       "resist": "",
+       "dc": "",
+       "self": false
+      },
+      {
+       "id": "fortificar",
+       "n": 1,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Usando uma ação rápida, converte 1 ponto de Mana para recuperar 1 de PEVs de si e ganhar 1xBravura ou 1xFortificar\nEspecial: O Vigor Místico pode ser ativado durante a manutenção."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Linus",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "28",
+    "altura": "",
+    "peso": "",
+    "divindade": "Aaas e Okagi",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 6,
+    "agilidade": 4,
+    "precisao": 4,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 3,
+    "sabedoria": 2,
+    "disciplina": 2,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 34,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome: Linus Reed</strong></li><li><strong>Idade: 28</strong></li><li><strong>Herança: Morleniano - Plebeu</strong></li><li><strong>Filiação: Nenhuma</strong></li><li><strong>Divindade: Aaas e Okagi</strong></li><li><strong>Afinidade: Espadas</strong></li></ul><h4>Descrição</h4><p>&gt; \" Um mercenário jovem e experiente, conhecido por sua força, habilidade com a espada e personalidade provocadora. Linus vive de contratos e batalhas, mantendo uma postura confiante e despreocupada mesmo diante do perigo. Apesar de sua aparência bruta e seu jeito impulsivo, possui um forte senso de lealdade com aqueles que considera companheiros. Para ele, uma boa luta, uma recompensa justa e a liberdade de seguir seu próprio caminho são motivos suficientes para continuar na estrada. \"</p><p><strong>Habilidades</strong></p><ul><li><strong>Mana Blade - Presa Demoníaca:</strong> Atira um onda de choque que rasga o chão e avança acertando o primeiro alvo no caminho.</li></ul><p>Alcance - 1-2-3</p><p><strong>Passivas</strong></p><ul><li><strong>Contra Golpe:</strong> Se um aliado tiver tomado dano, tendo Mana, usa 1 ponto para atacar este inimigo.</li><li><strong>Hora Extra:</strong> Ao eliminar um inimigo, você pode atacar com um ataque básico novamente.</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Linus Reed",
+   "cargo": "",
+   "filiacao": "Nenhuma",
+   "arma": "Espadas",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "arma",
+    "name": "Henry Derrubar",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d8 + Força + 2",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com sua espada.\nTeste de Corpo: Derrubar x1"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Mana Blade Presa Demoniaca",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d8 + Força + 3",
+     "alcance": "1-2-3",
+     "critico": 3,
+     "elemento": "eletrico",
+     "efeitos": [],
+     "descricao": "Nota: Atira um onda de choque que rasga o chão e avança acertando o primeiro alvo no caminho!"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Odette Glass Wpn",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "4d8 + Força + 1",
+     "alcance": "1-2-3",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com sua espada de vidro.\nEspecial: Se quebra após atacar."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Sabre",
+    "system": {
+     "acerto": "2d8 + Precisão + 2",
+     "dano": "1d10 + Força + 4",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Um ataque com o sabre.!"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Contra Golpe",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Se um aliado tiver tomado dano, tendo Mana, usa 1 ponto para atacar este inimigo."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Hora Extra",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Ao eliminar um inimigo, você pode atacar com um ataque básico novamente."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Espada Bastarda",
+    "system": {
+     "acerto": "2d8 + Precisão + 2",
+     "dano": "2d10 + Força + Força/2",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um ataque com sua Espada Bastarda com duas mãos!!\nPosturada: Se você não se mover antes de atacar, recebe +2 no teste de acerto e dano com essa lâmina.\nDano: 2d10 + Força + Força/2"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Donavan",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "20 Anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Benelavera",
+    "legado": "",
+    "tipo": "Morleniano - Plebeu",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 1,
+    "agilidade": 3,
+    "precisao": 3,
+    "resiliencia": 1
+   },
+   "magicos": {
+    "percepcao": 2,
+    "sabedoria": 1,
+    "disciplina": 4,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 28,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 2
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Donavan</li><li><strong>Idade:</strong> 20 Anos</li><li><strong>Tipo:</strong> Bardabim</li><li><strong>Raça:</strong> Morleniano - Plebeu</li><li><strong>Filiação:</strong> Bando da Casa Al-Marid</li><li><strong>Divindade:</strong> Benelavera</li><li><strong>Afinidade:</strong> Instrumentos Musicais (Alaúde)</li></ul><h4>Descrição</h4><p>&gt; \"Um bardabim de passado obscuro que acompanhou um expedição até a tumba de Al-Kareth. Após a morte de seus companheiros ajudou Tamuriel em dilubriar aventureiros e perturbadores da tumba real. Após eventos deverás traumáticos a sua pessoa e ter uma de suas pernas permanente quebrada por Zafir Al-Marid conheceu as bênçãos da deusa Benelavera que não só restaurou os movimentos de sua perna mas também deu a ele um novo propósito. Agora ele segue o bando.\"</p><p><strong>Habilidades</strong></p><ul><li><strong>Polca dos Ventos:</strong> Aliados em um alcance de 2 recebem 2 acúmulos de Celeridade.</li><li><strong>Sonata da Terra:</strong> Aliados em um alcance de 2 recebem 2 acúmulos de Bravura.</li><li><strong>Serenata da Água:</strong> Aliados em um alcance de 2 recebem 2 acúmulos de Fortificar.</li></ul><p><strong>Passivas</strong></p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Donavan",
+   "cargo": "",
+   "filiacao": "Bando da Casa Al-Marid",
+   "arma": "Instrumentos Musicais (Alaúde)",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "magia",
+    "name": "Polca dos Ventos",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "celeridade",
+       "n": 3,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Nota: Aliados em um alcance de 2 recebem 3 acúmulos de Celeridade."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Aguilhera Flauta",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "4",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d4 + Precisão",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um acorde com sua flauta."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Sonata da Terra",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "bravura",
+       "n": 1,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Nota: Aliados em um alcance de 2 recebem 1 acúmulos de Bravura."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Melpomene",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "4",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d4 + Precisão + 1",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um acorde de sua harpa"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Bowseph Violin",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "4",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d4 + Precisão + 2",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Nota: Um acorde de seu violino."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Serenata da Água",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "fortificar",
+       "n": 1,
+       "resist": "",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Nota: Aliados em um alcance de 2 recebem 1 acúmulos de Fortificar."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Shade",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "31 anos",
+    "altura": "",
+    "peso": "",
+    "divindade": "Mordecai",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 2,
+    "agilidade": 4,
+    "precisao": 3,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 4,
+    "sabedoria": 5,
+    "disciplina": 6,
+    "potencia": 5
+   },
+   "energia": {
+    "value": 20,
+    "bonus": -14
+   },
+   "mana": {
+    "value": 0,
+    "bonus": -3
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Shade</li><li><strong>Idade:</strong> 31 anos</li><li><strong>Herança:</strong> Morleniana - Plebeia</li><li><strong>Filiação:</strong> Bando do Príncipe Gengis Khan</li><li><strong>Divindade:</strong> Mordecai</li><li><strong>Afinidade:</strong> Artefato Mágico</li></ul><h4>Descrição</h4><p><strong>Habilidades</strong></p><ul><li><strong>Habilidade Única Memento Mori:</strong> Shade força um morto-vivo a confrontar a memória de sua própria morte.</li></ul><p>Quanto mais o alvo depende de negar sua própria morte, mais devastador é o efeito.</p><p>Mortos-vivos que falham em um teste de Mente simplesmente caiem. Já aqueles que resistem têm seus poderes necromânticos severamente enfraquecidos sofrendo 5xCovardia, Tolice e Frágil</p><ul><li><strong>Desvincular:</strong> Rompe a ligação entre um invocador e sua(s) criatura(s).</li><li>Quando usado sobre mortos-vivos controlados magicamente, o efeito pode libertá-los do comando de seu criador.</li><li>Quando utilizado sobre um espírito escravizado, o espírito recupera sua própria vontade.</li></ul><p>A criatura deve resistir a um teste de Mente contra o teste de Disciplina da Moira.</p><ul><li><strong>Cura Clerical:</strong> Recupera 10 pontos de Energia Vital do alvo.</li><li><strong>Purificação Arcana:</strong> Remove corrupção mágica, energia necromântica e maldições de um alvo.</li></ul><p>Remove 1 efeito Negativo Complexo ou até 3 Efeitos Negativos Simples de um alvo.</p><p><strong>Passivas</strong></p><ul><li><strong>Contra Arcano Mordeca Melhorado:</strong> Reduz efeito de magias Novato e Aprendiz em 2d E Experientes em 1d.</li><li><strong>Resistencia Mágica Aprimorada:</strong> Quando é alvo de uma magia que aplica efeitos, recebe +3 de Corpo e Mente para resistir a esses efeitos.</li></ul><h2>Notas do Mestre</h2><h3>⚰️ Ao encontrar mortos-vivos</h3><p><strong>“Vocês já receberam sua última bênção. Por que ainda insistem em permanecer?”</strong></p><p><strong>“A morte não é uma prisão. É uma porta. E vocês continuam tentando arrombá-la pelo lado errado.”</strong></p><p><strong>“Se Mordecai encerrou suas histórias, quem lhes deu permissão para escrever mais uma página?”</strong></p><p><strong>“Voltem para o silêncio. É onde seus nomes deveriam estar.”</strong></p><h3>🕯️ Durante um exorcismo</h3><p><strong>“Pelo nome daquele que governa o último suspiro, eu ordeno: abandonem estes ossos.”</strong></p><p><strong>“Saiam. Este corpo já cumpriu seu propósito.”</strong></p><p><strong>“Não lutem contra mim. Lutem contra aquilo que os mantém aqui.”</strong></p><p><strong>“A alma pertence ao morto. O cadáver pertence à terra. E vocês não pertencem a nenhum dos dois.”</strong></p><h3>💀 Quando os mortos-vivos são particularmente numerosos</h3><p>Shade poderia simplesmente olhar para o exército e dizer:</p><p><strong>“Quantos cadáveres.”</strong></p><p>O sorriso desaparece.</p><p><strong>“E nenhuma alma entre vocês.”</strong></p><p>Então ela ergue a arma.</p><p><strong>“Que desperdício.”</strong></p><h3>🖤 Quando um morto-vivo tenta falar com ela</h3><p>Essa seria uma característica legal: <strong>Shade não necessariamente responde com hostilidade</strong>. Se o morto-vivo ainda possui consciência, ela pode conversar com ele.</p><p><strong>“Você se lembra de quem era?”</strong></p><h4>Se ele responder que sim</h4><p><strong>“Então ainda existe algo que pode ser salvo.”</strong></p><h4>Se ele responder que não</h4><p><strong>“Então não há mais nada para salvar.”</strong></p><p>E se o morto-vivo implorar para continuar existindo:</p><p><strong>“Eu não vim puni-lo por morrer.”</strong></p><p><strong>“Vim libertá-lo por não conseguir fazê-lo.”</strong></p><p>Essa última, para mim, seria <strong>a frase definitiva da Shade</strong>. Ela deixa claro que, na visão dela, seu trabalho como arquimoira de Mordecai não é matar os mortos. É <strong>dar aos mortos aquilo que lhes foi roubado: o direito de terminar.</strong></p><ul><li><strong>Até que nossos caminhos tornem a se cruzar. Nesta vida... ou na próxima.”</strong></li><li><strong>“Vá em paz. A morte pode esperar por você.”</strong></li><li><strong>“Que a sombra de Mordecai guarde seus passos até nos encontrarmos novamente.”</strong></li><li><strong>“Não tema a distância. Nenhum caminho é longo demais para quem sabe onde termina.”</strong></li><li><strong>“Parta. Ainda não é a sua hora de descansar.”</strong></li><li><strong>“Que você tenha mais amanheceres do que despedidas.”</strong></li><li><strong>“Siga seu caminho. Quando chegar a hora, eu mesma lhe mostrarei a porta.”</strong></li></ul><p>Essa tem uma pegada bem Shade. 😄</p><ul><li><strong>“Até breve. E, se não houver um breve... então até o fim.”</strong></li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Shade",
+   "cargo": "",
+   "filiacao": "Bando do Príncipe Gengis Khan",
+   "arma": "Artefato Mágico",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "ref": {
+     "type": "tecnica",
+     "name": "Cura Clerical"
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Purificação Arcana",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Remove corrupção mágica, energia necromântica e maldições de um alvo.\nRemove 1 efeito Negativo Complexo ou até 3 Efeitos Negativos Simples de um alvo."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Desvincular",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "Área 3",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [],
+     "descricao": "Rompe a ligação entre um invocador e sua(s) criatura(s).\nQuando usado sobre mortos-vivos: O efeito irá libertá-los do comando de seu criador.\nQuando utilizado sobre um espírito: o espírito recupera sua própria vontade."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Contra Arcano",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Reduz efeito de magias Novato e Aprendiz em 90%. E Experientes em 50%."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Memento Mori",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "4",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 5,
+       "resist": "mente",
+       "dc": "",
+       "self": false
+      }
+     ],
+     "rolagens": [],
+     "descricao": "Força um morto-vivo a confrontar a memória de sua própria morte. Quanto mais o alvo depende de negar sua própria morte, mais devastador é o efeito.\nMortos-vivos que falham em um teste de Mente simplesmente caiem. Já aqueles que resistem têm seus poderes necromânticos severamente enfraquecidos sofrendo 5xCovardia, 5xTolice e 5xFrágil"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Shyra'el",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "Fera",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 5,
+    "agilidade": 4,
+    "precisao": 3,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 4,
+    "sabedoria": 4,
+    "disciplina": 4,
+    "potencia": 4
+   },
+   "energia": {
+    "value": 28,
+    "bonus": -6
+   },
+   "mana": {
+    "value": 0,
+    "bonus": -5
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Monstro</h3><ul><li><strong>Nome:</strong> Shyra'el</li><li><strong>Ranque:</strong> A</li><li><strong>Raça:</strong> Fera</li><li><strong>Habitat:</strong> ???</li><li><strong>Arcano:</strong> Sol</li></ul><h4>Descrição</h4><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Shyra'el",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Charada",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: profere uma charada!!\nVocê tem um tempo limitado para responder essa charada marcando o token do seu personagem com os tokens de cor para responder. Se vencer. recebe efeitos positivos, se falhar no entanto..."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "2d8 + Força",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "eletrico",
+     "efeitos": [],
+     "descricao": "Nota: Uma mordida rápida como um raio\nUma mordida carregada pode fazer sangrar.\nTeste de Corpo: 12 - Sangramentox3"
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Raio",
+    "system": {
+     "frase": "",
+     "custo": 2,
+     "alcance": "4",
+     "conjuracao": "Normal",
+     "reacao": false,
+     "dificuldade": 12,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "eletrico",
+     "efeitos": [
+      {
+       "id": "choque",
+       "n": 3,
+       "resist": "mente",
+       "dc": "10",
+       "self": false
+      }
+     ],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "2d8 + 2*Potência",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Aplica Choque se falha em um teste de Mente 10."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ghengis Khan",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "A mesma de Zafir Al-Marid",
+    "altura": "",
+    "peso": "",
+    "divindade": "Rhomir Odar / Mordecai / Benelavera",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 4,
+    "precisao": 5,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 6,
+    "sabedoria": 4,
+    "disciplina": 3,
+    "potencia": 2
+   },
+   "energia": {
+    "value": 39,
+    "bonus": 5
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 2
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Príncipe</h3><ul><li><strong>Nome: Ghengis Khan</strong></li><li><strong>Idade: A mesma de Zafir Al-Marid</strong></li><li><strong>Herança: Morleniano - Nobre</strong></li><li><strong>Filiação: Guerreiros de Ghengis Khan</strong></li><li><strong>Divindade: Rhomir Odar / Mordecai / Benelavera</strong></li><li><strong>Afinidade: Vetorial (Arco)</strong></li></ul><h4>Descrição</h4><p>&gt; \" Jovem guerreiro arqueiro montado, escolhido pelas Terras Fabulosas como um dos quatro príncipes responsáveis por assistir e ponderar a Guerra das Princesas. Apesar de sua pouca idade, possui grande talento para estratégia e combate, preferindo observar, pensar e agir no momento certo. É ponderado e curioso, mas ainda conserva os gostos e a espontaneidade de um jovem, adorando cavalgar, competir, conhecer lugares novos, experimentar comidas diferentes e se divertir com outros jovens. Carrega o peso de seu título com seriedade, mas ainda está descobrindo que tipo de príncipe e guerreiro deseja se tornar. \"</p><p><strong>Habilidades</strong></p><ul><li><strong>Mana Shot - Partida:</strong> Se afasta do inimigo com um salto para trás e, no meio do movimento, vira o corpo e dispara no ar para trás.</li></ul><p>Movimento= Se move 2 espaços para trás.</p><ul><li><strong>Marca do Príncipe:</strong> Acertar o alvo marcado concede +1 de Mana ao atacante.</li></ul><p>Gastando 1 de Mana acerta o alvo marcado onde quer que ele esteja</p><p><strong>Passivas</strong></p><ul><li><strong>Olho de Águia:</strong> Gastando 1 de Mana, executa um disparo que sempre acerta o alvo dispensando rolagens de acerto. O disparo ainda pode ser um Crítico.</li><li><strong>Perseguir:</strong> Gastando 1 de Mana, ataca com um básico seu o mesmo alvo de um membro do esquadrão.</li><li><strong>Reposicionar:</strong> Após realizar uma ação de ataque pode mover até 2 espaços.</li></ul><p>Se mover desta forma ainda gera ataques oportunidades.</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Ghengis Khan",
+   "cargo": "",
+   "filiacao": "Guerreiros de Ghengis Khan",
+   "arma": "Vetorial (Arco)",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico Arco",
+    "system": {
+     "acerto": "3d6 + Precisão + 2",
+     "dano": "1d6 + Força + 3",
+     "alcance": "2-3-4",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um disparo com seu arco."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Olho de Águia",
+    "system": {
+     "disciplina": "",
+     "chave": "criatura.olho-de-aguia",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, executa um disparo que sempre acerta o alvo dispensando rolagens de acerto.\nEspecial: O disparo ainda pode ser um Crítico."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Perseguir",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, ataca com um básico seu, o mesmo alvo de um membro do esquadrão."
+    }
+   },
+   {
+    "type": "magia",
+    "name": "Marca do Príncipe",
+    "system": {
+     "frase": "",
+     "custo": 0,
+     "alcance": "",
+     "conjuracao": "",
+     "reacao": false,
+     "dificuldade": 0,
+     "nivel": "",
+     "ranque": "",
+     "arcano": "",
+     "efeito": "",
+     "elemento": "magico",
+     "efeitos": [],
+     "rolagens": [
+      {
+       "rotulo": "Dano",
+       "formula": "1d6 + Força + 3",
+       "unidade": ""
+      }
+     ],
+     "descricao": "Passiva: Acertar o alvo marcado concede +1 de Mana ao atacante.\nAtiva: Gastando 1 de Mana acerta o alvo marcado onde quer que ele esteja.\nDano: 1d6 + Força + 3"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Mana Shot Partida",
+    "system": {
+     "acerto": "3d6 + Precisão + 2",
+     "dano": "1d6 + Força + 3",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Se afasta do inimigo com um salto para trás e, no meio do movimento, vira o corpo e dispara no ar para trás.\nMovimento: Se move 2 espaços para trás."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Reposicionar",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Após realizar uma ação de ataque pode mover até 2 espaços.\nRevés: Se mover desta forma ainda gera ataques oportunidades."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ibi",
+  "pasta": [
+   "GM - TF",
+   "O Bando",
+   "Homens de Ghengis Khan"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 6,
+    "precisao": 6,
+    "resiliencia": 3
+   },
+   "magicos": {
+    "percepcao": 5,
+    "sabedoria": 2,
+    "disciplina": 2,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 34,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Afinidade: Espadas(Florete)</strong></li></ul><h4>Descrição</h4><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p><ul><li><strong>Ofensiva Mercurial:</strong> Quando a rodada começa, caso possua 1 de Mana, o consome para atacar um alvo adjacente. Grátis na primeira rodada.</li><li><strong>Aparo Perfeito:</strong> Usando 1 de Mana, recebe apenas metade do dano de um ataque físico corpo-a-corpo feito sobre si.</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "Homens de Ghengis Khan",
+   "ranque": "",
+   "nome": "",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "Espadas(Florete)",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico Sabre Exorcista",
+    "system": {
+     "acerto": "3d6 + Agilidade",
+     "dano": "1d6 + Precisão + 1",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com seu sabre feito de Luzimbar.\nExorcista: Ignora as habilidades passivas de Mortos-Vivos ao atacar."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Concentrar",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "tecnica",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Rola mais 2d para decidir se o próximo ataque será um crítico."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ofensiva Mercurial",
+    "system": {
+     "acerto": "3d6 + Agilidade",
+     "dano": "1d6 + Precisão + 1",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Quando a rodada começa, caso possua 1 de Mana, o consome para atacar um alvo adjacente.\nEspecial: Grátis na primeira rodada.\nExorcista: Ignora as habilidades passivas de Mortos-Vivos ao atacar."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Aparo Perfeito",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Usando 1 de Mana, recebe apenas metade do dano de um ataque físico corpo-a-corpo feito sobre si."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Sidônio",
+  "pasta": [
+   "GM - TF",
+   "O Bando",
+   "Homens de Ghengis Khan"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 2,
+    "agilidade": 3,
+    "precisao": 4,
+    "resiliencia": 2
+   },
+   "magicos": {
+    "percepcao": 4,
+    "sabedoria": 0,
+    "disciplina": 0,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 31,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 3
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Afinidade: Armas de Tiro (Arco)</strong></li></ul><h4>Descrição</h4><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p><ul><li><strong>Olho de Águia:</strong> Gastando 1 de Mana, executa um disparo que sempre acerta o alvo dispensando rolagens de acerto. O disparo ainda pode ser um Crítico.</li><li><strong>Perseguir:</strong> Gastando 1 de Mana, ataca com um básico seu o mesmo alvo de um membro do esquadrão.</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "Homens de Ghengis Khan",
+   "ranque": "",
+   "nome": "",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "Armas de Tiro (Arco)",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "arma",
+    "name": "Ataque Básico",
+    "system": {
+     "acerto": "3d6 + Precisão + 2",
+     "dano": "1d6 + Força + 3",
+     "alcance": "2-3-4",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um disparo com seu arco curto. Suas flechas possuem pontas de Luzimbar.\nExorcista: Ignora as habilidades passivas de Mortos-Vivos ao atacar."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Olho de Águia",
+    "system": {
+     "disciplina": "",
+     "chave": "criatura.olho-de-aguia",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, executa um disparo que sempre acerta o alvo dispensando rolagens de acerto.\nEspecial: O disparo ainda pode ser um Crítico."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Perseguir",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, ataca com um básico seu o mesmo alvo de um membro do esquadrão."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Adaga",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d4 + Força/2",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um golpe com sua adaga feitas de Luzimbar.\nExorcista: Ignora as habilidades passivas de Mortos-Vivos ao atacar.\nDano: 1d4 + Força/2; 1d4 + Força/2"
+    }
+   }
+  ]
+ },
+ {
+  "name": "Adad",
+  "pasta": [
+   "GM - TF",
+   "O Bando",
+   "Homens de Ghengis Khan"
+  ],
+  "jogador": false,
+  "controle": "Granblue Master",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 4,
+    "agilidade": 1,
+    "precisao": 3,
+    "resiliencia": 4
+   },
+   "magicos": {
+    "percepcao": 3,
+    "sabedoria": 2,
+    "disciplina": 1,
+    "potencia": 0
+   },
+   "energia": {
+    "value": 37,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": -2
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Arma: Espadas e Escudos</strong></li><li><strong>Classe: Templário</strong></li></ul><h4>Decrição</h4><p><strong>Habilidades</strong></p><ul><li><strong>Véu Protetor:</strong> Ergue um véu protetor de energia translucida, que possui a capacidade de negar a próximo efeito negativo simples que afetar este alvo. Assim que o efeito negativo simples é absorvido, o véu é desfeito</li></ul><p><strong>Passivas</strong></p><ul><li><strong>Cobertura Anti-Magia:</strong> <strong>Gastando 1 de Mana, protege um aliado de um ataque mágico reduzindo o dano em 3.</strong></li><li><strong>Vontade Inabalável:</strong> Aumenta passivamente sua Mente em +2.</li></ul>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "Homens de Ghengis Khan",
+   "ranque": "",
+   "nome": "",
+   "cargo": "",
+   "filiacao": "",
+   "arma": "",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "ref": {
+     "type": "magia",
+     "name": "Véu Protetor"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Espada Exorcista",
+    "system": {
+     "acerto": "3d6 + Precisão",
+     "dano": "1d8 + Força + 3",
+     "alcance": "1",
+     "critico": 3,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Manuseia sua espada para cortar o alvo feito de Luzimbar.\nExorcista: Ignora as habilidades passivas de Mortos-Vivos ao atacar."
+    }
+   },
+   {
+    "type": "tecnica",
+    "name": "Cobertura Anti Magia",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 1,
+     "recurso": "recurso",
+     "notas": "",
+     "descricao": "Nota: Gastando 1 de Mana, protege um aliado de um ataque mágico reduzindo o dano em 3."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Rosado",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "17",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "Morleniano{Plebeu}",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 2,
+    "precisao": 3,
+    "resiliencia": 2
+   },
+   "magicos": {
+    "percepcao": 1,
+    "sabedoria": 2,
+    "disciplina": 0,
+    "potencia": 1
+   },
+   "energia": {
+    "value": 31,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Rosado</li><li><strong>Idade:</strong> 17</li><li><strong>Tipo:</strong> Draconário</li><li><strong>Raça:</strong> Morleniano{Plebeu}</li><li><strong>Filiação:</strong> Gourmets de Grandurim</li><li><strong>Divindade:</strong> ???</li><li><strong>Afinidade:</strong> Machado</li></ul><h4>Descrição</h4><p>&gt; \"Originário das terras geladas de Ismirra, Rosado é um rapaz alegre, gentil e cheio de personalidade. Adora roupas fofas, acessórios delicados e tudo que considera bonito, sem se preocupar com convenções ou expectativas alheias. Apesar de sua aparência graciosa e jeito descontraído, é um guerreiro determinado, corajoso e bastante competitivo, sempre disposto a provar que delicadeza e força podem caminhar juntas. \"</p><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p><ul><li><strong>Asas Incansáveis:</strong> Uma vez por turno, depois de realizar um ataque enquanto montado, o personagem pode deslocar-se 2 espaços sem provocar ataques de oportunidade dos inimigos que atacou.</li><li><strong>Mergulho Predatório:</strong> Se o personagem percorrer pelo menos 4 espaços em direção ao alvo antes de realizar um ataque corpo a corpo, recebe +2 de dano.</li></ul><p>O bônus não se aplica a ataques realizados sem deslocamento.</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Rosado",
+   "cargo": "",
+   "filiacao": "Gourmets de Grandurim",
+   "arma": "Machado",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Asas Incansáveis",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Uma vez por turno, depois de realizar um ataque enquanto montado, o personagem pode deslocar-se 2 espaços sem provocar ataques de oportunidade dos inimigos que atacou."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Troglodita Breaker",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d10 + Força + 8",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 2,
+       "resist": "corpo",
+       "dc": "11",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Uma talhada com seu machado.\nFrágilx2: Corpo<11"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Machadinha",
+    "system": {
+     "acerto": "2d8 + Precisão",
+     "dano": "1d8 + Força",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um arremesso com sua Machadinha.\nArremessável: Essa arma pode ser arremessada a até 4 espaços. Recupera na Manutenção"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Gregório RNG+1",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d10 + Força + 6",
+     "alcance": "1-2",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 2,
+       "resist": "corpo",
+       "dc": "11",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Uma talhada com seu machado.\nFrágilx2: Corpo<11"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Machado",
+    "system": {
+     "acerto": "2d8 + Precisão + 1",
+     "dano": "2d8 + Força + 6",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Uma talhada com seu machado grande com as duas mãos.\nMergulho Predatório: Ao percorrer pelo menos 4 espaços em direção ao alvo antes de realizar um ataque corpo a corpo, recebe +2 de dano."
+    }
+   }
+  ]
+ },
+ {
+  "name": "Camille",
+  "pasta": [
+   "GM - TF",
+   "O Bando"
+  ],
+  "jogador": false,
+  "controle": "",
+  "system": {
+   "details": {
+    "alcunha": "",
+    "genero": "",
+    "idade": "17",
+    "altura": "",
+    "peso": "",
+    "divindade": "",
+    "legado": "",
+    "tipo": "Morleniano{Plebeu}",
+    "tamanho": "medio"
+   },
+   "fisicos": {
+    "forca": 3,
+    "agilidade": 2,
+    "precisao": 3,
+    "resiliencia": 2
+   },
+   "magicos": {
+    "percepcao": 1,
+    "sabedoria": 2,
+    "disciplina": 0,
+    "potencia": 1
+   },
+   "energia": {
+    "value": 31,
+    "bonus": 0
+   },
+   "mana": {
+    "value": 0,
+    "bonus": 0
+   },
+   "zodia": 0,
+   "biografia": {
+    "historia": "<h3>Ficha do Mercenário</h3><ul><li><strong>Nome:</strong> Rosado</li><li><strong>Idade:</strong> 17</li><li><strong>Tipo:</strong> Draconário</li><li><strong>Raça:</strong> Morleniano{Plebeu}</li><li><strong>Filiação:</strong> Gourmets de Grandurim</li><li><strong>Divindade:</strong> ???</li><li><strong>Afinidade:</strong> Machado</li></ul><h4>Descrição</h4><p>&gt; \"Originário das terras geladas de Ismirra, Rosado é um rapaz alegre, gentil e cheio de personalidade. Adora roupas fofas, acessórios delicados e tudo que considera bonito, sem se preocupar com convenções ou expectativas alheias. Apesar de sua aparência graciosa e jeito descontraído, é um guerreiro determinado, corajoso e bastante competitivo, sempre disposto a provar que delicadeza e força podem caminhar juntas. \"</p><p><strong>Habilidades</strong></p><p><strong>Passivas</strong></p><ul><li><strong>Asas Incansáveis:</strong> Uma vez por turno, depois de realizar um ataque enquanto montado, o personagem pode deslocar-se 2 espaços sem provocar ataques de oportunidade dos inimigos que atacou.</li><li><strong>Mergulho Predatório:</strong> Se o personagem percorrer pelo menos 4 espaços em direção ao alvo antes de realizar um ataque corpo a corpo, recebe +2 de dano.</li></ul><p>O bônus não se aplica a ataques realizados sem deslocamento.</p>",
+    "anotacoes": ""
+   }
+  },
+  "npc": {
+   "papel": "O Bando",
+   "ranque": "",
+   "nome": "Rosado",
+   "cargo": "",
+   "filiacao": "Gourmets de Grandurim",
+   "arma": "Machado",
+   "classe": "",
+   "elemento": ""
+  },
+  "items": [
+   {
+    "type": "tecnica",
+    "name": "Asas Incansáveis",
+    "system": {
+     "disciplina": "",
+     "chave": "",
+     "ranque": "",
+     "tipo": "passiva",
+     "custo": 0,
+     "recurso": "",
+     "notas": "",
+     "descricao": "Nota: Uma vez por turno, depois de realizar um ataque enquanto montado, o personagem pode deslocar-se 2 espaços sem provocar ataques de oportunidade dos inimigos que atacou."
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Troglodita Breaker",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d10 + Força + 8",
+     "alcance": "1",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 2,
+       "resist": "corpo",
+       "dc": "11",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Uma talhada com seu machado.\nFrágilx2: Corpo<11"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Machadinha",
+    "system": {
+     "acerto": "2d8 + Precisão",
+     "dano": "1d8 + Força",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Um arremesso com sua Machadinha.\nArremessável: Essa arma pode ser arremessada a até 4 espaços. Recupera na Manutenção"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Gregório RNG+1",
+    "system": {
+     "acerto": "4d4 + Precisão",
+     "dano": "1d10 + Força + 6",
+     "alcance": "1-2",
+     "critico": 4,
+     "elemento": "fisico",
+     "efeitos": [
+      {
+       "id": "fragil",
+       "n": 2,
+       "resist": "corpo",
+       "dc": "11",
+       "self": false
+      }
+     ],
+     "descricao": "Nota: Uma talhada com seu machado.\nFrágilx2: Corpo<11"
+    }
+   },
+   {
+    "type": "arma",
+    "name": "Ataque Básico Machado",
+    "system": {
+     "acerto": "2d8 + Precisão + 1",
+     "dano": "2d8 + Força + 6",
+     "alcance": "1",
+     "critico": 2,
+     "elemento": "fisico",
+     "efeitos": [],
+     "descricao": "Nota: Uma talhada com seu machado grande com as duas mãos.\nMergulho Predatório: Ao percorrer pelo menos 4 espaços em direção ao alvo antes de realizar um ataque corpo a corpo, recebe +2 de dano."
+    }
+   }
+  ]
+ }
+]
