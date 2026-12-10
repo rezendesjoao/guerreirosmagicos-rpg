@@ -16,7 +16,7 @@ import { registerWeapons } from "./weapons.mjs";
 import { registerClasses } from "./classes.mjs";
 import { registerCombat } from "./combat.mjs";
 import { registerWizard, CreationWizard } from "./criacao/wizard.mjs";
-import { registerLock } from "./criacao/lock.mjs";
+import { logItem, registerLock } from "./criacao/lock.mjs";
 import { registerTokenBorder } from "./token-borda.mjs";
 import { registerTokenBars } from "./token-barras.mjs";
 import { registerTokenActions } from "./token-acoes.mjs";
@@ -26,6 +26,7 @@ import { registerDeities } from "./divindades.mjs";
 import { registerUndo } from "./desfazer.mjs";
 import { registerMonsters } from "./monstros.mjs";
 import { registerTrade } from "./troca.mjs";
+import { registerMigrations } from "./migracao.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
@@ -45,10 +46,16 @@ class GuerreirosActor extends Actor {
 /** Weapons attack, spells are cast, everything else posts a card with its name, numbers and description. */
 class GuerreirosItem extends Item {
   async use() {
-    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "pergaminho")) return this.#useScroll();
-    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "improvisado")) return this.#useImprovised();
+    // Scrolls, improvised items and alchemy products go to the sheet's history when used (the GM reads it there)
+    const actor = this.actor, name = this.name;
+    const used = result => {
+      if ((result !== null) && (result !== false)) logItem(actor, game.i18n.format("GM.Log.itemUsed", { name }));
+      return result;
+    };
+    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "pergaminho")) return used(await this.#useScroll());
+    if ((this.type === "objeto") && this.actor && this.getFlag(SYSTEM_ID, "improvisado")) return used(await this.#useImprovised());
     // Kombuchas, perfumes, bombs, toxins and coatings: used (Ação de Movimento)
-    if (this.actor && isProduct(this)) return useProduct(this);
+    if (this.actor && isProduct(this)) return used(await useProduct(this));
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
@@ -127,6 +134,7 @@ Hooks.once("init", () => {
   registerUndo();
   registerMonsters();
   registerTrade();
+  registerMigrations();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();

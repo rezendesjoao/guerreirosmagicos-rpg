@@ -439,7 +439,7 @@ async function giveXP() {
   const r = await askParty(L("GM.Table.xp"), `<div class="form-group"><label>${L("GM.Table.xpAmount")}</label><input type="number" name="n" value="5" step="1"></div>`);
   if (!r?.actors.length || !r.n) return;
   const { log } = await import("./criacao/lock.mjs");
-  for (const a of r.actors) await log(a, F("GM.Log.xp", { n: r.n > 0 ? `+${r.n}` : r.n }), { "system.exp.livre": Math.max(0, a.system.exp.livre + r.n) });
+  for (const a of r.actors) await log(a, F("GM.Log.xp", { n: r.n > 0 ? `+${r.n}` : r.n }), { "system.exp.livre": Math.max(0, a.system.exp.livre + r.n) }, {}, "xp");
   await tell(L("GM.Table.xp"), [F("GM.Table.xpDone", { names: r.actors.map(who).join(", "), n: r.n })]);
 }
 /** A fall: 1d6 for every 3 squares, on the selected tokens. */

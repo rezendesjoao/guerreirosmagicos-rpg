@@ -118,14 +118,24 @@ async function spend(actor, key) {
   const pool = pick();
   if (!ok || !pool || (actor._source.system[group][key] !== value - 1)) return null;
   const spent = pool.gasto ? { [`system.pontosGastos.${pool.gasto}`]: actor._source.system.pontosGastos[pool.gasto] + 1 } : {};
-  await log(actor, F("GM.Log.point", { attr: label, from: values[group][key], to: value, pool: L(`GM.Points.pool.${from}`) }), { [`system.${group}.${key}`]: value, ...spent });
+  await log(actor, F("GM.Log.point", { attr: label, from: values[group][key], to: value, pool: L(`GM.Points.pool.${from}`) }), { [`system.${group}.${key}`]: value, ...spent }, {}, "atributo");
   return value;
 }
 
 /** Write a change together with its line in the history of the sheet (the last 60 are kept). */
-export function log(actor, text, changes = {}, options = {}) {
-  const lines = [...(actor.getFlag(SYSTEM_ID, "historico") ?? []), { t: Date.now(), text, user: game.user.name }].slice(-60);
+export function log(actor, text, changes = {}, options = {}, kind = null) {
+  const line = { t: Date.now(), text, user: game.user.name, ...(kind ? { k: kind } : {}) };
+  const lines = [...(actor.getFlag(SYSTEM_ID, "historico") ?? []), line].slice(-300);
   return actor.update({ ...changes, [`flags.${SYSTEM_ID}.historico`]: lines }, { gmRule: true, gmXp: true, ...options });
+}
+
+/**
+ * An item used, made, given or received goes to the history too (user's request, 2026-12-10: the GM reads it in the
+ * history window). Only characters keep it; a write on someone else's sheet is skipped (the GM's side logs that one).
+ */
+export function logItem(actor, text) {
+  if (!actor || (actor.type !== "character") || !actor.isOwner) return null;
+  return log(actor, text, {}, {}, "item").catch(() => null);
 }
 
 /**
@@ -151,6 +161,6 @@ async function refund(actor, key) {
   // Read again: a second click may have lowered it meanwhile
   if (!ok || (actor._source.system[group][key] !== from)) return null;
   const spent = back ? { [`system.pontosGastos.${back}`]: g[back] - 1 } : {};
-  await log(actor, F("GM.Log.pointBack", { attr: label, from, to: from - 1, pool: pool ? L(`GM.Points.pool.${pool}`) : L("GM.Points.creation") }), { [`system.${group}.${key}`]: from - 1, ...spent });
+  await log(actor, F("GM.Log.pointBack", { attr: label, from, to: from - 1, pool: pool ? L(`GM.Points.pool.${pool}`) : L("GM.Points.creation") }), { [`system.${group}.${key}`]: from - 1, ...spent }, {}, "atributo");
   return from - 1;
 }

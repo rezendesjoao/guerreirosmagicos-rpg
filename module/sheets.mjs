@@ -1,8 +1,9 @@
-import { ARCANOS, ATTRIBUTES, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, bySpellOrder, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { deityKey, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
 import { ingredientColor, isConsumable, productInfo } from "./alchemy.mjs";
 import { openTrade } from "./troca.mjs";
+import { HistoryWindow } from "./historico.mjs";
 import { legacyItemText } from "./legados-itens.mjs";
 import { creatureTypesView, editCreatureTypes, toggleTraining, trainingsView } from "./monstros.mjs";
 import { EFFECTS, addStacks } from "./effects.mjs";
@@ -27,6 +28,11 @@ const { TextEditor } = foundry.applications.ux;
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
 const DIR = `systems/${SYSTEM_ID}/templates`;
+/** The categories of the character's story (user's request, 2026-12-10), in order: field and icon. */
+const BIO_CATEGORIES = [
+  ["historia", "fa-scroll"], ["aparencia", "fa-user"], ["personalidade", "fa-masks-theater"],
+  ["objetivos", "fa-flag"], ["lacos", "fa-people-group"], ["anotacoes", "fa-feather"]
+];
 const signed = n => (n > 0 ? `+${n}` : (n < 0 ? `−${Math.abs(n)}` : "0"));
 
 /** Fields of an item that can be typed straight on the character sheet (data-item-field). */
@@ -116,7 +122,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       unlock: CharacterSheet.#onUnlock,
       learn: CharacterSheet.#onLearn,
       release: CharacterSheet.#onRelease,
-      drawTarot: CharacterSheet.#onDrawTarot
+      drawTarot: CharacterSheet.#onDrawTarot,
+      bioCat: CharacterSheet.#onBioCat,
+      openHistory: CharacterSheet.#onOpenHistory
     }
   };
 
@@ -148,6 +156,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return this.actor.name;
   }
 
+  /** The sheet's history, a click away in the header (the GM reads it without opening the História tab). */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    controls.unshift({ icon: "fa-solid fa-scroll", label: "GM.Log.title", action: "openHistory" });
+    return controls;
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.actor;
@@ -166,7 +181,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const attr = (key, label) => {
       const a = sys.atributos[key];
       return {
-        key, label: L(label), base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
+        key, label: L(label),
+        tip: `<strong>${L(label)}</strong><br>${L(`GM.Attr.what.${key}`)}<br><em>${F("GM.Attr.rollHint", { label: L(label) })}</em>`,
+        base: a.base, bonus: a.bonus, total: a.total, bonusText: signed(a.bonus),
         bonusTip: [a.heranca && `${L("GM.Attr.heritageBonus")}: ${signed(a.heranca)}`, a.efeito && `${L("GM.Attr.effectBonus")}: ${signed(a.efeito)}`].filter(Boolean).join(" · "),
         group: (key in PHYSICAL) ? "fisicos" : "magicos", over: a.base > CREATION.max,
         locked, step: this.isEditable && !blank,
@@ -191,7 +208,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       trainings: trainingsView(actor),
       canTrain: game.user.isGM || (actor.isOwner && !ruled),
       ruled, blank, locked, unlocked: ruled && !locked, canCreate: CreationWizard.canCreate(actor), ledger,
-      pendLinguas: pend.linguas, history: [...(actor.getFlag(SYSTEM_ID, "historico") ?? [])].reverse().map(h => ({ text: h.text, user: h.user, when: new Date(h.t).toLocaleDateString("pt-BR") })),
+      pendLinguas: pend.linguas,
+      ...(() => {
+        const h = actor.getFlag(SYSTEM_ID, "historico") ?? [];
+        const last = h.at(-1);
+        return { historyCount: h.length, historyLast: last ? `${new Date(last.t).toLocaleDateString("pt-BR")} · ${last.text}` : "" };
+      })(),
       fruits: itemsOf("fruto").map(f => ({ id: f.id, name: f.name, img: f.img, label: fruitLabel(f) })),
       xpAdjust: game.user.isGM && ruled && !blank,
       freeXp: !locked || (ruled && game.settings.get(SYSTEM_ID, "jogadoresExp")),
@@ -211,7 +233,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       totals: sys.totais,
       points: sys.pontos,
       creation: CREATION,
-      derived: Object.entries(DERIVED).map(([key, d]) => ({ key, label: L(d.label), formula: d.formula, value: sys.derivados[key], rolls: key !== "defesa" })),
+      derived: Object.entries(DERIVED).map(([key, d]) => ({
+        key, label: L(d.label), formula: d.formula, value: sys.derivados[key], rolls: key !== "defesa",
+        tip: `<strong>${L(d.label)}</strong> (${d.formula})<br>${L(`GM.Attr.what.${key}`)}${(key !== "defesa") ? `<br><em>${F("GM.Attr.rollHint", { label: L(d.label) })}</em>` : ""}`
+      })),
       defesa: sys.derivados.defesa,
       destinies: [{ key: "a", num: "I", ...sys.destinos.a }, { key: "b", num: "II", ...sys.destinos.b }],
       heritage: heritage && { id: heritage.id, name: heritage.name, img: heritage.img, chave: heritage.system.chave, chosen: heritage.system.escolha.chosen, choiceLabel: heritage.system.escolha.label },
@@ -240,7 +265,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       isGM: game.user.isGM,
       effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
-      magics: itemsOf("magia").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, tip: spellTip(m) })),
+      // By arcano, in the table's order, each arcano under its own heading (user's request, 2026-12-10)
+      magics: itemsOf("magia").sort(bySpellOrder).map((m, i, all) => ({
+        id: m.id, name: m.name, img: m.img, system: m.system, tip: spellTip(m),
+        head: (all[i - 1]?.system.arcano !== m.system.arcano) ? (ARCANOS[m.system.arcano]?.label ?? L("GM.Magic.noArcano")) : null
+      })),
       ...(() => {
         // The inventory in two: consumables and key items (user's request, 2026-12-08)
         const rows = itemsOf("objeto").map(o => {
@@ -253,7 +282,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         });
         return { objects: rows, consumables: rows.filter(r => r.consumable), keyItems: rows.filter(r => !r.consumable), trade: this.actor.type === "character" };
       })(),
-      bio: { historia: await enrich(sys.biografia.historia), anotacoes: await enrich(sys.biografia.anotacoes) }
+      bioCats: await Promise.all(BIO_CATEGORIES.map(async ([key, icon]) => {
+        const source = actor._source.system.biografia?.[key] ?? "";
+        return {
+          key, icon, source, html: await enrich(sys.biografia[key]), label: L(`GM.Bio.${key}`), hint: L(`GM.Bio.hint.${key}`),
+          filled: !!String(source).replace(/<[^>]+>/g, "").trim(), on: key === (this._bioCat ?? "historia")
+        };
+      }))
     });
     return context;
   }
@@ -432,7 +467,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if ((to === null) || (to === undefined) || (to === "")) return null;
     const value = Math.max(0, Math.round(Number(to)) || 0);
     if (value === actor._source.system.exp.livre) return null;
-    return log(actor, F("GM.Log.xpSet", { from, to: value }), { "system.exp.livre": value }, { gmRule: true, gmXp: true });
+    return log(actor, F("GM.Log.xpSet", { from, to: value }), { "system.exp.livre": value }, { gmRule: true, gmXp: true }, "xp");
   }
 
   static #onPickTechnique(event, target) {
@@ -497,6 +532,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   /** A card of the Tarôs do Destino fills the first empty destiny. */
+  /** The story's categories: one page at a time, without a render (an open editor stays as it is). */
+  static #onBioCat(event, target) {
+    this._bioCat = target.dataset.cat;
+    const root = target.closest(".gm-bio");
+    root?.querySelectorAll(".gm-bio__cat").forEach(b => b.classList.toggle("on", b === target));
+    root?.querySelectorAll(".gm-bio__page").forEach(p => p.classList.toggle("on", p.dataset.cat === this._bioCat));
+  }
+
+  static #onOpenHistory() {
+    return HistoryWindow.open(this.actor);
+  }
+
   static async #onDrawTarot() {
     const pack = game.packs.get(`${SYSTEM_ID}.tabelas`);
     const entry = pack && (await pack.getIndex()).find(e => e.name === L("GM.Destiny.tarotTable"));

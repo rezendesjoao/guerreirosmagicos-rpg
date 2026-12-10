@@ -45,7 +45,7 @@ const FIXES = [
   [/Ao usar a postura defensiva/g, "Ao usar a Postura Defensiva"], [/Técnica - ! PEV/g, "Técnica • 1 PEV"],
   [/Criar e é uma/g, "Criar é uma"], [/Aplica 3xSono ao na área/g, "Aplica ×3 Sono na área"], [/Músical/g, "Musical"],
   [/(\d)x ?([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{L}-]+)/gu, "×$1 $2"], [/x(\d) ?([A-ZÁÉÍÓÚÂÊÔÃÕÇ][\p{L}-]+)/gu, "×$1 $2"],
-  [/×(\d) Quebra\b/g, "×$1 Quebrado"], [/ {2,}/g, " "]
+  [/×(\d) Quebra\b/g, "×$1 Quebrado"], [/igual a metade da sua \*{0,2}Reação\*{0,2}/g, "igual à metade da sua Agilidade"], [/ {2,}/g, " "]
 ];
 const fix = s => FIXES.reduce((t, [a, b]) => t.replace(a, b), s).trim();
 

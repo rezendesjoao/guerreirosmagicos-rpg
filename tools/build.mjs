@@ -220,11 +220,13 @@ const FOUNDRY_PUBLIC = "C:/Users/Administrador/AppData/Local/Programs/Foundry Vi
 const exists = p => !fs.existsSync(FOUNDRY_PUBLIC) || fs.existsSync(path.join(FOUNDRY_PUBLIC, p));
 
 // Spells: a folder per Maestria discipline, a folder per Arcano inside it
+// In the order spells are always listed (user's request, 2026-12-10)
 const ARCANOS = {
-  sol: ["Sol", "Cósmica"], lua: ["Lua", "Cósmica"], estrela: ["Estrela", "Cósmica"],
-  ceu: ["Céu", "Criação"], agua: ["Água", "Criação"], terra: ["Terra", "Criação"],
-  ruina: ["Ruína", "Energia"], cura: ["Cura", "Energia"], protecao: ["Proteção", "Energia"], proibida: ["Proibida", "Proibida"]
+  ruina: ["Arcana", "Energia"], cura: ["Cura", "Energia"], protecao: ["Proteção", "Energia"], sol: ["Sol", "Cósmica"],
+  ceu: ["Céu", "Criação"], terra: ["Terra", "Criação"], agua: ["Água", "Criação"], lua: ["Lua", "Cósmica"],
+  estrela: ["Estrela", "Cósmica"], proibida: ["Proibida", "Proibida"]
 };
+const arcSort = key => { const i = Object.keys(ARCANOS).indexOf(key); return ((i < 0) ? 99 : i + 1) * 1000; };
 const magiaDocs = [];
 const folders = new Map();
 const folder = (key, name, parent, sort) => {
@@ -234,11 +236,10 @@ const folder = (key, name, parent, sort) => {
   magiaDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "a", sort, color: null, flags: {} });
   return fid;
 };
-const DISC_ORDER = ["Energia", "Criação", "Cósmica", "Proibida"];
+// A folder per arcano, in the order of ARCANOS (user's request, 2026-12-10: Arcana, Cura, Proteção, Sol, Céu…)
 for (const m of read("magias.json")) {
-  const [arcLabel, disc] = ARCANOS[m.arcano] ?? ["Sem Arcano", "Outras"];
-  const dfid = folder(`d:${disc}`, disc, null, (DISC_ORDER.indexOf(disc) + 1) * 1000);
-  const afid = folder(`a:${m.arcano}`, arcLabel, dfid, 0);
+  const [arcLabel] = ARCANOS[m.arcano] ?? ["Sem Arcano"];
+  const afid = folder(`a:${m.arcano}`, arcLabel, null, arcSort(m.arcano));
   const mid = id(`magia:${m.name === "Barreira Mágica" ? "Barreira" : m.name}`);
   magiaDocs.push({
     _id: mid, _key: `!items!${mid}`, name: m.name, type: "magia", img: spellIcon(m.name === "Barreira Mágica" ? "Barreira" : m.name, m), folder: afid, sort: 0,
@@ -613,7 +614,7 @@ for (const m of read("magias.json")) {
   if (!grimFolders.has(arc)) {
     const fid = id(`folder:grimorios:${arc}`);
     grimFolders.set(arc, fid);
-    grimorioDocs.push({ _id: fid, _key: `!folders!${fid}`, name: arc, type: "Item", folder: null, sorting: "a", sort: 0, color: null, flags: {} });
+    grimorioDocs.push({ _id: fid, _key: `!folders!${fid}`, name: arc, type: "Item", folder: null, sorting: "a", sort: arcSort(m.arcano), color: null, flags: {} });
   }
   const gid = id(`grimorio:${m.name}`);
   grimorioDocs.push({

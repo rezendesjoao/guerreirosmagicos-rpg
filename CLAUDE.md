@@ -60,6 +60,21 @@ ortografia corrigida.
   Proibidas, `ctx.negative` e descanso; dreno de vida de vampiro (se passar por applyHealing) também fere; o segundo
   "Montaria" da lista do usuário (bilhetes e objetos leves) virou "Mensageiro"; Réptil sem regra mecânica (o texto não deu).
 
+## Pedido de 2026-12-10 (1.5.0)
+- História: `system.biografia` ganhou `aparencia`, `personalidade`, `objetivos`, `lacos` (`BIO_CATEGORIES` em sheets.mjs;
+  troca de página sem render, `_bioCat`). Histórico: `module/historico.mjs` (`HistoryWindow`, `LOG_KINDS`, `logKind` lê
+  linhas antigas pelo texto); `log(actor, text, changes, options, kind)` grava `k`; `logItem` (lock.mjs) para itens
+  usados (`GuerreirosItem.use`), fabricados (`craftAtBench`) e trocados (`tradeGive`). Guarda 300 linhas.
+- Arcanos: `ARCANOS` em config.mjs na ordem pedida, `bySpellOrder`/`arcanoRank`; `ruina` aparece como "Arcana" (palavra
+  do usuário). Compêndios magias/grimórios com pasta por arcano no topo (`arcSort` no build) e modo manual de ordenação
+  posto em `core.collectionSortingModes` (migracao.mjs).
+- Migrações: `module/migracao.mjs` (configuração `migracao`, passos por versão) — Erudito→Pesquisador (legado),
+  texto do Aparar, Selvageria Lupina sem a restrição (também tirada do `canCast`), nomes de perfumes/bombas
+  (`productName`/`renameOldProducts` em alchemy.mjs). A técnica "Erudito" (Conhecimento B) continua com esse nome.
+- Manobras: `maneuverInfo`/`maneuverTip` em maneuvers.mjs; cartão novo em `useManeuver` (rolls.mjs).
+- Atributos: `GM.Attr.what.<chave>` (textos MEUS, tirados do que a ficha calcula). Opções e menu ⋮ brancos em
+  guerreiros.css (o ContextMenu do cabeçalho mora dentro da janela e herdava a tinta da ficha).
+
 ## Pedido de 2026-12-08 (1.4.0) — segunda metade do `Downloads/o_que_fazer_gm.txt`
 - Manutenção = fase entre rodadas: `GuerreirosCombat.nextRound` sobe a rodada com `turn: null` (`inMaintenance` em
   combat.mjs); o hook de rodada nova roda a `maintenance` como antes; sair = `nextTurn` (turno 0 da mesma rodada).

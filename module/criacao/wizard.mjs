@@ -678,7 +678,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       "system.destinos": { a: card(0), b: card(1) }, "system.biografia.historia": historia,
       "system.zodia": setting("criacaoZodia") + (legacy.system.zodia || 0), "system.capital": type.system.capital ? { value: 1, max: 1 } : { value: 0, max: 0 },
       [`flags.${SYSTEM_ID}.criacao`]: { versao: game.system.version, quando: Date.now(), quem: game.user.name },
-      [`flags.${SYSTEM_ID}.historico`]: [{ t: Date.now(), user: game.user.name, text: WF("log", { xp: setting("criacaoExp") }) }],
+      [`flags.${SYSTEM_ID}.historico`]: [{ t: Date.now(), user: game.user.name, k: "criacao", text: WF("log", { xp: setting("criacaoExp") }) }],
       ...((d.herancaNome === "Eranko") ? { [`flags.${SYSTEM_ID}.sentidos`]: [...d.sentidos] } : {})
     }, rule());
     await actor.createEmbeddedDocuments("Item", items, rule());

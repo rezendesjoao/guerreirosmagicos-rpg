@@ -5,7 +5,7 @@
  * of the sheet does (`item.use()`, `unarmed`, `grapple`). Only the actor's owners (and the GM) see it. It takes the
  * place of Foundry's macro hotbar, which styles/token-acoes.css hides (user's request, 2026-12-07).
  */
-import { SYSTEM_ID } from "./config.mjs";
+import { SYSTEM_ID, bySpellOrder } from "./config.mjs";
 import { grapple, unarmed } from "./combat.mjs";
 import { maneuversView } from "./maneuvers.mjs";
 import { techniquesView } from "./masteries.mjs";
@@ -52,7 +52,7 @@ async function groupsOf(actor) {
     { action: "unarmed", name: L("GM.Grab.unarmed"), img: "icons/skills/melee/unarmed-punch-fist-blue.webp", tip: "1d4 + Força" },
     { action: "grapple", name: L("GM.Grab.title"), img: "icons/skills/melee/hand-grip-staff-blue.webp", tip: L("GM.TokenActions.grappleTip") }
   ];
-  const spells = items("magia").map(m => ({
+  const spells = items("magia").sort(bySpellOrder).map(m => ({
     action: "item", id: m.id, name: m.name, img: m.img, cls: `gm-arc gm-arc--${m.system.arcano}`, html: true, tipClass: "gm-spell-tip",
     tip: `${spellTip(m)}<hr><small>${L("GM.TokenActions.rightChat")}</small>`
   }));
@@ -67,7 +67,7 @@ async function groupsOf(actor) {
   }));
   const maneuvers = (await maneuversView(actor)).flatMap(g => g.list).map(m => ({
     action: "item", id: m.id, name: m.name, img: actor.items.get(m.id)?.img, cls: [m.armed && "is-armed", m.poor && "is-poor"].filter(Boolean).join(" "),
-    tip: [`${m.cost} Mana`, plain(m.short)].filter(Boolean).join(" · ")
+    tip: m.tip, html: true
   }));
   // Usar item: the consumables (alchemy products, scrolls, improvised items), the alchemy bench and the Areia Divina
   const usable = items("objeto").filter(o => isProduct(o) || o.getFlag(SYSTEM_ID, "pergaminho") || o.getFlag(SYSTEM_ID, "improvisado")).map(o => ({

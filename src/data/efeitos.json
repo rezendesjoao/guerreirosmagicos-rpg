@@ -673,7 +673,7 @@
    "kind": "neg",
    "mods": {},
    "icon": "icons/magic/unholy/strike-body-life-soul-purple.webp",
-   "html": "<p>A energia vital do alvo é corrompida: a cada acúmulo, os efeitos de cura que ele recebe são reduzidos em 5 pontos (Regeneração inclusive). Dura uma rodada por acúmulo. Comumente associado à Ruína.</p>"
+   "html": "<p>A energia vital do alvo é corrompida: a cada acúmulo, os efeitos de cura que ele recebe são reduzidos em 5 pontos (Regeneração inclusive). Dura uma rodada por acúmulo. Comumente associado às magias Arcanas.</p>"
   },
   {
    "id": "derrubado",

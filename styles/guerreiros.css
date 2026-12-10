@@ -694,13 +694,30 @@
 .gm-character .gm-slots__extra { margin-left: 6px; font-size: 11px; color: var(--gm-ink-3); }
 .guerreirosmagicos.gm-character .gm-slots__extra input { width: 26px; font-size: 12px; }
 
-/* HISTÓRIA */
-.gm-character .gm-historia { display: flex; flex-direction: column; }
-.gm-character .gm-texts { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 16px; min-height: 0; }
-.gm-character .gm-text { display: flex; flex-direction: column; min-height: 220px; }
-.gm-character .gm-text prose-mirror {
+/* HISTÓRIA (2026-12-10): the story in categories — a list at the left, one page at a time; the history in a window */
+.gm-character .gm-historia { display: flex; flex-direction: column; gap: 10px; }
+.gm-character .gm-bio { flex: 1; display: grid; grid-template-columns: 200px 1fr; gap: 14px; min-height: 0; }
+.gm-character .gm-bio__cats { display: flex; flex-direction: column; gap: 4px; }
+.guerreirosmagicos.gm-character .gm-bio__cat {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; border: 1px solid var(--gm-hair);
+  border-radius: 8px; background: #ffffffa0; color: var(--gm-ink-2); font: 600 12px var(--gm-caps); letter-spacing: .02em;
+  text-align: left; cursor: pointer; white-space: nowrap;
+}
+.guerreirosmagicos.gm-character .gm-bio__cat i { width: 16px; text-align: center; color: var(--gm-sky); }
+.guerreirosmagicos.gm-character .gm-bio__cat span { flex: 1; }
+.guerreirosmagicos.gm-character .gm-bio__cat em { font-style: normal; color: var(--gm-gold); font-size: 11px; }
+.guerreirosmagicos.gm-character .gm-bio__cat:hover { background: var(--gm-sky-pale); }
+.guerreirosmagicos.gm-character .gm-bio__cat.on { background: linear-gradient(135deg, var(--gm-sky-deep), var(--gm-violet)); border-color: transparent; color: #fff; }
+.guerreirosmagicos.gm-character .gm-bio__cat.on i { color: #fff; }
+.gm-character .gm-bio__pages { display: flex; flex-direction: column; min-height: 0; }
+.gm-character .gm-bio__page { display: none; flex: 1; flex-direction: column; min-height: 0; }
+.gm-character .gm-bio__page.on { display: flex; }
+.gm-character .gm-bio__page .gm-head h3 i { color: var(--gm-sky); margin-right: 4px; }
+.gm-character .gm-bio__hint { margin: 0 0 6px; color: var(--gm-ink-3); font-size: 12.5px; font-style: italic; }
+.gm-character .gm-bio__none { color: var(--gm-ink-3); }
+.gm-character .gm-bio__page prose-mirror, .gm-character .gm-bio__page .gm-prose {
   flex: 1;
-  min-height: 160px;
+  min-height: 300px;
   padding: 6px 10px;
   border-radius: 8px;
   background: #ffffffb0;
@@ -708,6 +725,27 @@
   font-size: 13.5px;
   line-height: 1.5;
 }
+.gm-character .gm-bio__log { display: flex; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid var(--gm-hair); }
+.guerreirosmagicos.gm-character .gm-bio__log button {
+  width: auto; flex: none; padding: 6px 16px; border: 0; border-radius: 16px; background: var(--gm-violet); color: #fff;
+  font: 600 13px var(--gm-caps); letter-spacing: .03em; cursor: pointer;
+}
+.guerreirosmagicos.gm-character .gm-bio__log button small { margin-left: 4px; padding: 0 7px; border-radius: 9px; background: #ffffff33; }
+.gm-character .gm-bio__last { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gm-ink-3); font-size: 12.5px; }
+
+/* The history window */
+.gm-history .window-content { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: linear-gradient(180deg, var(--gm-frost), var(--gm-crystal)); color: var(--gm-ink); font-family: var(--gm-serif); }
+.gm-history__filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.gm-history .gm-history__chip { flex: none; width: auto; padding: 3px 10px; border: 1px solid color-mix(in srgb, var(--k) 45%, transparent); border-radius: 14px; background: #fff; color: var(--k); font: 600 12px var(--gm-caps); cursor: pointer; }
+.gm-history .gm-history__chip small { margin-left: 3px; opacity: .75; }
+.gm-history .gm-history__chip.on { background: var(--k); color: #fff; }
+.gm-history__list { flex: 1; overflow-y: auto; padding-right: 4px; }
+.gm-history__day h4 { position: sticky; top: 0; margin: 8px 0 4px; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--gm-crystal-2); color: var(--gm-ink-2); font: 600 12px var(--gm-caps); text-transform: capitalize; }
+.gm-history__day ol { margin: 0; padding: 0; list-style: none; }
+.gm-history__day li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 8px; padding: 5px 4px; border-bottom: 1px solid var(--gm-hair); font-size: 13.5px; }
+.gm-history__icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in srgb, var(--k) 15%, #fff); color: var(--k); font-size: 11px; }
+.gm-history__meta { color: var(--gm-ink-3); font-size: 11.5px; white-space: nowrap; }
+.gm-history__empty { color: var(--gm-ink-3); font-style: italic; text-align: center; margin-top: 30px; }
 
 /* =====================================================================================================
    Ficha de item
@@ -910,7 +948,10 @@
 
 /* O tamanho, no céu do cabeçalho */
 .guerreirosmagicos.gm-character .gm-hero select { width: auto; padding: 0 2px; font-size: 13px; color: #fff; background: transparent; cursor: pointer; }
-.guerreirosmagicos.gm-character .gm-hero select option { color: var(--gm-ink); background: #fff; }
+/* The options of every list in the sheets and dialogs: white letters on the night sky (user's request, 2026-12-10) */
+.guerreirosmagicos select option, .guerreirosmagicos select optgroup,
+.guerreirosmagicos.gm-character .gm-hero select option { color: #fff; background: var(--gm-sky-night); }
+.guerreirosmagicos select option:checked { color: #fff; background: var(--gm-sky-deep); }
 
 /* Texto sem edição (compêndio bloqueado, quem só observa) */
 .guerreirosmagicos .gm-prose { min-height: 120px; padding: 6px 10px; border-radius: 6px; background: #ffffffb0; box-shadow: inset 0 0 0 1px var(--gm-hair); font-size: 13px; line-height: 1.45; }
@@ -1062,8 +1103,6 @@
 .gm-character .gm-fruits span { flex: 1; }
 .gm-character .gm-fruits small { display: block; color: var(--gm-ink-3); }
 .guerreirosmagicos.gm-character .gm-fruits button { width: auto; padding: 4px 14px; border: 0; border-radius: 14px; background: var(--gm-violet); color: #fff; }
-.gm-character .gm-log { margin: 0; padding: 0 0 10px; list-style: none; font-size: 13px; }
-.gm-character .gm-log small { color: var(--gm-ink-3); margin-right: 6px; }
 
 /* Arsenal (2026-12-07): the properties of a weapon as chips; their rules text only on hover */
 .gm-character .gm-props { display: flex; flex-wrap: wrap; gap: 3px 4px; align-items: center; min-width: 0; }
@@ -1186,3 +1225,18 @@
 .gm-trade__list { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; margin: 6px 0; }
 .gm-trade__row { display: grid; grid-template-columns: 28px 1fr 64px; align-items: center; gap: 8px; }
 .gm-trade__row img { width: 28px; height: 28px; border: 0; border-radius: 4px; }
+
+/* Spells under the heading of their arcano, in the table's order (2026-12-10) */
+.gm-character .gm-table--magics .gm-arc-head { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; padding: 0 4px; color: color-mix(in srgb, var(--arc) 70%, var(--gm-ink)); font: 700 12px var(--gm-caps); letter-spacing: .08em; text-transform: uppercase; }
+.gm-character .gm-table--magics .gm-arc-head::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--arc); box-shadow: 0 0 6px var(--arc); }
+.gm-character .gm-table--magics .gm-arc-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--arc) 60%, transparent), transparent); }
+
+/* The options menus opened inside a sheet (the ⋮ of the header, right clicks): they live inside the window and took the
+   navy ink of the sheet over Foundry's dark menu; white letters (user's request, 2026-12-10) */
+.application.guerreirosmagicos #context-menu,
+.application.guerreirosmagicos #context-menu :is(.context-item, .context-item a, .context-item span, .context-item i, li) { color: #fff; }
+.application.guerreirosmagicos #context-menu .context-item:hover { color: #fff; text-shadow: 0 0 6px #9fd0ff88; }
+
+/* What an attribute is for, on hover (2026-12-10) */
+#tooltip.gm-attr-tip { max-width: 300px; text-align: left; line-height: 1.4; font-size: 13px; }
+#tooltip.gm-attr-tip em { opacity: .8; font-size: 12px; }

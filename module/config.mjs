@@ -61,18 +61,30 @@ export const ACCIDENTS = [
 ];
 
 /** Arcanos of magic, and the Maestria discipline each belongs to. */
+// In the order spells are always listed (user's request, 2026-12-10): Arcana (the key stays `ruina`), Cura, Proteção,
+// Sol, Céu, Terra, Água, Lua, Estrela, Proibida.
 export const ARCANOS = {
-  sol: { label: "Sol", disciplina: "cosmica" },
-  lua: { label: "Lua", disciplina: "cosmica" },
-  estrela: { label: "Estrela", disciplina: "cosmica" },
-  ceu: { label: "Céu", disciplina: "criacao" },
-  agua: { label: "Água", disciplina: "criacao" },
-  terra: { label: "Terra", disciplina: "criacao" },
-  ruina: { label: "Ruína", disciplina: "energia" },
+  ruina: { label: "Arcana", disciplina: "energia" },
   cura: { label: "Cura", disciplina: "energia" },
   protecao: { label: "Proteção", disciplina: "energia" },
+  sol: { label: "Sol", disciplina: "cosmica" },
+  ceu: { label: "Céu", disciplina: "criacao" },
+  terra: { label: "Terra", disciplina: "criacao" },
+  agua: { label: "Água", disciplina: "criacao" },
+  lua: { label: "Lua", disciplina: "cosmica" },
+  estrela: { label: "Estrela", disciplina: "cosmica" },
   proibida: { label: "Proibida", disciplina: "proibida" }
 };
+const ARCANO_ORDER = Object.keys(ARCANOS);
+const RANK_ORDER = ["F", "E", "D", "C", "B", "A", "S"];
+/** Where an arcano goes in the lists (one without arcano, last). */
+export const arcanoRank = key => { const i = ARCANO_ORDER.indexOf(key); return (i < 0) ? ARCANO_ORDER.length : i; };
+/** Sort spells (items, or plain { arcano, ranque, name }): by arcano in that order, then rank, then name. */
+export function bySpellOrder(a, b) {
+  const arc = x => x?.system?.arcano ?? x?.arcano ?? "";
+  const rank = x => RANK_ORDER.indexOf(x?.system?.ranque ?? x?.ranque ?? "");
+  return (arcanoRank(arc(a)) - arcanoRank(arc(b))) || (rank(a) - rank(b)) || String(a?.name ?? "").localeCompare(String(b?.name ?? ""));
+}
 
 /** Weapons: categories, the materials that make them. */
 export const WEAPON_CATEGORIES = { "": "—", leve: "Leve", media: "Média", pesada: "Pesada" };

@@ -38,6 +38,7 @@
       <span></span><span>{{localize "GM.Item.nome"}}</span><span data-tooltip="{{localize 'GM.Magic.custoTip'}}">{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Magic.conjuracao"}}</span><span>{{localize "GM.Magic.alcance"}}</span><span data-tooltip="{{localize 'GM.Magic.dificuldadeTip'}}">{{localize "GM.Magic.dificuldadeShort"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span>{{localize "GM.Magic.arcano"}}</span><span></span>
     </div>
     {{#each magics as |m|}}
+    {{#if m.head}}<div class="gm-arc-head gm-arc gm-arc--{{m.system.arcano}}"><span>{{m.head}}</span></div>{{/if}}
     <div class="gm-table__row gm-item gm-arc gm-arc--{{m.system.arcano}}" data-item-id="{{m.id}}">
       <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Magic.cast'}}"><img src="{{m.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}" data-tooltip="{{m.tip}}" data-tooltip-class="gm-spell-tip" data-tooltip-direction="UP">

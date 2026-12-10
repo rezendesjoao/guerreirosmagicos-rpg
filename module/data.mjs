@@ -136,7 +136,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       exp: new SchemaField({ livre: int(0, { min: 0 }), ...Object.fromEntries(Object.keys(DISCIPLINE_NAMES).map(k => [k, int(0, { min: 0 })])) }),
       areia: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
       zodia: int(0),
-      biografia: new SchemaField({ historia: new HTMLField(), anotacoes: new HTMLField() })
+      biografia: new SchemaField({ aparencia: new HTMLField(), personalidade: new HTMLField(), historia: new HTMLField(), objetivos: new HTMLField(), lacos: new HTMLField(), anotacoes: new HTMLField() })
     };
   }
 

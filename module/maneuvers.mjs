@@ -36,6 +36,17 @@ const ARMED = ["poderoso", "acurado", "fatal", "canalizar", "explosao", "cascave
 /** Maneuvers used only as a reaction on a chat card. */
 const CARD_ONLY = ["interpor", "ignorar"];
 
+/**
+ * How a maneuver works, for its card and tooltip (2026-12-10): `kind` is "armed" (waits for the next strike, spell or
+ * test), "reaction" (answers someone else's action), "card" (a button on another card) or "now" (happens at once).
+ */
+export function maneuverInfo(item) {
+  const key = keyOf(item);
+  const kind = ARMED.includes(key) ? "armed" : (CARD_ONLY.includes(key) ? "card" : (["contra", "relampago"].includes(key) ? "reaction" : "now"));
+  const short = key ? game.i18n.localize(`GM.Maneuver.tip.${key}`).replace(/^[^(]*\(|\)$/g, "") : "";
+  return { key, kind, short, stacks: ["poderoso", "acurado", "fatal", "canalizar", "explosao"].includes(key) };
+}
+
 /* -------------------------------------------- */
 /*  Armed maneuvers                             */
 /* -------------------------------------------- */
@@ -259,9 +270,11 @@ export async function maneuversView(actor) {
   for (const item of actor.items.filter(i => i.type === "manobra").sort((a, b) => (a.system.custo - b.system.custo) || a.name.localeCompare(b.name))) {
     const key = keyOf(item);
     const pending = (key === "iniciativa" && actor.getFlag(SYSTEM_ID, "iniciativa")) ? 1 : ((key === "postura" && actor.getFlag(SYSTEM_ID, "postura")) ? 1 : (armed[key] ?? 0));
+    const short = key ? L(`GM.Maneuver.tip.${key}`) : (item.system.descricao ?? "");
     (groups[item.system.grupo] ?? groups[""]).push({
-      id: item.id, name: item.name, cost: item.system.custo, armed: pending, short: key ? L(`GM.Maneuver.tip.${key}`) : (item.system.descricao ?? ""),
-      reaction: CARD_ONLY.includes(key) || key === "contra" || key === "relampago", poor: item.system.custo > mana
+      id: item.id, name: item.name, cost: item.system.custo, armed: pending, short,
+      reaction: CARD_ONLY.includes(key) || key === "contra" || key === "relampago", poor: item.system.custo > mana,
+      tip: maneuverTip(item, { mana, armed: pending })
     });
   }
   return Object.entries(groups).filter(([, list]) => list.length).map(([g, list]) => ({ group: g, label: g ? CONFIG.GM.MANEUVER_GROUPS[g] : "—", list }));
@@ -270,6 +283,29 @@ export async function maneuversView(actor) {
 /* -------------------------------------------- */
 /*  Triggers                                    */
 /* -------------------------------------------- */
+
+/**
+ * The hover window of a maneuver, in the shape of the attack preview (user's request, 2026-12-10): cost, group and how
+ * it works, the Mana you have and what is left after it, whether it is armed, and what it does.
+ */
+export function maneuverTip(item, { mana = 0, armed = 0 } = {}) {
+  const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
+  const info = maneuverInfo(item);
+  const cost = item.system.custo ?? 0;
+  const group = item.system.grupo ? (CONFIG.GM.MANEUVER_GROUPS[item.system.grupo] ?? "") : "";
+  const poor = cost > mana;
+  const head = [
+    `<strong>${esc(item.name)}</strong>`,
+    `${L("GM.Magic.custo")}: ${cost} ${L("GM.Pool.manaShort")}${group ? ` · ${esc(group)}` : ""}`,
+    `${L("GM.Maneuver.uso")}: ${L(`GM.Maneuver.kind.${info.kind}`)}${(item.system.acumulavel || info.stacks) ? ` · ${L("GM.Maneuver.acumulavel")}` : ""}`
+  ];
+  const rows = [
+    `<li class="${poor ? "is-off" : "is-good"}">${poor ? game.i18n.format("GM.Maneuver.manaShort", { n: cost - mana }) : `${game.i18n.format("GM.Maneuver.manaHave", { n: mana })} → <b>${mana - cost}</b>`}</li>`,
+    armed ? `<li class="is-hard"><b>${game.i18n.format("GM.Maneuver.armedNow", { n: armed })}</b></li>` : ""
+  ].join("");
+  const what = info.short || String(item.system.descricao ?? "").replace(/<[^>]+>/g, " ").trim();
+  return `<div class="gm-preview">${head.join("<br>")}<ul>${rows}</ul>${what ? `<p class="gm-preview__what">${esc(what)}</p>` : ""}<p><small>${L("GM.Maneuver.clickUse")}</small></p></div>`;
+}
 
 /** Every sheet has the Mana maneuvers (user's request, 2026-12-08): the missing ones come from the compendium. */
 export async function ensureManeuvers(actor) {

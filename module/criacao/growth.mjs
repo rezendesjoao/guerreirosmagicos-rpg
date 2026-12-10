@@ -56,7 +56,7 @@ async function raise(actor, key) {
   const from = sys.maestria[key];
   await log(actor, F("GM.Log.rank", { disc: name, from, to: nr.grade, cost: nr.missing }), {
     "system.exp.livre": sys.exp.livre - nr.missing, [`system.exp.${key}`]: 0, [`system.maestria.${key}`]: nr.grade
-  }, { gmGrow: true });
+  }, { gmGrow: true }, "maestria");
   await tell(actor, name, F("GM.XP.up", { name: `<strong>${escape(actor.name)}</strong>`, disc: name, from, to: nr.grade }));
   await openNext(actor, key);
   return nr.grade;
@@ -85,7 +85,7 @@ async function eat(actor, item) {
   await item.delete({ gmRule: true });
   const change = (ponto === "maestria") ? { "system.exp.livre": actor.system.exp.livre + Math.max(1, quantia) }
     : (() => { const k = { fisico: "fisicos", mental: "mentais", livre: "livres" }[ponto] ?? "livres"; return { [`system.pontosExtra.${k}`]: actor.system.pontosExtra[k] + 1 }; })();
-  await log(actor, F("GM.Log.fruit", { fruit: item.name, point: fruitLabel(item) }), change);
+  await log(actor, F("GM.Log.fruit", { fruit: item.name, point: fruitLabel(item) }), change, {}, "atributo");
   return tell(actor, item.name, F("GM.Fruit.eaten", { name: `<strong>${escape(actor.name)}</strong>`, point: fruitLabel(item) }));
 }
 export const fruitLabel = item => ((item.system.ponto === "maestria") ? F("GM.Fruit.maestriaN", { n: item.system.quantia }) : L(FRUITS[item.system.ponto]));
@@ -163,7 +163,7 @@ export class TechniquePicker extends HandlebarsApplicationMixin(ApplicationV2) {
     await this.close({ animate: false });
     await this.actor.createEmbeddedDocuments("Item", chosen.map(t => this.magia ? pickedSpell(t) : fromPack(t.doc)), { gmRule: true });
     const names = chosen.map(t => t.name).join(", ");
-    await log(this.actor, F("GM.Log.learn", { names, disc: (this.ranque === "lingua") ? L("GM.Pick.linguas") : `${DISCIPLINE_NAMES[this.disciplina]} ${this.ranque}` }));
+    await log(this.actor, F("GM.Log.learn", { names, disc: (this.ranque === "lingua") ? L("GM.Pick.linguas") : `${DISCIPLINE_NAMES[this.disciplina]} ${this.ranque}` }), {}, {}, "maestria");
     await tell(this.actor, L(this.magia ? "GM.Pick.learnedSpell" : "GM.Pick.learned"), `<strong>${escape(this.actor.name)}</strong>: ${escape(names)}`);
     return (this.ranque === "lingua") ? null : openNext(this.actor, this.disciplina);
   }

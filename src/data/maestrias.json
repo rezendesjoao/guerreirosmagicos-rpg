@@ -721,7 +721,7 @@
   "tipo": "reacao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Reação.\nQuando sofrer um ataque corpo-a-corpo, reduza o dano recebido em valor igual a metade da sua Reação.",
+  "descricao": "Reação.\nQuando sofrer um ataque corpo-a-corpo, reduza o dano recebido em valor igual à metade da sua Agilidade.",
   "notas": "",
   "chave": "escudos.aparar"
  },

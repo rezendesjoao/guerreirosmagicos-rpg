@@ -210,3 +210,16 @@
   border: 1px solid #8a7cc9; border-radius: 6px; background: rgba(90, 70, 170, 0.35); color: #f2eeff;
 }
 .gm-maint-banner button { margin-left: auto; width: auto; flex: 0 0 auto; padding: 0 0.6rem; line-height: 1.8; }
+
+/* Mana maneuver card, in the shape of the attack and test cards (2026-12-10) */
+.chat-message.gm-message .gm-card--maneuver .gm-mana-line { margin-bottom: 2px; }
+.chat-message.gm-message .gm-mana-drop { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff, #c9a8ff 45%, var(--gm-violet)); color: #fff; font-size: 13px; box-shadow: 0 0 8px #7a5cd055; }
+.chat-message.gm-message .gm-card--maneuver .gm-formula { font-size: 12.5px; font-weight: 600; color: var(--gm-ink-2); }
+.chat-message.gm-message .gm-card--maneuver .gm-total { color: #5a3fb0; text-shadow: 0 0 10px #b49bf055; }
+.chat-message.gm-message .gm-crit--maneuver { margin: 4px 0 6px; font-size: 13px; }
+.chat-message.gm-message .gm-crit--armed { background: linear-gradient(115deg, var(--gm-magenta), #d9609f); }
+.chat-message.gm-message .gm-crit--reaction, .chat-message.gm-message .gm-crit--card { background: linear-gradient(115deg, #b45309, #e08a2a); }
+.chat-message.gm-message .gm-crit--now { background: linear-gradient(115deg, var(--gm-sky-deep), var(--gm-sky)); }
+.chat-message.gm-message .gm-maneuver-text { margin: 0 2px 4px; font-size: 12.5px; line-height: 1.4; color: var(--gm-ink-2); }
+.chat-message.gm-message .gm-card--maneuver .gm-blocks { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); }
+.chat-message.gm-message .gm-card--maneuver .gm-block b { font-size: 13px; overflow-wrap: normal; word-break: keep-all; }

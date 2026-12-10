@@ -1,5 +1,5 @@
 /** What the wizard and the technique picker read from the compendiums (kept for the session). */
-import { ARCANOS, SYSTEM_ID } from "../config.mjs";
+import { ARCANOS, SYSTEM_ID, bySpellOrder } from "../config.mjs";
 
 let cache = null;
 /** The order the heritages are shown in (user's request, 2026-12-08); any other one comes after, by name. */
@@ -38,7 +38,7 @@ export async function loadCatalog() {
     magias: magias.filter(d => d.type === "magia").map(doc => ({
       doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina: ARCANOS[doc.system.arcano]?.disciplina ?? "", ranque: doc.system.ranque, arcano: doc.system.arcano ?? "",
       tipo: ARCANOS[doc.system.arcano]?.label ?? "", custo: doc.system.custo, descricao: doc.system.descricao || doc.system.efeito
-    })).sort((a, b) => a.name.localeCompare(b.name)),
+    })).sort(bySpellOrder),
     manobras: manobras.filter(d => d.type === "manobra"),
     cartas: (table?.results.contents ?? []).sort((a, b) => a.range[0] - b.range[0]).map(r => ({ id: r.id, name: r.name, text: plain(r.description) }))
   };

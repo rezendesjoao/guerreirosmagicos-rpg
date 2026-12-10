@@ -1018,12 +1018,8 @@ def("Seu Medo", {
   }
 });
 
+// Anyone may cast it (user's request, 2026-12-10: "exclusivo para Erankos caninos" removed)
 def("Selvageria Lupina", {
-  canCast(actor) {
-    if (kind.eranko(actor)) return true;
-    ui.notifications.warn(L("GM.Spell.onlyEranko"));
-    return false;
-  },
   async run(C) {
     const t = one(C, { range: 4, defaultSelf: true });
     if (!t) return false;

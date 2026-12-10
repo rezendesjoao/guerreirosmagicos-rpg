@@ -55,7 +55,7 @@ export const LEGACY_ITEM_TEXT = {
   "Livro de preços e contatos": "Quem compra, quem vende e quem deve; algumas páginas estão escritas em código.",
   "Bolsa organizada": "Cada moeda no seu bolso, cada bolso com seu propósito.",
   "Mochila com compartimentos ocultos(+2 espaços)": "Fundo falso, costuras duplas e um forro que nenhum guarda de fronteira descobriu ainda.",
-  // Erudito
+  // Pesquisador (antes Erudito)
   "Caderno de anotações com mapas incompletos": "Rotas antigas, ruínas mencionadas em lendas e muitos pontos de interrogação.",
   "Kit de escrita (pena + tinta)": "Pena de ganso, tinteiro de rosca e o cheiro de quem passou a noite escrevendo.",
   "Lupa simples": "Revela inscrições apagadas, assinaturas falsas e detalhes que os outros nem procuram.",

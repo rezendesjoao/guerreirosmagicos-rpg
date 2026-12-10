@@ -83,7 +83,21 @@
       "heritageBonus": "Herança",
       "withHeritage": "Valor final, com a herança",
       "overMax": "{label}: no máximo {max} pontos distribuídos na criação (a herança e os frutos podem passar disso).",
-      "effectBonus": "Efeitos"
+      "effectBonus": "Efeitos",
+      "what": {
+        "forca": "Poder físico bruto. Soma no dano da maioria das armas corpo a corpo e forma o Corpo (com a Resiliência).",
+        "agilidade": "Reflexos e rapidez. Rola a iniciativa, forma a Defesa (com a Percepção) e diz quanto o Aparar reduz do dano.",
+        "precisao": "Mira e controle do golpe. Soma no acerto da maioria das armas e dá a dificuldade das técnicas físicas que o alvo resiste (10 + Precisão).",
+        "resiliencia": "Vigor e resistência do corpo. Cada ponto dá 3 de Energia Vital (25 + Resiliência × 3) e forma o Corpo (com a Força).",
+        "percepcao": "Sentidos e atenção. Forma a Defesa (com a Agilidade) e rola os testes de Busca.",
+        "sabedoria": "Conhecimento e reserva mágica. Cada ponto dá 2 de Mana Máxima; forma a Mente (com a Disciplina) e rola os testes de Conhecimento e Influência.",
+        "disciplina": "Domínio da magia. Rola a conjuração contra a dificuldade da magia (falhar causa acidente mágico), forma a Mente e dá a resistência às suas magias (10 + Disciplina).",
+        "potencia": "Força da magia. Soma no dano, na cura e na barreira da maioria das magias.",
+        "corpo": "Resistência física. Rolado para resistir a venenos, empurrões, agarrões e técnicas físicas.",
+        "mente": "Resistência mental. Rolada para resistir a medo, encantamentos, ilusões e magias que atacam a mente.",
+        "defesa": "O número que um ataque precisa alcançar para acertar você."
+      },
+      "rollHint": "Clique para rolar 3d6 + {label}."
     },
     "Points": {
       "label": "Pontos",
@@ -200,6 +214,7 @@
     },
     "Magic": {
       "plural": "Magias",
+      "noArcano": "Sem arcano",
       "add": "Nova magia",
       "custo": "Custo",
       "efeito": "Efeito",
@@ -282,8 +297,22 @@
       "hint": "O dinheiro do Guerreiro Mágico"
     },
     "Bio": {
-      "historia": "História",
-      "anotacoes": "Anotações"
+      "categories": "Categorias da história",
+      "historia": "Origem e Passado",
+      "aparencia": "Aparência",
+      "personalidade": "Personalidade",
+      "objetivos": "Objetivos e Sonhos",
+      "lacos": "Laços e Relações",
+      "anotacoes": "Anotações",
+      "none": "Nada escrito ainda.",
+      "hint": {
+        "historia": "De onde veio, como cresceu, o que o trouxe à vida de Guerreiro Mágico.",
+        "aparencia": "Rosto, porte, roupas, marcas e o que chama a atenção à primeira vista.",
+        "personalidade": "Jeito de ser, manias, virtudes, defeitos, medos e o que o faz rir.",
+        "objetivos": "O que busca, o que sonha e o que jurou fazer.",
+        "lacos": "Família, amigos, mestres, rivais e inimigos: quem importa e por quê.",
+        "anotacoes": "Notas da campanha, pistas, nomes e o que mais precisar guardar."
+      }
     },
     "New": {
       "arma": "Nova arma",
@@ -411,7 +440,27 @@
         "postura": "Postura Defensiva (+2 de Defesa até a próxima ação)",
         "provocar": "Provocar (alvo a até 6 espaços testa Mente contra 10 + Precisão; 2 rodadas)"
       },
-      "askResist": "{name} vai resistir a {effect} (dificuldade {dc}). Gastar {n} de Mana para +2?"
+      "askResist": "{name} vai resistir a {effect} (dificuldade {dc}). Gastar {n} de Mana para +2?",
+      "uso": "Uso",
+      "yes": "Sim",
+      "manaFlow": "Mana {from} → {to}",
+      "manaFree": "Mana",
+      "manaHave": "Você tem {n} de Mana",
+      "manaShort": "Faltam {n} de Mana",
+      "armedNow": "Armada ×{n}: espera o próximo uso",
+      "clickUse": "Clique para usar (paga a Mana).",
+      "kind": {
+        "armed": "Preparada",
+        "reaction": "Reação",
+        "card": "No cartão",
+        "now": "Imediata"
+      },
+      "band": {
+        "armed": "Preparada para o próximo golpe, magia ou teste",
+        "reaction": "Reação: acontece agora, fora da sua vez",
+        "card": "Reação: use pelo botão no cartão do chat",
+        "now": "Efeito imediato"
+      }
     },
     "Fruit": {
       "ponto": "Ponto",
@@ -1465,7 +1514,7 @@
       "feintLasso": "Finta (Disparo → Chicote): +3 na dificuldade do Laçar",
       "chargeFailed": "sem o deslocamento necessário",
       "maximized": "dano máximo",
-      "parried": "{name} apara: −{n} de dano.",
+      "parried": "{name} apara com o escudo: −{n} de dano (metade da Agilidade).",
       "protectiveInstinct": "{name} se põe na frente: −{n} de dano.",
       "trainedEar": "Ouvido Treinado anula {n} do dano em {name}.",
       "heroesNeverDie": "Heróis Nunca Morrem! {name} se mantém de pé com 1 PEV ao lado de {hero}.",
@@ -1782,6 +1831,20 @@
     },
     "Log": {
       "title": "Histórico da ficha",
+      "open": "Abrir o histórico da ficha",
+      "empty": "Nada registrado aqui.",
+      "itemUsed": "Usou {name}",
+      "itemMade": "Fabricou {name}",
+      "itemGave": "Deu {what} a {to}",
+      "itemGot": "Recebeu {what} de {from}",
+      "kind": {
+        "all": "Tudo",
+        "criacao": "Criação",
+        "atributo": "Atributos",
+        "maestria": "Maestria",
+        "xp": "Experiência",
+        "item": "Itens"
+      },
       "point": "{attr} {from} → {to} (1 ponto: {pool})",
       "rank": "{disc} {from} → {to} ({cost} XP)",
       "fruit": "Comeu {fruit}: {point}",

@@ -7,6 +7,7 @@
 import { SYSTEM_ID } from "./config.mjs";
 import { gmOp, registerGMOp } from "./effects.mjs";
 import { adjacent, tokensOf } from "./grid.mjs";
+import { logItem } from "./criacao/lock.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const L = key => game.i18n.localize(key);
@@ -102,6 +103,9 @@ async function tradeGive(fromUuid, toUuid, list, zodia) {
     given.push(F("GM.Trade.coins", { n: coins }));
   }
   if (!given.length) return false;
+  const what = given.join(", ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  await logItem(from, F("GM.Log.itemGave", { what, to: to.name }));
+  await logItem(to, F("GM.Log.itemGot", { what, from: from.name }));
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: from }),
     content: `<div class="gm-card gm-card--auto"><header><div><small>${L("GM.Trade.label")}</small><h3>${esc(from.name)} → ${esc(to.name)}</h3></div></header><p>${F("GM.Trade.done", { from: esc(from.name), to: esc(to.name), what: given.join(", ") })}</p></div>`

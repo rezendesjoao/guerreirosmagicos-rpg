@@ -15,6 +15,7 @@ import { EFFECTS, applyDamage, applyEffect, applyHealing, gainMana, onTrigger, r
 import { squares } from "./grid.mjs";
 import { actorOfToken, attributeValue, resolveFormula, rollTest, tokenOfActor } from "./rolls.mjs";
 import { spendTurnAction } from "./combat.mjs";
+import { logItem } from "./criacao/lock.mjs";
 import { ZONES, boxAround, boxAt, choose, covers, createZone, pickFrom, rectCells, sceneTokens } from "./spell-engine.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -143,15 +144,42 @@ async function addProduct(actor, cat, recipe, extra = {}) {
   const r = BOOKS[cat][recipe];
   const same = productsOf(actor, cat).find(i => (i.getFlag(SYSTEM_ID, "alquimia")?.recipe === recipe) && (i.getFlag(SYSTEM_ID, "alquimia")?.second === (extra.second ?? null)));
   if (same) return same.update({ "system.quantidade": (same.system.quantidade ?? 1) + 1 });
-  const second = extra.second ? ` + ${BOOKS[cat][extra.second].label}` : "";
-  // "Kombucha Vermelha" already says what it is; the others get their book ("Bomba: Bomba Incendiária" stays as it was)
-  const head = r.label.startsWith(CAT_LABEL[cat]) && (cat === "kombucha") ? "" : `${CAT_LABEL[cat]}: `;
   return actor.createEmbeddedDocuments("Item", [{
-    name: `${head}${r.label}${second}`, type: "objeto", img: CAT_ICON[cat],
+    name: productName(cat, recipe, extra.second ?? null), type: "objeto", img: CAT_ICON[cat],
     system: { quantidade: 1, descricao: `${[RECIPE_EFFECT[cat]?.[recipe], extra.second ? RECIPE_EFFECT[cat]?.[extra.second] : null].filter(Boolean).join(" ")} ${USE_TEXT[cat] ?? T(`alc.desc.${cat}`)}`.trim() },
     flags: { [SYSTEM_ID]: { alquimia: { cat, recipe, second: extra.second ?? null }, cor: recipeColor(cat, recipe) } }
   }]);
 }
+/**
+ * The name of a product. "Kombucha Vermelha" already says what it is; perfumes and bombs don't carry their kind in the
+ * name, their icon tells them apart (user's request, 2026-12-10: "Incendiária", "Fragrância Revigorante"); toxins and
+ * coatings keep their book ("Tóxico: Miótico").
+ */
+export function productName(cat, recipe, second = null) {
+  const short = key => {
+    const label = BOOKS[cat]?.[key]?.label ?? "";
+    if ((cat !== "perfume") && (cat !== "bomba")) return label;
+    const bare = label.replace(/^(Bomba|Perfume)(\s+d[aeo]s?)?\s+/i, "");
+    return bare.charAt(0).toUpperCase() + bare.slice(1);
+  };
+  const head = ((cat === "kombucha") || (cat === "perfume") || (cat === "bomba")) ? "" : `${CAT_LABEL[cat]}: `;
+  return `${head}${short(recipe)}${second ? ` + ${short(second)}` : ""}`;
+}
+
+/** Products made before the names changed (2026-12-10) get the new names; once per world, by the GM. */
+export async function renameOldProducts() {
+  const fix = async items => {
+    for (const i of items) {
+      const f = i.getFlag(SYSTEM_ID, "alquimia");
+      if ((i.type !== "objeto") || !["perfume", "bomba"].includes(f?.cat) || !BOOKS[f.cat]?.[f.recipe]) continue;
+      const name = productName(f.cat, f.recipe, f.second ?? null);
+      if (i.name !== name) await i.update({ name }, { gmRule: true });
+    }
+  };
+  for (const a of game.actors) await fix(a.items);
+  for (const s of game.scenes) for (const t of s.tokens) if (!t.actorLink && t.actor) await fix(t.actor.items);
+}
+
 async function spendProduct(item) {
   const q = item.system.quantidade ?? 1;
   return (q > 1) ? item.update({ "system.quantidade": q - 1 }) : item.delete();
@@ -686,6 +714,7 @@ export async function craftAtBench(actor, cat, key, { free = false } = {}) {
   if (!free && !(await spendTurnAction(actor, "padrao", r.label))) return null;
   if (!free) await consume(actor, mats);
   await addProduct(actor, cat, key);
+  logItem(actor, game.i18n.format("GM.Log.itemMade", { name: productName(cat, key) }));
   return H.card(actor, BOOK_TECH[cat], [T("alc.made", { name: escape(r.label), mats: free ? L("GM.Bench.endless") : matsText(mats) })]);
 }
 

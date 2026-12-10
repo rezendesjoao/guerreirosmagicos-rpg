@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.5.0
+
+- **História do personagem em categorias**: Origem e Passado, Aparência, Personalidade, Objetivos e Sonhos, Laços e
+  Relações e Anotações, uma página por vez (lista à esquerda; ✦ marca o que já tem texto).
+- **Histórico da ficha numa janela própria**: botão no fim da aba História e no cabeçalho da ficha. Linhas por dia, mais
+  novas primeiro, com filtro (Criação, Atributos, Maestria, Experiência, Itens). Agora também registra os itens
+  usados (alquimia, pergaminhos, itens improvisados), fabricados, dados e recebidos.
+- **Aparar (Escudos D)**: o texto diz Agilidade (a regra já usava); o cartão mostra "metade da Agilidade".
+- **Magias sempre na ordem dos arcanos**: Arcana, Cura, Proteção, Sol, Céu, Terra, Água, Lua, Estrela, Proibida — na
+  ficha (com um título por arcano), na barra do token, no assistente, na escolha de magia e nos compêndios Magias e
+  Grimórios (uma pasta por arcano). O arcano antes chamado Ruína aparece como **Arcana**.
+- **Listas e menus da ficha com letra branca** (as opções das listas suspensas e o menu ⋮ do cabeçalho).
+- **Dica nos atributos**: passar o mouse em cada atributo (e em Corpo, Mente e Defesa) diz para que ele serve.
+- **Perfumes e bombas sem o tipo no nome** ("Incendiária", "Fragrância Revigorante"); o ícone diferencia.
+- **Legado Erudito agora se chama Pesquisador** (compêndio e fichas).
+- **Selvageria Lupina**: tirado "Exclusivo para Erankos Caninos" (qualquer um pode conjurá-la).
+- **Manobras de Mana**: cartão no mesmo formato do ataque e dos testes (linha de Mana com o gasto em destaque, faixa
+  de como funciona, blocos de Custo, Grupo, Uso e Acumulável, efeito e texto) e janela ao passar o mouse na ficha e na
+  barra do token no formato da prévia de ataque (Mana que tem e que sobra, se está armada).
+- As fichas e tokens que já estão no mundo são atualizados sozinhos na primeira vez que o mestre entra.
+
 ## 1.4.1
 
 - **Cartão de magia no chat** mais legível: o ranque vai no cabeçalho, a frase de conjuração logo abaixo do título,

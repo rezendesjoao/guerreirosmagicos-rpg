@@ -603,6 +603,7 @@ export async function useManeuver(item, ctx = {}) {
   const actor = item.actor;
   let cost = item.system.custo ?? 0;
   const def = MANEUVER_RUN[maneuverKey(item)];
+  const before = actor?.system.mana.value ?? null;
   if (actor) {
     if (def?.check && !(await def.check(actor, Object.assign(ctx, { item })))) return null;
     cost = Math.max(0, await filter("maneuverCost", cost, actor, item, ctx));
@@ -613,10 +614,25 @@ export async function useManeuver(item, ctx = {}) {
     }
   }
   const effects = effectButtons(item.system.efeitos);
+  // The card in the shape of the attack and test cards (user's request, 2026-12-10): the Mana line with what was paid
+  // as the big number, a band saying how it works, the numbers in blocks, what it does and the rules text
+  const { maneuverInfo } = await import("./maneuvers.mjs");
+  const info = maneuverInfo(item);
+  const after = actor?.system.mana.value ?? null;
+  const group = item.system.grupo ? (CONFIG.GM.MANEUVER_GROUPS[item.system.grupo] ?? "") : "";
+  const manaLine = `<div class="gm-roll-line gm-mana-line"><span class="gm-mana-drop"><i class="fa-solid fa-droplet"></i></span>
+    <span class="gm-formula">${(before !== null) ? F("GM.Maneuver.manaFlow", { from: before, to: after }) : L("GM.Maneuver.manaFree")}</span>
+    <strong class="gm-total">${cost ? `−${cost}` : "0"}</strong></div>`;
+  const facts = [
+    [L("GM.Magic.custo"), `${cost} ${L("GM.Pool.manaShort")}`], [L("GM.Maneuver.grupo"), group],
+    [L("GM.Maneuver.uso"), L(`GM.Maneuver.kind.${info.kind}`)], [L("GM.Maneuver.acumulavel"), item.system.acumulavel || (info.stacks ? L("GM.Maneuver.yes") : "")]
+  ];
   const content = `<div class="gm-card gm-card--maneuver">
-    <header><img src="${escape(item.img)}" alt=""><div><small>${L("TYPES.Item.manobra")}${item.system.grupo ? ` · ${escape(CONFIG.GM.MANEUVER_GROUPS[item.system.grupo] ?? "")}` : ""}</small><h3>${escape(item.name)}</h3></div></header>
-    <dl><dt>${L("GM.Magic.custo")}</dt><dd>${cost} ${L("GM.Pool.manaShort")}</dd>${item.system.acumulavel ? `<dt>${L("GM.Maneuver.acumulavel")}</dt><dd>${escape(item.system.acumulavel)}</dd>` : ""}</dl>
-    ${item.system.descricao ? `<p>${escape(item.system.descricao).replace(/\n/g, "<br>")}</p>` : ""}
+    <header><img src="${escape(item.img)}" alt=""><div><small>${L("TYPES.Item.manobra")}${group ? ` · ${escape(group)}` : ""}</small><h3>${escape(item.name)}</h3></div></header>
+    ${manaLine}
+    <div class="gm-crit gm-crit--maneuver gm-crit--${info.kind}">${L(`GM.Maneuver.band.${info.kind}`)}</div>
+    ${spellBlocks(facts, info.short)}
+    ${item.system.descricao ? `<p class="gm-maneuver-text">${escape(item.system.descricao).replace(/\n/g, "<br>")}</p>` : ""}
     ${effects ? `<div class="gm-card__buttons">${effects}</div>` : ""}
   </div>`;
   const message = await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content, flags: { [SYSTEM_ID]: { kind: "maneuver", actorUuid: actor?.uuid, itemId: item.id } } });

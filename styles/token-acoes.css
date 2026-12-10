@@ -176,3 +176,4 @@
 #gm-token-fx .gm-fx small { max-width: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gm-tah__act[style*="--prod"] { box-shadow: inset 3px 0 0 var(--prod); }
 .gm-tah__act[style*="--prod"] img { background: var(--prod); border-radius: 5px; }
+.gm-preview .gm-preview__what { margin: 4px 0 0; padding-top: 4px; border-top: 1px solid #ffffff33; }

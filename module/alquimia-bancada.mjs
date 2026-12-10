@@ -111,7 +111,7 @@ export class AlchemyBench extends ApplicationV2 {
 
   static async #onUse(event, target) {
     const item = this.actor.items.get(target.dataset.id);
-    if (item) await useProduct(item);
+    if (item) await item.use();
     return this.render();
   }
 }

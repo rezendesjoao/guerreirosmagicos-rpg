@@ -410,7 +410,7 @@ S("C", "lua", "Seu Medo", {
 S("C", "lua", "Selvageria Lupina", {
   f: "Lua cheia que surge no céu, desperte a raiva latente e a faça transbordar!!", c: 5, al: 4, cj: "Rápida", d: 12, n: "Experiente", sum: "3 Fúria (5 e sem teste à noite)",
   ef: ["furia 3 mente"],
-  desc: `Exclusivo para Erankos Caninos. A força da lua desperta a besta interior e, caso o alvo falhe em um teste de Mente, ele será afetado por 3xFúria.
+  desc: `A força da lua desperta a besta interior e, caso o alvo falhe em um teste de Mente, ele será afetado por 3xFúria.
   - Caso conjurada durante a noite, não pode ser resistida e aplica dois acúmulos extras.`
 });
 S("C", "lua", "Orbe Sinistro", {

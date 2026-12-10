@@ -245,7 +245,7 @@
 .gm-deus p { margin: 0 0 6px !important; font-size: 14.5px; color: #cfd9fb; }
 
 /* The schools of magic have their colours when spells are picked (2026-12-07) */
-.gm-arc--ruina { --arc: #8b3fd9; }     /* Arcano: roxo */
+.gm-arc--ruina { --arc: #8b3fd9; }     /* Arcana: roxo */
 .gm-arc--cura { --arc: #2fae5c; }      /* Cura: verde */
 .gm-arc--protecao { --arc: #c9ced6; }  /* Barreira: cinza claro */
 .gm-arc--ceu { --arc: #6ec6ff; }       /* Céu: azul claro */
