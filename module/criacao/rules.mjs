@@ -13,11 +13,11 @@ export const LANGUAGES = ["hermes", "ladon", "pan", "metis", "quiron", "inari"].
 
 const sum = (keys, values) => Object.keys(keys).reduce((t, k) => t + (Number(values?.[k]) || 0), 0);
 
-/** The points of creation: 7 physical, 7 mental and 7 free; a point beyond a group's own comes out of the free ones. */
-function creationState(P, M, extra = { fisicos: 0, mentais: 0, livres: 0 }) {
-  const phys = CREATION.physical + extra.fisicos;
-  const ment = CREATION.mental + extra.mentais;
-  const free = CREATION.free + extra.livres;
+/** The points of creation (5 physical, 5 mental and 5 free); a point beyond a group's own comes out of the free ones. */
+function creationState(P, M, extra = { fisicos: 0, mentais: 0, livres: 0 }, base = CREATION) {
+  const phys = base.physical + extra.fisicos;
+  const ment = base.mental + extra.mentais;
+  const free = base.free + extra.livres;
   const usedFree = Math.max(0, P - phys) + Math.max(0, M - ment);
   return { phys, ment, free, usedFree, over: Math.max(0, usedFree - free), fisicos: Math.max(0, phys - P), mentais: Math.max(0, ment - M), livres: Math.max(0, free - usedFree) };
 }
@@ -30,22 +30,23 @@ function creationState(P, M, extra = { fisicos: 0, mentais: 0, livres: 0 }) {
  * @param {object} extra    { fisicos, mentais, livres } given by fruits
  * @param {object} gastos   { fisicos, mentais, livresFisicos, livresMentais } of the fruits already spent
  */
-export function pointState(fisicos, magicos, extra = {}, gastos = {}) {
+export function pointState(fisicos, magicos, extra = {}, gastos = {}, base = CREATION) {
+  base = base ?? CREATION;
   const P = sum(PHYSICAL, fisicos);
   const M = sum(MAGICAL, magicos);
   const e = { fisicos: extra.fisicos ?? 0, mentais: extra.mentais ?? 0, livres: extra.livres ?? 0 };
   const g = { f: gastos.fisicos ?? 0, m: gastos.mentais ?? 0, lf: gastos.livresFisicos ?? 0, lm: gastos.livresMentais ?? 0 };
-  let c = creationState(P - g.f - g.lf, M - g.m - g.lm);
+  let c = creationState(P - g.f - g.lf, M - g.m - g.lm, undefined, base);
   let fruit = { fisicos: Math.max(0, e.fisicos - g.f), mentais: Math.max(0, e.mentais - g.m), livres: Math.max(0, e.livres - g.lf - g.lm) };
   // A sheet from before the points of the fruits were told apart: the fruits cover what passes creation
   if (c.over && !(g.f || g.m || g.lf || g.lm)) {
-    c = creationState(P, M, e);
+    c = creationState(P, M, e, base);
     fruit = { fisicos: 0, mentais: 0, livres: 0 };
   }
   const left = { fisicos: c.fisicos + fruit.fisicos, mentais: c.mentais + fruit.mentais, livres: c.livres + fruit.livres };
   const restam = left.fisicos + left.mentais + left.livres;
   return {
-    fisicos: P, mentais: M, usados: P + M, total: (CREATION.physical + CREATION.mental + CREATION.free) + e.fisicos + e.mentais + e.livres,
+    fisicos: P, mentais: M, usados: P + M, total: (base.physical + base.mental + base.free) + e.fisicos + e.mentais + e.livres,
     minFisicos: c.phys, minMentais: c.ment, livres: c.free, criacao: c, fruto: fruit,
     left, over: c.over, restam, ok: !c.over && !restam, max: (e.fisicos || e.mentais || e.livres) ? 30 : CREATION.max,
     podeFisico: !c.over && ((left.fisicos > 0) || (left.livres > 0)), podeMental: !c.over && ((left.mentais > 0) || (left.livres > 0))
@@ -67,10 +68,10 @@ export function poolFor(state, group) {
 }
 
 /** Why an attribute cannot go to a value (null: it can). `values` = { fisicos, magicos }. */
-export function denyValue(values, extra, key, value, gastos = {}) {
+export function denyValue(values, extra, key, value, gastos = {}, base = CREATION) {
   const group = (key in PHYSICAL) ? "fisicos" : "magicos";
   const now = values[group][key] ?? 0;
-  const state = pointState(values.fisicos, values.magicos, extra, gastos);
+  const state = pointState(values.fisicos, values.magicos, extra, gastos, base);
   if (value < 0) return "low";
   if ((value > state.max) && (value > now)) return "max";
   if (value <= now) return null;

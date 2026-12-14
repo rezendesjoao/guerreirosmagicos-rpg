@@ -59,8 +59,7 @@ S("D", "sol", "Fogo Caçador", {
   c: 3, al: 4, d: 14, n: "Aprendiz", el: "calor", sum: "1d8+Pot; 2d8+Pot×2 e 5 Queimadura em peludos",
   rol: ["Dano = 1d8+Pot", "Dano a Pelagem, Lã ou Plumagem = 2d8+Pot*2"], ef: ["queimadura 5"],
   desc: `O conjurador dispara uma chama alaranjada encantada, alimentada com Mana e criada para aderir rapidamente a fibras naturais. Alimentadas pela Mana, as labaredas consomem pelos, lã e plumagens com muito mais intensidade do que carne ou couro, tornando-se a arma favorita de caçadores de grandes feras.
-  - Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior e aplica 5xQueimadura sem necessidade de testes.
-  Notas do GM: projeta um cone 1-3-5 de calor à sua frente; o calor é insuficiente para causar qualquer tipo de dano, mas pode fazer com que objetos ou alvos propícios comecem a entrar em combustão, como grama seca ou pavios.`
+  - Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior e aplica 5xQueimadura sem necessidade de testes.`
 });
 S("D", "sol", "Animus Clemente", {
   f: "Vontade sagrada do céu, sal da terra, manifeste-se!", c: 3, al: 4, cj: "Rápida", d: 12, n: "Aprendiz", sum: "3 Ardor na arma", ef: ["ardor 3"],
@@ -275,8 +274,7 @@ S("D", "ruina", "Lança Arcana", {
   rol: ["Dano = 5d4+Pot*2"], ef: ["anticura 2 corpo"],
   desc: `Dispara uma flecha de energia arcana capaz de perseguir alvos, aplicando 2xAnti-Cura caso o alvo falhe em um teste de Corpo.
   - Esse dardo regenera PEVs de inimigos do tipo Morto-Vivo.
-  - Causa +1 de dano extra por efeito diferente que o alvo possua no momento.
-  Notas do GM: dispara de suas mãos ou arma uma única seta de pura energia negativa que voa acertando o primeiro alvo no caminho.`
+  - Causa +1 de dano extra por efeito diferente que o alvo possua no momento.`
 });
 S("D", "ruina", "Fogo Fantasma", {
   f: "Cativem, chamas do submundo!", c: 3, al: 4, d: 12, n: "Novato", sum: "Drena 1d4+Sab de Mana",
@@ -510,8 +508,7 @@ S("C", "protecao", "Véu Protetor", {
 S("C", "protecao", "Bafagem Protetora", {
   f: "Correntes ríspidas, tornem-se meu baluarte!", c: 5, al: 4, cj: "Rápida", rx: true, d: 16, n: "Experiente", el: "frio", sum: "Barreira 2d4+Sab; armas Vetoriais −1d",
   rol: ["Durabilidade do Escudo = 2d4+Sab"],
-  desc: `Pode ser usada como Reação. Uma força protetora envolve um aliado, concedendo um escudo de ar gelado com pequena durabilidade. Esse escudo ajuda a desviar golpes feitos por armas Vetoriais: o acerto delas contra o alvo é reduzido em 1d enquanto o escudo durar.
-  Notas do GM: criaturas que atacam este escudo forçam o ar da bafagem a se tornar mais quente e recuperar algumas feridas do usuário; projéteis e inimigos Voadores têm sua força reduzida pela metade.`
+  desc: `Pode ser usada como Reação. Uma força protetora envolve um aliado, concedendo um escudo de ar gelado com pequena durabilidade. Esse escudo ajuda a desviar golpes feitos por armas Vetoriais: o acerto delas contra o alvo é reduzido em 1d enquanto o escudo durar.`
 });
 S("C", "protecao", "Tapume de Kelpie", {
   f: "Que a defesa arcana do corcel aquático te envolva!", c: 5, al: 4, cj: "Rápida", rx: true, d: 16, n: "Experiente", sum: "Barreira 1d8+Sab; armas de Haste −1d",
@@ -710,8 +707,7 @@ S("B", "lua", "Miragem Estática", {
 S("B", "lua", "Explosão Mental", {
   f: "", c: 3, al: 0, d: 14, n: "Aprendiz", sum: "1d10+Pot×2 a 2 de você; 2 Desorientar; Pesadelo em quem dorme",
   rol: ["Potência da Explosão = 1d10+Pot*2"], ef: ["desorientar 2 mente"],
-  desc: `Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.
-  Notas do GM: caso o alvo esteja sob efeito de Sonolento, ativa um novo efeito, Pesadelo.`
+  desc: `Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.`
 });
 S("B", "lua", "Fragmentação da Alma-Eco", {
   f: "Na dualidade do ser, a essência se quebra.", c: 6, al: 4, d: 15, n: "Experiente", sum: "3d8+Pot (dobro em espíritos) e Desalmado",
@@ -755,7 +751,7 @@ S("B", "estrela", "Companhia", {
   1 - "Lugar Familiar" ("...No meu desejo, ao eco do lar me reparte."): um lugar onde você já esteve diversas vezes; basta dizer o nome do lugar.
   2 - "Destino Falso" ("...No meu desejo, ao acaso da sombra me reparte."): um local totalmente aleatório, mas ainda neste plano.
   3 - "Local Seguro" ("...No meu desejo, à sombra que segue me reparte."): um local considerado seguro, ou os braços de alguém, quem sabe...
-  4 - "Berço deste objeto" ("...No meu desejo, à fonte que o criou me reparte."): o lugar da criação de um objeto que esteja segurando (Notas do GM).
+  4 - "Berço deste objeto" ("...No meu desejo, à fonte que o criou me reparte."): o lugar da criação de um objeto que esteja segurando.
   Todos os pertences e objetos dos transportados são levados juntamente com eles.`
 });
 // ---- Proibida

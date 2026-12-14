@@ -112,18 +112,38 @@ heritages.forEach((h, i) => {
 const EFFECT_JOURNAL = "Efeitos e Acúmulos";
 const effectData = read("efeitos.json");
 const effectLink = e => `@UUID[Compendium.guerreirosmagicos.regras.JournalEntry.${id(`journal:${EFFECT_JOURNAL}`)}.JournalEntryPage.${id(`page:${EFFECT_JOURNAL}:${e.name}`)}]{${e.name}}`;
+/** Which spells of the compendium apply an effect: its line in the spell, or its name (capitalized) in the text. */
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function spellsApplying(e) {
+  // "3xVeneno", "2 acúmulos de Enraizado", "aplica Medo", "inflige Queimadura" (a name only mentioned does not count)
+  const n = escRe(e.name);
+  const name = new RegExp(`(\\d\\s*x\\s*|\\bx\\s*|ac[uú]mulos? de |(aplica|aplicando|inflig\\p{L}*|induz|causa|recebe\\p{L}*|ganha\\p{L}*)\\s+(\\p{L}+\\s+){0,3}?(o efeito |efeito )?)${n}(?![\\p{L}])`, "iu");
+  return read("magias.json").filter(m => (m.efeitos ?? []).some(l => l.id === e.id) || name.test(m.descricao ?? "")).map(m => m.name).sort((a, b) => a.localeCompare(b));
+}
+const plainText = html => String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 function effectPages() {
   const list = [...effectData.efeitos].sort((a, b) => a.name.localeCompare(b.name));
   const of = test => `<ul>${list.filter(test).map(e => `<li>${effectLink(e)}</li>`).join("")}</ul>`;
   const simple = e => (e.kind === "neg") && !e.complex;
+  // A compilation of the negative effects: what each one does and which spells apply it (user's request, 2026-12-14)
+  const negatives = list.filter(e => (e.kind === "neg") || e.complex);
+  const compiled = `<p>Todos os efeitos negativos num lugar só: o que cada um faz e quais magias do compêndio o aplicam.</p>
+    <table><thead><tr><th>Efeito</th><th>Tipo</th><th>O que faz</th><th>Magias que aplicam</th></tr></thead><tbody>${negatives.map(e => {
+      const spells = spellsApplying(e);
+      return `<tr><td><strong>${effectLink(e)}</strong></td><td>${e.complex ? "Complexo" : "Simples"}</td><td>${plainText(e.html)}</td><td>${spells.length ? spells.join(", ") : "—"}</td></tr>`;
+    }).join("")}</tbody></table>`;
   return [
     { name: "Acúmulos", html: `<p>${effectData.acumulos}</p><p>Na ficha, os efeitos aparecem na aba Ficha com o número de acúmulos; no mapa, use o HUD do token. A <strong>manutenção</strong> é o período entre o último e o primeiro da iniciativa: não é a vez de ninguém, os efeitos agem e cada um perde 1 acúmulo.</p>
       <p><strong>Dificuldade para resistir:</strong> igual ao total da rolagem que trouxe o efeito (o acerto da arma ou o teste de Disciplina da magia). Sem rolagem, 10 + Disciplina de quem aplica.</p>` },
+    { name: "Compilado dos Efeitos Negativos", html: compiled },
     { name: "Efeitos Negativos Simples", html: `<p>Os efeitos negativos simples podem ser removidos pelo que fala em "efeito simples" (Véu, Nirvana, Remédio, Medicina, Kombuchas…).</p>${of(simple)}` },
     { name: "Efeitos Negativos Complexos", html: `<p>São mais difíceis de remover: só o que fala em "efeito complexo", ou no próprio efeito pelo nome, os tira.</p>${of(e => e.complex)}` },
     { name: "Efeitos Positivos", html: of(e => e.kind === "pos") },
     { name: "Estados", html: of(e => (e.kind === "state") && !e.complex) },
-    ...list.map(e => ({ name: e.name, html: `<h3>${e.name}</h3><p><em>${e.complex ? "Negativo complexo" : { neg: "Negativo simples", pos: "Positivo", state: "Estado" }[e.kind]}</em></p>${e.html}` }))
+    ...list.map(e => {
+      const spells = ((e.kind === "neg") || e.complex) ? spellsApplying(e) : [];
+      return { name: e.name, html: `<h3>${e.name}</h3><p><em>${e.complex ? "Negativo complexo" : { neg: "Negativo simples", pos: "Positivo", state: "Estado" }[e.kind]}</em></p>${e.html}${spells.length ? `<p><strong>Magias que aplicam:</strong> ${spells.join(", ")}.</p>` : ""}` };
+    })
   ];
 }
 const pagesOf = j => ((j.name === "Armas") ? weaponPages() : ((j.name === EFFECT_JOURNAL) ? effectPages() : j.pages));
@@ -575,7 +595,7 @@ read("fichas-tf.json").forEach((c, n) => {
     system: c.system, items: c.jogador ? actorItems(aid, c, "personagem", NPC_WEAPON).map(chosenSpell) : actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
     prototypeToken: { name: c.name, actorLink: true, disposition: c.jogador ? 1 : 0, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: tokenImage(img), fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: c.jogador
-      ? { criacao: { versao: "roll20", quando: 0, quem: "Roll20 (Jogadores TF)" }, historico: [{ t: Date.UTC(2026, 11, 10), user: "Roll20", k: "criacao", text: "Ficha importada do Roll20 (Jogadores TF)" }] }
+      ? { criacao: { versao: "roll20", quando: 0, quem: "Roll20 (Jogadores TF)" }, criacaoBase: { physical: 7, mental: 7, free: 7, max: 7 }, historico: [{ t: Date.UTC(2026, 11, 10), user: "Roll20", k: "criacao", text: "Ficha importada do Roll20 (Jogadores TF)" }] }
       : { npc: c.npc } }
   });
 });

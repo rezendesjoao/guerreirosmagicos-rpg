@@ -393,10 +393,12 @@ const copiesOf = actor => {
   }
   return out;
 };
-/** Descanso: every PEV back, Mana and Barreira to zero. */
+/** Descanso: every PEV back, Mana and Barreira to zero, and every effect gone (user's rule, 2026-12-14). */
 export async function rest(actors) {
   for (const a of actors) {
     for (const c of copiesOf(a)) {
+      const fx = c.effects.contents.filter(e => [...(e.statuses ?? [])].some(s => EFFECTS[s]) || e.getFlag(SYSTEM_ID, "stacks")).map(e => e.id);
+      if (fx.length) await c.deleteEmbeddedDocuments("ActiveEffect", fx, { gmPiped: true });
       await c.update({ "system.energia.value": c.system.energia.max, "system.mana.value": 0, "system.barreira.value": 0 });
       await syncStates(c);
     }

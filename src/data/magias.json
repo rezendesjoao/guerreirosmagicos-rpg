@@ -9,14 +9,19 @@
   "nivel": "Novato",
   "rolagens": [
    {
-    "rotulo": "Dano",
-    "formula": "1d6+Pot",
+    "rotulo": "Dano (arremesso)",
+    "formula": "1d10+Pot",
+    "unidade": ""
+   },
+   {
+    "rotulo": "Dano a Pelagem, Lã ou Plumagem",
+    "formula": "2d10+Pot*2",
     "unidade": ""
    }
   ],
   "reacao": false,
-  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite luz plena num raio de 3 metros e penumbra por 3 metros adicionais.\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 3 espaços para causar pequenos danos; arremessá-la consome o efeito Tocha (todos os acúmulos).\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
-  "efeito": "1d6+Pot",
+  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite uma luz fraca (penumbra) num raio de 3 espaços.\n- Pode ser aplicada na sua arma, tornando-a iluminada com o efeito Tocha. A arma acesa causa +3 de dano de fogo, que dobra quando o alvo é Entomoflora, Morto-Vivo, Eranko, Ta-Ur ou possui pelo ou penas, como feras e aves. O efeito some quando o portador troca de arma (sai da arma e de si).\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 3 espaços, causando 1d10 + Potência de dano; arremessá-la consome o efeito Tocha (todos os acúmulos). Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (2d10 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes.\n- A chama arremessada fica no chão como uma pequena chama viva por 3 rodadas (some na manutenção). Na vez do conjurador, ao clicar nela, causa o dano base da magia a todos os alvos adjacentes a ela (com a mesma regra para pelagem, lã ou plumagem).\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
+  "efeito": "Tocha (mão ou arma, +3 de fogo); arremesso 1d10+Pot",
   "ranque": "E",
   "arcano": "sol",
   "elemento": "calor",
@@ -430,7 +435,7 @@
   "nivel": "Novato",
   "rolagens": [],
   "reacao": false,
-  "descricao": "Cria uma área de 3x3 ao redor do alvo; o ar torna-se pesado e imóvel, impedindo que seu corpo alivie as próprias aflições e fazendo condições negativas se agravarem rapidamente.\n- Enquanto dentro da área os efeitos negativos do alvo não podem ser diminuídos na manutenção.\n- Magia inata: não tem custo nem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
+  "descricao": "Cria uma área de 3x3, que você posiciona a até 4 espaços; uma névoa semitransparente de cor doentia se assenta; o ar torna-se pesado e imóvel, impedindo que seu corpo alivie as próprias aflições e fazendo condições negativas se agravarem rapidamente.\n- Enquanto dentro da área os efeitos negativos do alvo não podem ser diminuídos na manutenção.\n- Magia inata: não tem custo nem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração.",
   "efeito": "",
   "ranque": "E",
   "arcano": "ruina",
@@ -485,7 +490,7 @@
   "name": "Fogo Caçador",
   "frase": "",
   "custo": 3,
-  "alcance": "4",
+  "alcance": "3",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -493,16 +498,16 @@
   "ranque": "D",
   "arcano": "sol",
   "elemento": "calor",
-  "efeito": "1d8+Pot; 2d8+Pot×2 e 5 Queimadura em peludos",
+  "efeito": "2d8+Pot a todos até 3 espaços; 3d8+Pot×2 e 5 Queimadura em peludos",
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "1d8+Pot",
+    "formula": "2d8+Pot",
     "unidade": ""
    },
    {
     "rotulo": "Dano a Pelagem, Lã ou Plumagem",
-    "formula": "2d8+Pot*2",
+    "formula": "3d8+Pot*2",
     "unidade": ""
    }
   ],
@@ -515,7 +520,7 @@
     "self": false
    }
   ],
-  "descricao": "O conjurador dispara uma chama alaranjada encantada, alimentada com Mana e criada para aderir rapidamente a fibras naturais. Alimentadas pela Mana, as labaredas consomem pelos, lã e plumagens com muito mais intensidade do que carne ou couro, tornando-se a arma favorita de caçadores de grandes feras.\n- Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior e aplica 5xQueimadura sem necessidade de testes.\nNotas do GM: projeta um cone 1-3-5 de calor à sua frente; o calor é insuficiente para causar qualquer tipo de dano, mas pode fazer com que objetos ou alvos propícios comecem a entrar em combustão, como grama seca ou pavios."
+  "descricao": "O conjurador libera uma fera de chamas alaranjadas, encantada com Mana e criada para aderir rapidamente a fibras naturais. A fera ronda o conjurador e salta sobre todos os alvos a até 3 espaços dele, causando 2d8 + Potência de dano. Alimentadas pela Mana, as labaredas consomem pelos, lã e plumagens com muito mais intensidade do que carne ou couro, tornando-se a arma favorita de caçadores de grandes feras.\n- Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (3d8 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes."
  },
  {
   "name": "Animus Clemente",
@@ -1371,11 +1376,11 @@
   "ranque": "D",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "5d4+Pot×2 (+1 por efeito); 2 Anti-Cura",
+  "efeito": "3d4+Pot (+1 por efeito); 2 Anti-Cura",
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "5d4+Pot*2",
+    "formula": "3d4+Pot",
     "unidade": ""
    }
   ],
@@ -1388,7 +1393,7 @@
     "self": false
    }
   ],
-  "descricao": "Dispara uma flecha de energia arcana capaz de perseguir alvos, aplicando 2xAnti-Cura caso o alvo falhe em um teste de Corpo.\n- Esse dardo regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento.\nNotas do GM: dispara de suas mãos ou arma uma única seta de pura energia negativa que voa acertando o primeiro alvo no caminho."
+  "descricao": "Dispara uma lança de energia arcana capaz de perseguir um único alvo, causando 3d4 + Potência de dano e aplicando 2xAnti-Cura caso o alvo falhe em um teste de Corpo.\n- Afeta apenas um alvo.\n- Essa lança regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento."
  },
  {
   "name": "Fogo Fantasma",
@@ -2381,7 +2386,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Pode ser usada como Reação. Uma força protetora envolve um aliado, concedendo um escudo de ar gelado com pequena durabilidade. Esse escudo ajuda a desviar golpes feitos por armas Vetoriais: o acerto delas contra o alvo é reduzido em 1d enquanto o escudo durar.\nNotas do GM: criaturas que atacam este escudo forçam o ar da bafagem a se tornar mais quente e recuperar algumas feridas do usuário; projéteis e inimigos Voadores têm sua força reduzida pela metade."
+  "descricao": "Pode ser usada como Reação. Uma força protetora envolve um aliado, concedendo um escudo de ar gelado com pequena durabilidade. Esse escudo ajuda a desviar golpes feitos por armas Vetoriais: o acerto delas contra o alvo é reduzido em 1d enquanto o escudo durar."
  },
  {
   "name": "Tapume de Kelpie",
@@ -2443,7 +2448,7 @@
  {
   "name": "Mordida do Wendigo",
   "frase": "Vil besta cruel, mostre suas presas!!",
-  "custo": 4,
+  "custo": 2,
   "alcance": "1",
   "conjuracao": "Rápida",
   "reacao": false,
@@ -2452,11 +2457,11 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "2 Anti-Cura",
+  "efeito": "2d6+Força×2; 2 Anti-Cura",
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "2d6+Pot",
+    "formula": "2d6+Força*2",
     "unidade": ""
    }
   ],
@@ -2469,7 +2474,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjura uma grande mandíbula de fera que desfere uma mordida gigante diversas vezes sobre o alvo, causando 2d6 + Potência de dano; o ferimento empesteia o alvo, dificultando que seja curado e aplicando 2xAnti-Cura.\n- Essa magia regenera PEVs de inimigos do tipo Morto-Vivo."
+  "descricao": "Conjura uma grande mandíbula de fera que se fecha sobre o alvo numa mordida, causando 2d6 + Força × 2 de dano; o ferimento pustulento empesteia o alvo, dificultando que seja curado e aplicando 2xAnti-Cura.\n- Essa magia regenera PEVs de inimigos do tipo Morto-Vivo."
  },
  {
   "name": "Cobra",
@@ -2483,7 +2488,7 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "3 Veneno",
+  "efeito": "3 Veneno no alvo e nos adjacentes a ele",
   "rolagens": [],
   "efeitos": [
    {
@@ -2494,7 +2499,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjura energia nociva que se materializa na forma de uma serpente que sibila antes de avançar sobre o alvo e alojar um efeito corrosivo dentro de seu corpo, que faz com que ele se sinta enfraquecido, infligindo 3xVeneno caso falhe em um teste de Corpo."
+  "descricao": "Conjura energia nociva que se materializa na forma de uma serpente que sibila antes de avançar sobre o alvo e alojar um efeito corrosivo dentro de seu corpo, que faz com que ele se sinta enfraquecido. A serpente afeta o alvo e os alvos adjacentes a ele, infligindo 3xVeneno em cada um que falhar em um teste de Corpo."
  },
  {
   "name": "Anátema",
@@ -2508,7 +2513,7 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "3 Maldição",
+  "efeito": "3 Maldição no alvo e nos adjacentes a ele",
   "rolagens": [],
   "efeitos": [
    {
@@ -2519,7 +2524,7 @@
     "self": false
    }
   ],
-  "descricao": "Roga uma maldição que se aloja na arma do alvo. Induz 3xMaldição caso o alvo falhe em um teste de Mente.\n- A Benção remove este efeito."
+  "descricao": "Roga uma maldição que se aloja na arma do alvo e se espalha para quem está ao lado dele. Induz 3xMaldição no alvo e nos alvos adjacentes a ele que falharem em um teste de Mente.\n- A Benção remove este efeito."
  },
  {
   "name": "Névoa Fétida",
@@ -2533,7 +2538,7 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "Névoa 3x3: 3 Fedorento",
+  "efeito": "Névoa 3x3: 3 Fedorento; terreno difícil até ser dispersada",
   "rolagens": [],
   "efeitos": [
    {
@@ -2544,13 +2549,13 @@
     "self": false
    }
   ],
-  "descricao": "Criada por Guirbo, o mago kobold. Uma névoa cinzenta e espessa eleva-se de um ponto à sua escolha; a nuvem é fedorenta, e alvos dentro dela são afetados por 3xFedorento.\n- A névoa pode ser dispersada por ventos fortes ou mágicos."
+  "descricao": "Criada por Guirbo, o mago kobold. Uma névoa espessa, de um verde doentio quase marrom, eleva-se de uma área 3x3 que você posiciona a até 4 espaços; a nuvem é fedorenta, e alvos dentro dela são afetados por 3xFedorento. A névoa permanece na área, tornando o terreno difícil, até ser dispersada.\n- A névoa pode ser dispersada por ventos fortes ou mágicos."
  },
  {
   "name": "Glifo da Paralisia",
   "frase": "O conjurador apenas desenha o glifo",
   "custo": 2,
-  "alcance": "0",
+  "alcance": "2",
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
@@ -2558,7 +2563,7 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "Glifo oculto 2x2: 2 Enraizado",
+  "efeito": "Glifo oculto 2x2: ao toque, 2 Enraizado em todos na área",
   "rolagens": [],
   "efeitos": [
    {
@@ -2569,7 +2574,7 @@
     "self": false
    }
   ],
-  "descricao": "Cria um glifo básico cerúleo em uma área 2x2 que, ao ser criado, perde sua cor, ficando praticamente invisível a olhos destreinados (o teste de Percepção deve ser igual ou superior ao teste do conjurador). Alvos que passam por suas bordas devem fazer um teste de Corpo ou receberão 2 acúmulos de Enraizado.\n- O glifo pode afligir até 2 alvos.\n- Caso o glifo não seja acionado em 3 rodadas, ele desaparece."
+  "descricao": "Cria um glifo básico cerúleo numa área 2x2 que você posiciona a até 2 espaços; ao ser criado, ele perde sua cor, ficando praticamente invisível a olhos destreinados (o teste de Percepção deve ser igual ou superior ao teste do conjurador). Quando um alvo toca o glifo, ele dispara: todos os alvos dentro da área devem fazer um teste de Corpo ou receberão 2 acúmulos de Enraizado, e o glifo se desfaz.\n- Caso o glifo não seja acionado em 3 rodadas, ele desaparece."
  },
  {
   "name": "Espadas Prismáticas",
@@ -3228,7 +3233,7 @@
     "self": false
    }
   ],
-  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.\nNotas do GM: caso o alvo esteja sob efeito de Sonolento, ativa um novo efeito, Pesadelo."
+  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente."
  },
  {
   "name": "Fragmentação da Alma-Eco",
@@ -3379,7 +3384,7 @@
   "efeito": "Teleporta você e Sab×2 alvos",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "A segunda parte da magia muda conforme o destino. Possibilita teleportar você e até Sab × 2 alvos que estejam a até 10 espaços para um dos destinos abaixo, adicionando uma das frases à conjuração:\n1 - \"Lugar Familiar\" (\"...No meu desejo, ao eco do lar me reparte.\"): um lugar onde você já esteve diversas vezes; basta dizer o nome do lugar.\n2 - \"Destino Falso\" (\"...No meu desejo, ao acaso da sombra me reparte.\"): um local totalmente aleatório, mas ainda neste plano.\n3 - \"Local Seguro\" (\"...No meu desejo, à sombra que segue me reparte.\"): um local considerado seguro, ou os braços de alguém, quem sabe...\n4 - \"Berço deste objeto\" (\"...No meu desejo, à fonte que o criou me reparte.\"): o lugar da criação de um objeto que esteja segurando (Notas do GM).\nTodos os pertences e objetos dos transportados são levados juntamente com eles."
+  "descricao": "A segunda parte da magia muda conforme o destino. Possibilita teleportar você e até Sab × 2 alvos que estejam a até 10 espaços para um dos destinos abaixo, adicionando uma das frases à conjuração:\n1 - \"Lugar Familiar\" (\"...No meu desejo, ao eco do lar me reparte.\"): um lugar onde você já esteve diversas vezes; basta dizer o nome do lugar.\n2 - \"Destino Falso\" (\"...No meu desejo, ao acaso da sombra me reparte.\"): um local totalmente aleatório, mas ainda neste plano.\n3 - \"Local Seguro\" (\"...No meu desejo, à sombra que segue me reparte.\"): um local considerado seguro, ou os braços de alguém, quem sabe...\n4 - \"Berço deste objeto\" (\"...No meu desejo, à fonte que o criou me reparte.\"): o lugar da criação de um objeto que esteja segurando.\nTodos os pertences e objetos dos transportados são levados juntamente com eles."
  },
  {
   "name": "Fogo Frio",
@@ -3698,18 +3703,18 @@
   "ranque": "B",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "Sangramento",
+  "efeito": "Piscina de sangue 3x3: terreno difícil; 3 Sangramento a quem terminar a vez nela",
   "rolagens": [],
   "efeitos": [
    {
     "id": "sangramento",
-    "n": 1,
-    "resist": "corpo",
+    "n": 3,
+    "resist": "",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Você recolhe um pouco do seu próprio sangue e o transforma em uma substância licorosa, usando-a para amaldiçoar um alvo com uma forte hemorragia, aplicando Sangramento caso ele falhe em um teste de Corpo."
+  "descricao": "Você recolhe um pouco do seu próprio sangue e o transforma numa piscina de sangue vermelho escarlate, numa área 3x3 que você posiciona a até 4 espaços. A piscina torna o terreno difícil, e os alvos que terminarem suas ações nela sofrem uma hemorragia, recebendo 3xSangramento sem necessidade de testes.\n- A piscina dura 3 rodadas."
  },
  {
   "name": "Anel Devorador",
@@ -3726,13 +3731,13 @@
   "efeito": "Roda de chamas de 3: Inferno no chão",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Magia favorita de Pepper Paprika Peppermint. Efeito de Terreno. Cria uma roda de chamas em um espaço a até 4 espaços de você; o fogo se espalha atingindo o espaço à direita e à esquerda do espaço alvejado, aplicando Inferno ao chão (quem estiver ou entrar ali recebe 2xQueimadura)."
+  "descricao": "Magia favorita de Pepper Paprika Peppermint. Efeito de Terreno. Cria uma roda de chamas num espaço que você posiciona a até 4 espaços; o fogo se espalha atingindo o espaço à direita e à esquerda do espaço alvejado, aplicando Inferno ao chão (quem estiver ou entrar ali recebe 2xQueimadura)."
  },
  {
   "name": "Feitiço de Circe",
   "frase": "Que a fúria terrena em investida bruta tudo desfaça!",
   "custo": 10,
-  "alcance": "0",
+  "alcance": "4",
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 15,
@@ -3740,9 +3745,86 @@
   "ranque": "B",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "Vira javali: empurra os adjacentes 1",
+  "efeito": "Vira o alvo em javali: ele atropela e empurra os próprios aliados",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Transforma-se temporariamente em um javali raivoso que corre por sua vida, empurrando alvos adjacentes 1 espaço para longe de si caso falhem em um teste de Corpo."
+  "descricao": "Uma aura circula o alvo e, caso ele falhe em um teste de Corpo, o transforma num javali raivoso até a próxima rodada. Grunhindo como um porco, o javali dispara imediatamente na direção dos próprios aliados (até 6 espaços) e os atropela, empurrando 1 espaço para longe cada aliado adjacente que falhar em um teste de Corpo.\n- Enquanto transformado, o alvo não pode usar magias, técnicas, armas nem habilidades."
+ },
+ {
+  "frase": "Poder lascivo, habite esta arma",
+  "custo": 0,
+  "alcance": "1",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 11,
+  "nivel": "Novato",
+  "ranque": "E",
+  "elemento": "magico",
+  "rolagens": [
+   {
+    "rotulo": "Dano extra",
+    "formula": "1d6",
+    "unidade": ""
+   }
+  ],
+  "efeitos": [],
+  "name": "Mana Blade: Lâmina Lasciva",
+  "arcano": "ruina",
+  "efeito": "Lâmina: +1d6 e dobra os efeitos negativos do alvo; 3 rodadas",
+  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais nos ataques feitos com essa arma e aplicar x2 acúmulos a todos os efeitos negativos que o alvo esteja sofrendo. Dura 3 rodadas.\n- Essa magia não faz efeitos negativos simples se transformarem em complexos (como Geladura virar Congelado ou Veneno virar Peçonha)."
+ },
+ {
+  "frase": "Poder corrompido, habite esta arma",
+  "custo": 0,
+  "alcance": "1",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 11,
+  "nivel": "Novato",
+  "ranque": "E",
+  "elemento": "magico",
+  "rolagens": [
+   {
+    "rotulo": "Dano extra",
+    "formula": "1d6",
+    "unidade": ""
+   }
+  ],
+  "efeitos": [],
+  "name": "Mana Crush: Pomo Corrupto",
+  "arcano": "ruina",
+  "efeito": "Impacto: +1d6 e −1d6 de Mana do alvo; 3 rodadas",
+  "descricao": "Apenas enquanto portar uma arma do tipo Impacto.\nEncanta sua arma de impacto para causar 1d6 a mais nos ataques feitos com essa arma e reduzir 1d6 de Mana do alvo. Dura 3 rodadas."
+ },
+ {
+  "frase": "Poder lascivo, habite esta arma",
+  "custo": 0,
+  "alcance": "1",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 11,
+  "nivel": "Novato",
+  "ranque": "E",
+  "elemento": "calor",
+  "rolagens": [
+   {
+    "rotulo": "Dano extra",
+    "formula": "1d6",
+    "unidade": ""
+   }
+  ],
+  "efeitos": [
+   {
+    "id": "queimadura",
+    "n": 2,
+    "resist": "",
+    "dc": "",
+    "self": false
+   }
+  ],
+  "name": "Mana Blade: Lâmina Infernal",
+  "arcano": "sol",
+  "efeito": "Lâmina: +1d6 e 2 Queimadura; 3 rodadas",
+  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais e aplicar 2xQueimadura nos ataques feitos com essa arma. Dura 3 rodadas."
  }
 ]

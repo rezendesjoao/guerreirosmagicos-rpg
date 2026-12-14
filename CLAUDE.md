@@ -23,6 +23,24 @@ ortografia corrigida.
 - Conteúdo: `tools/bestiario.mjs` (+ `tools/roll20.mjs`), `tools/fichas.mjs`, `tools/mapas.py`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
   `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
 
+## Pedido de 2026-12-14 (1.6.0)
+- Criação 5/5/5 (`CREATION`); fichas antigas têm `flags.criacaoBase` = `OLD_CREATION` (migracao `to160`, fichas TF no build);
+  `pointState`/`denyValue` recebem a base.
+- `module/grupo.mjs`: configuração `grupo` (ids), botão Grupo (aba Atores), `preCreateToken` (grupo FRIENDLY, criatura
+  HOSTILE), HUD de lado; Montaria: flags `montaria` (token do cavaleiro → id da montaria), `montadoEm` (ator),
+  `voadorMontaria`; gmOps `mountUp`/`dismount`; `moveToken` da montaria leva os cavaleiros; `preUpdateToken`/`preMoveToken`
+  prendem o cavaleiro no espaço dela. Voador alcança Voador (`targetBlock`, `beginAction`).
+- Série de golpes (`strikesOf`/`strikeSeries`/`applySeries` em rolls.mjs; `rollAttack` com `opts.collect`, `rollApplied`
+  com `collect`): Ágil = 2, `system.golpes`, "Número de Golpes:", "ataca N vezes", "Acerto: a; b". O botão Ágil saiu.
+- `Cast.hit` deixa o dano pendente (`pending` nas flags, botão `spellApplyDamage` → `applyPendingDamage`); `{ now: true }`
+  aplica na hora. `pickArea` (prévia no mouse) + `areaFor` nas magias; zona: `color`/`ownColor`/`alpha`, `difficult`
+  (lido em `difficultAt`); cor do arcano em `ARCANO_COLORS`.
+- `magias.json` editado à mão nesta versão (e as Notas do GM tiradas também de `tools/magias-novas.mjs`, que NÃO tem as
+  mudanças de 1.6.0: não rode de novo sem portar). Ágil: texto em `armas.json` (idem `tools/armas.mjs`).
+- ESCOLHAS MINHAS a confirmar: Cobra/Anátema = alvo + adjacentes a ele; Circe = alvo à distância 4, javali até a próxima
+  rodada, investe até 6 espaços no aliado mais próximo; piscina de sangue e Pequena Chama com 3×3/3 rodadas; Lâmina
+  Infernal tem a mesma frase da Lasciva (como veio); "notas do GM" das histórias de NPCs ficaram.
+
 ## Pedido de 2026-12-07 (1.3.0)
 - Divindades em `module/divindades.mjs`: `DEITIES` (cor, glow, alcunhas, domínios, símbolo, texto), `runeSVG` (runas em SVG
   inline, um glifo por divindade dentro da moldura comum), `deityKey` (lê "Leharin", "Belialruin"…). Só Belialluin veio com
@@ -182,7 +200,7 @@ ortografia corrigida.
 
 ## Regras que a ficha segue
 - Atributos: físicos Força, Agilidade (antes Reação), Precisão, Resiliência; mentais Sabedoria, Disciplina, Potência,
-  Percepção (mental desde a 0.3). Criação: 7 físicos, 7 mentais, 7 livres, no máximo 7 por atributo antes da herança;
+  Percepção (mental desde a 0.3). Criação: 5 físicos, 5 mentais, 5 livres (era 7/7/7 até a 1.5), no máximo 7 por atributo antes da herança;
   os frutos dos marcos (`pontosExtra`) somam pontos e liberam passar de 7.
 - Energia Vital (é a vida; PEVs) = 25 + Resiliência × 3; Mana Máxima = Sabedoria × 2; Barreira máxima = metade da
   Energia. A Mana zera no início do combate, ganha 1 por teste em que se passa (automático no ataque contra a Defesa

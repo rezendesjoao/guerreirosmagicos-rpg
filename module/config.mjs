@@ -42,8 +42,13 @@ export const FORMULA_NAMES = {
   defesa: ["defesa"]
 };
 
-/** Creation: 7 points in physical attributes, 7 in mental ones, 7 free; at most 7 in each (before the heritage). */
-export const CREATION = { physical: 7, mental: 7, free: 7, max: 7 };
+/**
+ * Creation: 5 points in physical attributes, 5 in mental ones, 5 free; at most 7 in each (before the heritage). User's
+ * rule of 2026-12-14 (it was 7/7/7): a sheet made before keeps its own in `flags.criacaoBase` (migracao.mjs).
+ */
+export const CREATION = { physical: 5, mental: 5, free: 5, max: 7 };
+/** The points of creation before 2026-12-14. */
+export const OLD_CREATION = { physical: 7, mental: 7, free: 7, max: 7 };
 
 /** Movement: 4 spaces (5 quadruped, 6 mounted, 5 flying). */
 export const MOVEMENT = 4;
@@ -74,6 +79,11 @@ export const ARCANOS = {
   lua: { label: "Lua", disciplina: "cosmica" },
   estrela: { label: "Estrela", disciplina: "cosmica" },
   proibida: { label: "Proibida", disciplina: "proibida" }
+};
+/** The color of each arcano (the same as styles/criacao.css `.gm-arc--*`): the areas a spell leaves wear it. */
+export const ARCANO_COLORS = {
+  ruina: "#8b3fd9", cura: "#2fae5c", protecao: "#c9ced6", ceu: "#6ec6ff", terra: "#f08a24", agua: "#1f4fb8", sol: "#f5c518",
+  lua: "#7d8fa8", estrela: "#c8a2f0", proibida: "#c1121f"
 };
 const ARCANO_ORDER = Object.keys(ARCANOS);
 const RANK_ORDER = ["F", "E", "D", "C", "B", "A", "S"];

@@ -473,7 +473,7 @@ export function registerWeapons() {
   onTrigger("attackReactions", (html, attacker, results, info = {}) => {
     const item = info.item;
     if (!isWeapon(item)) return html;
-    if (hasProp(item, "agil") && !info.opts?.agil && !info.opts?.free) html += button("agil", W("agile"), "fa-angles-right");
+    // Ágil strikes twice by itself now (rollAttack → strikeSeries, user's rule of 2026-12-14): no button
     if (hasProp(item, "bushido")) html += button("sheath", W("sheath"), "fa-hand-holding");
     if (hasProp(item, "desvanecente") && results.some(r => r.actor && (has(r.actor, "desavisado") || has(attacker, "invisivel")))) html += button("fade", W("fade"), "fa-ghost");
     // Repulsora: a melee blow that missed whoever carries it pushes the attacker back

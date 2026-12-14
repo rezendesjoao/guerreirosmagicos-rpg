@@ -9,13 +9,16 @@
 import { SYSTEM_ID } from "./config.mjs";
 import { CHAT_ACTIONS, EFFECTS, ATTACK_TARGET_MODS, SPELL_RUN, applyDamage, applyEffect, applyHealing, beginAction, effectOf, filter, gainMana, onTrigger, push, report, resist, setStacks, spendMana, wildfireSpread, write } from "./effects.mjs";
 import { actorOfToken, attributeValue, critOf, isCritHit, moreDice, spellKey, tokenOfActor } from "./rolls.mjs";
-import { adjacent, squares, tokensOf } from "./grid.mjs";
+import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
 import {
   Cast, F, L, ZONES, askDirection, askNumber, askText, boxAround, boxAt, cellCenter, cellFree, cellOf, chebyshev, choose, clearMark, coneCells,
   covers, createZone, deleteZone, despawn, dirTo, escape, freeCellsAround, has, isNight, isRaining, kind, lineCells, markOf, payResources,
   pathCells, pickCell, pickFrom, plain, pullToward, random, rectCells, registerEngineOps, round, sameHeritage, sceneActors, sceneTokens,
-  setLight, setMark, squaresToCell, summon, summons, tokensOn, updateZone, who, zoneCells, zones
+  setLight, setMark, squaresToCell, summon, summons, tokensOn, updateZone, who, zoneCells, zones, applyPendingDamage, pickArea, arcanoColor
 } from "./spell-engine.mjs";
+import { handsOf } from "./weapons.mjs";
+import { catOf } from "./masteries.mjs";
+import { hasType } from "./monstros-data.mjs";
 import { gmOp, registerGMOp } from "./effects.mjs";
 
 /** key → { run(C), acts: { act: fn(C, message) }, publicActs, canCast(actor, item), castMods(mods, actor, item) }. */
@@ -39,6 +42,14 @@ const victimsNear = (C, n) => sceneTokens().filter(t => (t !== C.token) && C.vic
 const friendsNear = (C, n) => sceneTokens().filter(t => C.friend(t) && C.token && (squares(C.token, t) <= n));
 /** One target (warns when there is none). */
 const one = (C, opts = {}) => C.aim({ ...opts, max: 1 })?.[0] ?? null;
+/**
+ * Where an area goes, placed by hand: its shape follows the mouse (in the arcano's color) and a click sets it, within
+ * reach of the caster (user's request, 2026-12-14). `rectOf(cell)` gives the area around the cell under the mouse.
+ */
+async function areaFor(C, range, rectOf, hint = L("GM.Spell.placeArea")) {
+  const r = await pickArea({ rectOf, hint, color: arcanoColor(C.arcano), from: C.token, range: C.token ? C.far(range) : null });
+  return r?.rect ?? null;
+}
 /** The cell of the aimed target, or one clicked within reach. */
 async function cellFor(C, range, hint = L("GM.Spell.pickCell")) {
   const t = C.targets()[0];
@@ -78,19 +89,61 @@ const whisperCaster = (C, html) => ChatMessage.create({
 
 /* ==================================================================================================== Ranque E */
 
+/** Creatures the flame eats more of (Pequena Chama on a weapon): Entomoflora, undead, Erankos, Ta-Urs, fur and feathers. */
+const flameFood = a => !!a && (hasType(a, "entomoflora") || hasType(a, "mortovivo") || kind.undead(a) || kind.furred(a) || kind.eranko(a) || kind.beast(a) || /\bave\b|aves|plum|pen[ao]s?/.test(plain(a.system?.details?.tipo ?? "")));
+/** The picture of the thrown flame: Cinder's (the Bestiário), small. */
+const CINDER = "systems/guerreirosmagicos/assets/tokens/recortes/495294776.webp";
+
 def("Pequena Chama", {
   async run(C) {
+    // User's rule (2026-12-14): the flame may go on the hand (Tocha) or on the weapon in hand (lit, +3 fire damage)
+    const held = handsOf(C.caster).map(id => C.caster.items.get(id)).filter(i => i?.type === "arma");
+    const where = held.length ? await choose(C.name, [{ value: "mao", label: L("GM.Spell.flameHand") }, ...held.map(w => ({ value: w.id, label: F("GM.Spell.flameOn", { weapon: w.name }) }))], L("GM.Spell.flameWhere")) : "mao";
+    if (!where) return false;
     await C.fx(null, "tocha", 3, null, { noCrit: true });
-    C.note(F("GM.Spell.torchOn", { name: who(C.caster) }));
+    if (where !== "mao") {
+      const w = C.caster.items.get(where);
+      await setMark(C.caster, "chamaArma", { weapon: w.id, name: w.name });
+      C.note(F("GM.Spell.flameWeapon", { name: who(C.caster), weapon: escape(w.name) }));
+    } else C.note(F("GM.Spell.torchOn", { name: who(C.caster) }));
     C.button("arremessar", L("GM.Spell.act.throwFlame"), "fa-fire");
   },
   acts: {
     async arremessar(C) {
-      // User's rule (2026-12-08): range 3, and the throw spends the whole Tocha (every stack)
+      // User's rules (2026-12-08, 2026-12-14): range 3, 1d10 + Potência (fur and feathers: more, and 5 Queimadura with
+      // no test); the throw spends the whole Tocha; the flame stays as a small Cinder for 3 rounds
       const t = one(C, { range: 3 });
       if (!t) return false;
-      await C.hit(t, await C.roll("1d6+Pot", L("GM.Spell.dmg")), { type: "calor" });
+      const a = actorOf(t);
+      if (kind.furred(a)) {
+        await C.hit(t, await C.roll("2d10+Pot*2", L("GM.Spell.dmgFur")), { type: "calor" });
+        await C.fx(t, "queimadura", 5, null);
+      } else await C.hit(t, await C.roll("1d10+Pot", L("GM.Spell.dmg")), { type: "calor" });
       if (effectOf(C.caster, "tocha")) await setStacks(C.caster, "tocha", 0);
+      if (markOf(C.caster, "chamaArma")) await clearMark(C.caster, "chamaArma");
+      const cell = freeCellsAround(cellOf(t), 2)[0];
+      if (cell) {
+        await summon(C, { name: L("GM.Spell.flameSummon"), img: CINDER, cell, energia: 1, kind: "chama", scale: 0.6, deslocamento: 0,
+          until: untilIn(3), disposition: C.token?.disposition ?? CONST.TOKEN_DISPOSITIONS.FRIENDLY, data: { dmg: C.fixed("1d10+Pot"), fur: C.fixed("2d10+Pot*2") } });
+        C.note(L("GM.Spell.flameStays"));
+        C.button("chama", L("GM.Spell.act.flameBurst"), "fa-fire-flame-curved");
+      }
+    },
+    async chama(C) {
+      // The flame left behind: in the caster's turn, a click burns everyone next to it (once a round)
+      const flame = summons("chama", C.caster.uuid)[0];
+      if (!flame) return void C.note(L("GM.Spell.flameGone"));
+      const s = flame.actor.getFlag(SYSTEM_ID, "summon");
+      if (round() && (s.data?.last === round())) return void ui.notifications.warn(L("GM.Spell.flameOnce"));
+      const list = sceneTokens().filter(x => (x !== flame) && adjacent(flame, x) && C.victim(x) && !kind.object(actorOf(x)));
+      if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
+      for (const x of list) {
+        if (kind.furred(actorOf(x))) {
+          await C.hit(x, await C.roll(s.data?.fur ?? "2d10", F("GM.Spell.dmgOn", { name: x.name })), { type: "calor", area: true });
+          await C.fx(x, "queimadura", 5, null);
+        } else await C.hit(x, await C.roll(s.data?.dmg ?? "1d10", F("GM.Spell.dmgOn", { name: x.name })), { type: "calor", area: true });
+      }
+      if (round()) await write(flame.actor, { [`flags.${SYSTEM_ID}.summon.data.last`]: round() });
     }
   }
 });
@@ -316,9 +369,9 @@ def("Dardo Arcano", {
 
 def("Ar Estagnado", {
   async run(C) {
-    const t = one(C, { range: 4 });
-    if (!t) return false;
-    await createZone(C, { kind: "estagnado", label: C.name, rect: boxAround(t, 3), until: untilIn(3) });
+    const rect = await areaFor(C, 4, cell => boxAt(cell, 3));
+    if (!rect) return false;
+    await createZone(C, { kind: "estagnado", label: C.name, rect, until: untilIn(3) });
     C.note(L("GM.Spell.stagnant"));
   }
 });
@@ -398,12 +451,23 @@ def("Luz Resplandecente", {
 
 def("Fogo Caçador", {
   async run(C) {
-    const t = one(C, { range: 4 });
-    if (!t) return false;
-    if (kind.furred(actorOf(t))) {
-      await C.hit(t, await C.roll("2d8+Pot*2", L("GM.Spell.dmgFur")));
-      await C.fx(t, "queimadura", 5, null);
-    } else await C.hit(t, await C.roll("1d8+Pot", L("GM.Spell.dmg")));
+    // User's rule (2026-12-14): 2d8 + Potência to every target within 3 squares of the caster; fur, wool or feathers
+    // take 3d8 + Potência × 2 and 5 Queimadura with no test
+    if (!C.token) return false;
+    const list = await C.spare(victimsNear(C, C.far(3)).filter(x => !kind.object(actorOf(x))));
+    if (!list.length) return void C.note(L("GM.Spell.noneInArea"));
+    let base = null;
+    let fur = null;
+    for (const t of list) {
+      if (kind.furred(actorOf(t))) {
+        fur ??= await C.roll("3d8+Pot*2", L("GM.Spell.dmgFur"));
+        await C.hit(t, fur, { type: "calor", area: true });
+        await C.fx(t, "queimadura", 5, null);
+      } else {
+        base ??= await C.roll("2d8+Pot", L("GM.Spell.dmg"));
+        await C.hit(t, base, { type: "calor", area: true });
+      }
+    }
   }
 });
 
@@ -674,7 +738,7 @@ def("Força Umbra", {
     const t = one(C, { range: 4 });
     if (!t) return false;
     const cell = cellOf(t);
-    const r = await C.hit(t, await C.roll("2d12+Pot*2", L("GM.Spell.dmg")));
+    const r = await C.hit(t, await C.roll("2d12+Pot*2", L("GM.Spell.dmg")), { now: true });
     if (r.killed) await bloodOrb(C, cell, r.damage ?? 0);
   }
 });
@@ -774,11 +838,11 @@ def("Lança Arcana", {
   async run(C) {
     const aimed = one(C, { range: 4 });
     if (!aimed) return false;
-    const t = C.firstOnPath(aimed, 4);
-    if (!t) return void C.note(L("GM.Spell.nothingOnPath"));
+    // One target only (user's rule, 2026-12-14): the one aimed at
+    const t = aimed;
     const a = actorOf(t);
     const n = new Set(a.effects.contents.map(statusOf).filter(isMagic)).size;
-    const amount = await C.roll("5d4+Pot*2", L("GM.Spell.dmg"));
+    const amount = await C.roll("3d4+Pot", L("GM.Spell.dmg"));
     if (kind.undead(a)) return void await C.heal(t, amount + n, { instant: false });
     if (n) C.note(F("GM.Spell.perEffect", { n }));
     await C.hit(t, amount, { bonus: n });
@@ -1049,7 +1113,7 @@ def("Lapso Temporal", {
   async run(C) {
     const t = one(C, { range: 4 });
     if (!t) return false;
-    const r = await C.hit(t, await C.roll("2d12+Pot", L("GM.Spell.dmg")));
+    const r = await C.hit(t, await C.roll("2d12+Pot", L("GM.Spell.dmg")), { now: true });
     if (r.damage) await setMark(actorOf(t), "lapso", { amount: r.damage, by: C.caster.uuid, level: C.level, arcano: C.arcano });
     const me = game.combat?.combatants.find(c => c.actor === C.caster);
     if (me && (me.initiative !== null)) await write(me, { initiative: me.initiative + 1 });
@@ -1231,29 +1295,36 @@ def("Mordida do Wendigo", {
     const t = one(C, { range: 1 });
     if (!t) return false;
     if (kind.undead(actorOf(t))) return void C.note(F("GM.Spell.undeadFeeds", { name: escape(t.name) }));
-    await C.hit(t, await C.roll("2d6+Pot", L("GM.Spell.dmg")));
+    // User's rule (2026-12-14): 2d6 + Força × 2, a festering wound hard to heal (Anti-Cura)
+    await C.hit(t, await C.roll("2d6+Força*2", L("GM.Spell.dmg")));
     await C.fx(t, "anticura", 2);
   }
 });
-def("Cobra", { async run(C) { const t = one(C, { range: 4 }); if (!t) return false; await C.fx(t, "veneno", 3, "corpo"); } });
-def("Anátema", { async run(C) { const t = one(C, { range: 4 }); if (!t) return false; await C.fx(t, "maldicao", 3, "mente"); } });
+/** Cobra and Anátema (user's rule, 2026-12-14): the target and the ones adjacent to it, each with its own test. */
+async function spreadCurse(C, id, test) {
+  const t = one(C, { range: 4 });
+  if (!t) return false;
+  const near = sceneTokens().filter(x => (x !== t) && (x !== C.token) && adjacent(t, x) && C.victim(x) && !kind.object(actorOf(x)));
+  for (const x of [t, ...(await C.spare(near))]) await C.fx(x, id, 3, test);
+}
+def("Cobra", { run: C => spreadCurse(C, "veneno", "corpo") });
+def("Anátema", { run: C => spreadCurse(C, "maldicao", "mente") });
 
 def("Névoa Fétida", {
   async run(C) {
-    const cell = await cellFor(C, 4);
-    if (!cell) return false;
-    const rect = boxAt(cell, 3);
+    // User's rule (2026-12-14): a sickly mist that lingers until a wind blows it away, and makes the ground difficult
+    const rect = await areaFor(C, 4, cell => boxAt(cell, 3));
+    if (!rect) return false;
     for (const x of tokensOn(rectCells(rect))) await C.fx(x, "fedorento", 3, null, { noCrit: true });
-    await createZone(C, { kind: "fetida", label: C.name, rect, until: untilIn(3) });
+    await createZone(C, { kind: "fetida", label: C.name, rect, until: null, difficult: true });
   }
 });
 
 def("Glifo da Paralisia", {
   async run(C) {
-    const cell = await pickCell(L("GM.Spell.pickGlyph"));
-    if (!cell) return false;
-    if (C.token && (squaresToCell(C.token, cell) > 2)) { ui.notifications.warn(F("GM.Spell.cellTooFar", { n: 2 })); return false; }
-    await createZone(C, { kind: "glifo", label: C.name, rect: { c0: cell.c, r0: cell.r, w: 2, h: 2 }, hidden: true, until: untilIn(3), data: { dc: C.castTotal ?? C.dc, left: 2 } });
+    const rect = await areaFor(C, 2, cell => ({ c0: cell.c, r0: cell.r, w: 2, h: 2 }), L("GM.Spell.pickGlyph"));
+    if (!rect) return false;
+    await createZone(C, { kind: "glifo", label: C.name, rect, hidden: true, until: untilIn(3), data: { dc: C.castTotal ?? C.dc } });
     C.note(F("GM.Spell.glyphHidden", { dc: C.castTotal ?? C.dc }));
   }
 });
@@ -1668,7 +1739,7 @@ def("Gume Espartano", {
     if (list.length) {
       const dmg = await C.roll("2d8+Força*2", L("GM.Spell.dmg"));
       let kills = 0;
-      for (const t of list) if ((await C.hit(t, dmg, { area: true })).killed) kills++;
+      for (const t of list) if ((await C.hit(t, dmg, { area: true, now: true })).killed) kills++;
       for (let i = 0; i < kills; i++) await C.fx(null, "furia", 3, null, { noCrit: true });
       if (kills) C.note(F("GM.Spell.kills", { n: kills }));
     } else C.note(L("GM.Spell.noneInArea"));
@@ -1961,30 +2032,135 @@ def("Xale Sedoso de Éos", {
   }
 });
 
-def("Veneno Escarlate", { async run(C) { const t = one(C, { range: 4 }); if (!t) return false; await C.fx(t, "sangramento", 3, "corpo"); } });
+def("Veneno Escarlate", {
+  async run(C) {
+    // User's rule (2026-12-14): a pool of scarlet blood, difficult ground; who ends its turn in it bleeds (3 Sangramento,
+    // no test)
+    const rect = await areaFor(C, 4, cell => boxAt(cell, 3));
+    if (!rect) return false;
+    await createZone(C, { kind: "sangue", label: C.name, rect, until: untilIn(3), difficult: true });
+    C.note(L("GM.Spell.bloodPool"));
+  }
+});
 
 def("Anel Devorador", {
   async run(C) {
-    const cell = await cellFor(C, 4);
-    if (!cell) return false;
-    const rect = acrossCells(C, cell, 1);
+    const rect = await areaFor(C, 4, cell => acrossCells(C, cell, 1));
+    if (!rect) return false;
     const zone = { kind: "inferno", label: C.name, rect, until: untilIn(3), owner: C.caster.uuid, disposition: C.token?.disposition ?? 0 };
     await createZone(C, zone);
     await ZONES.inferno.tick(zone);
   }
 });
 
+/** The picture of the boar of Circe. */
+const BOAR = "systems/guerreirosmagicos/assets/tokens/javali.svg";
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const say = (C, text) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: C.caster }), content: `<div class="gm-card gm-card--auto"><header><div><small>${escape(C.name)}</small></div></header><p>${text}</p></div>` });
+
 def("Feitiço de Circe", {
   async run(C) {
-    if (!C.token) return false;
-    const list = sceneTokens().filter(t => (t !== C.token) && adjacent(C.token, t) && !kind.object(actorOf(t)));
-    for (const t of list) {
-      if (!C.crit && (await resist(actorOf(t), "corpo", C.dc, C.name)).passed) continue;
-      const c = C.token.object?.center;
-      if (c) await push(t, { x: c.x, y: c.y }, 1);
-      C.note(F("GM.Spell.pushed", { name: escape(t.name), n: 1 }));
+    // User's rule (2026-12-14): an aura circles the target and turns it into a boar, which at once charges its own
+    // allies, ramming and pushing them, grunting; each step told in the chat, a moment apart
+    const t = one(C, { range: 4, noSelf: true });
+    if (!t) return false;
+    const a = actorOf(t);
+    if (!C.crit && (await resist(a, "corpo", C.dc, C.name)).passed) return void C.note(F("GM.Spell.resisted", { name: escape(t.name) }));
+    await say(C, F("GM.Spell.circe1", { name: `<strong>${escape(t.name)}</strong>` }));
+    await pause(900);
+    await gmOp("circeBoar", t.uuid, true, untilIn(1));
+    await say(C, F("GM.Spell.circe2", { name: `<strong>${escape(t.name)}</strong>` }));
+    await pause(900);
+    await say(C, F("GM.Spell.circe3", { name: `<strong>${escape(t.name)}</strong>` }));
+    await pause(700);
+    // The charge: toward the nearest of its allies within 6, ramming each ally it ends next to
+    const friends = sceneTokens().filter(x => (x !== t) && allies(x, t) && !kind.object(actorOf(x)) && (squares(t, x) <= 6)).sort((p, q) => squares(t, p) - squares(t, q));
+    const goal = friends[0];
+    if (!goal) return void C.note(F("GM.Spell.circeAlone", { name: escape(t.name) }));
+    const c = goal.object?.center ?? cellCenter(cellOf(goal));
+    await pullToward(t, c, Math.max(0, squares(t, goal) - 1));
+    const rammed = sceneTokens().filter(x => (x !== t) && allies(x, t) && adjacent(t, x) && !kind.object(actorOf(x)));
+    for (const x of rammed) {
+      const from = t.object?.center ?? cellCenter(cellOf(t));
+      if (!C.crit && (await resist(actorOf(x), "corpo", C.dc, C.name)).passed) { C.note(F("GM.Spell.resisted", { name: escape(x.name) })); continue; }
+      await push(x, from, 1);
+      C.note(F("GM.Spell.circeRam", { boar: escape(t.name), name: escape(x.name) }));
     }
-    C.note(L("GM.Spell.boar"));
+    C.button("desfazer", L("GM.Spell.act.circeUndo"), "fa-person");
+  },
+  acts: {
+    async desfazer(C) {
+      for (const t of sceneTokens().filter(x => markOf(actorOf(x), "circe"))) await gmOp("circeBoar", t.uuid, false);
+      C.note(L("GM.Spell.circeBack"));
+    }
+  }
+});
+
+/* ==================================================================================================== Mana Blades */
+
+/**
+ * Mana Blade: Lâmina Lasciva / Lâmina Infernal and Mana Crush: Pomo Corrupto (user's spells of 2026-12-14): the weapon in
+ * hand of the right kind (Lâmina / Impacto) is enchanted for 3 rounds: +1d6 damage, and on every hit doubles the
+ * target's negative effects (no simple one turning complex), burns 2 Queimadura, or takes 1d6 of its Mana.
+ */
+const BLADES = { lasciva: "laminas", infernal: "laminas", pomo: "impacto" };
+const bladeWeapon = (actor, key) => handsOf(actor).map(id => actor.items.get(id)).find(w => (w?.type === "arma") && (catOf(w) === BLADES[key]))
+  ?? actor.items.find(w => (w.type === "arma") && (catOf(w) === BLADES[key]) && !handsOf(actor).length);
+const bladeOf = (actor, item) => {
+  const m = markOf(actor, "manaBlade");
+  if (!m || (m.weapon !== item?.id)) return null;
+  if (m.until && round() && (round() > m.until)) return null;
+  return m;
+};
+function manaBlade(key) {
+  return {
+    canCast(actor) {
+      if (bladeWeapon(actor, key)) return true;
+      ui.notifications.warn(L(BLADES[key] === "laminas" ? "GM.Spell.needBlade" : "GM.Spell.needImpact"));
+      return false;
+    },
+    async run(C) {
+      const w = bladeWeapon(C.caster, key);
+      if (!w) return void ui.notifications.warn(L(BLADES[key] === "laminas" ? "GM.Spell.needBlade" : "GM.Spell.needImpact")) ?? false;
+      await setMark(C.caster, "manaBlade", { kind: key, weapon: w.id, name: w.name, until: untilIn(3), spell: C.name });
+      C.note(F(`GM.Spell.blade.${key}`, { weapon: escape(w.name) }));
+    }
+  };
+}
+def("Mana Blade: Lâmina Lasciva", manaBlade("lasciva"));
+def("Mana Crush: Pomo Corrupto", manaBlade("pomo"));
+def("Mana Blade: Lâmina Infernal", manaBlade("infernal"));
+
+/* ==================================================================================================== Bestiário */
+
+/**
+ * Labareda (the Bestiário's casters): three spheres of fire, each one with its own hit against the Defesa and its own
+ * damage (the item's formula), spread over up to three targets; "Ativa o efeito de Queimadura" burns again per sphere.
+ */
+def("Labareda", {
+  async run(C) {
+    const list = C.aim({ range: 4, max: 3 });
+    if (!list) return false;
+    const formula = C.sys.rolagens?.[0]?.formula || "1d4 + Pot/2";
+    const reburn = /ativa o efeito de queimadura/i.test(C.sys.descricao ?? "");
+    const keep = { mine: C.castTotal, data: C.data.castTotal };
+    for (let i = 1; i <= 3; i++) {
+      const t = list[(i - 1) % list.length];
+      if (i > 1) {
+        C.checked.delete(t.uuid ?? t.id);
+        C.castTotal = null;
+        C.data.castTotal = null;
+      }
+      if (!(await C.beats(t))) continue;
+      await C.hit(t, await C.roll(formula, F("GM.Spell.orb", { n: i })), { type: "calor" });
+      const burn = has(actorOf(t), "queimadura");
+      if (reburn && burn) {
+        await applyDamage(actorOf(t), burn, { source: "dot", type: "calor", quiet: true });
+        C.note(F("GM.Spell.burnAgain", { name: escape(t.name), n: burn }));
+      }
+    }
+    C.castTotal = keep.mine;
+    C.data.castTotal = keep.data;
   }
 });
 
@@ -2002,7 +2178,10 @@ const zoneHit = (z, t, n, extra = {}) => applyDamage(actorOf(t), n, { type: "mag
 const zoneFx = (z, t, id, n, resistKind = null, dc = null) => applyEffect(actorOf(t), id, n, { source: zoneOwner(z), token: t, resist: resistKind, dc, spellLevel: z.nivel, arcano: z.arcano, via: "spell", origin: { magia: z.spell, nivel: z.nivel, categoria: z.categoria } });
 
 Object.assign(ZONES, {
-  estagnado: { color: "#6b6b7a" },
+  // A sickly, half-transparent air (user's request, 2026-12-14)
+  estagnado: { color: "#8a9a4a", ownColor: "#9aa35a", alpha: 0.35 },
+  // A pool of scarlet blood: who ends its turn in it takes 3 Sangramento, no test (the turn hook below)
+  sangue: { color: "#b0001e", ownColor: "#b0001e", alpha: 0.45 },
   ilusao: { color: "#c7b7ff" },
   acido: {
     color: "#5aa02c",
@@ -2018,18 +2197,19 @@ Object.assign(ZONES, {
     async tick(z) { for (const t of inZone(z)) if (has(actorOf(t), "fedorento")) await setStacks(actorOf(t), "fedorento", 0); }
   },
   fetida: {
-    color: "#8a8f3a",
+    color: "#6b5e2a", ownColor: "#6b5e2a", alpha: 0.45,
     async tick(z) { for (const t of inZone(z)) if (!has(actorOf(t), "fedorento")) await zoneFx(z, t, "fedorento", 3); },
     async enter(z, t) { await zoneFx(z, t, "fedorento", 3); }
   },
   glifo: {
     color: "#3fa7ff",
+    // Set off by the first one to touch it (user's rule, 2026-12-14): everyone in its area tests, then it is spent
     async enter(z, t) {
       if (has(actorOf(t), "voador")) return;
-      await zoneFx(z, t, "enraizado", 2, "corpo", z.data.dc);
-      const left = (z.data.left ?? 2) - 1;
-      if (left <= 0) await deleteZone(z.id);
-      else await updateZone(z.id, { data: { ...z.data, left } });
+      await deleteZone(z.id);
+      const caught = [t, ...inZone(z).filter(x => (x !== t) && !has(actorOf(x), "voador") && !kind.object(actorOf(x)))];
+      for (const x of caught) await zoneFx(z, x, "enraizado", 2, "corpo", z.data.dc);
+      await report([F("GM.Spell.glyphFired", { names: caught.map(x => `<strong>${escape(x.name)}</strong>`).join(", ") })], z.spell);
     }
   },
   muro: {
@@ -2176,6 +2356,11 @@ async function runAct(message, button, actor) {
 /** Everything that happens at the start of a round (by the active GM, after the effects' maintenance). */
 async function roundStart(combat) {
   const r = combat.round;
+  // Feitiço de Circe: the boar turns back
+  for (const t of sceneTokens()) {
+    const m = markOf(actorOf(t), "circe");
+    if (m && (!m.until || (r >= m.until))) await gmOp("circeBoar", t.uuid, false);
+  }
   // Zones act, then the ones that are over go
   for (const z of zones()) {
     try {
@@ -2298,6 +2483,89 @@ async function tokenMoved(doc, from, to) {
 export function registerSpells() {
   registerEngineOps();
 
+  // Feitiço de Circe: the token becomes a boar (its picture kept to give back) and is Transformado
+  registerGMOp("circeBoar", async (tokenUuid, on, until = null) => {
+    const tok = await fromUuid(tokenUuid);
+    const a = tok?.actor;
+    if (!tok || !a) return;
+    const m = markOf(a, "circe");
+    if (on) {
+      await a.update({ [`flags.${SYSTEM_ID}.magia.circe`]: { src: m?.src ?? tok.texture.src, until } });
+      await tok.update({ "texture.src": BOAR });
+      if (!has(a, "transformado")) await setStacks(a, "transformado", 1);
+    } else if (m) {
+      await tok.update({ "texture.src": m.src });
+      await a.update({ [`flags.${SYSTEM_ID}.magia.-=circe`]: null });
+      await setStacks(a, "transformado", 0);
+      await report([F("GM.Spell.circeEnd", { name: who(a) })], "Feitiço de Circe");
+    }
+  });
+
+  // Veneno Escarlate: who ends its turn in the pool of blood bleeds, 3 Sangramento with no test
+  Hooks.on("updateCombat", async (combat, changes) => {
+    if ((game.users.activeGM?.isSelf !== true) || !("turn" in changes)) return;
+    const prev = combat.previous?.combatantId ? combat.combatants.get(combat.previous.combatantId) : null;
+    const tok = prev?.token;
+    if (!tok?.actor) return;
+    const pool = zones().find(z => (z.kind === "sangue") && covers(tok, zoneCells(z)));
+    if (!pool) return;
+    await applyEffect(tok.actor, "sangramento", 3, { source: pool.owner ? fromUuidSync(pool.owner) : null, token: tok, resist: null, via: "spell", spellLevel: pool.nivel, arcano: pool.arcano, origin: { magia: pool.spell, nivel: pool.nivel } });
+    await report([F("GM.Spell.bloodBleeds", { name: who(tok.actor) })], pool.spell);
+  });
+
+  // Pequena Chama on a weapon: +3 fire damage (doubled on the ones the flame feeds on); it goes out when the weapon
+  // leaves the hand
+  ATTACK_TARGET_MODS.push((attacker, target, aTok, tTok, item, out) => {
+    const m = markOf(attacker, "chamaArma");
+    if (!m || (m.weapon !== item?.id) || !has(attacker, "tocha")) return;
+    const n = flameFood(target) ? 6 : 3;
+    out.dmg += n;
+    out.notes.push(`${L("GM.Spell.flameBonus")} +${n}`);
+  });
+  Hooks.on("updateActor", async (actor, changes) => {
+    if (game.users.activeGM?.isSelf !== true) return;
+    const m = markOf(actor, "chamaArma");
+    const swapped = foundry.utils.hasProperty(changes, `flags.${SYSTEM_ID}.emMaos`);
+    if (m && ((swapped && !handsOf(actor).includes(m.weapon)) || !actor.items.get(m.weapon))) {
+      await clearMark(actor, "chamaArma");
+      if (has(actor, "tocha")) await setStacks(actor, "tocha", 0);
+      await report([F("GM.Spell.flameOut", { name: who(actor), weapon: escape(m.name) })], "Pequena Chama");
+    }
+  });
+  // The Tocha gone: the flame leaves the weapon too
+  Hooks.on("deleteActiveEffect", async effect => {
+    if ((game.users.activeGM?.isSelf !== true) || !effect.statuses?.has("tocha") || !(effect.parent instanceof Actor)) return;
+    if (markOf(effect.parent, "chamaArma")) await clearMark(effect.parent, "chamaArma");
+  });
+
+  // Mana Blade / Mana Crush: +1d6 on the enchanted weapon, and what each one does on a hit
+  onTrigger("damageFormula", async (w, actor, item) => {
+    const m = bladeOf(actor, item);
+    if (!m) return w;
+    w.dano = `${w.dano} + 1d6`;
+    (w.tags ??= []).push(m.spell ?? "Mana Blade");
+    return w;
+  });
+  onTrigger("attackResolved", async (actor, item, results, info, auto) => {
+    const m = bladeOf(actor, item);
+    if (!m) return;
+    for (const r of results.filter(x => x.hit && x.actor)) {
+      if (m.kind === "lasciva") {
+        // Every negative effect doubled, set straight (a simple one does not turn complex)
+        const neg = r.actor.effects.contents.map(statusOf).filter(id => EFFECTS[id]?.kind === "neg");
+        for (const id of [...new Set(neg)]) await setStacks(r.actor, id, has(r.actor, id) * 2);
+        if (neg.length) auto.push(F("GM.Spell.blade.lascivaHit", { name: escape(r.name) }));
+      } else if (m.kind === "pomo") {
+        const n = (await new Roll("1d6").evaluate()).total;
+        await write(r.actor, { "system.mana.value": r.actor.system.mana.value - n });
+        auto.push(F("GM.Spell.blade.pomoHit", { name: escape(r.name), n }));
+      } else if (m.kind === "infernal") {
+        await applyEffect(r.actor, "queimadura", 2, { source: actor, resist: null, via: "spell", quiet: true });
+        auto.push(F("GM.Spell.blade.infernalHit", { name: escape(r.name) }));
+      }
+    }
+  });
+
   // Rebobinar: back to the start of the combat
   registerGMOp("rewind", async actorUuid => {
     const actor = await fromUuid(actorUuid);
@@ -2319,6 +2587,10 @@ export function registerSpells() {
       const item = actor?.items.get(message.flags[SYSTEM_ID].itemId);
       if (item) await resolveSpell(item, message);
     }
+  };
+  CHAT_ACTIONS.spellApplyDamage = {
+    allowed: (message, actor) => !!actor?.isOwner || game.user.isGM,
+    run: message => applyPendingDamage(message)
   };
   CHAT_ACTIONS.spellAct = {
     allowed: (message, actor, button) => {

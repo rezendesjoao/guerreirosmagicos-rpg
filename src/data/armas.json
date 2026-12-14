@@ -3062,7 +3062,7 @@
   {
    "name": "Ágil",
    "texto": [
-    "Uma arma Ágil pode atacar 2 vezes durante ação de ataque."
+    "Uma arma Ágil ataca 2 vezes em cada ação de ataque: cada golpe rola o seu acerto e o seu dano (automático, num cartão só)."
    ],
    "notas": []
   },

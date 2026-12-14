@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.6.0
+
+- **Criação 5/5/5**: 5 pontos físicos, 5 mentais e 5 livres (o máximo por atributo continua 7). Fichas já criadas
+  mantêm os 7/7/7 com que foram feitas.
+- **Descanso** remove todos os efeitos dos tokens.
+- **Grupo**: botão na aba Atores junta as fichas dos jogadores num grupo; elas ficam aliadas para efeitos e magias, e as
+  criaturas do Bestiário inimigas (também ao pôr o token na cena). Botão no HUD do token troca aliado → neutro →
+  inimigo → aliado.
+- **Montaria**: token de criatura do tipo Montaria tem Montar no HUD. O cavaleiro recebe Montado, fica preso à montaria
+  (anda junto e só se mexe dentro do espaço dela) e, se ela voa, também fica Voador. Desmontar pelo HUD.
+- **Voador ataca Voador** com alcance 1 sem abandonar o voo.
+- **Vários golpes numa ação**: armas Ágeis (Adaga, Bordão…) atacam 2 vezes; "Número de Golpes: 1d8" (Massacre
+  Infernal) rola o d8 e ataca essa quantidade. Cada golpe rola acerto e dano separados, num cartão só, com um botão
+  Aplicar dano (golpe a golpe). Campo "Golpes por ação" na ficha da arma.
+- **Magias rolam o dano e mostram Aplicar dano** em vez de feri-lo direto (Força Umbra, Lapso Temporal e Gume Espartano
+  continuam diretas: dependem do resultado).
+- **Áreas posicionáveis**: Glifo da Paralisia, Ar Estagnado, Névoa Fétida, Veneno Escarlate e Anel Devorador mostram a
+  área seguindo o mouse; clique para criar. Toda área tem a cor do arcano (névoas e sangue têm a sua).
+- **Magias**: Pequena Chama (luz fraca de 3, na mão ou na arma com +3 de fogo, arremesso 1d10 que deixa uma chama por 3
+  rodadas), Fogo Caçador (2d8 + Pot a todos até 3; 3d8 + Pot×2 em peludos), Lança Arcana (3d4 + Pot, um alvo),
+  Mordida do Wendigo (custo 2, 2d6 + Força×2), Cobra e Anátema (o alvo e os adjacentes a ele), Glifo (dispara em todos
+  da área), Névoa Fétida (fica até ser dispersada, terreno difícil), Veneno Escarlate (piscina de sangue: terreno
+  difícil e 3 Sangramento a quem termina a vez nela), Feitiço de Circe (o alvo vira javali e atropela os aliados),
+  Labareda do Bestiário (3 esferas, acerto e dano de cada uma).
+- **Magias novas**: Mana Blade: Lâmina Lasciva, Mana Crush: Pomo Corrupto e Mana Blade: Lâmina Infernal.
+- **Compilado dos Efeitos Negativos** no diário Efeitos e Acúmulos: o que cada um faz e quais magias o aplicam.
+- Sem "Notas do GM" nas descrições das magias.
+
 ## 1.5.1
 
 - **Fichas da mesa TF** no compêndio Personagens, pasta **GM - TF** (do export do Roll20):

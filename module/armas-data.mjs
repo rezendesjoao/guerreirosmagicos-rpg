@@ -449,7 +449,7 @@ export default {
   "Sutil": "Essa arma usa Percepção como seu atributo de dano.",
   "Trespasse": "Afeta alvos que estão a até 2 espaços atrás do alvo principal. Não combina com Arremessável.",
   "Versátil": "Pode ser usada de duas formas: 1 Mão - Pode ser usada com um escudo ou uma outra arma. 2 Mãos - Quando usada assim adiciona 1d+1/2 da Força como dano adicional",
-  "Ágil": "Uma arma Ágil pode atacar 2 vezes durante ação de ataque.",
+  "Ágil": "Uma arma Ágil ataca 2 vezes em cada ação de ataque: cada golpe rola o seu acerto e o seu dano (automático, num cartão só).",
   "Inteligível": "Ao atacar com a arma, a próxima magia recebe 3xDeslumbramento Armas forjadas com Manazú",
   "Ecoante": "Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores. Fogo = Próximo golpe aplica 2xQueimadura Luz= Próximo golpe aplica 2xOfuscado Vento= Próximo golpe aplica 2xDesorientar Eletricidade= Próximo golpe aplica 2xChoque Frio= Aplica 2xGeladura Água= Aplica 3xMolhado Plantas= 2xEnraizado Flores= 2xEspirro Terra e Pedra= 2xQuebra Arcana= 2xAnti-Cura Mental= 2xSono Magia Lunar= 2xAzarado Proibida= 2xMaldição Armas forjadas com Manazú",
   "Telepática": "Enquanto empunhada, permite comunicação mental simples com um aliado próximo. Se ele também portar uma arma com esse efeito ambos. Armas forjadas com Manazú",

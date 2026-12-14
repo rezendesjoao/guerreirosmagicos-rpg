@@ -40,7 +40,7 @@ export const CREATURE_TYPES = {
   montaria: {
     name: "Montaria", icon: "icons/environment/creatures/horse-brown.webp",
     quote: "Quatro patas, duas vontades e uma estrada pela frente.",
-    html: "<p><em>“Quatro patas, duas vontades e uma estrada pela frente.”</em></p><p>O animal foi treinado para transportar um cavaleiro com segurança. Aceita comandos de direção, ritmo e parada, além de tolerar os ruídos e as dificuldades comuns de uma jornada. Seu porte deve ser adequado ao peso do cavaleiro e de seu equipamento.</p><p>Serve apenas como montaria para jogadores; o token é sempre de tamanho Grande, no mínimo.</p>"
+    html: "<p><em>“Quatro patas, duas vontades e uma estrada pela frente.”</em></p><p>O animal foi treinado para transportar um cavaleiro com segurança. Aceita comandos de direção, ritmo e parada, além de tolerar os ruídos e as dificuldades comuns de uma jornada. Seu porte deve ser adequado ao peso do cavaleiro e de seu equipamento.</p><p>Serve apenas como montaria para jogadores; o token é sempre de tamanho Grande, no mínimo.</p><p><strong>Montar:</strong> clique no token da montaria (HUD) e escolha Montar. O cavaleiro recebe Montado e fica preso a ela: anda junto, e só se mexe ou vira dentro do espaço da montaria. Se a montaria for Voadora, o cavaleiro também fica Voador — e quem voa pode atacar outros Voadores. Desmontar, pelo mesmo botão.</p>"
   }
 };
 
@@ -53,7 +53,7 @@ export const TRAININGS = {
   guarda: { name: "Guarda", quote: "Nem todo perigo precisa ser visto para ser percebido.", text: "O animal protege uma pessoa, um local ou um acampamento. Pode vigiar entradas, impedir a aproximação de intrusos e alertar seu responsável quando percebe uma ameaça." },
   mensageiro: { name: "Mensageiro", quote: "Palavras podem atravessar distâncias mesmo quando seus donos não podem.", text: "O animal consegue transportar pequenos bilhetes, objetos leves ou sinais até um destinatário conhecido. Pode percorrer rotas que conhece e retornar ao seu responsável, conforme sua espécie, treinamento e capacidade de orientação." },
   carga: { name: "Carga", quote: "O herói carrega a missão. O companheiro carrega o necessário para cumpri-la.", text: "O animal foi treinado para transportar provisões, ferramentas, materiais e outros equipamentos. Tolera viagens prolongadas com carga adequada ao seu porte e pode acompanhar o grupo por terrenos compatíveis com suas capacidades." },
-  montaria: { name: "Montaria", quote: "Quatro patas, duas vontades e uma estrada pela frente.", text: "O animal foi treinado para transportar um cavaleiro com segurança. Aceita comandos de direção, ritmo e parada, além de tolerar os ruídos e as dificuldades comuns de uma jornada. Seu porte deve ser adequado ao peso do cavaleiro e de seu equipamento. O token de uma criatura com este treinamento é sempre Grande, no mínimo." }
+  montaria: { name: "Montaria", quote: "Quatro patas, duas vontades e uma estrada pela frente.", text: "O animal foi treinado para transportar um cavaleiro com segurança. Aceita comandos de direção, ritmo e parada, além de tolerar os ruídos e as dificuldades comuns de uma jornada. Seu porte deve ser adequado ao peso do cavaleiro e de seu equipamento. O token de uma criatura com este treinamento é sempre Grande, no mínimo. Pelo HUD do token, o cavaleiro escolhe Montar: recebe Montado, anda com ela e só se mexe dentro do espaço dela; montaria Voadora deixa o cavaleiro Voador." }
 };
 
 const flagOf = (actor, key) => actor?.flags?.[SYSTEM_ID]?.[key];

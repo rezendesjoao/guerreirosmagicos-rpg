@@ -106,7 +106,7 @@
       "max": "máx. por atributo",
       "ok": "distribuição certa",
       "off": "confira a distribuição",
-      "tip": "Criação: 7 pontos em atributos físicos, 7 em mentais e 7 livres, no máximo 7 em cada um. Os frutos dos marcos somam pontos aqui. A herança vem depois.",
+      "tip": "Criação: 5 pontos em atributos físicos, 5 em mentais e 5 livres, no máximo 7 em cada um. Os frutos dos marcos somam pontos aqui. A herança vem depois.",
       "gained": "Ganhos:",
       "spent": "Gastos:",
       "left": "Para distribuir:",
@@ -210,7 +210,9 @@
       "gripOne": "Uma mão",
       "gripTwo": "Duas mãos",
       "criticoMax": "tirar o maior número",
-      "propsTip": "Passe o mouse sobre uma propriedade para ler o que ela faz"
+      "propsTip": "Passe o mouse sobre uma propriedade para ler o que ela faz",
+      "golpes": "Golpes por ação",
+      "golpesTip": "Quantos golpes a arma dá numa ação (\"2\", \"1d8\"). Em branco: Ágil dá 2; \"Número de Golpes\" ou \"ataca N vezes\" na descrição também contam. Cada golpe rola acerto e dano separados, num cartão só."
     },
     "Magic": {
       "plural": "Magias",
@@ -933,7 +935,7 @@
       },
       "pickCell": "Clique no quadrado da magia (botão direito cancela).",
       "pickFree": "Clique em um quadrado livre (botão direito cancela).",
-      "pickGlyph": "Clique no canto do glifo 2x2, a até 2 quadrados (botão direito cancela).",
+      "pickGlyph": "Posicione o glifo 2x2 (a até 2 quadrados) e clique (botão direito ou Esc cancela).",
       "pickWall": "Clique no centro da muralha (botão direito cancela).",
       "pickIllusion": "Clique onde a ilusão aparece (botão direito cancela).",
       "pickBolt": "Clique no destino do relâmpago (até {n} quadrados).",
@@ -971,7 +973,14 @@
       "orb": "Esfera {n}",
       "leaf": "Folha {n}",
       "beam": "Feixe {n}",
-      "blade": "Lâmina {n} em {name}",
+      "blade": {
+        "lasciva": "{weapon} pulsa com poder lascivo por 3 rodadas: +1d6 de dano e dobra os efeitos negativos de quem acertar.",
+        "pomo": "{weapon} se corrompe por 3 rodadas: +1d6 de dano e drena 1d6 de Mana de quem acertar.",
+        "infernal": "{weapon} arde em chamas infernais por 3 rodadas: +1d6 de dano e Queimadura ×2 em quem acertar.",
+        "lascivaHit": "Lâmina Lasciva: os efeitos negativos de {name} dobram.",
+        "pomoHit": "Pomo Corrupto: {name} perde {n} de Mana.",
+        "infernalHit": "Lâmina Infernal: {name} recebe Queimadura ×2."
+      },
       "rockOn": "Rocha {n} em {name}",
       "dagger": "Adaga {n}",
       "acid": "Poça de ácido",
@@ -1079,7 +1088,9 @@
         "endWeather": "Encerrar o clima",
         "bolt": "Relâmpago (10 de recursos)",
         "spartan": "Fúria Espartana (5 Bravura)",
-        "keepTouch": "Manter o toque (pagar de novo)"
+        "keepTouch": "Manter o toque (pagar de novo)",
+        "flameBurst": "Chama queimar (adjacentes)",
+        "circeUndo": "Desfazer o javali"
       },
       "selectToken": "Selecione o seu token.",
       "illusionTest": "Perceber a ilusão ({attr}, dificuldade {dc})",
@@ -1143,7 +1154,7 @@
       "kyrieCut": "Kyrie reduz o dano de {name} em {n}.",
       "kyrieBack": "{name} sofre {n} de volta.",
       "undeadFeeds": "{name} é Morto-Vivo e se alimenta da mordida.",
-      "glyphHidden": "Glifo oculto (perceber: {dc}); aflige até 2 alvos; some em 3 rodadas.",
+      "glyphHidden": "Glifo oculto (perceber: {dc}); ao primeiro toque, todos na área testam Corpo; some em 3 rodadas.",
       "howManySwords": "Quantas espadas (1 a 7)?",
       "swords": "{n} espadas: custo e dificuldade +{n}",
       "splitSwords": "Distribua as {n} lâminas entre os alvos.",
@@ -1246,7 +1257,33 @@
       "spareAsk": "Aliados na área: poupar quais? ({n} de Mana cada, até {max})",
       "riftWhere": "Que lugar a fenda mostra?",
       "riftAsk": "{name} abre a Sutura Espiã para ver {scene}. Liberar a imagem?",
-      "riftDenied": "O mestre não liberou a imagem do lugar."
+      "riftDenied": "O mestre não liberou a imagem do lugar.",
+      "damagePending": "{name}: <strong>{n}</strong> de dano — clique em Aplicar dano",
+      "alreadyApplied": "Esse dano já foi aplicado.",
+      "placeArea": "Mova o mouse para posicionar a área e clique para criá-la (botão direito ou Esc cancela).",
+      "glyphFired": "O glifo dispara: {names} (teste de Corpo contra Enraizado ×2).",
+      "flameWhere": "Onde acender a chama?",
+      "flameHand": "Na mão (Tocha)",
+      "flameOn": "Na arma: {weapon}",
+      "flameWeapon": "{name} acende a chama em {weapon}: Tocha, +3 de dano de fogo (×2 em Entomoflora, mortos-vivos, Erankos, Ta-Urs, feras e aves).",
+      "flameBonus": "Pequena Chama",
+      "flameOut": "A chama de {weapon} se apaga ({name} trocou de arma).",
+      "flameSummon": "Pequena Chama",
+      "flameStays": "A chama fica no chão por 3 rodadas: na sua vez, clique em Chama queimar para atingir todos os adjacentes a ela.",
+      "flameGone": "A chama já se apagou.",
+      "flameOnce": "A chama já queimou nesta rodada.",
+      "bloodPool": "Uma piscina de sangue escarlate cobre o chão: terreno difícil; quem terminar a vez nela recebe Sangramento ×3, sem teste.",
+      "bloodBleeds": "{name} termina a vez na piscina de sangue: Sangramento ×3.",
+      "circe1": "Uma aura circula {name}...",
+      "circe2": "{name} vira um javali e grunhe como um porco!",
+      "circe3": "O javali {name} dispara contra os próprios aliados!",
+      "circeAlone": "{name}, javali, não tem aliados por perto para atropelar.",
+      "circeRam": "{boar} atropela {name} e o empurra.",
+      "circeBack": "O feitiço se desfaz.",
+      "circeEnd": "{name} volta à forma normal.",
+      "needBlade": "É preciso portar uma arma do tipo Lâmina.",
+      "needImpact": "É preciso portar uma arma do tipo Impacto.",
+      "dmgOn": "Dano em {name}"
     },
     "Mastery": {
       "label": "Maestria",
@@ -1748,9 +1785,9 @@
       "xp": "Experiência",
       "fall": "Queda",
       "noParty": "Nenhum personagem de jogador no mundo.",
-      "restText": "Recupera todos os PEVs e zera Mana e Barreira.",
+      "restText": "Recupera todos os PEVs, zera Mana e Barreira e remove todos os efeitos.",
       "sceneText": "Fim de cena, capítulo ou fase: PEVs e a Areia Divina do grupo voltam, o Nobre recupera 1 de Capital, habilidades e técnicas se renovam.",
-      "restDone": "{names} descansam: PEVs cheios, Mana e Barreira a zero.",
+      "restDone": "{names} descansam: PEVs cheios, Mana e Barreira a zero, nenhum efeito.",
       "sceneDone": "Fim de cena para {names}: PEVs e Areia Divina recuperados, habilidades e técnicas renovadas.",
       "fruit": "Fruto",
       "milestoneText": "Cada marco dá 1 fruto.",
@@ -1915,7 +1952,7 @@
       "review": "Quem desperta",
       "final": "Depois de despertar, os números só mudam com frutos e XP.",
       "created": "Um novo Guerreiro Mágico desperta",
-      "log": "Personagem criado (7 físicos, 7 mentais, 7 livres; {xp} XP de início)",
+      "log": "Personagem criado (5 físicos, 5 mentais, 5 livres; {xp} XP de início)",
       "step": {
         "sangue": "Sangue",
         "estrelas": "Atributos",
@@ -1936,7 +1973,7 @@
       },
       "lead": {
         "sangue": "Escolha a Herança Sanguínea, o tipo dela e o que ela pedir.",
-        "estrelas": "7 pontos físicos, 7 mentais e 7 livres, no máximo 7 em cada atributo. O bônus do sangue vem depois.",
+        "estrelas": "5 pontos físicos, 5 mentais e 5 livres, no máximo 7 em cada atributo. O bônus do sangue vem depois.",
         "passado": "Seu Legado dá um inventário e um jeito de ver o mundo.",
         "destino": "Puxe três Tarôs do Destino, uma vez só, e descarte um.",
         "maestria": "Gaste o XP que o mestre deu no início e escolha as técnicas de cada ranque.",
@@ -2204,6 +2241,42 @@
     },
     "Training": {
       "label": "Treinamentos do animal (passe o mouse)"
+    },
+    "Party": {
+      "button": "Grupo",
+      "tip": "Junta as fichas dos jogadores num grupo: elas viram aliadas para efeitos e magias; as criaturas do Bestiário, inimigas.",
+      "title": "Grupo dos jogadores",
+      "text": "Marque os personagens do grupo. Os tokens deles ficam aliados entre si (efeitos e magias de ajuda os alcançam, as de ataque os poupam quando dizem só inimigos); as criaturas do Bestiário ficam inimigas. O botão de lado no token troca isso a qualquer momento.",
+      "ok": "Formar o grupo",
+      "done": "Grupo formado com {n} personagens: aliados; criaturas do Bestiário: inimigas.",
+      "side": "{name} agora é {side}.",
+      "sideTip": "Lado: {side} (clique: aliado → neutro → inimigo)",
+      "sides": {
+        "1": "aliado",
+        "0": "neutro",
+        "-1": "inimigo",
+        "-2": "secreto"
+      }
+    },
+    "Mount": {
+      "mount": "Montar",
+      "dismount": "Desmontar",
+      "who": "Quem monta?",
+      "noRider": "Selecione o seu token (o cavaleiro) antes de montar.",
+      "full": "Não cabe mais ninguém nessa montaria.",
+      "mounted": "{name} monta em {mount}.",
+      "dismounted": "{name} desmonta.",
+      "held": "{name} está montado em {mount}: só se mexe dentro do espaço da montaria (desmonte pelo HUD do token)."
+    },
+    "Series": {
+      "title": "Série de golpes",
+      "blow": "Golpe {i} de {n}",
+      "hit": "Acerto",
+      "damage": "Dano",
+      "total": "Dano total",
+      "perBlow": "aplicado golpe a golpe; a RD conta em cada um",
+      "rolled": "{n} golpes ({formula})",
+      "fixed": "{n} golpes numa ação"
     }
   }
 }

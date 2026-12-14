@@ -185,7 +185,8 @@ export function targetBlock(attacker, target, { reach = 1, area = false, weapon 
   if (t.invisivel && !a.visao && !senses.includes("faro") && !area && !sees) return "invisivel";
   if (t.subterraneo && !a.subterraneo) return "subterraneo";
   if (t.submergido && !a.submergido) return "submergido";
-  if (weapon && t.voador && (reach <= 1)) return "voador";
+  // A Voador reaches another Voador (user's rule, 2026-12-14)
+  if (weapon && t.voador && (reach <= 1) && !a.voador) return "voador";
   for (const fn of TARGET_RULES.blocks) {
     try {
       const why = fn(attacker, target, { reach, area, weapon });
@@ -269,6 +270,8 @@ export function attackMods(attacker, target, aTok, tTok, item) {
 export async function rollAttack(item, opts = {}) {
   const actor = item.actor;
   const sys = item.system;
+  // Several blows in one action (Ágil, "Número de Golpes"): each one rolls its hit and its damage
+  if ((item.type === "arma") && !opts.free && !opts.collect && !opts.single && strikesOf(item)) return strikeSeries(item, opts);
   if (actor && (item.type === "arma") && !(await filter("weaponGate", true, actor, item, opts))) return null;
   const reach = reachOf(item);
   const distances = reachSet(item);
@@ -369,13 +372,19 @@ export async function rollAttack(item, opts = {}) {
   if (reactions) buttons += reactions;
   if (man.notes.length) auto.unshift(...man.notes);
   const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${auto.length ? `<ul class="gm-auto">${auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}`;
+  const flags = { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid), manDmg: man.dmg, manDice: man.dice,
+    manPen: man.pen, maximize: man.maximize, half: man.half, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total, attackKind: opts.kind,
+    checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) };
+  // One blow of a series: what happened goes back to strikeSeries, which writes one card for all of them
+  if (opts.collect) {
+    opts.collect.push({ roll, crit, results, hits, flags, auto, gained, reactions });
+    return { collected: true };
+  }
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
     content: cardHTML({ title: item.name, subtitle: L("GM.Roll.attack"), roll, crit, buttons, extra, reach: !results.length }),
-    flags: { [SYSTEM_ID]: { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid), manDmg: man.dmg, manDice: man.dice,
-      manPen: man.pen, maximize: man.maximize, half: man.half, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total, attackKind: opts.kind,
-      checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) } }
+    flags: { [SYSTEM_ID]: flags }
   });
   // Ataque Padrão with two weapons: the other one strikes too
   const second = opts.second ? actor?.items.get(opts.second) : null;
@@ -408,6 +417,7 @@ export async function rollApplied(actor, formula, flavor, kind, extraFlags = {})
     ui.notifications.error(F("GM.Roll.badFormula", { formula }));
     return null;
   }
+  if (extraFlags.collect) return { roll, flavor, ...extraFlags, collect: undefined };
   const type = extraFlags.ctx?.type;
   const typeLabel = ((kind === "damage") && type) ? ` <small class="gm-dtype gm-dtype--${type}">${L(`GM.Damage.${type}`)}</small>` : "";
   return roll.toMessage({
@@ -438,8 +448,113 @@ export async function rollDamage(item, crit, attack = {}) {
   return rollApplied(actor, formula, `${F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) })}${tags.length ? ` (${tags.join(", ")})` : ""}`, "damage", {
     ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD || !!wmods.ignoreRD, ignoreBarrier: !!attack.ignoreBarrier, crit: doubled, reach: reachOf(item), total: attack.total,
       penetracao: pen || undefined, itemUuid: item.uuid, weaponTipo: item.system.tipo ?? "", ...(wmods.ctx ?? {}) },
-    perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}, onlyUuids: attack.onlyUuids ?? null, maximize: !!attack.maximize
+    perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}, onlyUuids: attack.onlyUuids ?? null, maximize: !!attack.maximize, collect: !!attack.collect
   });
+}
+
+/* -------------------------------------------- */
+/*  Several blows in one action                 */
+/* -------------------------------------------- */
+
+/**
+ * How many blows a weapon strikes in one action, or null for one: "Número de Golpes: 1d8" (a formula), "ataca N
+ * vezes", several hits listed ("Acerto: a; b; c"), or the property Ágil (2: user's rule, 2026-12-14).
+ */
+export function strikesOf(item) {
+  const sys = item?.system ?? {};
+  if (sys.golpes) return String(sys.golpes);
+  const text = String(sys.descricao ?? "").replace(/<[^>]+>/g, " ");
+  const count = text.match(/N[úu]mero de Golpes:\s*([0-9d+\- ]+)/i)?.[1]?.trim();
+  if (count && (count !== "1")) return count;
+  const times = Number(text.match(/ataca\s+(\d+)\s+vezes/i)?.[1] ?? 0);
+  if (times > 1) return String(times);
+  const listed = text.match(/Acerto(?: dos Golpes)?:\s*([^\n]+)/i)?.[1]?.split(";").filter(s => s.trim()).length ?? 0;
+  if (listed > 1) return String(listed);
+  if (/(^|[\s,;])[áa]gil([\s,;.]|$)/i.test(String(sys.propriedades ?? ""))) return "2";
+  return null;
+}
+
+/**
+ * A series of blows: the action once, then each blow rolls its own hit against each target and, landing, its own
+ * damage. One card tells them apart; "Aplicar dano" puts each blow's damage on whoever it hit (the RD counts per blow).
+ */
+async function strikeSeries(item, opts = {}) {
+  const actor = item.actor;
+  const sys = item.system;
+  const formula = strikesOf(item);
+  const countRoll = /d/i.test(formula) ? await new Roll(formula).evaluate() : null;
+  const n = Math.max(1, Math.min(20, countRoll ? countRoll.total : (Number(formula) || 1)));
+  const aimed = opts.targets ?? [...game.user.targets].map(t => t.document);
+  const collect = [];
+  const first = await rollAttack(item, { ...opts, targets: aimed, collect });
+  if (!first) return null;
+  for (let i = 2; i <= n; i++) await rollAttack(item, { ...opts, targets: aimed, collect, free: true, agil: true, kind: opts.kind ?? collect[0]?.flags.attackKind, single: true });
+  const rolls = [...(countRoll ? [countRoll] : []), ...collect.map(c => c.roll)];
+  const pending = [];
+  const blocks = [];
+  let i = 0;
+  for (const c of collect) {
+    i++;
+    const crit = c.crit.crit;
+    const critTag = crit ? ` <span class="gm-crit gm-crit--${crit}">${L(`GM.Crit.${crit}`)}</span>` : "";
+    let dmgLine = "";
+    if (sys.dano && (c.hits.length || !c.results.length)) {
+      const d = await rollDamage(item, crit, { ...c.flags, collect: true });
+      if (d?.roll) {
+        rolls.push(d.roll);
+        dmgLine = `${L("GM.Series.damage")}: <strong>${d.roll.total}</strong> <small>${escape(d.roll.formula)}</small>`;
+        const targetsHit = c.results.length ? c.hits : [null];
+        for (const r of targetsHit) {
+          const extra = r ? (d.perTarget?.[flagKey(r.uuid)] ?? {}) : {};
+          let amount = d.roll.total;
+          if (extra.dice > 0) amount += (await new Roll(`${extra.dice}d${d.ctx?.faces ?? 6}`).evaluate()).total;
+          if (extra.dice < 0) amount = Math.max(0, amount - (await new Roll(`${-extra.dice}d${d.ctx?.faces ?? 6}`).evaluate()).total);
+          if (extra.mult && (extra.mult !== 1)) amount = Math.floor(amount * extra.mult);
+          pending.push({ uuid: r?.uuid ?? null, name: r?.name ?? "", amount, bonus: extra.bonus ?? 0, ctx: d.ctx ?? {}, strike: i });
+        }
+      }
+    }
+    const lines = c.results.map(r => r.blocked
+      ? `<li class="is-miss">${escape(r.name)}: <strong>${(r.blocked === "alcance") ? L("GM.Auto.outOfReach") : F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`
+      : `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa}${r.mods.hit ? ` · ${r.total}` : ""})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong></li>`).join("");
+    blocks.push(`<div class="gm-strike"><p class="gm-facts"><strong>${F("GM.Series.blow", { i, n })}</strong> · ${L("GM.Series.hit")}: <strong>${c.roll.total}</strong> <small>${escape(c.roll.formula)} · [${c.crit.faces.join(", ")}]</small>${critTag}</p>
+      ${lines ? `<ul class="gm-targets">${lines}</ul>` : ""}${dmgLine ? `<p class="gm-strike__dmg">${dmgLine}</p>` : ""}${c.auto.length ? `<ul class="gm-auto">${c.auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}</div>`);
+  }
+  const totals = {};
+  for (const p of pending) if (p.uuid) totals[p.name] = (totals[p.name] ?? 0) + p.amount;
+  const summary = Object.keys(totals).length ? `<p class="gm-strike__sum">${L("GM.Series.total")}: ${Object.entries(totals).map(([k, v]) => `${escape(k)} <strong>${v}</strong>`).join(" · ")} <small>(${L("GM.Series.perBlow")})</small></p>` : "";
+  const anyHit = collect.some(c => c.hits.length || !c.results.length);
+  const buttons = (pending.length ? `<button type="button" data-gm-action="applySeries"><i class="fa-solid fa-heart-crack"></i> ${L("GM.Apply.damage")}</button>` : "")
+    + (anyHit ? effectButtons(sys.efeitos) : "") + [...new Set(collect.map(c => c.reactions ?? "").filter(Boolean))].join("");
+  const head = `<p class="gm-facts">${F(countRoll ? "GM.Series.rolled" : "GM.Series.fixed", { n, formula: escape(formula) })}${sys.alcance ? ` · ${L("GM.Weapon.alcance")}: ${escape(sys.alcance)}` : ""} · ${L("GM.Weapon.critico")}: ${F("GM.Weapon.criticoShort", { n: sys.critico })}</p>`;
+  const gained = collect.some(c => c.gained);
+  const last = collect.at(-1);
+  const message = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    rolls,
+    content: `<div class="gm-card gm-card--roll gm-card--series"><header><img src="${escape(item.img)}" alt=""><div><small>${L("GM.Series.title")}</small><h3>${escape(item.name)}</h3></div></header>
+      ${head}${blocks.join("")}${summary}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${buttons ? `<div class="gm-card__buttons">${buttons}</div>` : ""}</div>`,
+    flags: { [SYSTEM_ID]: { ...(last?.flags ?? {}), kind: "attack", series: true, pending, crit: collect.find(c => c.crit.crit)?.crit.crit ?? null, hitUuids: [...new Set(collect.flatMap(c => c.hits.map(r => r.uuid)))] } }
+  });
+  const second = opts.second ? actor?.items.get(opts.second) : null;
+  if (second) await rollAttack(second, { targets: aimed, free: true, kind: "padrao", pair: item.id, label: L("GM.Action.secondWeapon") });
+  return message;
+}
+
+/** "Aplicar dano" of a series: each blow on whoever it hit (blows without a target go to the chosen receivers). */
+async function applySeries(message) {
+  const data = message.flags[SYSTEM_ID];
+  const source = data.actorUuid ? fromUuidSync(data.actorUuid) : null;
+  const loose = receivers();
+  for (const p of data.pending ?? []) {
+    const list = p.uuid ? [fromUuidSync(p.uuid)].filter(Boolean).map(a => ({ actor: a, token: tokenOfActor(a) })) : loose.map(t => ({ actor: actorOfToken(t), token: t }));
+    for (const { actor, token } of list) {
+      if (!actor) continue;
+      const r = await applyDamage(actor, p.amount, { ...(p.ctx ?? {}), attacker: source, bonus: p.bonus ?? 0, token });
+      if (!r?.relayed) ui.notifications.info(F("GM.Apply.damaged", { name: token?.name ?? actor.name, n: r?.damage ?? 0, b: r?.fromBarrier ?? 0 }));
+    }
+  }
+  if (message.canUserModify(game.user, "update")) await message.update({ [`flags.${SYSTEM_ID}.used`]: [...(data.used ?? []), "applySeries"] });
 }
 
 /** What a spell's roll does to its target, from its label. */
@@ -753,6 +868,7 @@ export function registerChatButtons() {
         const item = data.itemId ? actor?.items.get(data.itemId) : null;
         const sys = actor?.system;
         if (applies) return applyCard(message, action);
+        if (action === "applySeries") return applySeries(message);
         if (action === "applyEffect") return applyEffectLine(message, Number(button.dataset.index), button.dataset.half === "1");
         if (CHAT_ACTIONS[action]) return CHAT_ACTIONS[action].run(message, button, actor);
         if (action === "gainMana") {

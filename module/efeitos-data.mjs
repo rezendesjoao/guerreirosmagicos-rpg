@@ -54,7 +54,7 @@ export default {
    "kind": "pos",
    "icon": "icons/svg/fire.svg",
    "mods": {},
-   "html": "<p>O personagem carrega luz, aumentando sua visão e facilitando ser achado pela luz que o segue. Criar luz ao redor do personagem se não houver de 3 espaços</p>"
+   "html": "<p>O personagem carrega luz, aumentando sua visão e facilitando ser achado pela luz que o segue. Cria uma luz fraca (penumbra) de 3 espaços ao redor do personagem.</p>"
   },
   {
    "id": "queimadura",
@@ -636,7 +636,7 @@ export default {
    "mods": {
     "deslocamento": 1
    },
-   "html": "<p>O personagem abre as asas (ação de movimento) e voa: só armas com alcance maior que 1 o alcançam, desloca +1 espaço e passa sobre obstáculos naturais, fica imune a efeitos e magias que afetam o terreno e não pode atacar com armas de alcance 1, contra-atacar ou fazer ataques de oportunidade sem abandonar o voo. Algumas armas (principalmente Vetoriais), magias e habilidades têm efeito maior contra Voadores.</p>",
+   "html": "<p>O personagem abre as asas (ação de movimento) e voa: só armas com alcance maior que 1 o alcançam, desloca +1 espaço e passa sobre obstáculos naturais, fica imune a efeitos e magias que afetam o terreno e não pode atacar com armas de alcance 1, contra-atacar ou fazer ataques de oportunidade sem abandonar o voo — exceto contra outro Voador: quem também voa alcança e ataca Voadores normalmente. Algumas armas (principalmente Vetoriais), magias e habilidades têm efeito maior contra Voadores.</p>",
    "stackable": false
   },
   {
@@ -647,7 +647,7 @@ export default {
    "mods": {
     "deslocamento": 2
    },
-   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde.</p>",
+   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde. O cavaleiro fica preso à montaria: anda junto com ela e só se mexe (ou vira) dentro do espaço dela. Se a montaria for Voadora, o cavaleiro também fica Voador enquanto estiver montado.</p>",
    "stackable": false
   },
   {

@@ -1,5 +1,5 @@
 import { pointState } from "./criacao/rules.mjs";
-import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, WEAPON_CATEGORIES } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { typeBonus } from "./monstros-data.mjs";
 
 const { fields } = foundry.data;
@@ -189,7 +189,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     }
 
     // The distribution: 7 physical, 7 mental, 7 free (plus what the milestone fruits gave)
-    this.pontos = pointState(this.fisicos, this.magicos, this.pontosExtra, this.pontosGastos);
+    this.pontos = pointState(this.fisicos, this.magicos, this.pontosExtra, this.pontosGastos, this.parent?.flags?.[SYSTEM_ID]?.criacaoBase);
 
     // Pools: Energia Vital, Mana (it may go negative after a magical accident), Barreira (at most half the Energia)
     this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + (mods.energia ?? 0) + this.energia.bonus;
@@ -225,6 +225,8 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
       acerto: text("3d6 + Precisão"),
       critico: int(3, { min: 1 }),
       dano: text(),
+      /** Blows in one action ("2", "1d8"); blank = read from the description and the property Ágil (rolls.mjs strikesOf). */
+      golpes: text(),
       alcance: text(),
       elemento: new StringField({ required: true, blank: false, initial: "fisico", choices: DAMAGE_TYPE_KEYS }),
       efeitos: effectLineSchema(),

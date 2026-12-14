@@ -42,7 +42,7 @@ export function registerLock() {
         if (!(key in PHYSICAL) && !(key in MAGICAL)) continue;
         const value = Number(sys[group][key]);
         if (value === now[group][key]) continue;
-        warn(L(`GM.Lock.${isBlank(actor) ? "blank" : ((value < now[group][key]) ? "down" : (denyValue(now, extra, key, value, actor._source.system.pontosGastos) ?? "button"))}`));
+        warn(L(`GM.Lock.${isBlank(actor) ? "blank" : ((value < now[group][key]) ? "down" : (denyValue(now, extra, key, value, actor._source.system.pontosGastos, actor.getFlag(SYSTEM_ID, "criacaoBase")) ?? "button"))}`));
         delete sys[group][key];
       }
       if (sys[group] && foundry.utils.isEmpty(sys[group])) delete sys[group];
@@ -105,9 +105,9 @@ async function spend(actor, key) {
   const group = (key in PHYSICAL) ? "fisicos" : "magicos";
   const values = { fisicos: actor._source.system.fisicos, magicos: actor._source.system.magicos };
   const value = values[group][key] + 1;
-  const why = isBlank(actor) ? "blank" : denyValue(values, actor._source.system.pontosExtra, key, value, actor._source.system.pontosGastos);
+  const why = isBlank(actor) ? "blank" : denyValue(values, actor._source.system.pontosExtra, key, value, actor._source.system.pontosGastos, actor.getFlag(SYSTEM_ID, "criacaoBase"));
   if (why) return warn(L(`GM.Lock.${why}`));
-  const pick = () => poolFor(pointState(actor._source.system.fisicos, actor._source.system.magicos, actor._source.system.pontosExtra, actor._source.system.pontosGastos), group);
+  const pick = () => poolFor(pointState(actor._source.system.fisicos, actor._source.system.magicos, actor._source.system.pontosExtra, actor._source.system.pontosGastos, actor.getFlag(SYSTEM_ID, "criacaoBase")), group);
   const from = pick()?.pool;
   const label = L(PHYSICAL[key] ?? MAGICAL[key]);
   const ok = await foundry.applications.api.DialogV2.confirm({

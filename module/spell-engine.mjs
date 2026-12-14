@@ -11,7 +11,7 @@
  * - Marks: what a spell leaves on a character (`flags.guerreirosmagicos.magia.<key>`), with an end round.
  * Everything that creates or removes documents runs on the active GM (gmOp).
  */
-import { SYSTEM_ID } from "./config.mjs";
+import { ARCANO_COLORS, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import { EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, gmOp, push, registerGMOp, report, setStacks, spendMana, write } from "./effects.mjs";
 import { actorOfToken, attributeValue, isCritHit, moreDice, reachOf, resolveFormula, targetBlock, tokenOfActor } from "./rolls.mjs";
@@ -267,6 +267,59 @@ export function pickCell(hint) {
 /*  Marks on characters                         */
 /* -------------------------------------------- */
 
+/**
+ * Place an area by hand (user's request, 2026-12-14): its shape follows the mouse over the grid, in the color of the
+ * arcano (red past the reach); a left click sets it, a right click or Esc gives up. `rectOf(cell)` → { c0, r0, w, h }
+ * around the cell under the mouse. Resolves { cell, rect } or null.
+ */
+export function pickArea({ rectOf = cell => ({ c0: cell.c, r0: cell.r, w: 1, h: 1 }), hint = "", color = "#7b5cff", from = null, range = null } = {}) {
+  if (!canvas?.ready) return Promise.resolve(null);
+  if (hint) ui.notifications.info(hint);
+  const s = size();
+  const g = new PIXI.Graphics();
+  g.eventMode = "none";
+  (canvas.interface ?? canvas.stage).addChild(g);
+  const base = Color.from(color).valid ? Number(Color.from(color)) : 0x7b5cff;
+  let cell = null;
+  const tooFar = c => !!(from && Number.isFinite(range) && (squaresToCell(from, c) > range));
+  const draw = () => {
+    g.clear();
+    if (!cell) return;
+    const r = rectOf(cell);
+    const tint = tooFar(cell) ? 0xd02030 : base;
+    g.lineStyle(3, tint, 0.95).beginFill(tint, 0.28).drawRect(r.c0 * s, r.r0 * s, r.w * s, r.h * s).endFill();
+    g.lineStyle(2, 0xffffff, 0.8).drawRect((cell.c * s) + (s * 0.35), (cell.r * s) + (s * 0.35), s * 0.3, s * 0.3);
+  };
+  return new Promise(resolve => {
+    const done = value => {
+      canvas.stage.off("pointermove", move);
+      canvas.stage.off("pointerdown", down);
+      window.removeEventListener("keydown", key);
+      g.destroy();
+      resolve(value);
+    };
+    const move = ev => {
+      const p = ev.getLocalPosition ? ev.getLocalPosition(canvas.stage) : canvas.mousePosition;
+      const next = cellAt(p);
+      if (!cell || (next.c !== cell.c) || (next.r !== cell.r)) { cell = next; draw(); }
+    };
+    const down = ev => {
+      if (ev.button === 2) return done(null);
+      move(ev);
+      if (tooFar(cell)) return ui.notifications.warn(game.i18n.format("GM.Spell.cellTooFar", { n: range }));
+      done({ cell, rect: rectOf(cell) });
+    };
+    const key = ev => { if (ev.key === "Escape") done(null); };
+    canvas.stage.on("pointermove", move);
+    canvas.stage.on("pointerdown", down);
+    window.addEventListener("keydown", key);
+    const p = canvas.mousePosition;
+    if (p) { cell = cellAt(p); draw(); }
+  });
+}
+/** The color of an arcano. */
+export const arcanoColor = (key, fallback = "#7b5cff") => ARCANO_COLORS[key] ?? fallback;
+
 export const markOf = (actor, key) => actor?.getFlag?.(SYSTEM_ID, "magia")?.[key] ?? null;
 export const setMark = (actor, key, value) => write(actor, { [`flags.${SYSTEM_ID}.magia.${key}`]: value });
 export const clearMark = (actor, key) => write(actor, { [`flags.${SYSTEM_ID}.magia.-=${key}`]: null });
@@ -335,6 +388,8 @@ export class Cast {
     this.checked = new Map();
     this.buttons = [];
     this.store = {};
+    /** Damage rolled and aimed, put on its targets by the card's "Aplicar dano" (user's request, 2026-12-14). */
+    this.pending = [];
   }
 
   attr(key) { return attributeValue(this.caster, key); }
@@ -468,7 +523,11 @@ export class Cast {
     return roll.total;
   }
 
-  /** Damage to a token. opts: type, ignoreRD, ignoreBarrier, area, bonus. Returns { damage, energia, killed }. */
+  /**
+   * Damage to a token. opts: type, ignoreRD, ignoreBarrier, area, bonus, now. The damage waits on the result card for
+   * its "Aplicar dano" button (user's request, 2026-12-14); `now` puts it on at once (the spells that read what it did:
+   * Força Umbra, Lapso Temporal, Gume Espartano). Returns { damage, energia, killed, pending }.
+   */
   async hit(tok, amount, opts = {}) {
     const target = actorOfToken(tok);
     if (!target || amount === null || amount === undefined) return { damage: 0 };
@@ -478,6 +537,16 @@ export class Cast {
       return { damage: 0, blocked: true };
     }
     if (!opts.sure && !(await this.beats(tok))) return { damage: 0, missed: true };
+    if (!opts.now) {
+      const ctx = {
+        type: opts.type ?? this.elem, source: opts.source ?? "spell", spellLevel: this.level, arcano: this.arcano, attackerUuid: this.caster.uuid,
+        ignoreBarrier: !!(opts.ignoreBarrier || this.data.ignoreBarrier), ignoreRD: !!opts.ignoreRD, area: !!opts.area, fio: this.data.fio ?? null,
+        crit: this.crit, reach: this.reach, bonus: opts.bonus ?? 0, spell: this.name
+      };
+      this.pending.push({ uuid: target.uuid, tokenUuid: tok.uuid ?? null, name: tok.name, amount, ctx });
+      this.lines.push(F("GM.Spell.damagePending", { name: escape(tok.name), n: amount + (opts.bonus ?? 0) }));
+      return { damage: 0, pending: true, energia: target.system.energia.value, killed: false };
+    }
     const before = target.system.energia.value;
     const r = await applyDamage(target, amount, {
       type: opts.type ?? this.elem, source: opts.source ?? "spell", spellLevel: this.level, arcano: this.arcano, attacker: this.caster, token: tok,
@@ -545,7 +614,8 @@ export class Cast {
 
   /** Post the result card: the rolls, what happened, the follow-up buttons. */
   async finish(title = null) {
-    const buttons = this.buttons.map(b => `<button type="button" data-gm-action="spellAct" data-act="${b.act}"><i class="fa-solid ${b.icon}"></i> ${escape(b.label)}</button>`).join("");
+    const apply = this.pending.length ? `<button type="button" data-gm-action="spellApplyDamage"><i class="fa-solid fa-heart-crack"></i> ${L("GM.Apply.damage")}</button>` : "";
+    const buttons = apply + this.buttons.map(b => `<button type="button" data-gm-action="spellAct" data-act="${b.act}"><i class="fa-solid ${b.icon}"></i> ${escape(b.label)}</button>`).join("");
     if (!this.lines.length && !buttons) return null;
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.caster }),
@@ -553,7 +623,7 @@ export class Cast {
       content: `<div class="gm-card gm-card--auto gm-card--spell"><header><img src="${escape(this.item.img)}" alt=""><div><small>${L("GM.Spell.result")}</small><h3>${escape(title ?? this.name)}</h3></div></header>
         ${this.lines.length ? `<ul class="gm-auto">${this.lines.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
         ${buttons ? `<div class="gm-card__buttons">${buttons}</div>` : ""}</div>`,
-      flags: { [SYSTEM_ID]: { kind: "spellResult", actorUuid: this.caster.uuid, itemId: this.item.id, crit: this.data.crit ?? null, fio: this.data.fio ?? null, amp: this.data.amp ?? 0, dmgBonus: this.data.dmgBonus ?? 0, store: this.store } }
+      flags: { [SYSTEM_ID]: { kind: "spellResult", actorUuid: this.caster.uuid, itemId: this.item.id, crit: this.data.crit ?? null, fio: this.data.fio ?? null, amp: this.data.amp ?? 0, dmgBonus: this.data.dmgBonus ?? 0, store: this.store, pending: this.pending } }
     });
   }
 }
@@ -619,9 +689,11 @@ export function registerEngineOps() {
     const scene = await fromUuid(sceneUuid);
     if (!scene) return;
     const s = scene.grid.size;
-    const color = ZONES[zone.kind]?.color ?? "#7b5cff";
+    // Each area in the color of its arcano (user's request, 2026-12-14); some have their own (mists, blood)
+    const color = zone.color ?? ZONES[zone.kind]?.ownColor ?? ARCANO_COLORS[zone.arcano] ?? ZONES[zone.kind]?.color ?? "#7b5cff";
+    const alpha = zone.alpha ?? ZONES[zone.kind]?.alpha ?? ZONE_STYLE.fillAlpha;
     const [drawing] = await scene.createEmbeddedDocuments("Drawing", [{
-      ...ZONE_STYLE, x: zone.rect.c0 * s, y: zone.rect.r0 * s, shape: { type: "r", width: zone.rect.w * s, height: zone.rect.h * s },
+      ...ZONE_STYLE, fillAlpha: alpha, x: zone.rect.c0 * s, y: zone.rect.r0 * s, shape: { type: "r", width: zone.rect.w * s, height: zone.rect.h * s },
       fillColor: color, strokeColor: color, text: zone.label ?? zone.spell, hidden: !!zone.hidden, locked: true,
       flags: { [SYSTEM_ID]: { zone: zone.id } }
     }]);
@@ -670,7 +742,7 @@ export function registerEngineOps() {
         magicos: { sabedoria: a.sabedoria ?? 0, disciplina: a.disciplina ?? 0, potencia: a.potencia ?? 0, percepcao: a.percepcao ?? 0 },
         details: { tipo: def.tipo ?? "" }, deslocamento: { base: def.deslocamento ?? (def.object ? 0 : 5) }
       },
-      prototypeToken: { name: def.name, actorLink: true, disposition: def.disposition, texture: { src: def.img ?? "icons/svg/mystery-man.svg", tint: def.tint ?? "#ffffff" }, alpha: def.alpha ?? 1 },
+      prototypeToken: { name: def.name, actorLink: true, disposition: def.disposition, texture: { src: def.img ?? "icons/svg/mystery-man.svg", tint: def.tint ?? "#ffffff", scaleX: def.scale ?? 1, scaleY: def.scale ?? 1 }, alpha: def.alpha ?? 1 },
       flags: { [SYSTEM_ID]: { summon: { kind: def.kind, by: def.by, spell: def.spell, object: !!def.object, until: def.until ?? null, data: def.data ?? {} } } }
     });
     if (def.weapon) {
@@ -764,3 +836,19 @@ export const setLight = (actor, light) => Promise.all(tokensOf(actor).map(t => g
 
 /** Report helper re-exported for the spells. */
 export { report };
+
+/** "Aplicar dano" of a spell's result card: each target takes what was rolled for it (once). */
+export async function applyPendingDamage(message) {
+  const data = message.flags?.[SYSTEM_ID] ?? {};
+  if ((data.used ?? []).includes("spellApplyDamage")) return ui.notifications.warn(L("GM.Spell.alreadyApplied"));
+  const attacker = data.actorUuid ? fromUuidSync(data.actorUuid) : null;
+  if (message.canUserModify(game.user, "update")) await message.update({ [`flags.${SYSTEM_ID}.used`]: [...(data.used ?? []), "spellApplyDamage"] });
+  for (const p of data.pending ?? []) {
+    const tok = p.tokenUuid ? fromUuidSync(p.tokenUuid) : null;
+    const target = tok?.actor ?? fromUuidSync(p.uuid);
+    if (!target) continue;
+    const { attackerUuid, ...ctx } = p.ctx ?? {};
+    const r = await applyDamage(target, p.amount, { ...ctx, attacker, token: tok ?? undefined });
+    if (!r?.relayed) ui.notifications.info(F("GM.Apply.damaged", { name: tok?.name ?? target.name, n: r?.damage ?? 0, b: r?.fromBarrier ?? 0 }));
+  }
+}

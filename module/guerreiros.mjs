@@ -25,6 +25,7 @@ import { isProduct, useProduct } from "./alchemy.mjs";
 import { registerDeities } from "./divindades.mjs";
 import { registerUndo } from "./desfazer.mjs";
 import { registerMonsters } from "./monstros.mjs";
+import { registerParty } from "./grupo.mjs";
 import { registerTrade } from "./troca.mjs";
 import { registerMigrations } from "./migracao.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
@@ -133,6 +134,7 @@ Hooks.once("init", () => {
   registerDeities();
   registerUndo();
   registerMonsters();
+  registerParty();
   registerTrade();
   registerMigrations();
   registerGridHooks();

@@ -94,7 +94,7 @@ const random = list => list[Math.floor(Math.random() * list.length)];
 
 /** The effect document of a status on an actor. */
 export const effectOf = (actor, id) => actor?.effects.find(e => e.statuses?.has(id));
-const has = (actor, id) => effectStacks(actor)[id] ?? 0;
+export const has = (actor, id) => effectStacks(actor)[id] ?? 0;
 
 /* -------------------------------------------- */
 /*  Relay to the GM                             */
@@ -725,7 +725,9 @@ export async function beginAction(actor, kind, info = {}) {
   if ((kind === "attack") && s.plasma) return no("GM.Auto.noActPlasma");
   if ((kind === "spell") && s.silencio) return no("GM.Auto.noActSilence");
   if ((kind === "attack") && outOfTurn && s.desorientar) return no("GM.Auto.noActDisoriented");
-  if ((kind === "attack") && s.voador && (((info.reach ?? 1) <= 1) || outOfTurn)) {
+  // Fliers fight fliers without landing, and a rider of a flying mount flies with it (user's rule, 2026-12-14)
+  const airFight = () => { const ts = [...(game.user?.targets ?? [])].map(t => t.actor).filter(Boolean); return ts.length && ts.every(t => has(t, "voador")); };
+  if ((kind === "attack") && s.voador && (((info.reach ?? 1) <= 1) || outOfTurn) && !airFight() && !actor.getFlag(SYSTEM_ID, "montadoEm")) {
     const leave = await foundry.applications.api.DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"],
       window: { title: EFFECTS.voador.name }, content: `<p>${F("GM.Auto.leaveFlight", { name: escape(name) })}</p>`, rejectClose: false
     });

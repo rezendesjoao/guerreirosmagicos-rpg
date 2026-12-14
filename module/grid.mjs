@@ -82,6 +82,13 @@ export function moveBlock(actor) {
 
 /** The Foundry regions that make a point of the scene difficult to cross ("modifyMovementCost", or named so). */
 export function difficultAt(point, scene = canvas?.scene) {
+  // Areas of spells that make the ground difficult (Névoa Fétida, Veneno Escarlate: zones with `difficult`)
+  const gs = scene?.grid?.size ?? 100;
+  const pc = Math.floor(point.x / gs);
+  const pr = Math.floor(point.y / gs);
+  for (const z of scene?.getFlag?.(SYSTEM_ID, "zones") ?? []) {
+    if (z.difficult && (pc >= z.rect.c0) && (pc < z.rect.c0 + z.rect.w) && (pr >= z.rect.r0) && (pr < z.rect.r0 + z.rect.h)) return "terra";
+  }
   for (const region of scene?.regions ?? []) {
     const cost = region.behaviors?.find(b => (b.type === "modifyMovementCost") && !b.disabled);
     const named = /terreno dif[ií]cil|[aá]gua|\brio\b|\blago\b|\bmar\b/i.test(region.name ?? "");
@@ -150,7 +157,7 @@ export async function stepAwayFrom(doc, fromDoc) {
   return pushAway(doc, fromDoc.object.center, 1);
 }
 
-/** Tocha: light of 3 squares (bright) and 3 more (dim) on the actor's tokens, the old light kept to give back. */
+/** Tocha: dim light of 3 squares (half the old 6, and weak: user's rule, 2026-12-14) on the actor's tokens, the old light kept. */
 export async function setTorch(actor, on) {
   const distance = canvas?.scene?.grid?.distance ?? 1.5;
   for (const doc of tokensOf(actor)) {
@@ -158,7 +165,7 @@ export async function setTorch(actor, on) {
     if (on && !saved) {
       await doc.update({
         [`flags.${SYSTEM_ID}.torchSaved`]: { bright: doc.light.bright, dim: doc.light.dim, color: doc.light.color, alpha: doc.light.alpha },
-        "light.bright": 3 * distance, "light.dim": 6 * distance, "light.color": "#ffb45a", "light.alpha": 0.35
+        "light.bright": 0, "light.dim": 3 * distance, "light.color": "#ffb45a", "light.alpha": 0.25
       });
     } else if (!on && saved) {
       await doc.update({

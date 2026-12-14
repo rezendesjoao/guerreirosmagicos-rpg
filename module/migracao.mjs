@@ -3,7 +3,7 @@
  * (configuration `migracao`, the last one done). The compendiums are rebuilt by tools/build.mjs; these follow the same
  * changes on the sheets and tokens already in play.
  */
-import { SYSTEM_ID } from "./config.mjs";
+import { OLD_CREATION, SYSTEM_ID } from "./config.mjs";
 import { renameOldProducts } from "./alchemy.mjs";
 
 /** The 1.5.0 changes (user's request, 2026-12-10). */
@@ -33,7 +33,41 @@ async function to150() {
   await renameOldProducts();
 }
 
-const STEPS = [["1.5.0", to150]];
+/** The 1.6.0 changes (user's request, 2026-12-14). */
+const CHANGED_SPELLS = ["Pequena Chama", "Fogo Caçador", "Lança Arcana", "Mordida do Wendigo", "Cobra", "Anátema", "Névoa Fétida", "Glifo da Paralisia",
+  "Veneno Escarlate", "Feitiço de Circe", "Ar Estagnado", "Anel Devorador", "Companhia"];
+async function to160() {
+  const pack = game.packs.get(`${SYSTEM_ID}.magias`);
+  const fresh = new Map((pack ? await pack.getDocuments() : []).map(d => [d.name, d]));
+  const fixActor = async actor => {
+    if (!actor) return;
+    // Sheets made with 7/7/7 keep their points (creation is 5/5/5 from now on)
+    if ((actor.getFlag(SYSTEM_ID, "criacao") || actor.items.some(i => i.type === "linhagem")) && !actor.getFlag(SYSTEM_ID, "criacaoBase")) await actor.update({ [`flags.${SYSTEM_ID}.criacaoBase`]: OLD_CREATION }, { gmRule: true });
+    for (const i of actor.items) {
+      if (i.type !== "magia") continue;
+      const src = CHANGED_SPELLS.includes(i.name) ? fresh.get(i.name) : null;
+      const change = {};
+      if (src) for (const k of ["custo", "alcance", "rolagens", "efeito", "efeitos", "descricao"]) change[`system.${k}`] = foundry.utils.deepClone(src.system[k]);
+      else {
+        // The GM's notes leave every description
+        const d = String(i.system.descricao ?? "");
+        const clean = d.replace(/\n?Notas? d[oe] GM:[^\n]*/gi, "").replace(/ \(Notas do GM\)/g, "").trim();
+        if (clean !== d.trim()) change["system.descricao"] = clean;
+      }
+      if (Object.keys(change).length) await i.update(change, { gmRule: true });
+    }
+  };
+  for (const a of game.actors) await fixActor(a);
+  for (const s of game.scenes) for (const t of s.tokens) if (!t.actorLink) await fixActor(t.actor);
+  // The Tocha's light already lit: weak and half as far
+  for (const s of game.scenes) {
+    const d = s.grid.distance ?? 1.5;
+    const ups = s.tokens.filter(t => t.getFlag(SYSTEM_ID, "torchSaved")).map(t => ({ _id: t.id, "light.bright": 0, "light.dim": 3 * d, "light.alpha": 0.25 }));
+    if (ups.length) await s.updateEmbeddedDocuments("Token", ups);
+  }
+}
+
+const STEPS = [["1.5.0", to150], ["1.6.0", to160]];
 
 /** Call during the `init` hook. */
 export function registerMigrations() {

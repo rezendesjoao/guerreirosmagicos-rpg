@@ -223,3 +223,10 @@
 .chat-message.gm-message .gm-maneuver-text { margin: 0 2px 4px; font-size: 12.5px; line-height: 1.4; color: var(--gm-ink-2); }
 .chat-message.gm-message .gm-card--maneuver .gm-blocks { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); }
 .chat-message.gm-message .gm-card--maneuver .gm-block b { font-size: 13px; overflow-wrap: normal; word-break: keep-all; }
+
+/* Several blows in one action (rolls.mjs strikeSeries) */
+.chat-message.gm-message .gm-card--series .gm-strike { margin-top: 6px; padding: 4px 6px 6px; border-radius: 8px; background: #ffffff70; border-left: 3px solid #7b5cff; }
+.chat-message.gm-message .gm-card--series .gm-strike .gm-facts { margin: 0; }
+.chat-message.gm-message .gm-card--series .gm-strike .gm-crit { display: inline-block; margin-left: 4px; font-size: 10px; }
+.chat-message.gm-message .gm-card--series .gm-strike__dmg { margin: 4px 0 0; font-size: 12px; }
+.chat-message.gm-message .gm-card--series .gm-strike__sum { margin: 8px 0 0; font-size: 12px; }
