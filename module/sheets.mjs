@@ -1,6 +1,9 @@
 import { ARCANOS, ATTRIBUTES, bySpellOrder, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
 import { deityKey, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
+import { ForgeBench, durabilityOf, forgeChips, forgeOpen, reservoir, wears } from "./forja.mjs";
+import { SHEET_RANK_ORDER, UNIT_KINDS } from "./config.mjs";
+import { hasProp } from "./weapons.mjs";
 import { ingredientColor, isConsumable, productInfo } from "./alchemy.mjs";
 import { openTrade } from "./troca.mjs";
 import { HistoryWindow } from "./historico.mjs";
@@ -90,6 +93,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       itemCreate: CharacterSheet.#onItemCreate,
       spendSand: CharacterSheet.#onSpendSand,
       alchemy: CharacterSheet.#onAlchemy,
+      forge: CharacterSheet.#onForge,
+      reservoir: CharacterSheet.#onReservoir,
       creatureTypes: CharacterSheet.#onCreatureTypes,
       training: CharacterSheet.#onTraining,
       itemEdit: CharacterSheet.#onItemEdit,
@@ -208,6 +213,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       trainings: trainingsView(actor),
       canTrain: game.user.isGM || (actor.isOwner && !ruled),
       ruled, blank, locked, unlocked: ruled && !locked, canCreate: CreationWizard.canCreate(actor), ledger,
+      // The rank of the sheet (user's table, 2026-12-15): the GM sets it; it rises by itself with the points
+      rank: {
+        ...sys.ranqueInfo, auto: sys.ranqueAuto, set: sys.ranque, pontosAtuais: sys.pontosAtributos,
+        byRank: !!actor.getFlag(SYSTEM_ID, "criatura")?.porRanque, unit: actor.getFlag(SYSTEM_ID, "unidade") ?? "",
+        unitLabel: UNIT_KINDS[actor.getFlag(SYSTEM_ID, "unidade")] ?? "", options: SHEET_RANK_ORDER
+      },
       pendLinguas: pend.linguas,
       ...(() => {
         const h = actor.getFlag(SYSTEM_ID, "historico") ?? [];
@@ -253,8 +264,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
       })),
       looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
-      weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: propertyChips(w), inHand: handsOf(this.actor).includes(w.id), holdable: !w.getFlag(SYSTEM_ID, "desarmado") && !w.getFlag(SYSTEM_ID, "natural"), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() })),
-      maneuvers: itemsOf("manobra").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, grupo: MANEUVER_GROUPS[m.system.grupo] ?? "" })),
+      // The rank in a column of its own, the durability and the forge's tags (user's request, 2026-12-15)
+      weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: [...propertyChips(w), ...forgeChips(w).map(c => ({ ...c, forge: true }))], inHand: handsOf(this.actor).includes(w.id), holdable: !w.getFlag(SYSTEM_ID, "desarmado") && !w.getFlag(SYSTEM_ID, "natural"), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+        rank: w.system.ranque || "—", dur: wears(w) ? durabilityOf(w) : null, reservoir: hasProp(w, "reservatorio") ? (w.getFlag(SYSTEM_ID, "reserva") ?? 0) : null })),
+      forgeOpen: game.user.isGM || forgeOpen(),
+      // The Mana maneuvers in the shape of the attacks (user's request, 2026-12-15): the hover window with the Mana
+      // you have and what is left, armed or not, reaction or not
+      maneuvers: await (async () => {
+        const view = new Map((await maneuversView(actor)).flatMap(g => g.list).map(v => [v.id, v]));
+        return itemsOf("manobra").map(m => ({ id: m.id, name: m.name, img: m.img, system: m.system, grupo: MANEUVER_GROUPS[m.system.grupo] ?? "", group: m.system.grupo || "none",
+          tip: view.get(m.id)?.tip ?? "", armed: view.get(m.id)?.armed ?? 0, poor: !!view.get(m.id)?.poor, reaction: !!view.get(m.id)?.reaction, short: view.get(m.id)?.short ?? "" }));
+      })(),
       effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
         id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       })).sort((x, y) => x.name.localeCompare(y.name)),
@@ -267,7 +287,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
       // By arcano, in the table's order, each arcano under its own heading (user's request, 2026-12-10)
       magics: itemsOf("magia").sort(bySpellOrder).map((m, i, all) => ({
-        id: m.id, name: m.name, img: m.img, system: m.system, tip: spellTip(m),
+        id: m.id, name: m.name, img: m.img, system: m.system, tip: spellTip(m), rank: m.system.ranque || "—",
         head: (all[i - 1]?.system.arcano !== m.system.arcano) ? (ARCANOS[m.system.arcano]?.label ?? L("GM.Magic.noArcano")) : null
       })),
       ...(() => {
@@ -493,6 +513,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** ±1 on an attribute of a free sheet (−5 to 30, as the data allows). */
   #stepAttr(key, by) {
     const group = (key in PHYSICAL) ? "fisicos" : "magicos";
+    // A creature made by rank: the points of its rank, and at most the rank's maximum in one attribute
+    const r = this.actor.system.ranqueInfo;
+    if ((by > 0) && r && this.actor.getFlag(SYSTEM_ID, "criatura")?.porRanque) {
+      if (r.livres <= 0) return ui.notifications.warn(game.i18n.format("GM.Rank.noPoints", { rank: r.letra, n: r.pontos }));
+      if (((this.actor._source.system[group][key] ?? 0) + by) > r.max) return ui.notifications.warn(game.i18n.format("GM.Rank.maxAttr", { rank: r.letra, n: r.max }));
+    }
     const value = Math.max(-5, Math.min(30, (this.actor._source.system[group][key] ?? 0) + by));
     return this.actor.update({ [`system.${group}.${key}`]: value });
   }
@@ -520,6 +546,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** The alchemy bench (Kombuchas, Perfumes, Bombas, Tóxicos). */
   static #onAlchemy() { return AlchemyBench.open(this.actor); }
+  /** The forge (the GM's; a player's while the GM keeps it open). */
+  static #onForge() { return ForgeBench.open(this.actor); }
+  /** Reservatório: Mana kept in the weapon. */
+  static #onReservoir(event, target) {
+    const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
+    return item && reservoir(this.actor, item);
+  }
 
   /** The GM marks the creature types (Morto-Vivo, Entomoflora…). */
   static #onCreatureTypes() { return editCreatureTypes(this.actor); }

@@ -228,6 +228,8 @@ CHAT_ACTIONS.interpose = {
     const other = button.dataset.target ? fromUuidSync(button.dataset.target) : null;
     const mine = tokenOfActor(me), theirs = other && tokenOfActor(other);
     if (other && (!mine || !theirs || !allies(mine, theirs) || !adjacent(mine, theirs))) return ui.notifications.warn(L("GM.Maneuver.interposeAlly"));
+    // A Cimélio floats along the squad but cannot step in front of a blow (esquadrao.mjs)
+    if (CONFIG.GM?.cantInterpose?.(me)) return ui.notifications.warn(game.i18n.format("GM.Squad.noInterpose", { name: me.name }));
     const ok = await useManeuver(item, { fromCard: true });
     if (!ok) return null;
     const key = button.dataset.key;

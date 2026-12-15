@@ -8,7 +8,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Lua.\nConsumível: ao conjurar uma magia de Lua com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Safira do Céu",
@@ -18,7 +18,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Céu.\nConsumível: ao conjurar uma magia de Céu com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Rubi do Fogo",
@@ -28,7 +28,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Sol.\nConsumível: ao conjurar uma magia de Sol com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Esmeralda da Terra",
@@ -38,7 +38,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Terra.\nConsumível: ao conjurar uma magia de Terra com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Água-Marinha",
@@ -48,7 +48,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Água.\nConsumível: ao conjurar uma magia de Água com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Diamante Quasar",
@@ -58,7 +58,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Estrela.\nConsumível: ao conjurar uma magia de Estrela com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Ônix Abissal",
@@ -68,7 +68,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Arcana.\nConsumível: ao conjurar uma magia de Arcana com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Jade Vital",
@@ -78,7 +78,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Cura.\nConsumível: ao conjurar uma magia de Cura com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Ametista Guardiã",
@@ -88,7 +88,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Proteção.\nConsumível: ao conjurar uma magia de Proteção com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Obsidiana Fúnebre",
@@ -98,7 +98,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência de um dos dez Arcanos.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Proibida.\nConsumível: ao conjurar uma magia de Proibida com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Ovo de Podorna",

@@ -3,22 +3,26 @@
 
   <header class="gm-head"><h3>{{localize "GM.Weapon.plural"}}</h3>
     {{#if editable}}<a class="gm-head__link" data-action="unarmed"><i class="fa-solid fa-hand-fist"></i> {{localize "GM.Grab.unarmed"}}</a><a class="gm-head__link" data-action="grapple"><i class="fa-solid fa-hand-back-fist"></i> {{localize "GM.Grab.title"}}</a>{{/if}}
+    {{#if forgeOpen}}<a class="gm-head__link" data-action="forge" data-tooltip="{{localize 'GM.Forge.tip'}}"><i class="fa-solid fa-hammer"></i> {{localize "GM.Forge.title"}}</a>{{/if}}
     {{#if editable}}<a class="gm-add" data-action="itemCreate" data-type="arma" data-tooltip="{{localize 'GM.Weapon.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}
   </header>
   <div class="gm-table gm-table--weapons">
     <div class="gm-table__head">
-      <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Weapon.acerto"}}</span><span data-tooltip="{{localize 'GM.Weapon.criticoTip'}}">{{localize "GM.Weapon.critico"}}</span><span>{{localize "GM.Weapon.dano"}}</span><span>{{localize "GM.Weapon.alcance"}}</span><span data-tooltip="{{localize 'GM.Weapon.propsTip'}}">{{localize "GM.Weapon.propriedades"}}</span><span></span>
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span class="gm-rank-col">{{localize "GM.Item.ranque"}}</span><span>{{localize "GM.Weapon.acerto"}}</span><span data-tooltip="{{localize 'GM.Weapon.criticoTip'}}">{{localize "GM.Weapon.critico"}}</span><span>{{localize "GM.Weapon.dano"}}</span><span>{{localize "GM.Weapon.alcance"}}</span><span data-tooltip="{{localize 'GM.Forge.durTip'}}">{{localize "GM.Forge.durShort"}}</span><span data-tooltip="{{localize 'GM.Weapon.propsTip'}}">{{localize "GM.Weapon.propriedades"}}</span><span></span>
     </div>
     {{#each weapons as |w|}}
     <div class="gm-table__row gm-item {{#if w.inHand}}is-in-hand{{/if}}" data-item-id="{{w.id}}">
       <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Weapon.attack'}}"><img src="{{w.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{w.name}}" {{#if w.tip}}data-tooltip="{{w.tip}}"{{/if}}>
+      <span class="gm-rank-col gm-rank-chip">{{w.rank}}</span>
       <input class="gm-hit" type="text" data-item-field="system.acerto" value="{{w.system.acerto}}" placeholder="3d6 + Precisão">
       <span class="gm-cost"><input class="gm-select" type="number" min="1" data-item-field="system.critico" value="{{w.system.critico}}"><small>{{localize "GM.Weapon.criticoUnit"}}</small></span>
       <input class="gm-dmg" type="text" data-item-field="system.dano" value="{{w.system.dano}}" placeholder="—">
       <input type="text" data-item-field="system.alcance" value="{{w.system.alcance}}" placeholder="—">
-      <span class="gm-props">{{#each w.props as |p|}}<span class="gm-prop {{#unless p.tip}}is-plain{{/unless}}" {{#if p.tip}}data-tooltip="<strong>{{p.name}}</strong><br>{{p.tip}}" data-tooltip-direction="UP"{{/if}}>{{p.name}}</span>{{else}}<span class="gm-prop is-plain">—</span>{{/each}}</span>
+      <span class="gm-dur">{{#if w.dur}}<span class="gm-dur__bar {{#unless w.dur.value}}is-broken{{/unless}}" data-tooltip="{{w.dur.value}} / {{w.dur.max}}"><i style="width: calc({{w.dur.value}} / {{w.dur.max}} * 100%)"></i></span><small>{{w.dur.value}}</small>{{else}}<small>—</small>{{/if}}</span>
+      <span class="gm-props">{{#each w.props as |p|}}<span class="gm-prop {{#unless p.tip}}is-plain{{/unless}} {{#if p.forge}}gm-forge-chip gm-forge-chip--{{p.kind}}{{/if}}" {{#if p.tip}}data-tooltip="<strong>{{p.name}}</strong><br>{{p.tip}}" data-tooltip-direction="UP"{{/if}}>{{p.name}}</span>{{else}}<span class="gm-prop is-plain">—</span>{{/each}}</span>
       <span class="gm-row-acts">
+        {{#if (gm-num w.reservoir)}}<a data-action="reservoir" data-tooltip="Reservatório: {{w.reservoir}}/3 Mana"><i class="fa-solid fa-droplet"></i></a>{{/if}}
         {{#if w.holdable}}<a data-action="weaponDraw" class="gm-hand {{#if w.inHand}}is-on{{/if}}" data-tooltip="{{#if w.inHand}}{{localize 'GM.Arms.inHand'}}{{else}}{{localize 'GM.Arms.toHand'}}{{/if}}"><i class="fa-solid fa-hand-holding"></i></a>{{/if}}
         {{#if (gm-versatile w)}}<a data-action="weaponGrip" class="{{#if w.system.duasMaos}}is-on{{/if}}" data-tooltip="{{localize 'GM.Weapon.grip'}}: {{#if w.system.duasMaos}}{{localize 'GM.Weapon.gripTwo'}}{{else}}{{localize 'GM.Weapon.gripOne'}}{{/if}}"><i class="fa-solid {{#if w.system.duasMaos}}fa-hands{{else}}fa-hand{{/if}}"></i></a>{{/if}}
         <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
@@ -35,13 +39,14 @@
   </header>
   <div class="gm-table gm-table--magics">
     <div class="gm-table__head">
-      <span></span><span>{{localize "GM.Item.nome"}}</span><span data-tooltip="{{localize 'GM.Magic.custoTip'}}">{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Magic.conjuracao"}}</span><span>{{localize "GM.Magic.alcance"}}</span><span data-tooltip="{{localize 'GM.Magic.dificuldadeTip'}}">{{localize "GM.Magic.dificuldadeShort"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span>{{localize "GM.Magic.arcano"}}</span><span></span>
+      <span></span><span>{{localize "GM.Item.nome"}}</span><span class="gm-rank-col">{{localize "GM.Item.ranque"}}</span><span data-tooltip="{{localize 'GM.Magic.custoTip'}}">{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Magic.conjuracao"}}</span><span>{{localize "GM.Magic.alcance"}}</span><span data-tooltip="{{localize 'GM.Magic.dificuldadeTip'}}">{{localize "GM.Magic.dificuldadeShort"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span>{{localize "GM.Magic.arcano"}}</span><span></span>
     </div>
     {{#each magics as |m|}}
     {{#if m.head}}<div class="gm-arc-head gm-arc gm-arc--{{m.system.arcano}}"><span>{{m.head}}</span></div>{{/if}}
     <div class="gm-table__row gm-item gm-arc gm-arc--{{m.system.arcano}}" data-item-id="{{m.id}}">
       <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Magic.cast'}}"><img src="{{m.img}}" alt=""></a>
       <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}" data-tooltip="{{m.tip}}" data-tooltip-class="gm-spell-tip" data-tooltip-direction="UP">
+      <span class="gm-rank-col gm-rank-chip">{{m.rank}}</span>
       <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.custo" value="{{m.system.custo}}"><small>{{localize "GM.Pool.manaShort"}}</small></span>
       <span class="gm-cast">{{m.system.conjuracao}}{{#if m.system.reacao}} <i class="fa-solid fa-bolt" data-tooltip="{{localize 'GM.Magic.reacao'}}"></i>{{/if}}</span>
       <input type="text" data-item-field="system.alcance" value="{{m.system.alcance}}" placeholder="—">
@@ -66,13 +71,13 @@
       <span></span><span>{{localize "GM.Item.nome"}}</span><span>{{localize "GM.Maneuver.grupo"}}</span><span>{{localize "GM.Magic.custo"}}</span><span>{{localize "GM.Maneuver.acumulavel"}}</span><span>{{localize "GM.Magic.efeito"}}</span><span></span>
     </div>
     {{#each maneuvers as |m|}}
-    <div class="gm-table__row gm-item" data-item-id="{{m.id}}">
-      <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{localize 'GM.Maneuver.use'}}"><img src="{{m.img}}" alt=""></a>
-      <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}">
-      <span class="gm-level">{{m.grupo}}</span>
+    <div class="gm-table__row gm-item gm-man gm-man--{{m.group}} {{#if m.poor}}is-poor{{/if}} {{#if m.armed}}is-armed{{/if}}" data-item-id="{{m.id}}">
+      <a class="gm-thumb gm-thumb--roll" data-action="itemUse" data-tooltip="{{m.tip}}" data-tooltip-class="gm-preview-tip" data-tooltip-direction="UP"><img src="{{m.img}}" alt=""></a>
+      <input class="gm-strong" type="text" data-item-field="name" value="{{m.name}}" data-tooltip="{{m.tip}}" data-tooltip-class="gm-preview-tip" data-tooltip-direction="UP">
+      <span class="gm-level">{{m.grupo}}{{#if m.reaction}} <i class="fa-solid fa-bolt" data-tooltip="{{localize 'GM.Magic.reacao'}}"></i>{{/if}}{{#if m.armed}} <b class="gm-man__armed" data-tooltip="{{localize 'GM.Maneuver.armedTip'}}">×{{m.armed}}</b>{{/if}}</span>
       <span class="gm-cost"><input class="gm-select" type="number" min="0" data-item-field="system.custo" value="{{m.system.custo}}"><small>{{localize "GM.Pool.manaShort"}}</small></span>
-      <span class="gm-level">{{m.system.acumulavel}}</span>
-      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{m.system.descricao}}" placeholder="…">
+      <span class="gm-level" data-tooltip="{{m.system.acumulavel}}">{{m.system.acumulavel}}</span>
+      <input class="gm-desc" type="text" data-item-field="system.descricao" value="{{m.system.descricao}}" placeholder="…" data-tooltip="{{m.system.descricao}}">
       <span class="gm-row-acts">
         <a data-action="itemEdit" data-tooltip="{{localize 'GM.Item.edit'}}"><i class="fa-solid fa-pen"></i></a>
         {{#if @root.editable}}<a data-action="itemDelete" data-tooltip="{{localize 'GM.Item.delete'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}

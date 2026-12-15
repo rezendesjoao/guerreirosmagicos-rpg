@@ -29,6 +29,9 @@ import { registerParty } from "./grupo.mjs";
 import { registerTrade } from "./troca.mjs";
 import { registerMigrations } from "./migracao.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
+import { registerAreas } from "./areas.mjs";
+import { ForgeBench, registerForge } from "./forja.mjs";
+import { registerSquads } from "./esquadrao.mjs";
 
 const { SYSTEM_ID, DISCIPLINE_NAMES, ATTRIBUTES, DERIVED } = CONFIG_GM;
 
@@ -60,8 +63,16 @@ class GuerreirosItem extends Item {
     if (this.type === "arma") return rollAttack(this);
     if (this.type === "magia") return castMagic(this);
     if (this.type === "manobra") return useManeuver(this);
+    // Mana Blade, Mana Crush…: techniques that cast the spell they carry (user's request, 2026-12-15)
+    if ((this.type === "tecnica") && this.getFlag(SYSTEM_ID, "magia")) return castMagic(this.asSpell());
     if (this.type === "tecnica") return useTechnique(this);
     return this.toChat();
+  }
+
+  /** A Mana technique as the spell it casts (not saved: it lives on its technique, same id). */
+  asSpell() {
+    const sys = foundry.utils.deepClone(this.getFlag(SYSTEM_ID, "magia") ?? {});
+    return new CONFIG.Item.documentClass({ _id: this.id, name: this.name, img: this.img, type: "magia", system: sys }, { parent: this.actor });
   }
 
   /** A scroll of the Escriba: the spell or technique written on it, once, with no test and no cost. */
@@ -137,6 +148,9 @@ Hooks.once("init", () => {
   registerParty();
   registerTrade();
   registerMigrations();
+  registerAreas();
+  registerForge();
+  registerSquads();
   registerGridHooks();
   registerAbilities();
   registerManeuvers();
@@ -157,11 +171,12 @@ Hooks.once("init", () => {
   Items.registerSheet(SYSTEM_ID, ItemSheet, { makeDefault: true, label: "GM.Sheet.item" });
 
   Handlebars.registerHelper("gm-eq", (a, b) => a === b);
+  Handlebars.registerHelper("gm-num", v => (v !== null) && (v !== undefined));
   Handlebars.registerHelper("gm-versatile", w => /vers[aá]til/i.test(w?.system?.propriedades ?? ""));
   foundry.applications.handlebars.loadTemplates({ "gm-attr": `systems/${SYSTEM_ID}/templates/parts/attr.hbs` });
   registerChatButtons();
 
-  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList, criar: actor => CreationWizard.open(actor), alquimia: actor => AlchemyBench.open(actor) };
+  game[SYSTEM_ID] = { config: CONFIG.GM, effects: { addStacks, setStacks, applyEffect, applyDamage, applyHealing, applyBarrier, beginAction }, abilities: { ABILITIES, useAbility }, spells: spellList, masteries: masteryList, criar: actor => CreationWizard.open(actor), alquimia: actor => AlchemyBench.open(actor), forja: actor => ForgeBench.open(actor) };
 });
 
 Hooks.once("ready", () => {

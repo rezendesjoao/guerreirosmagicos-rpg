@@ -20,7 +20,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite uma luz fraca (penumbra) num raio de 3 espaços.\n- Pode ser aplicada na sua arma, tornando-a iluminada com o efeito Tocha. A arma acesa causa +3 de dano de fogo, que dobra quando o alvo é Entomoflora, Morto-Vivo, Eranko, Ta-Ur ou possui pelo ou penas, como feras e aves. O efeito some quando o portador troca de arma (sai da arma e de si).\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 3 espaços, causando 1d10 + Potência de dano; arremessá-la consome o efeito Tocha (todos os acúmulos). Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (2d10 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes.\n- A chama arremessada fica no chão como uma pequena chama viva por 3 rodadas (some na manutenção). Na vez do conjurador, ao clicar nela, causa o dano base da magia a todos os alvos adjacentes a ela (com a mesma regra para pelagem, lã ou plumagem).\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
+  "descricao": "Cria uma pequena chama que esquenta objetos com a ponta de seus dedos ou faz uma chama tremulante aparecer na sua mão concedendo o efeito Tocha. A chama permanece aí pela duração e não machuca nem você nem seu equipamento.\n- A chama da Tocha emite uma luz fraca (penumbra) num raio de 3 espaços.\n- Pode ser aplicada na sua arma, tornando-a iluminada com o efeito Tocha. A arma acesa causa +3 de dano de fogo, que dobra quando o alvo é Entomoflora, Morto-Vivo, Eranko, Ta-Ur ou possui pelo ou penas, como feras e aves. O efeito some quando o portador troca de arma (sai da arma e de si).\n- A magia acaba se você dissipá-la com uma ação livre.\n- Com uma ação rápida, a chama pode ser arremessada a até 3 espaços, causando 1d10 + Potência de dano; arremessá-la consome o efeito Tocha (todos os acúmulos). Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (2d10 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "Tocha (mão ou arma, +3 de fogo); arremesso 1d10+Pot",
   "ranque": "E",
   "arcano": "sol",
@@ -76,7 +76,7 @@
   "nivel": "Novato",
   "rolagens": [],
   "reacao": false,
-  "descricao": "Conduzindo o ar com suas mãos, faz com que sopre uma lufada de vento que transporta alvos para qualquer direção caso falhem em um teste de Corpo.\n- Alvos devem ter 1 espaço de tamanho para serem transportados. Alvos com mais de 1 espaço de tamanho são automaticamente imunes a este efeito.\n- Caso este efeito seja usado duplamente na mesma rodada sobre o mesmo alvo, ele receberá 3xFuror.\n- Gases e cheiros são desfeitos sem resistência.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
+  "descricao": "Conduzindo o ar com suas mãos, faz com que sopre uma lufada de vento que transporta alvos para qualquer direção caso falhem em um teste de Corpo.\n- Alvos devem ter 1 espaço de tamanho para serem transportados. Alvos com mais de 1 espaço de tamanho são automaticamente imunes a este efeito.\n- Caso este efeito seja usado duplamente na mesma rodada sobre o mesmo alvo, ele receberá 3xFuror.\n- Gases e cheiros são desfeitos sem resistência.\n- Uma Névoa Misteriosa ao alcance (4 espaços) é levada pelo vento na direção da lufada, de 1 a 3 espaços, em vez de ser desfeita.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
   "efeito": "",
   "ranque": "E",
   "arcano": "ceu",
@@ -124,7 +124,7 @@
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "1d6+Pot",
+    "formula": "1d8+Pot",
     "unidade": ""
    },
    {
@@ -134,8 +134,8 @@
    }
   ],
   "reacao": false,
-  "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos.\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
-  "efeito": "1d6+Pot",
+  "descricao": "Molda minérios e terra em pequenos objetos. O tempo de moldagem é variável, e pode aumentar ou diminuir conforme a complexidade da tarefa.\n- Objetos criados a partir desta magia possuem uma durabilidade igual a sua Potência +8\n- Com uma ação rápida, o objeto moldado pode ser arremessado a até 4 espaços para causar pequenos danos (1d8 + Potência).\n- Pode ser aplicada na sua arma em mãos, tornando-a pesada: o dano da arma aumenta em 1d8 e ela vira uma arma de Impacto, ativando os efeitos de Impacto juntamente com ela (até o fim do combate ou até a arma sair da mão).\n- Magia inata: não tem teste de dificuldade; por isso nunca dá Mana nem crita na conjuração, e não tem custo.",
+  "efeito": "1d8+Pot",
   "ranque": "E",
   "arcano": "terra",
   "elemento": "fisico",
@@ -2861,7 +2861,7 @@
   "ranque": "B",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "3 rochas de 2d6+Pot×0,5 em alvos aleatórios",
+  "efeito": "Área 5×5 posicionável; 3 rochas de 2d6+Pot×0,5 em alvos aleatórios nela",
   "rolagens": [
    {
     "rotulo": "Dano por Rocha",
@@ -2870,7 +2870,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Magia criada por Apologia, da Ordem da Mortalha. Aglomera sedimentos rochosos espalhados pelo campo de batalha até o tamanho de pedregulhos pontudos, que despencam sobre alvos dispersos. Cada uma das três pedras cai sobre um alvo aleatório; se houver apenas um alvo, todas as rochas despencam sobre ele."
+  "descricao": "Magia criada por Apologia, da Ordem da Mortalha. Aglomera sedimentos rochosos espalhados pelo campo de batalha até o tamanho de pedregulhos pontudos, que despencam sobre alvos dispersos. Cada uma das três pedras cai sobre um alvo aleatório; se houver apenas um alvo, todas as rochas despencam sobre ele.\n- Antes de conjurar, o mago posiciona uma área 5×5 a até 4 espaços (ela segue o mouse); as rochas caem só sobre quem estiver nela."
  },
  {
   "name": "Farpas Mandrágora",
@@ -3018,7 +3018,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. Condensa umidade em uma área 2x2 numa neblina que avança 2 espaços por rodada para a frente do conjurador por 3 rodadas. Aliados e o conjurador permanecem Ocultos enquanto dentro da névoa e não realizarem nenhuma ação (salvo movimentação). Inimigos dentro da névoa recebem dano a cada manutenção."
+  "descricao": "Efeito de Terreno. Condensa umidade em uma área 2x2 numa neblina que avança 2 espaços por rodada para a frente do conjurador por 3 rodadas. Aliados e o conjurador permanecem Ocultos enquanto dentro da névoa e não realizarem nenhuma ação (salvo movimentação). Inimigos dentro da névoa recebem dano a cada manutenção.\n- O mago posiciona a névoa (2×2, a até 3 espaços) antes de conjurar; ela avança para longe dele. A Lufada de Ar pode empurrá-la."
  },
  {
   "name": "Cólera do Mar",
@@ -3771,7 +3771,8 @@
   "name": "Mana Blade: Lâmina Lasciva",
   "arcano": "ruina",
   "efeito": "Lâmina: +1d6 e dobra os efeitos negativos do alvo; 3 rodadas",
-  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais nos ataques feitos com essa arma e aplicar x2 acúmulos a todos os efeitos negativos que o alvo esteja sofrendo. Dura 3 rodadas.\n- Essa magia não faz efeitos negativos simples se transformarem em complexos (como Geladura virar Congelado ou Veneno virar Peçonha)."
+  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais nos ataques feitos com essa arma e aplicar x2 acúmulos a todos os efeitos negativos que o alvo esteja sofrendo. Dura 3 rodadas.\n- Essa magia não faz efeitos negativos simples se transformarem em complexos (como Geladura virar Congelado ou Veneno virar Peçonha).",
+  "tecnica": true
  },
  {
   "frase": "Poder corrompido, habite esta arma",
@@ -3794,7 +3795,8 @@
   "name": "Mana Crush: Pomo Corrupto",
   "arcano": "ruina",
   "efeito": "Impacto: +1d6 e −1d6 de Mana do alvo; 3 rodadas",
-  "descricao": "Apenas enquanto portar uma arma do tipo Impacto.\nEncanta sua arma de impacto para causar 1d6 a mais nos ataques feitos com essa arma e reduzir 1d6 de Mana do alvo. Dura 3 rodadas."
+  "descricao": "Apenas enquanto portar uma arma do tipo Impacto.\nEncanta sua arma de impacto para causar 1d6 a mais nos ataques feitos com essa arma e reduzir 1d6 de Mana do alvo. Dura 3 rodadas.",
+  "tecnica": true
  },
  {
   "frase": "Poder lascivo, habite esta arma",
@@ -3825,6 +3827,7 @@
   "name": "Mana Blade: Lâmina Infernal",
   "arcano": "sol",
   "efeito": "Lâmina: +1d6 e 2 Queimadura; 3 rodadas",
-  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais e aplicar 2xQueimadura nos ataques feitos com essa arma. Dura 3 rodadas."
+  "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais e aplicar 2xQueimadura nos ataques feitos com essa arma. Dura 3 rodadas.",
+  "tecnica": true
  }
 ]

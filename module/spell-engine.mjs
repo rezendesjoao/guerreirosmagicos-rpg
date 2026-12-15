@@ -61,7 +61,7 @@ export const kind = {
   elite: a => /elite|boss|chefe|lendari/.test(typeText(a)),
   boss: a => /boss|chefe|lendari/.test(typeText(a)),
   /** A summoned object (stalagmite, wall, pyramid, totem). */
-  object: a => !!a?.getFlag?.(SYSTEM_ID, "summon")?.object
+  object: a => !!a?.getFlag?.(SYSTEM_ID, "summon")?.object || ["cimelio", "mimico"].includes(a?.getFlag?.(SYSTEM_ID, "unidade"))
 };
 export const sameHeritage = (a, b) => !!heritageOf(a) && (heritageOf(a) === heritageOf(b));
 
@@ -158,9 +158,9 @@ export const cellFree = cell => !sceneTokens().some(t => covers(t, [cell]));
 export function freeCellsAround(center, max = 8) {
   const at = center.c !== undefined ? center : cellOf(center);
   const out = [];
-  for (let d = 1; (d <= 4) && (out.length < max); d++) {
+  for (let d = 1; (d <= 6) && (out.length < max); d++) {
     for (let dc = -d; dc <= d; dc++) for (let dr = -d; dr <= d; dr++) {
-      if (Math.max(Math.abs(dc), Math.abs(dr)) !== d) continue;
+      if ((Math.abs(dc) + Math.abs(dr)) !== d) continue; // rings by squares walked (diagonal = 2)
       const cell = { c: at.c + dc, r: at.r + dr };
       if (cellFree(cell) && !out.some(o => (o.c === cell.c) && (o.r === cell.r))) out.push(cell);
     }
@@ -378,6 +378,8 @@ export class Cast {
     this.message = message;
     this.data = { ...(message?.flags?.[SYSTEM_ID] ?? {}), ...extra };
     this.crit = isCritHit(this.data.crit);
+    /** A Pedra dos Arcanos was spent on it: sure, at its highest (rolls.mjs askStone). */
+    this.gem = !!this.data.gem;
     this.token = originOf(this.caster);
     this.level = this.sys.nivel || "";
     this.arcano = this.sys.arcano || "";
@@ -412,7 +414,7 @@ export class Cast {
   /** Does the spell overcome the Defesa of a token? A critical always does. */
   async beats(tok) {
     const target = actorOfToken(tok);
-    if (this.crit || !target || (target === this.caster)) return true;
+    if (this.crit || this.gem || !target || (target === this.caster)) return true;
     const id = tok.uuid ?? tok.id;
     if (this.checked.has(id)) return this.checked.get(id);
     const total = await this.accuracy();
@@ -509,7 +511,7 @@ export class Cast {
     if ((rollKind === "damage") && this.data.dmgBonus) expr += ` + ${this.data.dmgBonus}`;
     const doubled = (rollKind === "damage") && this.crit;
     if (doubled) expr = `(${expr}) * 2`;
-    const roll = await new Roll(expr).evaluate();
+    const roll = await new Roll(expr).evaluate({ maximize: this.gem && powered });
     this.rolls.push(roll);
     this.lines.push(`${escape(label)}: <strong>${roll.total}</strong> <small>${escape(roll.formula)}${doubled ? ` · ${L("GM.Roll.doubled")}` : ""}${roll.dice.length ? ` · [${roll.dice.flatMap(d => d.results.map(r => r.result)).join(", ")}]` : ""}</small>`);
     return roll.total;
@@ -517,7 +519,7 @@ export class Cast {
 
   /** A plain roll (not powered by the caster): a d4 of Kyrie, the chance of Runa Chave. */
   async dice(formula, label) {
-    const roll = await new Roll(formula).evaluate();
+    const roll = await new Roll(formula).evaluate({ maximize: this.gem });
     this.rolls.push(roll);
     if (label) this.lines.push(`${escape(label)}: <strong>${roll.total}</strong>`);
     return roll.total;
@@ -568,7 +570,7 @@ export class Cast {
     const stacks = (this.crit && !opts.noCrit) ? n * 2 : n;
     const landed = await applyEffect(target, id, stacks, {
       source: this.caster, sourceToken: this.token, token: tok ?? this.token,
-      resist: (this.crit || !resist) ? null : resist, dc: opts.dc ?? this.dc,
+      resist: (this.crit || this.gem || !resist) ? null : resist, dc: opts.dc ?? this.dc,
       spellLevel: this.level, arcano: this.arcano, fio: this.data.fio ?? null, via: "spell", quiet: !!opts.quiet,
       origin: { magia: this.name, nivel: this.level, categoria: categoryOf(this.item), ...(opts.origin ?? {}) }
     });
@@ -623,7 +625,7 @@ export class Cast {
       content: `<div class="gm-card gm-card--auto gm-card--spell"><header><img src="${escape(this.item.img)}" alt=""><div><small>${L("GM.Spell.result")}</small><h3>${escape(title ?? this.name)}</h3></div></header>
         ${this.lines.length ? `<ul class="gm-auto">${this.lines.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
         ${buttons ? `<div class="gm-card__buttons">${buttons}</div>` : ""}</div>`,
-      flags: { [SYSTEM_ID]: { kind: "spellResult", actorUuid: this.caster.uuid, itemId: this.item.id, crit: this.data.crit ?? null, fio: this.data.fio ?? null, amp: this.data.amp ?? 0, dmgBonus: this.data.dmgBonus ?? 0, store: this.store, pending: this.pending } }
+      flags: { [SYSTEM_ID]: { kind: "spellResult", actorUuid: this.caster.uuid, itemId: this.item.id, crit: this.data.crit ?? null, fio: this.data.fio ?? null, amp: this.data.amp ?? 0, dmgBonus: this.data.dmgBonus ?? 0, gem: this.gem, store: this.store, pending: this.pending } }
     });
   }
 }

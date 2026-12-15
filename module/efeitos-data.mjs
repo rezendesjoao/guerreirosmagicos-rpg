@@ -36,7 +36,7 @@ export default {
    "kind": "neg",
    "icon": "icons/svg/waterfall.svg",
    "mods": {},
-   "html": "<p>Deixa um alvo ensopado. Várias interações com outros elementos.</p><ul><li>Recebe +2 de danos elétricos por acúmulo.</li><li>Aumenta em 1 os acúmulos de Geladura ao ser acertado com Frio.</li><li>Recebe 2 a menos de dano por Calor por acúmulo. Com qualquer número de acúmulos (mesmo 1), é imune a Queimadura.</li><li>Corpo ou Mente não ajudam a resistir a este efeito.</li></ul>"
+   "html": "<p>Deixa um alvo ensopado. Várias interações com outros elementos.</p><ul><li>Recebe +2 de danos elétricos por acúmulo.</li><li>Aumenta em 1 os acúmulos de Geladura ao ser acertado com Frio.</li><li>Recebe 2 a menos de dano por Calor por acúmulo. Com qualquer número de acúmulos (mesmo 1), é imune a Queimadura.</li><li>A água conduz eletricidade: uma magia, técnica ou manobra elétrica que acerta alguém também atinge (dano e 1 Choque) toda criatura Molhada encostada nele, e as encostadas nessas; quem a usa, se estiver Molhado, também é atingido.</li><li>Corpo ou Mente não ajudam a resistir a este efeito.</li></ul>"
   },
   {
    "id": "furor",
@@ -647,7 +647,7 @@ export default {
    "mods": {
     "deslocamento": 2
    },
-   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde. O cavaleiro fica preso à montaria: anda junto com ela e só se mexe (ou vira) dentro do espaço dela. Se a montaria for Voadora, o cavaleiro também fica Voador enquanto estiver montado.</p>",
+   "html": "<p>Montado numa criatura ou veículo, o personagem assume o tipo da montaria (e as fraquezas dela), conta o alcance da arma a partir do corpo da montaria e desloca +2 (perdido em terreno difícil). Ao desmontar, tudo isso se perde. O cavaleiro fica preso à montaria e anda junto com ela; também pode conduzi-la: ao mover o cavaleiro para fora do espaço da montaria, ela vai junto, com o deslocamento do cavaleiro (já com o +2 de Montado). Se a montaria for Voadora, o cavaleiro também fica Voador enquanto estiver montado.</p>",
    "stackable": false
   },
   {
@@ -815,6 +815,25 @@ export default {
    },
    "html": "<p>O corpo do alvo pesa e se arrasta: −1 de Movimento por acúmulo.</p>",
    "icon": "icons/svg/clockwork.svg"
+  },
+  {
+   "id": "esquadrao",
+   "name": "Esquadrão",
+   "kind": "state",
+   "icon": "icons/svg/combat.svg",
+   "mods": {},
+   "stackable": false,
+   "html": "<p>Assimilado num Esquadrão: enquanto adjacente ao Líder, age na sua iniciativa, move-se livremente ao redor dele, usa Interpor sem custo de Mana e pode atrasar a ação para logo depois do Líder. Afastar-se do Líder é uma Quebra de Esquadrão.</p>"
+  },
+  {
+   "id": "perdido",
+   "name": "Perdido",
+   "kind": "neg",
+   "icon": "icons/svg/unconscious.svg",
+   "mods": {},
+   "stackable": true,
+   "complex": true,
+   "html": "<p>Acidente mágico: o mago entra em transe, indefeso. Não age, não reage e não se move enquanto durar (1 rodada por acúmulo; 2d6 ao falhar a conjuração, no máximo 10). Fora de combate, são 2d6 minutos.</p><ul><li>Indefeso: ataques contra ele recebem +2 para acertar.</li><li>Tormento: como Perdido, e um teste de Mente (dificuldade 15) a cada duas rodadas para não ser possuído.</li></ul>"
   }
  ]
 };

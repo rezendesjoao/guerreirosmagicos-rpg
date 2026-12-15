@@ -75,6 +75,7 @@ export function moveBlock(actor) {
   if (stacks.morto) return "morto";
   if (stacks.inconsciente) return "inconsciente";
   if (stacks.sono) return "sono";
+  if (stacks.perdido) return "perdido";
   if (stacks.desabilitado) return "desabilitado";
   if (actor.system?.efeitos?.pedra) return "petrificacao";
   return null;

@@ -257,7 +257,9 @@ const folder = (key, name, parent, sort) => {
   return fid;
 };
 // A folder per arcano, in the order of ARCANOS (user's request, 2026-12-10: Arcana, Cura, Proteção, Sol, Céu…)
-for (const m of read("magias.json")) {
+// Mana Blade, Mana Crush, Mana Reach and Mana Shot are techniques (user's request, 2026-12-15): they go to the
+// Maestrias pack (below), still picked from the spell lists of Arcana, Criação, Cósmica and Proibida
+for (const m of read("magias.json").filter(m => !m.tecnica)) {
   const [arcLabel] = ARCANOS[m.arcano] ?? ["Sem Arcano"];
   const afid = folder(`a:${m.arcano}`, arcLabel, null, arcSort(m.arcano));
   const mid = id(`magia:${m.name === "Barreira Mágica" ? "Barreira" : m.name}`);
@@ -476,6 +478,21 @@ read("maestrias.json").forEach((t, i) => {
     effects: [], flags: {}
   });
 });
+
+// The Mana techniques: a technique that carries the spell it casts (flags.magia), picked like a spell
+{
+  const mfid = techFolder("d:mana", "Técnicas de Mana", null, 99000);
+  read("magias.json").filter(m => m.tecnica).forEach((m, i) => {
+    const tid = id(`tecnica:mana:${m.name}`);
+    const spell = { frase: m.frase, custo: m.custo, alcance: m.alcance, conjuracao: m.conjuracao, reacao: m.reacao, dificuldade: m.dificuldade,
+      nivel: m.nivel ?? "", ranque: m.ranque, arcano: m.arcano, efeito: m.efeito, rolagens: m.rolagens, descricao: m.descricao, elemento: m.elemento ?? "magico", efeitos: m.efeitos ?? [] };
+    maestriaDocs.push({
+      _id: tid, _key: `!items!${tid}`, name: m.name, type: "tecnica", img: spellIcon(m.name, m), folder: mfid, sort: i * 10,
+      system: { disciplina: "", chave: `mana.${slug(m.name)}`, ranque: m.ranque, tipo: "tecnica", custo: m.custo, recurso: "recurso", notas: "", descricao: m.descricao },
+      effects: [], flags: { guerreirosmagicos: { magia: spell } }
+    });
+  });
+}
 
 // The songs and dances of the Performática weapons go into the code (module/armas-data.mjs)
 fs.writeFileSync(path.join(ROOT, "module", "armas-data.mjs"),
@@ -700,7 +717,83 @@ read("legados.json").forEach((l, i) => {
   });
 });
 
+// ---------------------------------------------------------------------------------------------------- Técnicas de Mana nas fichas
+// Mana Blade, Mana Crush, Mana Reach and Mana Shot are techniques (user's request, 2026-12-15): on the compendiums'
+// sheets too, carrying the spell they cast
+const manaArt = name => /^Mana (Blade|Crush|Reach|Shot)\b/i.test(String(name ?? ""));
+for (const doc of [...bestiarioDocs, ...personagemDocs]) {
+  for (const it of doc.items ?? []) {
+    if ((it.type !== "magia") || !manaArt(it.name)) continue;
+    const spell = it.system;
+    it.type = "tecnica";
+    it.system = { disciplina: "", chave: "", ranque: spell.ranque ?? "", tipo: "tecnica", custo: spell.custo ?? 0, recurso: "recurso", notas: "", descricao: spell.descricao ?? "" };
+    it.flags = { ...(it.flags ?? {}), guerreirosmagicos: { ...(it.flags?.guerreirosmagicos ?? {}), magia: spell } };
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------- Itens
+// Every consumable and equippable item in one list (user's request, 2026-12-15), to drag onto the sheets: the alchemy
+// products (their recipes are read from module/alchemy.mjs), the Pedras dos Arcanos, the Anel do Comandante and the
+// starting items of the legacies
+const itemDocs = [];
+const itemFolders = new Map();
+const itemFolder = (key, name, parent, sort) => {
+  if (itemFolders.has(key)) return itemFolders.get(key);
+  const fid = id(`folder:itens:${key}`);
+  itemFolders.set(key, fid);
+  itemDocs.push({ _id: fid, _key: `!folders!${fid}`, name, type: "Item", folder: parent, sorting: "a", sort, color: null, flags: {} });
+  return fid;
+};
+{
+  const alchemySrc = fs.readFileSync(path.join(ROOT, "module", "alchemy.mjs"), "utf8");
+  const literal = name => {
+    const m = alchemySrc.match(new RegExp(`(?:export )?const ${name} = (\\{[\\s\\S]*?\\n\\});`));
+    if (!m) throw new Error(`alchemy.mjs: ${name} não encontrado`);
+    return Function(`return (${m[1]})`)();
+  };
+  const BOOKS = { kombucha: literal("KOMBUCHAS"), perfume: literal("PERFUMES"), bomba: literal("BOMBS"), toxico: literal("TOXINS"), revestimento: literal("COATINGS") };
+  const EFFECT = literal("RECIPE_EFFECT"), USE = literal("USE_TEXT"), ICON = literal("CAT_ICON");
+  const BOOK_NAME = { kombucha: "Kombuchas", perfume: "Perfumes", bomba: "Bombas", toxico: "Tóxicos", revestimento: "Revestimentos" };
+  const LABEL = { toxico: "Tóxico", revestimento: "Revestimento" };
+  const short = (cat, label) => (((cat === "perfume") || (cat === "bomba")) ? (b => b.charAt(0).toUpperCase() + b.slice(1))(label.replace(/^(Bomba|Perfume)(\s+d[aeo]s?)?\s+/i, "")) : label);
+  const cons = itemFolder("consumiveis", "Consumíveis", null, 100);
+  Object.entries(BOOKS).forEach(([cat, book], b) => {
+    const fid = itemFolder(`alq:${cat}`, BOOK_NAME[cat], cons, (b + 1) * 10);
+    Object.entries(book).forEach(([key, r], k) => {
+      const name = `${LABEL[cat] ? `${LABEL[cat]}: ` : ""}${short(cat, r.label)}`;
+      const iid = id(`item:alq:${cat}:${key}`);
+      itemDocs.push({ _id: iid, _key: `!items!${iid}`, name, type: "objeto", img: ICON[cat], folder: fid, sort: k * 10,
+        system: { quantidade: 1, valor: "", grimorio: "", descricao: `${EFFECT[cat]?.[key] ?? ""} ${USE[cat] ?? ""}`.trim() },
+        effects: [], flags: { guerreirosmagicos: { alquimia: { cat, recipe: key, second: null } } } });
+    });
+  });
+  const stones = itemFolder("pedras", "Pedras dos Arcanos", cons, 90);
+  materiais.materiais.filter(m => m.pasta?.[0] === "Pedras dos Arcanos").forEach((m, k) => {
+    const iid = id(`item:pedra:${m.name}`);
+    itemDocs.push({ _id: iid, _key: `!items!${iid}`, name: m.name, type: "objeto", img: localImage(m.img) || (exists(m.icon) ? m.icon : "icons/commodities/gems/gem-faceted-round-white.webp"), folder: stones, sort: k * 10,
+      system: { quantidade: 1, valor: m.valor, grimorio: "", descricao: m.descricao }, effects: [], flags: { guerreirosmagicos: { consumivel: true } } });
+  });
+  const equip = itemFolder("equipaveis", "Equipáveis", null, 200);
+  const adornos = itemFolder("adornos", "Adornos", equip, 10);
+  const ring = id("item:anel-do-comandante");
+  itemDocs.push({ _id: ring, _key: `!items!${ring}`, name: "Anel do Comandante", type: "objeto", img: exists("icons/equipment/finger/ring-band-engraved-gold.webp") ? "icons/equipment/finger/ring-band-engraved-gold.webp" : "icons/svg/item-bag.svg", folder: adornos, sort: 0,
+    system: { quantidade: 1, valor: "1500 Zodia", grimorio: "",
+      descricao: "Adorno. Um anel de ouro gravado com o brasão de uma companhia de mercenários. Quem o usa recebe a passiva Comandante: pode reunir e comandar um Esquadrão (Reunir Esquadrão no HUD do token), como um Guerreiro Mágico. Pode ser dado a jogadores e a outras fichas; vale enquanto estiver no inventário." },
+    effects: [], flags: { guerreirosmagicos: { comandante: true, consumivel: false } } });
+  const { LEGACY_ITEM_TEXT } = await import(pathToFileURL(path.join(ROOT, "module", "legados-itens.mjs")).href);
+  const legacyEquip = itemFolder("legado", "Equipamentos de Legado", equip, 20);
+  for (const l of read("legados.json")) {
+    const lf = itemFolder(`legado:${l.name}`, l.name, legacyEquip, 0);
+    l.itens.forEach((name, k) => {
+      const iid = id(`item:legado:${l.name}:${name}`);
+      itemDocs.push({ _id: iid, _key: `!items!${iid}`, name, type: "objeto", img: "icons/containers/bags/pack-leather-white-tan.webp", folder: lf, sort: k * 10,
+        system: { quantidade: 1, valor: "", grimorio: "", descricao: [LEGACY_ITEM_TEXT[name], `Item inicial do legado ${l.name}.`].filter(Boolean).join(" ") }, effects: [], flags: {} });
+    });
+  }
+}
+
 const counts = {
+  itens: writePack("itens", itemDocs),
   bestiario: writePack("bestiario", bestiarioDocs),
   personagens: writePack("personagens", personagemDocs),
   mapas: writePack("mapas", mapaDocs),

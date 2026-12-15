@@ -173,3 +173,31 @@ export const DISCIPLINES = [
 
 /** Every discipline, key → name. */
 export const DISCIPLINE_NAMES = Object.assign({}, ...DISCIPLINES);
+
+/**
+ * Ranks of a sheet (user's table, 2026-12-15): the attribute points it has in all, the most in one attribute and the
+ * Energia Vital a creature of that rank gets on top. Every sheet has a rank: it rises by itself as the points grow
+ * (`rankForPoints`), and the GM may set any one by hand.
+ */
+export const SHEET_RANKS = {
+  G: { pontos: 5, max: 3, pev: 0 },
+  F: { pontos: 10, max: 4, pev: 0 },
+  E: { pontos: 15, max: 5, pev: 0 },
+  D: { pontos: 20, max: 6, pev: 10 },
+  C: { pontos: 25, max: 7, pev: 15 },
+  B: { pontos: 30, max: 8, pev: 20 },
+  A: { pontos: 40, max: 10, pev: 25 },
+  S: { pontos: 50, max: 15, pev: 30 }
+};
+export const SHEET_RANK_ORDER = Object.keys(SHEET_RANKS);
+/** The rank a sum of attribute points reaches (below 5, still G). */
+export function rankForPoints(sum) {
+  let out = "G";
+  for (const [k, r] of Object.entries(SHEET_RANKS)) if (sum >= r.pontos) out = k;
+  return out;
+}
+
+/** What a creature sheet may be (user's request, 2026-12-15): the units of a Squad and the plain monster. */
+export const UNIT_KINDS = { monstro: "Monstro", mercenario: "Mercenário", familiar: "Familiar", cimelio: "Cimélio", mimico: "Mímico", inocente: "Inocente" };
+/** Units that have Durabilidade (an object's points, shown in gray) instead of Energia Vital. */
+export const OBJECT_UNITS = ["cimelio", "mimico"];

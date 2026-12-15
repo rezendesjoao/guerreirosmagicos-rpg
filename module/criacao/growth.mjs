@@ -3,7 +3,7 @@
  * and the spells each rank gives (only the ones of the compendium), the languages, and eat the fruits the GM gives.
  */
 import { DISCIPLINE_NAMES, FRUITS, SYSTEM_ID } from "../config.mjs";
-import { fromPack, loadCatalog, pickedSpell } from "./catalog.mjs";
+import { fromPack, isPickedSpell, loadCatalog, pickedSpell } from "./catalog.mjs";
 import { LANGUAGES, languageCount, nextRank, openSlots, optionsOf, spellSlots } from "./rules.mjs";
 import { log, once } from "./lock.mjs";
 
@@ -19,11 +19,11 @@ const tell = (actor, title, text) => ChatMessage.create({
 
 const knownOf = actor => new Set(actor.items.filter(i => i.type === "tecnica").map(i => i.system.chave));
 
-const spellsOf = actor => new Set(actor.items.filter(i => i.type === "magia").map(i => i.name));
+const spellsOf = actor => new Set(actor.items.filter(isPickedSpell).map(i => i.name));
 function takenOf(actor) {
   const out = {};
   for (const i of actor.items) {
-    const key = (i.type === "magia") && i.getFlag(SYSTEM_ID, "escolhida");
+    const key = isPickedSpell(i) && i.getFlag(SYSTEM_ID, "escolhida");
     if (key) out[key] = (out[key] ?? 0) + 1;
   }
   return out;

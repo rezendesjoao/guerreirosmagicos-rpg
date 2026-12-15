@@ -13,6 +13,7 @@ import { spendTurnAction } from "./combat.mjs";
 import { MASTERY, TOOLS, catOf, knows } from "./masteries.mjs";
 import { flagKey, reachSet, rollTest, tokenOfActor } from "./rolls.mjs";
 import { ZONES, askText, boxAround, cellOf, choose, covers, createZone, dirTo, kind, pathCells, pickFrom, sceneTokens, summon, zoneCells, zones } from "./spell-engine.mjs";
+import { hasType } from "./monstros-data.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -176,13 +177,19 @@ async function summonSpot(actor) {
   return cell ? { tok, cell } : null;
 }
 
-/** Mesalfo: one of the Bestiário's Mesalfos, up to the grade in Invocações. */
+/** The rank of a creature sheet: the GM's mark of the Bestiário, else the sheet's rank (ranque of the Ficha tab). */
+const creatureRank = d => (/[A-G]/.test(d.getFlag(SYSTEM_ID, "criatura")?.ranque ?? "") ? rankOf(d.getFlag(SYSTEM_ID, "criatura").ranque) : (d.system.ranqueAtual || d.system.ranque || "E"));
+/**
+ * What Invocações calls (user's rule, 2026-12-15): creatures of the type Invocação (and the Mesalfos), from the
+ * Bestiário and the world's sheets, whose rank is the summoner's grade in Invocações or lower.
+ */
 async function callMesalfo(actor, item) {
   const pack = game.packs.get(`${SYSTEM_ID}.bestiario`);
   const grade = actor.system.maestria.invocacoes ?? "F";
-  const docs = (await pack?.getDocuments() ?? []).filter(d => /mesalfo/i.test(d.system.details.tipo) && /[A-G]/.test(d.getFlag(SYSTEM_ID, "criatura")?.ranque ?? "") && withinGrade(rankOf(d.getFlag(SYSTEM_ID, "criatura")?.ranque), grade));
+  const summonable = d => (d.type === "character") && (hasType(d, "invocacao") || /mesalfo/i.test(d.system.details?.tipo ?? "")) && !d.getFlag(SYSTEM_ID, "summon") && withinGrade(creatureRank(d), grade);
+  const docs = [...(await pack?.getDocuments() ?? []), ...game.actors.contents].filter(summonable);
   if (!docs.length) return ui.notifications.warn(C("summonNone", { grade }));
-  const id = await pickFrom(item.name, C("summonPick"), docs.map(d => ({ value: d.uuid, label: `${d.name} (${rankOf(d.getFlag(SYSTEM_ID, "criatura")?.ranque)})` })));
+  const id = await pickFrom(item.name, C("summonPick"), docs.map(d => ({ value: d.uuid, label: `${d.name} (${creatureRank(d)})` })));
   const at = id && await summonSpot(actor);
   if (!at) return null;
   await gmOp("summonCreature", canvas.scene.uuid, id, { cell: at.cell, kind: "mesalfo", by: actor.uuid, spell: item.name, disposition: at.tok.disposition, owners: ownersOf(actor).filter(u => !game.users.get(u).isGM) });
@@ -352,6 +359,7 @@ export function registerClasses() {
   wrap("animais.montaria-confiavel", ride);
   wrap("animais.chevalier", chevalier);
   wrap("invocacoes.mesalfo", callMesalfo);
+  wrap("invocacoes.sobre-invocacoes", callMesalfo);
   wrap("invocacoes.familiares", (actor, item) => callListed(actor, item, "familiar"));
   wrap("invocacoes.mimicos", (actor, item) => callListed(actor, item, "mimico"));
 

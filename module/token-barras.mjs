@@ -135,7 +135,9 @@ export function registerTokenBars() {
         // The bottom bar sits just above the token; the first of the list is the highest
         rows.forEach(([key, data], k) => {
           const y = -(rows.length - k) * (bh + gap);
-          this.#drawRow(graphics[key], COLORS[key], data, width, bh, y, s);
+          // A Cimélio or Mímico has Durabilidade, not Energia Vital: its bar is gray like the barrier's (esquadrao.mjs)
+          const objectUnit = ["cimelio", "mimico"].includes(this.actor.getFlag?.("guerreirosmagicos", "unidade"));
+          this.#drawRow(graphics[key], (objectUnit && (key === "vida")) ? ["#5b6270", "#c9ced6"] : COLORS[key], data, width, bh, y, s);
         });
         this.#barsHeight = rows.length * (bh + gap);
       }

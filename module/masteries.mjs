@@ -142,6 +142,8 @@ async function pay(actor, key, n = null, kindOf = null) {
 /** The Maestria discipline of a weapon, from its type ("Lâmina", "Haste"…) or name. */
 export function catOf(item) {
   // The way a hybrid weapon is used this time, else the discipline it belongs to
+  // Moldar Terra: the stone makes it an Impacto weapon while it lasts
+  if (item?.getFlag?.(SYSTEM_ID, "rocha")) return "impacto";
   const mode = item?.getFlag?.(SYSTEM_ID, "modo");
   if (mode) return mode;
   if (item?.system?.disciplina) return item.system.disciplina;
@@ -1888,6 +1890,15 @@ async function adjustRoll(message, delta, me, label) {
 const CAT_NAME = cat => CONFIG.GM.DISCIPLINE_NAMES[cat] ?? cat;
 
 export function registerMasteries() {
+  // Saque Rápido (user's request, 2026-12-15: it counts the swap of weapons): drawing or swapping to a blade costs no
+  // action, and the first blade drawn in a combat gives 3 Bravura
+  CONFIG.GM.freeDraw = (actor, item) => (catOf(item) === "laminas") && knows(actor, "laminas.saque-rapido");
+  onTrigger("weaponDrawn", async (actor, item) => {
+    if ((catOf(item) !== "laminas") || !knows(actor, "laminas.saque-rapido") || !game.combat?.started || used(actor, "laminas.saque-rapido", "combat")) return;
+    await markUsed(actor, "laminas.saque-rapido", "combat");
+    await applyEffect(actor, "bravura", 3, { source: actor, quiet: true });
+    await report([`${nameOf(actor, "laminas.saque-rapido")}: ${EFFECTS.bravura.name} ×3`]);
+  });
   CONFIG.GM.softFall = actor => knows(actor, "movimentacao.ler-o-vento");
   CONFIG.GM.hardToDown = actor => knows(actor, "laminas.vingador");
   CONFIG.GM.walked = tok => walkOf(tok).cost ?? walkOf(tok).n;
@@ -1958,11 +1969,6 @@ export function registerMasteries() {
       await markUsed(actor, "laminas.lamina-precisa", "turn");
       mods.hit += 2;
       note("laminas.lamina-precisa", "+2");
-    }
-    if ((cat === "laminas") && knows(actor, "laminas.saque-rapido") && game.combat?.started && !used(actor, "laminas.saque-rapido", "combat")) {
-      await markUsed(actor, "laminas.saque-rapido", "combat");
-      await applyEffect(actor, "bravura", 3, { source: actor, quiet: true });
-      note("laminas.saque-rapido", `${EFFECTS.bravura.name} ×3`);
     }
     if ((cat === "laminas") && armed(actor, "laminas.fulgor-perfurante")) {
       await disarm(actor, "laminas.fulgor-perfurante");

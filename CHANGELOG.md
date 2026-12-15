@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.7.0
+
+- **Forja** (botão no Arsenal; só o mestre abre, e os jogadores usam enquanto ele deixar aberta, pagando em Zodia):
+  Afiar (+1 de dano, até +3), Balancear (+1 de acerto, até +3), Restaurar (tira Enferrujado), Reparar (durabilidade
+  cheia), materiais (Luzimbar, Véu de Naur, Sangrith, Miranthia, Manazú, Liga Vulcânica, Mistralita: um efeito
+  aleatório), alimentar com Aurefer/Virídeum/Copravel/Mitralis e mudar de forma para outra arma da tabela. Preços de
+  100 a 500 Zodia, +20% a cada forja que a arma já recebeu.
+- **Durabilidade das armas** (20 a 50, maior no ranque alto): cada ataque gasta 1; quebrada causa metade do dano e
+  arma Performática quebrada não toca. Traços **Durável** (+10) e **Frágil** (−10), 25% cada ao comprar ou forjar.
+- **Ranque das fichas** (G a S, pela tabela de pontos de atributo): barra no topo da aba Ficha; sobe sozinho com os
+  pontos e o mestre escolhe à mão. Todas as fichas existentes receberam o seu.
+- **Monstro**: pergunta o ranque (pontos para distribuir, máximo por atributo e PEV extra) e o tipo de ficha:
+  Monstro, Mercenário, Familiar, Cimélio, Mímico ou Inocente.
+- **Esquadrão**: Reunir Esquadrão no HUD do token (Guerreiros Mágicos e quem tem Comandante / Anel do Comandante),
+  Interpor sem custo, movimento livre ao redor do Líder, Atrasar ação para depois do Líder, Quebra de Esquadrão ao se
+  afastar, nova reunião no turno do Líder. Cimélio e Mímico têm Durabilidade (barra cinza); Inocente recebe 1 por golpe.
+- **Compêndio Itens**: consumíveis (produtos de alquimia, Pedras dos Arcanos) e equipáveis (Anel do Comandante,
+  itens de legado) num lugar só.
+- **Pedras dos Arcanos**: conjurar com a pedra do arcano no inventário pergunta se quer consumi-la: sucesso
+  automático, dados no máximo, efeitos sem teste.
+- **Mana Blade / Mana Crush** viraram **Técnicas**, escolhidas nas listas de Arcana, Criação, Cósmica e Proibida.
+- **Magias por ranque da Maestria** (Arcana, Criação, Cósmica, Proibida): 1 da letra nova e 1 da anterior a cada ranque.
+- **Invocações**: tipo de criatura **Invocação**; o invocador chama criaturas Invocação do seu ranque ou inferior.
+- **Arsenal**: coluna de Ranque em Armas e Magias, durabilidade e etiquetas da forja; nomes não sobrepõem mais as
+  colunas. Manobras de Mana com a janela de prévia do ataque, cor por grupo e marca de armada.
+- **Áreas**: botão (vassoura, nos controles de token do mestre) apaga todas as áreas da cena. Lágrimas de Pedra,
+  Névoa Misteriosa, Roda Gravitacional, Super Derretimento, Borrasca de Areia e Operação Água-Viva posicionam a área
+  com o mouse antes de conjurar.
+- **Magias**: Pequena Chama sem a chama no chão; Lufada de Ar empurra a Névoa Misteriosa; Moldar Terra 1d8 + Pot e
+  pode revestir a arma (pesada, +1d8, vira Impacto).
+- **Molhado conduz eletricidade**: magia, técnica ou manobra elétrica atinge também os Molhados encostados no alvo, e
+  quem a usa se estiver Molhado.
+- **Perdido** (acidente mágico) agora é um efeito: transe de 2d6 rodadas, sem agir nem andar, +2 para acertá-lo.
+- **Serenata da Água** dá 3 Fortificar. **Saque Rápido** vale ao sacar e ao trocar de arma (sem ação, 3 Bravura na
+  primeira vez do combate). **Armas Naturais** do Ta-Ur aparecem nas Armas. **Montaria**: o cavaleiro conduz a
+  montaria (ela vai junto). Diagonal conta 2 também nas adjacências de magias e habilidades.
+
 ## 1.6.0
 
 - **Criação 5/5/5**: 5 pontos físicos, 5 mentais e 5 livres (o máximo por atributo continua 7). Fichas já criadas

@@ -9,7 +9,7 @@
  *   walks. A flying mount makes its rider Voador too. "Desmontar" (rider's or mount's HUD) lets go.
  */
 import { SYSTEM_ID } from "./config.mjs";
-import { applyEffect, gmOp, has, registerGMOp, setStacks } from "./effects.mjs";
+import { applyEffect, gmOp, has, registerGMOp, report, setStacks } from "./effects.mjs";
 import { hasType, isBeast } from "./monstros-data.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -234,31 +234,26 @@ export function registerParty() {
     }
   });
 
-  // A rider moves (and turns) only inside its mount's space
-  Hooks.on("preUpdateToken", (doc, changes, options) => {
-    if (options?.gmForced || !(("x" in changes) || ("y" in changes))) return;
+  // A rider may drive its mount (user's request, 2026-12-15): moving the rider out of the mount's space moves the
+  // mount along by the same steps (the rider's own walk, with the +2 of Montado, is what counts); inside the space it
+  // only shifts in the saddle. The other riders go along with the mount.
+  Hooks.on("moveToken", async (doc, movement, operation) => {
+    if (!isGM() || operation?.gmForced) return;
     const mount = mountOf(doc);
     if (!mount) return;
-    if (!insideMount(doc, mount, changes.x ?? doc.x, changes.y ?? doc.y)) {
-      ui.notifications.warn(F("GM.Mount.held", { name: doc.name, mount: mount.name }));
-      return false;
-    }
-  });
-  Hooks.on("preMoveToken", (doc, movement, operation) => {
-    if (operation?.gmForced) return;
-    const mount = mountOf(doc);
-    if (!mount) return;
-    const dest = movement.destination ?? {};
-    if (!insideMount(doc, mount, dest.x ?? doc.x, dest.y ?? doc.y)) {
-      ui.notifications.warn(F("GM.Mount.held", { name: doc.name, mount: mount.name }));
-      return false;
-    }
+    const from = movement.origin ?? {};
+    const to = movement.destination ?? {};
+    const dx = (to.x ?? doc.x) - (from.x ?? doc.x);
+    const dy = (to.y ?? doc.y) - (from.y ?? doc.y);
+    if ((!dx && !dy) || insideMount(doc, mount, to.x ?? doc.x, to.y ?? doc.y)) return;
+    await mount.update({ x: mount.x + dx, y: mount.y + dy }, { gmForced: true, animate: true, riderDrive: doc.id });
+    await report([F("GM.Mount.driven", { name: `<strong>${esc(doc.name)}</strong>`, mount: `<strong>${esc(mount.name)}</strong>` })], L("GM.Mount.mount"));
   });
 
-  // The mount walks: its riders go along, by as much as it moved (by the active GM)
-  Hooks.on("moveToken", async (doc, movement) => {
+  // The mount walks: its riders go along, by as much as it moved (by the active GM); the one driving is already there
+  Hooks.on("moveToken", async (doc, movement, operation) => {
     if (!isGM()) return;
-    const riders = ridersOf(doc);
+    const riders = ridersOf(doc).filter(r => r.id !== operation?.riderDrive);
     if (!riders.length) return;
     const from = movement.origin ?? {};
     const to = movement.destination ?? {};

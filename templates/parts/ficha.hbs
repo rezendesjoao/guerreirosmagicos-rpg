@@ -1,6 +1,17 @@
 {{!-- FICHA: the attributes (what was distributed plus the heritage), totals and averages, the heritage and the destinies. --}}
 <section class="tab gm-tab gm-ficha {{tab.cssClass}}" data-tab="ficha" data-group="primary">
 
+  {{!-- The rank of the sheet (G … S): the GM picks it, it rises by itself with the points; a creature made by rank
+       shows the points it still has to distribute, the most in one attribute and the Energia its rank adds --}}
+  <div class="gm-rankbar gm-rankbar--{{rank.letra}}">
+    <span class="gm-cap">{{localize "GM.Rank.label"}}</span>
+    {{#if isGM}}<select name="system.ranque" class="gm-rankbar__pick" data-tooltip="{{localize 'GM.Rank.pickTip'}}"><option value="" {{#unless rank.set}}selected{{/unless}}>{{localize "GM.Rank.auto"}} ({{rank.auto}})</option>{{#each rank.options as |r|}}<option value="{{r}}" {{#if (gm-eq r @root.rank.set)}}selected{{/if}}>{{r}}</option>{{/each}}</select>
+    {{else}}<strong class="gm-rankbar__letter">{{rank.letra}}</strong>{{/if}}
+    {{#if rank.unitLabel}}<span class="gm-rankbar__unit">{{rank.unitLabel}}</span>{{/if}}
+    <span class="gm-rankbar__info">{{localize "GM.Rank.points"}} <b>{{rank.pontosAtuais}}</b> / {{rank.pontos}} · {{localize "GM.Rank.max"}} <b>{{rank.max}}</b>{{#if rank.byRank}}{{#if rank.pev}} · {{localize "GM.Rank.pev"}} <b>+{{rank.pev}}</b>{{/if}}{{/if}}</span>
+    {{#if rank.byRank}}<span class="gm-rankbar__left {{#if rank.livres}}is-open{{/if}}">{{#if rank.livres}}{{localize "GM.Rank.left"}} <b>{{rank.livres}}</b>{{else}}<i class="fa-solid fa-check"></i> {{localize "GM.Rank.done"}}{{/if}}</span>{{/if}}
+  </div>
+
   <div class="gm-attrs">
     <div class="gm-attrs__group gm-attrs__group--phys">
       <header class="gm-head"><h3>{{localize "GM.Attr.physical"}}</h3><span class="gm-head__total" data-tooltip="{{localize 'GM.Attr.totalPhysical'}}">{{totals.fisico}}</span></header>

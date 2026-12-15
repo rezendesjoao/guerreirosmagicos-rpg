@@ -23,6 +23,30 @@ ortografia corrigida.
 - Conteúdo: `tools/bestiario.mjs` (+ `tools/roll20.mjs`), `tools/fichas.mjs`, `tools/mapas.py`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
   `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
 
+## Pedido de 2026-12-15 (1.7.0)
+- Forja: `module/forja.mjs` (`ForgeBench`, `forgeService`, `durabilityOf`/`durabilityMax`/`wear`, `rollTrait`, `forgeChips`,
+  `FORGE_MATERIALS`/`FORGE_TEXTS`, `reservoir`); configuração `forjaAberta` (jogador só com ela ligada; mestre de graça).
+  Arma ganhou `system.durabilidade` (null = cheia) e `system.forja` {vezes, afiar, balancear, enferrujada, tracos,
+  efeitos}. Efeito de material entra em `system.propriedades` (weapons.mjs já roda os antigos; os novos — Radiante, Maré
+  Mágica, Hipnagogia, Reservatório, Incandescente, Magmática, Basáltica, Glacial, Boreal, Zéfira — estão em forja.mjs).
+  `rollDamage` lê `wmods.half`/`wmods.minimize`; `rollApplied` aceita `minimize`.
+- Ranque da ficha: `SHEET_RANKS`/`rankForPoints` (config), `system.ranque` (blank = automático), derivados
+  `pontosAtributos`/`ranqueAuto`/`ranqueAtual`/`ranqueInfo`; PEV do ranque só com `flags.criatura.porRanque` (monstro feito
+  pelo botão). Sobe sozinho (hook em monstros.mjs). Barra `gm-rankbar` na aba Ficha (select só para o mestre).
+- Unidades e Esquadrão: `module/esquadrao.mjs` (flag `unidade`; flags de token `esquadrao` {membros, antigos} e `lider`;
+  gmOps squadJoin/Leave/Disband/Delay; efeito de estado `esquadrao`). Cimélio/Mímico = `kind.object` e barra cinza.
+- Pedras dos Arcanos: `ARCANO_STONES`/`stoneFor`/`askStone` (rolls.mjs), flag `gem` na mensagem → `Cast.gem` maximiza
+  `roll`/`dice`, vence a Defesa e tira o teste dos efeitos.
+- Técnicas de Mana: `magias.json` com `tecnica: true` → pack maestrias (pasta Técnicas de Mana, `flags.magia`), catálogo
+  as põe nas quatro listas (`manaArts`), `Item.asSpell()`/`asSpellItem`. Migração `to170` converte as fichas.
+- `spellCount` novo (1 no ranque, 2 depois). Compêndio `itens` (build lê os literais de alchemy.mjs por regex).
+- Áreas: `module/areas.mjs` (botão gmClearAreas); `boxFor` em spells.mjs. Efeito `perdido` (efeitos.json).
+- ESCOLHAS MINHAS a confirmar: Molhado conduz para os Molhados encostados e para quem usa (1 Choque cada); Pedra =
+  acúmulos fixos não mudam (só os tirados em dado); "A para S" da tabela de magias lido como 1 de A e 1 de S; PEV do
+  ranque só em monstros; Lágrimas 5×5; preços e textos de Liga Vulcânica/Mistralita; Moldar Terra dura até o fim do
+  combate; Familiar fica Oculto ×3 ao começar o combate; durabilidade por disciplina/peso; Durável/Frágil podem levar
+  a 10. `tools/armas.mjs` não tem a Serenata ×3 (rodar de novo desfaz).
+
 ## Pedido de 2026-12-14 (1.6.0)
 - Criação 5/5/5 (`CREATION`); fichas antigas têm `flags.criacaoBase` = `OLD_CREATION` (migracao `to160`, fichas TF no build);
   `pointState`/`denyValue` recebem a base.

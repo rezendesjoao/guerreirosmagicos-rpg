@@ -2500,13 +2500,13 @@
    "name": "Serenata da Água",
    "tipo": "musica",
    "subtitulo": "Melodia defensiva",
-   "efeito": "Aliados em um alcance de 2 recebem 1 acúmulo de Fortificar",
+   "efeito": "Aliados em um alcance de 2 recebem 3 acúmulos de Fortificar",
    "alvo": "aliados",
    "raio": 2,
    "efeitos": [
     {
      "id": "fortificar",
-     "n": 1
+     "n": 3
     }
    ],
    "dano": "",

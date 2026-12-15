@@ -1240,3 +1240,61 @@
 /* What an attribute is for, on hover (2026-12-10) */
 #tooltip.gm-attr-tip { max-width: 300px; text-align: left; line-height: 1.4; font-size: 13px; }
 #tooltip.gm-attr-tip em { opacity: .8; font-size: 12px; }
+
+/* 1.7.0 (user's request, 2026-12-15): rank column in Armas and Magias, durability of weapons, forge tags; the names
+   end in an ellipsis instead of running under the next column */
+.gm-character .gm-table--weapons :is(.gm-table__head, .gm-table__row) { grid-template-columns: 28px minmax(120px, 1.5fr) 34px minmax(70px, 1fr) 52px minmax(60px, .9fr) minmax(64px, .8fr) 44px minmax(0, 1.5fr) 80px; }
+.gm-character .gm-table--magics :is(.gm-table__head, .gm-table__row) { grid-template-columns: 28px minmax(130px, 1.6fr) 34px 54px 84px minmax(56px, .6fr) 42px minmax(60px, 1fr) 70px 52px; }
+.guerreirosmagicos.gm-character .gm-table__row input.gm-strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-character .gm-table__row > * { min-width: 0; }
+.gm-character .gm-rank-col { text-align: center; }
+.gm-character .gm-rank-chip { justify-self: center; min-width: 22px; padding: 0 5px; border-radius: 10px; border: 1px solid var(--gm-hair-2); background: #fff; font: 700 12px var(--gm-caps); color: var(--gm-violet); line-height: 18px; }
+.gm-character .gm-dur { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.gm-character .gm-dur small { font-size: 10.5px; color: var(--gm-ink-3); line-height: 1; }
+.gm-character .gm-dur__bar { display: block; width: 100%; height: 5px; border-radius: 3px; background: #0001; overflow: hidden; }
+.gm-character .gm-dur__bar i { display: block; height: 100%; background: linear-gradient(90deg, #8d99ae, #c9ced6); }
+.gm-character .gm-dur__bar.is-broken { background: #d0203033; }
+.gm-forge-chip { border-color: #b4632a66 !important; color: #7a3d12 !important; background: #fff4ea !important; }
+.gm-forge-chip--duravel { border-color: #2fae5c88 !important; color: #1d7a52 !important; background: #eafff2 !important; }
+.gm-forge-chip--fragil { border-color: #d0203066 !important; color: #a0101e !important; background: #fff0f0 !important; }
+.gm-forge .gm-forge__weapon { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--gm-hair-2); border-radius: 8px; background: #fff; }
+.gm-forge .gm-forge__weapon img { width: 64px; height: 64px; border: 0; border-radius: 8px; background: radial-gradient(circle, #fff6ec, #f1d6bd); }
+.gm-forge .gm-forge__weapon h3 { margin: 0 0 4px; font: 600 20px var(--gm-title); color: var(--gm-sky-deep); border: 0; }
+.gm-forge .gm-forge__dur { position: relative; height: 14px; border-radius: 7px; background: #0001; overflow: hidden; }
+.gm-forge .gm-forge__dur span { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #8d99ae, #dfe5ee); }
+.gm-forge .gm-forge__dur b { position: relative; display: block; text-align: center; font-size: 11px; line-height: 14px; color: var(--gm-ink); }
+.gm-forge .gm-forge__chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; align-items: center; }
+.gm-forge .gm-forge__chips small { color: var(--gm-ink-3); }
+.gm-forge .gm-forge__h { margin: 8px 0 0; font: 600 12px var(--gm-caps); letter-spacing: .1em; text-transform: uppercase; color: var(--gm-ink-3); border: 0; }
+.gm-forge .gm-forge__price { font-size: 12px; color: #8a5a00; white-space: nowrap; }
+.gm-forge .gm-forge__fx.is-done { text-decoration: line-through; opacity: .6; }
+.gm-forge .gm-forge__gate { margin-left: 6px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--gm-hair-2); background: #fff; cursor: pointer; }
+.gm-forge .gm-forge__gate.on { background: #eafff2; color: #1d7a52; border-color: #2fae5c88; }
+.gm-forge .gm-forge__purse { margin-left: 6px; color: #8a5a00; font-weight: 600; }
+.gm-forge .gm-forge__list li { cursor: pointer; padding: 2px; border-radius: 6px; }
+.gm-forge .gm-forge__list li.on { background: #fff4ea; box-shadow: inset 3px 0 0 #b4632a; }
+.gm-forge .gm-forge__forms { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm-forge .gm-forge__forms button { display: inline-flex; align-items: center; gap: 5px; width: auto; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--gm-hair-2); background: #fff; color: var(--gm-sky-deep); font-size: 12.5px; }
+.gm-forge .gm-forge__forms img { width: 20px; height: 20px; border: 0; }
+
+/* Mana maneuvers in the Arsenal like the attacks: a color per group, armed / short of Mana marked */
+.gm-character .gm-table--maneuvers .gm-man { --man: #6ec6ff; box-shadow: inset 4px 0 0 var(--man); background: linear-gradient(90deg, color-mix(in srgb, var(--man) 12%, transparent), transparent 55%); }
+.gm-character .gm-table--maneuvers .gm-man--fisica { --man: #f08a24; }
+.gm-character .gm-table--maneuvers .gm-man--magica { --man: #8b3fd9; }
+.gm-character .gm-table--maneuvers .gm-man--defensiva { --man: #2fae5c; }
+.gm-character .gm-table--maneuvers .gm-man.is-poor { opacity: .62; }
+.gm-character .gm-table--maneuvers .gm-man.is-armed { box-shadow: inset 4px 0 0 var(--gm-gold, #d4a72c), 0 0 0 1px #d4a72c55; }
+.gm-character .gm-man__armed { color: #8a5a00; }
+
+/* The rank of the sheet, above the attributes */
+.gm-character .gm-rankbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 5px 10px; border: 1px solid var(--gm-hair-2); border-radius: 8px; background: linear-gradient(90deg, #fff, var(--gm-crystal)); }
+.gm-character .gm-rankbar__letter { min-width: 26px; text-align: center; padding: 0 6px; border-radius: 12px; background: var(--gm-violet); color: #fff; font: 700 15px var(--gm-caps); line-height: 24px; }
+.guerreirosmagicos.gm-character .gm-rankbar__pick { width: auto; min-width: 92px; font: 700 13px var(--gm-caps); color: var(--gm-violet); }
+.gm-character .gm-rankbar__unit { padding: 0 8px; border-radius: 10px; border: 1px solid var(--gm-hair-2); background: #fff; font-size: 12px; color: var(--gm-sky-deep); }
+.gm-character .gm-rankbar__info { font-size: 12.5px; color: var(--gm-ink-2); }
+.gm-character .gm-rankbar__left { margin-left: auto; font-size: 12.5px; color: #1d7a52; }
+.gm-character .gm-rankbar__left.is-open { color: #8a5a00; font-weight: 600; }
+
+/* No column runs into the next one: headers and plain cells end in an ellipsis (the whole text is on hover) */
+.gm-character .gm-table__head > span, .gm-character .gm-table__row > .gm-level, .gm-character .gm-table__row > .gm-cast { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-forge .gm-bench__recipe .gm-bench__fx { padding-right: 96px; }

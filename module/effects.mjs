@@ -550,7 +550,39 @@ export async function applyDamage(actor, amount, ctx = {}) {
   }
 
   await report(lines);
+  // Water carries electricity (user's rule, 2026-12-15): an electric spell, technique or maneuver also strikes every
+  // Molhado creature touching the one it hit (and the ones touching those), and its user when the user is Molhado
+  if ((type === "eletrico") && direct && isAttack && !ctx.conducted) await conductShock(actor, amount, ctx, attacker);
   return { damage: dmg, fromBarrier };
+}
+
+/** The Molhado creatures an electric blow reaches through the water, beyond the one it hit: each takes it too. */
+async function conductShock(actor, amount, ctx, attacker) {
+  const start = tokenFor(actor, ctx.token);
+  const all = (canvas.scene?.tokens.contents ?? []).filter(t => t.actor);
+  const reached = [];
+  const seen = new Set(start ? [start] : []);
+  const queue = start ? [start] : [];
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const o of all) {
+      if (seen.has(o) || !has(o.actor, "molhado") || (squares(cur, o) > 1)) continue;
+      seen.add(o);
+      reached.push(o);
+      queue.push(o);
+    }
+  }
+  // The user, soaked, is shocked by its own electricity
+  if (attacker && (attacker !== actor) && has(attacker, "molhado")) {
+    const own = tokenFor(attacker, null);
+    if (!reached.some(t => t.actor === attacker)) reached.push(own ?? { actor: attacker });
+  }
+  for (const t of reached) {
+    if (t.actor === actor) continue;
+    await report([F("GM.Auto.wetConduct", { name: who(t.actor), other: who(actor) })]);
+    await applyDamage(t.actor, amount, { ...ctx, conducted: true, area: true, token: t.id ? t : null });
+    await applyEffect(t.actor, "choque", 1, { source: attacker, token: t.id ? t : null, quiet: true });
+  }
 }
 
 /** Choque: hit again by an attack, a Mente test (difficulty 12) or the held object falls. */
@@ -714,6 +746,7 @@ export async function beginAction(actor, kind, info = {}) {
   if (s.morto) return no("GM.Auto.noActDead");
   if (s.inconsciente) return no("GM.Auto.noActDown");
   if (s.sono) return no("GM.Auto.noActAsleep");
+  if (s.perdido) return no("GM.Auto.noActLost");
   if (s.exaurido && ((kind === "spell") || (kind === "maneuver"))) return no("GM.Auto.noActExhausted");
   if (s.congelado) return no("GM.Auto.noActFrozen");
   if (s.desabilitado) return no("GM.Auto.noActDisabled");

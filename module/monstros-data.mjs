@@ -37,6 +37,11 @@ export const CREATURE_TYPES = {
     words: /daemon|demonic|demonio/, bonus: { forca: 1, potencia: 1, mana: 1 },
     html: "<p>Seres das profundezas, como a forma preferida de Belialluin.</p><ul><li>+1 Força</li><li>+1 Potência</li><li>+1 Mana Máxima</li></ul>"
   },
+  invocacao: {
+    name: "Invocação", icon: "icons/magic/symbols/runes-triangle-magenta.webp",
+    words: /invoca[cç][aã]o|invocad|mesalfo/,
+    html: "<p>Criaturas que respondem ao chamado de um invocador. Só elas podem ser invocadas pela Maestria de Invocações.</p><ul><li>Cada ranque de Invocações permite invocar criaturas do tipo Invocação daquele ranque ou inferior: Invocações C invoca criaturas Invocação de ranque C, D, E…</li><li>O ranque da criatura é o da ficha (barra Ranque na aba Ficha).</li></ul>"
+  },
   montaria: {
     name: "Montaria", icon: "icons/environment/creatures/horse-brown.webp",
     quote: "Quatro patas, duas vontades e uma estrada pela frente.",

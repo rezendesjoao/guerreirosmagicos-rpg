@@ -121,8 +121,15 @@ export function openSlots(techniques, maestria, known, perRank = 1) {
 /** Ranks of spells, in order. */
 export const SPELL_RANKS = ["E", "D", "C", "B", "A", "S"];
 
-/** Spells of a rank a grade gives: one when the rank is reached and one more at each rank after it (D: 2 of E, 1 of D). */
-export const spellCount = (grade, rank) => Math.max(0, GRADES.indexOf(grade) - GRADES.indexOf(rank) + 1);
+/**
+ * Spells of a rank a grade of Energia (Arcana), Criação, Cósmica or Proibida gives (user's table, 2026-12-15): each rank
+ * reached opens 1 spell of the old rank and 1 of the new one (F→E: 1 of E; E→D: 1 of E and 1 of D; … A→S: 1 of A and 1
+ * of S). So a rank gives 1 spell when it is reached and 1 more on the next rank, 2 in all.
+ */
+export const spellCount = (grade, rank) => {
+  const g = GRADES.indexOf(grade), r = GRADES.indexOf(rank);
+  return (g < r) ? 0 : ((g === r) ? 1 : 2);
+};
 
 /**
  * The spells a character may still pick: [{ disciplina, ranque, abertas }].

@@ -20,7 +20,7 @@ import { GRADES, RANK_PENALTY, SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import {
   ATTACK_TARGET_MODS, CHAT_ACTIONS, EFFECTS, applyDamage, applyEffect, applyHealing, applyBarrier, beginAction, gainMana, gmOp, onTrigger,
-  filter, push, registerGMOp, report, resist, setStacks, write
+  filter, fire, push, registerGMOp, report, resist, setStacks, write
 } from "./effects.mjs";
 import { adjacent, allies, foes, squares } from "./grid.mjs";
 import { spendTurnAction } from "./combat.mjs";
@@ -277,9 +277,12 @@ export async function drawWeapon(actor, item, { first = false } = {}) {
   if (!actor || !holdable(item)) return true;
   const before = handsOf(actor);
   if (before.includes(item.id)) return true;
-  if (!first && !(await filter("spendAction", true, actor, "swap", { acao: "movimento", item }))) return false;
+  // Saque Rápido (Lâminas): drawing or swapping to a blade costs no action (CONFIG.GM.freeDraw, masteries.mjs)
+  const free = first || !!CONFIG.GM?.freeDraw?.(actor, item);
+  if (!free && !(await filter("spendAction", true, actor, "swap", { acao: "movimento", item }))) return false;
   const after = handsWith(actor, item);
   await write(actor, { [`flags.${SYSTEM_ID}.emMaos`]: after });
+  await fire("weaponDrawn", actor, item, { first, free });
   const away = before.filter(id => !after.includes(id)).map(id => actor.items.get(id)?.name).filter(Boolean);
   if (first) return true;
   await ChatMessage.create({

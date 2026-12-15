@@ -67,7 +67,45 @@ async function to160() {
   }
 }
 
-const STEPS = [["1.5.0", to150], ["1.6.0", to160]];
+/** The 1.7.0 changes (user's request, 2026-12-15). */
+const CHANGED_170 = ["Pequena Chama", "Moldar Terra", "Lágrimas de Pedra", "Lufada de Ar", "Névoa Misteriosa"];
+/** Mana Blade, Mana Crush, Mana Reach and Mana Shot are techniques now (they carry the spell they cast). */
+export const isManaArt = name => /^Mana (Blade|Crush|Reach|Shot)\b/i.test(String(name ?? ""));
+async function to170() {
+  const pack = game.packs.get(`${SYSTEM_ID}.magias`);
+  const fresh = new Map((pack ? await pack.getDocuments() : []).map(d => [d.name, d]));
+  const arts = game.packs.get(`${SYSTEM_ID}.maestrias`);
+  const artDocs = new Map((arts ? await arts.getDocuments() : []).filter(d => d.getFlag(SYSTEM_ID, "magia")).map(d => [d.name, d]));
+  const fixActor = async actor => {
+    if (!actor || (actor.type !== "character")) return;
+    // Every sheet gets the rank its attribute points reach (the GM may change it on the Ficha tab)
+    if (!actor.system.ranque) await actor.update({ "system.ranque": actor.system.ranqueAuto }, { gmRule: true });
+    const add = [], gone = [];
+    for (const i of actor.items) {
+      if (i.type !== "magia") continue;
+      if (isManaArt(i.name)) {
+        const src = artDocs.get(i.name);
+        const data = src ? src.toObject() : { name: i.name, type: "tecnica", img: i.img, system: { chave: "", ranque: i.system.ranque, tipo: "tecnica", custo: i.system.custo, recurso: "recurso", descricao: i.system.descricao } };
+        delete data._id;
+        data.flags = foundry.utils.mergeObject(data.flags ?? {}, { [SYSTEM_ID]: { magia: i.toObject().system, ...(i.getFlag(SYSTEM_ID, "escolhida") ? { escolhida: i.getFlag(SYSTEM_ID, "escolhida") } : {}) } });
+        add.push(data);
+        gone.push(i.id);
+        continue;
+      }
+      const src = CHANGED_170.includes(i.name) ? fresh.get(i.name) : null;
+      if (!src) continue;
+      const change = {};
+      for (const k of ["custo", "alcance", "rolagens", "efeito", "efeitos", "descricao"]) change[`system.${k}`] = foundry.utils.deepClone(src.system[k]);
+      await i.update(change, { gmRule: true });
+    }
+    if (add.length) await actor.createEmbeddedDocuments("Item", add, { gmRule: true });
+    if (gone.length) await actor.deleteEmbeddedDocuments("Item", gone, { gmRule: true });
+  };
+  for (const a of game.actors) await fixActor(a);
+  for (const s of game.scenes) for (const t of s.tokens) if (!t.actorLink) await fixActor(t.actor);
+}
+
+const STEPS = [["1.5.0", to150], ["1.6.0", to160], ["1.7.0", to170]];
 
 /** Call during the `init` hook. */
 export function registerMigrations() {

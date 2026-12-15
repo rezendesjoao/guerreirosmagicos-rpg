@@ -267,7 +267,8 @@
       "delete": "Apagar",
       "deleteConfirm": "Apagar <strong>{name}</strong> da ficha?",
       "chat": "Mostrar no chat",
-      "foot": "A imagem usa (ataca, conjura, usa a manobra ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação"
+      "foot": "A imagem usa (ataca, conjura, usa a manobra ou mostra no chat) · botão direito na linha abre a ficha do item · Shift ao apagar pula a confirmação",
+      "ranque": "Rq."
     },
     "Roll": {
       "tip": "Rolar o teste (3d6 + este valor)",
@@ -373,7 +374,8 @@
       "perdido": "Perdido:",
       "perdidoText": "o mago entra em transe por 2d6 minutos, indefeso.",
       "tormento": "Tormento:",
-      "tormentoText": "como Perdido, e um teste de Mente (dificuldade 15) a cada dois minutos ou rodadas para não ser possuído."
+      "tormentoText": "como Perdido, e um teste de Mente (dificuldade 15) a cada dois minutos ou rodadas para não ser possuído.",
+      "lostApplied": "{name} entra em transe: Perdido ×{n}."
     },
     "Maneuver": {
       "plural": "Manobras de Mana",
@@ -462,7 +464,8 @@
         "reaction": "Reação: acontece agora, fora da sua vez",
         "card": "Reação: use pelo botão no cartão do chat",
         "now": "Efeito imediato"
-      }
+      },
+      "armedTip": "Armada: vale no próximo golpe ou magia."
     },
     "Fruit": {
       "ponto": "Ponto",
@@ -579,7 +582,9 @@
       "noActDown": "{name} está inconsciente.",
       "noActAsleep": "{name} está dormindo.",
       "noActExhausted": "{name} está exaurido (Mana negativa).",
-      "outOfReach": "fora do alcance da arma"
+      "outOfReach": "fora do alcance da arma",
+      "noActLost": "{name} está Perdido (em transe) e não pode agir.",
+      "wetConduct": "A água conduz a eletricidade: {name} também é atingido (encostado em {other})."
     },
     "Ability": {
       "label": "Habilidades da Herança",
@@ -1283,7 +1288,12 @@
       "circeEnd": "{name} volta à forma normal.",
       "needBlade": "É preciso portar uma arma do tipo Lâmina.",
       "needImpact": "É preciso portar uma arma do tipo Impacto.",
-      "dmgOn": "Dano em {name}"
+      "dmgOn": "Dano em {name}",
+      "mistBlown": "O vento leva {zone} {n} espaço(s).",
+      "rockObject": "Moldar um objeto",
+      "rockOnWeapon": "Revestir {weapon} de pedra",
+      "rockWhere": "Moldar um objeto ou revestir a arma em mãos (pesada, +1d8 de dano, vira arma de Impacto)?",
+      "rockCoated": "{name} reveste {weapon} de pedra: pesada, +1d8 de dano e arma de Impacto até o fim do combate (ou até sair da mão)."
     },
     "Mastery": {
       "label": "Maestria",
@@ -2252,8 +2262,8 @@
       "side": "{name} agora é {side}.",
       "sideTip": "Lado: {side} (clique: aliado → neutro → inimigo)",
       "sides": {
-        "1": "aliado",
         "0": "neutro",
+        "1": "aliado",
         "-1": "inimigo",
         "-2": "secreto"
       }
@@ -2266,7 +2276,8 @@
       "full": "Não cabe mais ninguém nessa montaria.",
       "mounted": "{name} monta em {mount}.",
       "dismounted": "{name} desmonta.",
-      "held": "{name} está montado em {mount}: só se mexe dentro do espaço da montaria (desmonte pelo HUD do token)."
+      "held": "{name} está montado em {mount}: só se mexe dentro do espaço da montaria (desmonte pelo HUD do token).",
+      "driven": "{name} conduz {mount}: a montaria vai junto."
     },
     "Series": {
       "title": "Série de golpes",
@@ -2277,6 +2288,142 @@
       "perBlow": "aplicado golpe a golpe; a RD conta em cada um",
       "rolled": "{n} golpes ({formula})",
       "fixed": "{n} golpes numa ação"
+    },
+    "Areas": {
+      "clear": "Apagar todas as áreas do campo",
+      "none": "Não há áreas nesta cena.",
+      "ask": "Apagar as {n} áreas desta cena (magias, técnicas e produtos)? Cada uma termina como se o tempo dela tivesse acabado.",
+      "done": "{n} áreas apagadas."
+    },
+    "Stone": {
+      "ask": "Você tem {stone}. Consumir a pedra para conjurar {spell} com sucesso automático e resultado máximo?",
+      "yes": "Consumir a pedra",
+      "no": "Conjurar normalmente",
+      "used": "{stone} consumida: sucesso automático, dados no máximo, efeitos sem teste."
+    },
+    "Rank": {
+      "label": "Ranque",
+      "pickTip": "Só o mestre escolhe o ranque; sobe sozinho quando os pontos de atributo alcançam o próximo.",
+      "auto": "Automático",
+      "points": "Pontos de atributo",
+      "pointsShort": "pontos",
+      "max": "máx. por atributo",
+      "pev": "PEV",
+      "left": "Para distribuir:",
+      "done": "Pontos distribuídos",
+      "noPoints": "Os {n} pontos do ranque {rank} já foram distribuídos.",
+      "maxAttr": "No ranque {rank}, um atributo vai até {n}.",
+      "rose": "{name} subiu para o ranque {rank}."
+    },
+    "Unit": {
+      "label": "Tipo de ficha",
+      "points": "PEV / Durabilidade",
+      "pointsTip": "Familiar e Inocente: PEVs (o Inocente conta golpes, não dano). Cimélio e Mímico: Durabilidade (objeto). Em branco: o padrão do tipo e do ranque.",
+      "pointsAuto": "padrão",
+      "hint": "Familiar, Cimélio, Mímico, Mercenário e Inocente podem entrar num Esquadrão. Cimélio e Mímico têm Durabilidade (barra cinza) no lugar de PEVs."
+    },
+    "Squad": {
+      "title": "Esquadrão",
+      "gather": "Reunir Esquadrão (ação livre)",
+      "gatherText": "Os NPCs adjacentes que se juntam ao Esquadrão:",
+      "gatherOk": "Reunir",
+      "gathered": "{name} reúne o Esquadrão: {names}.",
+      "regathered": "{name} volta a assimilar ao Esquadrão: {names}.",
+      "cantLead": "{name} não pode liderar um Esquadrão (só Guerreiros Mágicos e quem tem Comandante).",
+      "isMember": "{name} já é membro de um Esquadrão.",
+      "noneNear": "Nenhum NPC aliado adjacente para reunir.",
+      "disband": "Desfazer o Esquadrão",
+      "leave": "Sair do Esquadrão",
+      "released": "{name} desfaz o Esquadrão.",
+      "left": "{name} sai do Esquadrão.",
+      "broken": "Quebra de Esquadrão: {name} se afastou de {leader}.",
+      "fallen": "{name} não pode mais liderar: o Esquadrão se desfaz.",
+      "handOver": "{name} caiu: {heir} (Comandante) assume o Esquadrão.",
+      "delay": "Atrasar ação para depois do Líder",
+      "delayed": "{name} atrasa a ação para logo depois de {leader}.",
+      "noDelay": "Só um membro em combate, com o Líder já na iniciativa, pode atrasar a ação.",
+      "noInterpose": "{name} é um Cimélio: não pode Interpor.",
+      "familiarHides": "{name} revela sua forma de diabrete e foge, escondendo-se nas redondezas (Oculto ×3)."
+    },
+    "Forge": {
+      "title": "Forja",
+      "tip": "Aprimorar armas: afiar, balancear, restaurar, reparar, materiais e metais (só com a forja aberta pelo mestre).",
+      "how": "Cada serviço é pago em Zodia; o preço sobe 20% a cada forja que a arma já recebeu. Toda arma tem Durabilidade: cada ataque gasta 1; quebrada (0), causa metade do dano.",
+      "openNow": "Forja aberta aos jogadores",
+      "closedNow": "Forja fechada aos jogadores",
+      "nowOpen": "A forja está aberta: os jogadores podem usá-la.",
+      "nowClosed": "A forja foi fechada.",
+      "closed": "A forja está fechada. Só o mestre pode abri-la.",
+      "noWeapons": "Nenhuma arma para forjar.",
+      "services": "Serviços",
+      "materials": "Materiais (um efeito aleatório)",
+      "metals": "Alimentar com metal",
+      "forms": "Mudar de forma",
+      "formsText": "Mudar para outra arma da mesma disciplina cujos metais a sua já tem ({n} Zodia). O que a forja fez fica.",
+      "noForms": "Alimente a arma com metais para que ela possa mudar de forma (as armas da tabela pedem Aurefer, Virídeum, Copravel ou Mitralis).",
+      "do": "Forjar",
+      "addMaterial": "Aplicar",
+      "feed": "Alimentar",
+      "level": "nível {n}/3",
+      "clean": "sem ferrugem",
+      "times": "forjada {n}×",
+      "maxed": "Este aprimoramento já está no máximo (+3).",
+      "notRusty": "A arma não está enferrujada.",
+      "whole": "A arma já está com a durabilidade cheia.",
+      "noMoney": "Faltam Zodia: o serviço custa {n} e você tem {have}.",
+      "noMaterial": "Você não tem {name} no inventário.",
+      "allEffects": "A arma já tem todos os efeitos de {name}.",
+      "paid": "Pago: {n} Zodia.",
+      "rusty": "Enferrujada",
+      "rustyTip": "Os dados de dano sempre caem no menor resultado possível. Restaure na forja.",
+      "broken": "Quebrada",
+      "brokenTip": "Durabilidade 0: causa metade do dano. Repare na forja.",
+      "brokenSong": "Durabilidade 0: uma arma Performática quebrada não pode ser usada. Repare na forja.",
+      "brokenNoSong": "{weapon} está quebrada: uma arma Performática sem durabilidade não pode ser usada.",
+      "broke": "{weapon} de {name} quebrou (Durabilidade 0): causa metade do dano até ser reparada.",
+      "durShort": "Dur.",
+      "durTip": "Pontos de Durabilidade: cada ataque com a arma gasta 1. Em 0 ela quebra (metade do dano).",
+      "honeTip": "Afiar +{a} (dano) / Balancear +{b} (acerto).",
+      "traitCame": "{weapon} saiu {trait}.",
+      "service": {
+        "afiar": "Afiar",
+        "balancear": "Balancear",
+        "restaurar": "Restaurar",
+        "reparar": "Reparar"
+      },
+      "serviceText": {
+        "afiar": "+1 no dano da arma (na rolagem de dano), até +3. Mostrado como +1/0.",
+        "balancear": "+1 no acerto da arma, até +3. Mostrado como +0/1.",
+        "restaurar": "Remove Enferrujado (dados de dano sempre no menor resultado).",
+        "reparar": "Restaura a durabilidade inteira."
+      },
+      "done": {
+        "afiar": "{weapon} foi afiada: +{n} de dano.",
+        "balancear": "{weapon} foi balanceada: +{n} de acerto.",
+        "restaurar": "{weapon} foi restaurada: sem ferrugem.",
+        "reparar": "{weapon} foi reparada: durabilidade {n}.",
+        "material": "{material} fundido em {weapon}: ganhou {effect}.",
+        "alimentar": "{weapon} foi alimentada com {metal}.",
+        "transformar": "{weapon} mudou de forma: agora é {into}."
+      },
+      "trait": {
+        "duravel": "Durável",
+        "fragil": "Frágil"
+      },
+      "traitTip": {
+        "duravel": "+10 de durabilidade máxima.",
+        "fragil": "−10 de durabilidade máxima."
+      },
+      "reservoirAsk": "A arma guarda {n}/3 de Mana. Você tem {mana} de Mana.",
+      "reservoirPut": "Guardar 1 Mana",
+      "reservoirTake": "Recuperar a Mana guardada",
+      "reservoirBack": "{name} recupera {n} de Mana da arma.",
+      "fx": {
+        "incandescente": "Incandescente: {name} recebe 1 Queimadura.",
+        "glacial": "Glacial: {name} recebe 1 Geladura.",
+        "zefira": "Zéfira: o vento empurra {name} 1 espaço.",
+        "hipnagogia": "Hipnagogia: {name} recebe 3 de Mana."
+      }
     }
   }
 }

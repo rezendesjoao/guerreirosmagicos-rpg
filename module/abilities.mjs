@@ -18,7 +18,7 @@ import { ran } from "./combat.mjs";
 import { chebyshev, kind } from "./spell-engine.mjs";
 import {
   accidentOf, actorOfToken, attributeValue, cardHTML, critOf, effectButtons, effectDC, flagKey, isCritHit, receivers, rollApplied, rollAttack,
-  tokenOfActor
+  tokenOfActor, asSpellItem
 } from "./rolls.mjs";
 
 const L = key => game.i18n.localize(key);
@@ -295,7 +295,7 @@ CHAT_ACTIONS.vislumbre = {
     if (!moved) return null;
     if (!(await spendMana(actor, moved * 2))) return ui.notifications.warn(F("GM.Magic.noMana", { n: actor.system.mana.value }));
     const total = roll.total + faces.reduce((acc, f, i) => acc + (f - dice[i].value), 0);
-    const item = data.itemId ? actor.items.get(data.itemId) : null;
+    const item = data.itemId ? asSpellItem(actor.items.get(data.itemId)) : null;
     const needed = (data.kind === "attack") ? (item?.system.critico ?? 2) : 3;
     const fake = {};
     fake.dice = dice.map((d, i) => ({ faces: d.faces, results: [{ result: faces[i], active: true }] }));
@@ -651,17 +651,31 @@ async function innerBeast(actor) {
   return report([F("GM.Ability.fera.done", { name: who(actor) })], abilityName("fera"));
 }
 
-/** Armas Ferais (2d4 + Força) and Armas Naturais (1d6 + Força): a weapon of the body, made the first time. */
+/** Armas Ferais (2d4 + Força) and Armas Naturais (1d6 + Força): a weapon of the body. */
+const naturalData = kind => ({
+  name: abilityName(kind), type: "arma", img: "icons/creatures/claws/claw-bear-paw-swipe-brown.webp",
+  system: { acerto: "3d6 + Precisão", dano: (kind === "ferais") ? "2d4 + Força" : "1d6 + Força", alcance: "1", critico: 3, elemento: "fisico", descricao: L(`GM.Ability.${kind}.text`) },
+  flags: { [SYSTEM_ID]: { natural: kind } }
+});
 async function naturalAttack(actor, kind) {
   let item = actor.items.find(i => (i.type === "arma") && (i.getFlag(SYSTEM_ID, "natural") === kind));
-  if (!item) {
-    [item] = await actor.createEmbeddedDocuments("Item", [{
-      name: abilityName(kind), type: "arma", img: "icons/creatures/claws/claw-bear-paw-swipe-brown.webp",
-      system: { acerto: "3d6 + Precisão", dano: (kind === "ferais") ? "2d4 + Força" : "1d6 + Força", alcance: "1", critico: 3, elemento: "fisico", descricao: L(`GM.Ability.${kind}.text`) },
-      flags: { [SYSTEM_ID]: { natural: kind } }
-    }]);
-  }
+  if (!item) [item] = await actor.createEmbeddedDocuments("Item", [naturalData(kind)]);
   return rollAttack(item);
+}
+const NATURAL_BUSY = new Set();
+/**
+ * The weapons of the body stand in the sheet's Armas like any other (user's request, 2026-12-15: the Armas Naturais of
+ * the Ta-Ur): made as soon as the heritage gives them, by one owner.
+ */
+export async function ensureNaturalWeapons(actor) {
+  if (!actor?.isOwner || NATURAL_BUSY.has(actor.uuid) || (actor.type !== "character")) return;
+  const wanted = ["naturais", "ferais"].filter(k => hasAbility(actor, k) && !actor.items.some(i => (i.type === "arma") && (i.getFlag(SYSTEM_ID, "natural") === k)));
+  if (!wanted.length) return;
+  // Only the GM when one is on, else the first owner: never two clients making the same weapon
+  if (!game.user.isGM && game.users.activeGM) return;
+  NATURAL_BUSY.add(actor.uuid);
+  try { await actor.createEmbeddedDocuments("Item", wanted.map(naturalData), { gmRule: true }); }
+  finally { NATURAL_BUSY.delete(actor.uuid); }
 }
 
 /* -------------------------------------------- */
@@ -702,7 +716,7 @@ function aurasNear(caster, arcano, key) {
     const a = t.actor;
     const aura = a && auraOf(a);
     if (!aura || (aura[key] !== arcano)) return false;
-    return (a === caster) || (me && (chebyshev(me, t) <= 1));
+    return (a === caster) || (me && (squares(me, t) <= 1));
   });
 }
 CHAT_ACTIONS.amplify = {
@@ -814,6 +828,9 @@ const adjacentAllies = actor => {
 };
 
 export function registerAbilities() {
+  // The weapons of the body come with the heritage (Ta-Ur, Eranko Grande Fera)
+  Hooks.on("createItem", item => { if (["heranca", "linhagem"].includes(item.type) && item.parent) ensureNaturalWeapons(item.parent); });
+  Hooks.once("ready", () => { if (game.user.isGM) for (const a of game.actors) ensureNaturalWeapons(a); });
   // The buttons of the roll cards
   onTrigger("rollButtons", (html, actor, kind, info = {}) => {
     let out = html;

@@ -657,9 +657,11 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       const t = this.#cat.tecnicas.find(x => x.chave === chave);
       if (t) items.push(fromPack(t.doc));
     }
-    for (const uuid of Object.values(d.magias).flat()) {
-      const m = this.#cat.magias.find(x => x.uuid === uuid);
-      if (m) items.push(pickedSpell(m));
+    // A Mana technique is in four lists under one uuid: the slot says which list it was picked from
+    for (const [slot, uuids] of Object.entries(d.magias)) for (const uuid of uuids) {
+      const disc = slot.split(".")[0];
+      const m = this.#cat.magias.find(x => (x.uuid === uuid) && (x.disciplina === disc)) ?? this.#cat.magias.find(x => x.uuid === uuid);
+      if (m && !items.some(i => i.name === m.name)) items.push(pickedSpell(m));
     }
     // The Mana maneuvers are everybody's
     // (a sheet may already have them: every new character gets them when it is made)

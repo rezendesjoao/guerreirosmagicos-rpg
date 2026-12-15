@@ -1,6 +1,6 @@
 import { ACCIDENTS, DIFFICULTIES, FORMULA_NAMES, SIZE_RULES, SYSTEM_ID, TEST_DICE } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
-import { ATTACK_TARGET_MODS, CHAT_ACTIONS, REACH_MODS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, setStacks, spendMana, write } from "./effects.mjs";
+import { ATTACK_TARGET_MODS, CHAT_ACTIONS, REACH_MODS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, report, setStacks, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
 import { tidyFormula } from "./formula.mjs";
 
@@ -230,6 +230,11 @@ export function attackMods(attacker, target, aTok, tTok, item) {
       out.notes.push(`${EFFECTS.provocar.name} −3`);
     }
   }
+  // Perdido (a magical accident): in a trance, defenseless
+  if (t.perdido) {
+    out.hit += 2;
+    out.notes.push(`${EFFECTS.perdido?.name ?? "Perdido"} +2`);
+  }
   const foresee = target.getFlag?.(SYSTEM_ID, "prever");
   if (foresee && (foresee === attacker.uuid)) {
     out.hit -= 1;
@@ -412,7 +417,7 @@ export function effectDC(actor, line, total = null) {
 export async function rollApplied(actor, formula, flavor, kind, extraFlags = {}) {
   let roll;
   try {
-    roll = await new Roll(formula).evaluate({ maximize: !!extraFlags.maximize });
+    roll = await new Roll(formula).evaluate({ maximize: !!extraFlags.maximize, minimize: !extraFlags.maximize && !!extraFlags.minimize });
   } catch(err) {
     ui.notifications.error(F("GM.Roll.badFormula", { formula }));
     return null;
@@ -442,13 +447,14 @@ export async function rollDamage(item, crit, attack = {}) {
   const doubled = isCritHit(crit);
   const faces = Number(String(dano).match(/d(\d+)/i)?.[1] ?? 6);
   let formula = doubled ? `(${base}) * 2` : base;
-  if (attack.half) formula = `floor((${formula}) / 2)`;
+  // A broken weapon (forja.mjs) strikes for half
+  if (attack.half || wmods.half) formula = `floor((${formula}) / 2)`;
   const pen = (actor ? (effectStacks(actor).penetracao ?? 0) : 0) + (attack.manPen ?? 0) + (wmods.pen ?? 0);
   const tags = [...(wmods.tags ?? []), attack.maximize && L("GM.Mastery.maximized"), attack.half && L("GM.Ability.half"), attack.manPen && `${EFFECTS.penetracao.name} +${attack.manPen}`].filter(Boolean);
   return rollApplied(actor, formula, `${F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) })}${tags.length ? ` (${tags.join(", ")})` : ""}`, "damage", {
     ctx: { type: item.system.elemento || "fisico", source: "weapon", opportunity: !!attack.opportunity, faces, ignoreRD: !!attack.ignoreRD || !!wmods.ignoreRD, ignoreBarrier: !!attack.ignoreBarrier, crit: doubled, reach: reachOf(item), total: attack.total,
       penetracao: pen || undefined, itemUuid: item.uuid, weaponTipo: item.system.tipo ?? "", ...(wmods.ctx ?? {}) },
-    perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}, onlyUuids: attack.onlyUuids ?? null, maximize: !!attack.maximize, collect: !!attack.collect
+    perTarget: attack.perTarget ?? {}, interpose: attack.interpose ?? {}, onlyUuids: attack.onlyUuids ?? null, maximize: !!attack.maximize, minimize: !!wmods.minimize, collect: !!attack.collect
   });
 }
 
@@ -569,6 +575,36 @@ export function accidentOf(missBy, crit) {
   return ACCIDENTS.find(a => missBy <= a.upTo).key;
 }
 
+/** The stone of each arcano (Pedras dos Arcanos, the Materiais compendium). */
+export const ARCANO_STONES = {
+  lua: "Opala da Lua", ceu: "Safira do Céu", sol: "Rubi do Fogo", terra: "Esmeralda da Terra", agua: "Água-Marinha", estrela: "Diamante Quasar",
+  ruina: "Ônix Abissal", cura: "Jade Vital", protecao: "Ametista Guardiã", proibida: "Obsidiana Fúnebre"
+};
+const stoneKey = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+/** The stone of a spell's arcano in the caster's inventory, if any. */
+export const stoneFor = (actor, item) => {
+  const name = ARCANO_STONES[item?.system?.arcano];
+  return name ? (actor?.items.find(i => (i.type === "objeto") && (stoneKey(i.name) === stoneKey(name)) && ((i.system.quantidade ?? 1) > 0)) ?? null) : null;
+};
+/**
+ * Pedras dos Arcanos (user's request, 2026-12-15): casting with the stone of the spell's arcano in the inventory asks
+ * whether to spend it. Spent: the casting is a sure success (no accident, no critical), its damage and healing dice
+ * fall on their highest faces, its stacks from dice are the most they can be, and its effects land with no test.
+ */
+async function askStone(actor, item) {
+  const stone = stoneFor(actor, item);
+  if (!stone) return false;
+  const yes = await foundry.applications.api.DialogV2.confirm({
+    classes: ["guerreirosmagicos", "gm-dialog"], window: { title: item.name, icon: "fa-solid fa-gem" },
+    content: `<p>${F("GM.Stone.ask", { stone: escape(stone.name), spell: escape(item.name) })}</p>`,
+    yes: { label: L("GM.Stone.yes") }, no: { label: L("GM.Stone.no") }, rejectClose: false
+  }).catch(() => false);
+  if (!yes) return false;
+  if ((stone.system.quantidade ?? 1) > 1) await stone.update({ "system.quantidade": stone.system.quantidade - 1 });
+  else await stone.delete();
+  return stone.name;
+}
+
 /**
  * A spell: its words, the Disciplina test against its difficulty (a success gives 1 Mana, a failure a magical
  * accident), its cost (paid in Mana or in Energia Vital) and a button per roll it makes.
@@ -590,6 +626,8 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
   const mods = actor ? await filter("castMods", blank, actor, item) : blank;
   const cost = scroll ? 0 : Math.max(0, mods.cost);
   const dificuldade = scroll ? 0 : Math.max(0, mods.dificuldade);
+  const stone = (actor && !scroll) ? await askStone(actor, item) : false;
+  if (stone) mods.notes.push(F("GM.Stone.used", { stone: escape(stone) }));
   const arcano = CONFIG.GM.ARCANOS[sys.arcano]?.label ?? "";
 
   // The Disciplina test
@@ -601,9 +639,9 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
   if (dificuldade > 0) {
     const dice = testDice();
     roll = await applyLuck(actor, await new Roll(`${dice}d6 + @valor${manaTerm(actor)}${mods.bonus ? ` + ${mods.bonus}` : ""}`, { valor: attributeValue(actor, "disciplina") }).evaluate());
-    const crit = critOf(roll, dice);
+    const crit = stone ? { crit: null, faces: critOf(roll, dice).faces } : critOf(roll, dice);
     castCrit = crit.crit;
-    const success = isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= dificuldade));
+    const success = !!stone || isCritHit(crit.crit) || ((crit.crit !== "fumble") && (roll.total >= dificuldade));
     if (success && actor?.isOwner) gained = await gainMana(actor);
     if (!success) accident = accidentOf(dificuldade - roll.total, crit.crit);
     if (accident && actor) {
@@ -649,9 +687,15 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
   </div>`;
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }), content, rolls: roll ? [roll] : [],
-    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, castTotal: roll?.total ?? null, cost, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
+    flags: { [SYSTEM_ID]: { kind: "magic", actorUuid: actor?.uuid, itemId: item.id, accident, castTotal: roll?.total ?? null, cost, gem: !!stone, crit: castCrit, fio: mods.fio, arcano: sys.arcano, dificuldade, amp: 0, dmgBonus: mods.dmgBonus, ignoreBarrier: mods.ignoreBarrier, ignored: [] } }
   });
   if (actor) await fire("cast", actor, item, message, info);
+  // Perdido and Tormento put the caster in a trance: the effect Perdido, 2d6 rounds (user's request, 2026-12-15)
+  if (actor && ["perdido", "tormento"].includes(accident)) {
+    const trance = await new Roll("2d6").evaluate();
+    await applyEffect(actor, "perdido", trance.total, { source: actor, quiet: true });
+    await report([F("GM.Accident.lostApplied", { name: escape(actor.name), n: Math.min(CONFIG.GM.MAX_STACKS ?? 10, trance.total) })], item.name);
+  }
   // An automated spell resolves itself at once (the button stays for when it still waits on targets)
   if (mods.load && actor && !lost) {
     // Munição Mágica: the spell waits in the weapon for the next shot
@@ -665,6 +709,9 @@ export async function castMagic(item, { forced = false, scroll = false } = {}) {
   if (auto && actor && !lost) await auto.resolve(item, message);
   return message;
 }
+
+/** A Mana technique (Mana Blade…) read as the spell it casts; any other item as it is. */
+export const asSpellItem = item => (((item?.type === "tecnica") && item.getFlag?.(SYSTEM_ID, "magia") && item.asSpell) ? item.asSpell() : item);
 
 /** A spell's key from its name ("Luz Resplandecente" → "luz resplandecente"). */
 export const spellKey = item => String(item?.name ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -685,14 +732,14 @@ export function rollSpell(item, index, crit = null, cast = {}) {
   let base = r.formula;
   if ((cast.fio === "carmesim") && ((kind === "damage") || (kind === "heal"))) base = moreDice(base);
   let formula = resolveFormula(actor, base) + ((kind && cast.amp) ? ` + ${cast.amp}` : "") + (((kind === "damage") && cast.dmgBonus) ? ` + ${cast.dmgBonus}` : "");
-  const doubled = (kind === "damage") && isCritHit(crit);
+  const doubled = (kind === "damage") && isCritHit(crit) && !cast.gem;
   if (doubled) formula = `(${formula}) * 2`;
   if (cast.half) formula = `floor((${formula}) / 2)`;
   const tags = [doubled && L("GM.Roll.doubled"), ((kind === "damage") && cast.dmgBonus) && `+${cast.dmgBonus}`, ((kind === "damage") && cast.ignoreBarrier) && L("GM.Maneuver.pastBarrier"), cast.amp && F("GM.Ability.amplified", { n: cast.amp }), cast.half && L("GM.Ability.half"),
     cast.fio && (["iris", "carmesim"].includes(cast.fio)) && L(`GM.Ability.fio.${cast.fio}`)].filter(Boolean);
   return rollApplied(actor, formula, `${escape(item.name)} — ${escape(r.rotulo)}${r.unidade ? ` (${escape(r.unidade)})` : ""}${tags.length ? ` (${tags.join(", ")})` : ""}`, kind, {
     ctx: { type: item.system.elemento || "magico", source: "spell", spellLevel: item.system.nivel || "", area: isArea(item), reach: reachOf(item), arcano: item.system.arcano, fio: cast.fio ?? null, ignoreBarrier: !!cast.ignoreBarrier, crit: doubled, castTotal: cast.castTotal ?? null },
-    ignored: cast.ignored ?? []
+    ignored: cast.ignored ?? [], maximize: !!cast.gem && ["damage", "heal", "barrier"].includes(kind)
   });
 }
 
@@ -812,7 +859,7 @@ async function applyCard(message, action) {
 async function applyEffectLine(message, index, half = false) {
   const data = message.flags[SYSTEM_ID];
   const actor = fromUuidSync(data.actorUuid);
-  const item = actor?.items.get(data.itemId);
+  const item = asSpellItem(actor?.items.get(data.itemId));
   const line = item?.system.efeitos?.[index];
   if (!line) return;
   const crit = isCritHit(data.crit);
@@ -865,7 +912,7 @@ export function registerChatButtons() {
       if (data.used?.includes(action)) button.disabled = true;
       button.addEventListener("click", async ev => {
         ev.preventDefault();
-        const item = data.itemId ? actor?.items.get(data.itemId) : null;
+        const item = data.itemId ? asSpellItem(actor?.items.get(data.itemId)) : null;
         const sys = actor?.system;
         if (applies) return applyCard(message, action);
         if (action === "applySeries") return applySeries(message);
@@ -876,7 +923,7 @@ export function registerChatButtons() {
           else ui.notifications.warn(L("GM.Roll.manaFull"));
         }
         else if (action === "damage" && item) await rollDamage(item, data.crit, data);
-        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, castTotal: data.castTotal, half: button.dataset.half === "1", dmgBonus: data.dmgBonus, ignoreBarrier: data.ignoreBarrier, ignored: data.ignored });
+        else if (action === "spellRoll" && item) await rollSpell(item, Number(button.dataset.index), data.crit, { fio: data.fio, amp: data.amp, castTotal: data.castTotal, half: button.dataset.half === "1", dmgBonus: data.dmgBonus, ignoreBarrier: data.ignoreBarrier, ignored: data.ignored, gem: data.gem });
         else if (action === "accident") {
           const n = (data.cost ?? 0) * 2;
           if (data.accident === "dreno") await actor.update({ "system.mana.value": sys.mana.value - n });

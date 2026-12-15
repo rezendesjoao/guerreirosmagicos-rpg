@@ -12,7 +12,7 @@
  * sheet shows the types (hover: the rules) and the GM marks them. The trainings of animals (Prospector, Guarda…) are
  * chips with their text on hover in the discipline Animais.
  */
-import { SYSTEM_ID, SIZES } from "./config.mjs";
+import { SHEET_RANKS, SHEET_RANK_ORDER, SYSTEM_ID, SIZES, UNIT_KINDS } from "./config.mjs";
 import { CREATURE_TYPES, TRAININGS, creatureTypes, hasType, isBeast, markedTypes } from "./monstros-data.mjs";
 import { undoLast, undoLabel } from "./desfazer.mjs";
 import { applyDamage, onTrigger, report } from "./effects.mjs";
@@ -95,14 +95,22 @@ async function fitMount(actor) {
 /** "Monstro" in the Actors directory: a creature with its name, types and size, opened on its sheet. */
 export async function createMonster() {
   if (!game.user.isGM) return null;
+  // The rank (user's table, 2026-12-15) and what the sheet is: a monster or a unit of a Squad
+  const ranks = Object.entries(SHEET_RANKS).map(([k, r]) => `<option value="${k}" ${k === "E" ? "selected" : ""}>${k} — ${r.pontos} ${esc(L("GM.Rank.pointsShort"))}, máx. ${r.max}${r.pev ? `, +${r.pev} PEV` : ""}</option>`).join("");
+  const units = Object.entries(UNIT_KINDS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   const content = `<div class="form-group"><label>${L("GM.Creature.name")}</label><input type="text" name="name" value="${esc(L("GM.Creature.newName"))}" autofocus></div>
+    <div class="form-group"><label>${L("GM.Rank.label")}</label><select name="rank">${ranks}</select></div>
+    <div class="form-group"><label>${L("GM.Unit.label")}</label><select name="unit">${units}</select></div>
+    <div class="form-group" data-tooltip="${esc(L("GM.Unit.pointsTip"))}"><label>${L("GM.Unit.points")}</label><input type="number" name="points" value="" min="1" placeholder="${esc(L("GM.Unit.pointsAuto"))}"></div>
+    <p class="hint">${L("GM.Unit.hint")}</p>
     <div class="form-group"><label>${L("GM.Details.tamanho")}</label><select name="size">${Object.entries(SIZES).map(([k, v]) => `<option value="${k}" ${k === "medio" ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
     <fieldset><legend>${L("GM.Creature.types")}</legend>${Object.entries(CREATURE_TYPES).map(([k, t]) => `<label class="gm-ctype-pick" data-tooltip="${esc(strip(t.html))}"><input type="checkbox" name="t-${k}"> <img src="${esc(t.icon)}" alt="" width="22" height="22"> ${esc(t.name)}</label>`).join("")}</fieldset>`;
   const data = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: L("GM.Creature.create"), icon: "fa-solid fa-dragon" }, content,
     ok: { label: L("GM.Creature.createOk"), callback: (event, button) => {
       const f = button.form.elements;
-      return { name: f.name.value.trim() || L("GM.Creature.newName"), size: f.size.value, types: Object.keys(CREATURE_TYPES).filter(k => f[`t-${k}`]?.checked) };
+      return { name: f.name.value.trim() || L("GM.Creature.newName"), size: f.size.value, types: Object.keys(CREATURE_TYPES).filter(k => f[`t-${k}`]?.checked),
+        rank: f.rank.value, unit: f.unit.value, points: Number(f.points.value) || 0 };
     } },
     rejectClose: false
   }).catch(() => null);
@@ -111,12 +119,25 @@ export async function createMonster() {
   const folder = game.folders.find(f => (f.type === "Actor") && (f.name === L("GM.Creature.folder"))) ?? await Folder.create({ name: L("GM.Creature.folder"), type: "Actor" });
   const SPACE = { diminuto: 0.5, minusculo: 0.5, pequeno: 1, medio: 1, grande: 2, enorme: 3, gigante: 4 };
   const space = Math.max(SPACE[data.size] ?? 1, data.types.includes("montaria") ? 2 : 0);
+  // Units: a Familiar has few PEVs, an Inocente counts hits (3 by default), a Cimélio or Mímico has Durabilidade
+  const unit = (data.unit === "monstro") ? "" : data.unit;
+  const rankIdx = Object.keys(SHEET_RANKS).indexOf(data.rank);
+  const fixed = data.points || { familiar: 8 + (2 * rankIdx), inocente: 3, cimelio: 10 + (5 * rankIdx), mimico: 10 + (5 * rankIdx) }[unit] || 0;
+  const friendly = ["mercenario", "familiar", "cimelio", "mimico", "inocente"].includes(unit);
+  const icon = { familiar: "icons/creatures/mammals/cat-hunched-glowing-red.webp", cimelio: "icons/commodities/gems/gem-rough-ball-purple.webp", mimico: "icons/containers/chest/chest-reinforced-steel-red.webp", inocente: "icons/environment/people/commoner.webp", mercenario: "icons/environment/people/infantry-armored.webp" }[unit];
   const actor = await Actor.create({
-    name: data.name, type: "character", img: first?.icon ?? "icons/svg/mystery-man.svg", folder: folder?.id ?? null,
-    system: { details: { tamanho: (data.types.includes("montaria") && (space === 2) && !["grande", "enorme", "gigante"].includes(data.size)) ? "grande" : data.size, tipo: data.types.map(k => CREATURE_TYPES[k].name).join(" · ") } },
-    prototypeToken: { width: space, height: space, disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE, actorLink: false },
-    flags: { [SYSTEM_ID]: { criatura: { ranque: "", imunidades: [] }, tipos: data.types } }
+    name: data.name, type: "character", img: icon ?? first?.icon ?? "icons/svg/mystery-man.svg", folder: folder?.id ?? null,
+    system: {
+      ranque: data.rank, energia: fixed ? { value: fixed, bonus: fixed - 25 - ((SHEET_RANKS[data.rank]?.pev) ?? 0) } : {},
+      details: { tamanho: (data.types.includes("montaria") && (space === 2) && !["grande", "enorme", "gigante"].includes(data.size)) ? "grande" : data.size, tipo: [UNIT_KINDS[unit], ...data.types.map(k => CREATURE_TYPES[k].name)].filter(Boolean).join(" · ") }
+    },
+    prototypeToken: { width: space, height: space, disposition: friendly ? CONST.TOKEN_DISPOSITIONS.FRIENDLY : CONST.TOKEN_DISPOSITIONS.HOSTILE, actorLink: false },
+    flags: { [SYSTEM_ID]: { criatura: { ranque: data.rank, imunidades: [], porRanque: true }, tipos: data.types, ...(unit ? { unidade: unit } : {}) } }
   });
+  if (fixed && actor) {
+    const max = actor.system.energia.max;
+    if (max !== fixed) await actor.update({ "system.energia.bonus": actor.system.energia.bonus + (fixed - max), "system.energia.value": fixed });
+  } else if (actor && (actor.system.energia.value !== actor.system.energia.max)) await actor.update({ "system.energia.value": actor.system.energia.max });
   actor?.sheet.render(true);
   return actor;
 }
@@ -127,6 +148,17 @@ export async function createMonster() {
 
 /** Call during the `init` hook. */
 export function registerMonsters() {
+  // The rank of a sheet rises by itself when its attribute points reach the next one (the GM may lower it again)
+  Hooks.on("updateActor", async (actor, changes) => {
+    if ((game.users.activeGM?.isSelf !== true) || (actor.type !== "character")) return;
+    if (!foundry.utils.hasProperty(changes, "system.fisicos") && !foundry.utils.hasProperty(changes, "system.magicos")) return;
+    const set = actor.system.ranque, auto = actor.system.ranqueAuto;
+    if (set && (SHEET_RANK_ORDER.indexOf(auto) > SHEET_RANK_ORDER.indexOf(set))) {
+      await actor.update({ "system.ranque": auto });
+      await report([F("GM.Rank.rose", { name: who(actor), rank: auto })]);
+    }
+  });
+
   // Effects: the undead are immune to some, Entomoflora takes Queimadura and Geladura doubled
   onTrigger("effectIn", async (n, target, id) => {
     if (!n || !target) return n;

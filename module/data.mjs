@@ -1,5 +1,5 @@
 import { pointState } from "./criacao/rules.mjs";
-import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
+import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SHEET_RANKS, SHEET_RANK_ORDER, SIZES, SYSTEM_ID, WEAPON_CATEGORIES, rankForPoints } from "./config.mjs";
 import { typeBonus } from "./monstros-data.mjs";
 
 const { fields } = foundry.data;
@@ -136,6 +136,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       exp: new SchemaField({ livre: int(0, { min: 0 }), ...Object.fromEntries(Object.keys(DISCIPLINE_NAMES).map(k => [k, int(0, { min: 0 })])) }),
       areia: new SchemaField({ value: int(0, { min: 0 }), max: int(0, { min: 0 }) }),
       zodia: int(0),
+      /** The rank of the sheet (G … S): blank = what its points reach; it rises by itself, the GM sets it by hand. */
+      ranque: new StringField({ required: true, blank: true, initial: "", choices: { "": "—", ...Object.fromEntries(SHEET_RANK_ORDER.map(k => [k, k])) } }),
       biografia: new SchemaField({ aparencia: new HTMLField(), personalidade: new HTMLField(), historia: new HTMLField(), objetivos: new HTMLField(), lacos: new HTMLField(), anotacoes: new HTMLField() })
     };
   }
@@ -191,8 +193,16 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     // The distribution: 7 physical, 7 mental, 7 free (plus what the milestone fruits gave)
     this.pontos = pointState(this.fisicos, this.magicos, this.pontosExtra, this.pontosGastos, this.parent?.flags?.[SYSTEM_ID]?.criacaoBase);
 
+    // The rank: by the attribute points distributed (the GM's choice when set); a creature made by rank gets its Energia
+    this.pontosAtributos = Object.keys(PHYSICAL).reduce((n, k) => n + this.fisicos[k], 0) + Object.keys(MAGICAL).reduce((n, k) => n + this.magicos[k], 0);
+    this.ranqueAuto = rankForPoints(this.pontosAtributos);
+    this.ranqueAtual = this.ranque || this.ranqueAuto;
+    const rankInfo = SHEET_RANKS[this.ranqueAtual] ?? SHEET_RANKS.G;
+    this.ranqueInfo = { ...rankInfo, letra: this.ranqueAtual, livres: rankInfo.pontos - this.pontosAtributos };
+    const byRank = !!actor?.flags?.[SYSTEM_ID]?.criatura?.porRanque;
+
     // Pools: Energia Vital, Mana (it may go negative after a magical accident), Barreira (at most half the Energia)
-    this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + (mods.energia ?? 0) + this.energia.bonus;
+    this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + (mods.energia ?? 0) + this.energia.bonus + (byRank ? rankInfo.pev : 0);
     this.mana.max = Math.max(0, value("sabedoria") * POOLS.manaPorSabedoria + (bonus.mana ?? 0) + this.mana.bonus);
     this.barreira.max = Math.floor(this.energia.max / 2);
     this.manaBonus = Math.max(0, Math.floor(this.mana.value / MANA_STEP));
@@ -232,6 +242,15 @@ export class WeaponData extends foundry.abstract.TypeDataModel {
       efeitos: effectLineSchema(),
       peso: text(),
       valor: text(),
+      /** Pontos de Durabilidade left (null = full; the most comes from the rank: forja.mjs `durabilityMax`). */
+      durabilidade: new NumberField({ required: false, nullable: true, integer: true, initial: null, min: 0 }),
+      /** What the forge did: times forged, Afiar / Balancear (0–3), Enferrujado, traits (duravel | fragil), effects put on. */
+      forja: new SchemaField({
+        vezes: int(0, { min: 0 }), afiar: int(0, { min: 0, max: 3 }), balancear: int(0, { min: 0, max: 3 }),
+        enferrujada: new BooleanField({ initial: false }),
+        tracos: new ArrayField(new StringField({ required: true, blank: false })),
+        efeitos: new ArrayField(new StringField({ required: true, blank: false }))
+      }),
       ...description()
     };
   }
