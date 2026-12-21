@@ -23,6 +23,8 @@ import { registerTokenActions } from "./token-acoes.mjs";
 import { TECHNIQUE_KINDS } from "./data.mjs";
 import { isProduct, useProduct } from "./alchemy.mjs";
 import { registerDeities } from "./divindades.mjs";
+import { registerSuperiors } from "./superiores.mjs";
+import { registerHabs } from "./habilidades.mjs";
 import { registerUndo } from "./desfazer.mjs";
 import { registerMonsters } from "./monstros.mjs";
 import { registerParty } from "./grupo.mjs";
@@ -145,6 +147,7 @@ Hooks.once("init", () => {
   registerDeities();
   registerUndo();
   registerMonsters();
+  registerSuperiors();
   registerParty();
   registerTrade();
   registerMigrations();
@@ -157,6 +160,7 @@ Hooks.once("init", () => {
   registerSpells();
   registerMasteries();
   registerClasses();
+  registerHabs();
   registerWeapons();
 
   CONFIG.Actor.documentClass = GuerreirosActor;

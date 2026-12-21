@@ -833,6 +833,46 @@
    "stackable": true,
    "complex": true,
    "html": "<p>Acidente mágico: o mago entra em transe, indefeso. Não age, não reage e não se move enquanto durar (1 rodada por acúmulo; 2d6 ao falhar a conjuração, no máximo 10). Fora de combate, são 2d6 minutos.</p><ul><li>Indefeso: ataques contra ele recebem +2 para acertar.</li><li>Tormento: como Perdido, e um teste de Mente (dificuldade 15) a cada duas rodadas para não ser possuído.</li></ul>"
+  },
+  {
+   "id": "elite",
+   "name": "Elite",
+   "kind": "state",
+   "icon": "icons/svg/upgrade.svg",
+   "mods": {
+    "forca": 1,
+    "agilidade": 1,
+    "precisao": 1,
+    "resiliencia": 1,
+    "percepcao": 1,
+    "sabedoria": 1,
+    "disciplina": 1,
+    "potencia": 1,
+    "energiaPct": 50,
+    "mana": 5
+   },
+   "stackable": false,
+   "html": "<p>Uma criatura Elite é superior às outras criaturas, seja por ter evoluído naturalmente ou com ajuda externa, de experimentos ou de magia proibida.</p><ul><li><strong>PEVs Aumentados:</strong> +50%.</li><li><strong>Mana Aumentada:</strong> +5.</li><li><strong>Atributos Aumentados:</strong> +1 em todos os atributos.</li><li><strong>Mais ações:</strong> roda Iniciativa 2 vezes, tendo 1 Ação Principal e 1 de Movimento em cada um de seus turnos.</li></ul><p>Só o mestre dá este efeito, e ele só sai pela ficha.</p>"
+  },
+  {
+   "id": "boss",
+   "name": "Boss",
+   "kind": "state",
+   "icon": "icons/svg/terror.svg",
+   "mods": {
+    "forca": 2,
+    "agilidade": 2,
+    "precisao": 2,
+    "resiliencia": 2,
+    "percepcao": 2,
+    "sabedoria": 2,
+    "disciplina": 2,
+    "potencia": 2,
+    "energiaPct": 100,
+    "mana": 10
+   },
+   "stackable": false,
+   "html": "<p>Uma criatura Boss é superior a todas as outras criaturas, seja por ter evoluído naturalmente ou com ajuda externa, de experimentos ou de magia proibida. Geralmente os Guerreiros Mágicos encontram essas criaturas de tempos em tempos, mas elas têm uma grande tendência a aparecer quando eles estão próximos de concluir seus objetivos.</p><ul><li><strong>PEVs Aumentados:</strong> +100%.</li><li><strong>Mana Aumentada:</strong> +10.</li><li><strong>Atributos Aumentados:</strong> +2 em todos os atributos.</li><li><strong>Ainda mais ações:</strong> roda Iniciativa 2 vezes, tendo 1 Ação Principal, 1 de Movimento e 1 Rápida em cada um de seus turnos.</li><li><strong>Ação Transcendental:</strong> uma espécie de ação épica, que pode ser usada entre as outras ações uma vez por turno. Apenas uma Ação Principal pode ser tomada durante a Ação Transcendental.</li><li><strong>Fases:</strong> fique atento, reduzir os PEVs de um Boss a 0 pode não significar o fim da batalha.</li></ul><p>Só o mestre dá este efeito, e ele só sai pela ficha.</p>"
   }
  ]
 }

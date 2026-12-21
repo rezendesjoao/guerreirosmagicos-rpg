@@ -66,10 +66,10 @@ export const ACCIDENTS = [
 ];
 
 /** Arcanos of magic, and the Maestria discipline each belongs to. */
-// In the order spells are always listed (user's request, 2026-12-10): Arcana (the key stays `ruina`), Cura, Proteção,
+// In the order spells are always listed (user's request, 2026-12-10; Arcana is Ruína since 2026-12-21): Ruína, Cura, Proteção,
 // Sol, Céu, Terra, Água, Lua, Estrela, Proibida.
 export const ARCANOS = {
-  ruina: { label: "Arcana", disciplina: "energia" },
+  ruina: { label: "Ruína", disciplina: "energia" },
   cura: { label: "Cura", disciplina: "energia" },
   protecao: { label: "Proteção", disciplina: "energia" },
   sol: { label: "Sol", disciplina: "cosmica" },

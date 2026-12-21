@@ -28,7 +28,7 @@ function barData(doc, key, attribute) {
 /* -------------------------------------------- */
 
 /** States that help (the others are harm): green like the positive effects. */
-const GOOD_STATES = new Set(["gaia", "oculto", "veu", "graca", "invisivel", "subterraneo", "submergido", "coral", "voador", "montado", "primavera", "transformado"]);
+const GOOD_STATES = new Set(["gaia", "oculto", "veu", "graca", "invisivel", "subterraneo", "submergido", "coral", "voador", "montado", "primavera", "transformado", "elite", "boss"]);
 const sideOf = id => {
   const k = EFFECTS[id]?.kind;
   if (k === "pos") return "good";

@@ -14,6 +14,7 @@ import { MASTERY, TOOLS, catOf, knows } from "./masteries.mjs";
 import { flagKey, reachSet, rollTest, tokenOfActor } from "./rolls.mjs";
 import { ZONES, askText, boxAround, cellOf, choose, covers, createZone, dirTo, kind, pathCells, pickFrom, sceneTokens, summon, zoneCells, zones } from "./spell-engine.mjs";
 import { hasType } from "./monstros-data.mjs";
+import { deityNames } from "./divindades.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -220,8 +221,10 @@ async function callListed(actor, item, kindOf) {
 async function wildShape(actor, item) {
   const key = "fe.druida";
   if (actor.getFlag(SYSTEM_ID, "tecForma")) return endShape(actor);
-  const god = plain(actor.system.details?.divindade ?? "");
-  const want = /okagi/.test(god) ? /fera/ : (/lehari/.test(god) ? /ta-ur/ : (/gloandi/.test(god) ? /dracun/ : null));
+  // With two deities, the creatures of either
+  const god = plain(deityNames(actor).join(" "));
+  const kinds = [/okagi/.test(god) && "fera", /lehari/.test(god) && "ta-ur", /gloandi/.test(god) && "dracun"].filter(Boolean);
+  const want = kinds.length ? new RegExp(kinds.join("|")) : null;
   if (!want) return ui.notifications.warn(C("shapeGod"));
   const grade = actor.system.maestria.fe ?? "F";
   const docs = (await game.packs.get(`${SYSTEM_ID}.bestiario`)?.getDocuments() ?? [])

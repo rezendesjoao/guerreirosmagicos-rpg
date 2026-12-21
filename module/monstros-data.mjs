@@ -42,6 +42,11 @@ export const CREATURE_TYPES = {
     words: /invoca[cç][aã]o|invocad|mesalfo/,
     html: "<p>Criaturas que respondem ao chamado de um invocador. Só elas podem ser invocadas pela Maestria de Invocações.</p><ul><li>Cada ranque de Invocações permite invocar criaturas do tipo Invocação daquele ranque ou inferior: Invocações C invoca criaturas Invocação de ranque C, D, E…</li><li>O ranque da criatura é o da ficha (barra Ranque na aba Ficha).</li></ul>"
   },
+  familiar: {
+    name: "Familiar", icon: "icons/creatures/mammals/cat-hunched-glowing-red.webp",
+    words: /familiar/,
+    html: "<p>Animal ou criatura que acompanha um Guerreiro Mágico. A ficha de um Familiar mostra o <strong>Treinamento do animal</strong> na aba Ficha (Prospector, Guarda, Montaria…).</p>"
+  },
   montaria: {
     name: "Montaria", icon: "icons/environment/creatures/horse-brown.webp",
     quote: "Quatro patas, duas vontades e uma estrada pela frente.",
@@ -77,6 +82,8 @@ export function detectedTypes(actor) {
     if (t.words && words && t.words.test(words)) out.add(k);
     if (t.heritage && t.heritage.test(blood)) out.add(k);
   }
+  // The passive Morto Vivo of a sheet makes it one
+  if ((actor?.items ?? []).some(i => (i.type === "tecnica") && /^morto-? ?vivo$/.test(plain(i.name)))) out.add("mortovivo");
   return out;
 }
 
@@ -87,7 +94,14 @@ export function creatureTypes(actor) {
   if (isBeast(actor) && (flagOf(actor, "treinos") ?? []).includes("montaria")) out.add("montaria");
   return out;
 }
+/** A Familiar: the type marked or written, or the unit chosen when the creature was made. */
+export const isFamiliar = actor => creatureTypes(actor).has("familiar") || (flagOf(actor, "unidade") === "familiar");
 export const hasType = (actor, key) => creatureTypes(actor).has(key);
+
+/** Instinto de Perigo (Busca): what an attack does more because of one's Type or Blood Heritage comes at half (2026-12-21). */
+export const dangerSense = actor => (actor?.items ?? []).some(i => (i.type === "tecnica") && ((i.system?.chave === "busca.instinto-de-perigo") || (plain(i.name) === "instinto de perigo")));
+/** The amount that lands on someone whose Type or Heritage turned `normal` into `strong`. */
+export const easeExtra = (actor, normal, strong) => ((strong > normal) && dangerSense(actor)) ? normal + Math.floor((strong - normal) / 2) : strong;
 
 /** The attribute and Mana bonuses of the types the GM marked. */
 export function typeBonus(actor) {

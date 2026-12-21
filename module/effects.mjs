@@ -502,6 +502,7 @@ export async function applyDamage(actor, amount, ctx = {}) {
 
   // Barreira first, then the Energia Vital; Gaia keeps the character standing, Graça brings it back
   const sys = actor.system;
+  const had = sys.energia.value;
   const fromBarrier = ctx.ignoreBarrier ? 0 : Math.min(sys.barreira.value, dmg);
   let energia = sys.energia.value - (dmg - fromBarrier);
   if ((energia <= 0) && (sys.energia.value > 0 || dmg > 0)) {
@@ -515,8 +516,11 @@ export async function applyDamage(actor, amount, ctx = {}) {
       lines.push(F("GM.Auto.grace", { name: who(actor), n: energia }));
     }
   }
-  await actor.update({ "system.barreira.value": sys.barreira.value - fromBarrier, "system.energia.value": energia });
-  await fire("damaged", actor, dmg, { ...ctx, type, energia, raw: Math.round(amount) + (ctx.bonus ?? 0) });
+  // What keeps someone standing at the last moment (the Fases of a Boss, Milagre, Último Suspiro): may set flags along
+  const last = { flags: {}, dmg, type };
+  if ((energia <= 0) && (sys.energia.value > 0) && (dmg > 0)) energia = await filter("lastBreath", energia, actor, last, lines);
+  await actor.update({ "system.barreira.value": sys.barreira.value - fromBarrier + (last.barrier ?? 0), "system.energia.value": energia, ...last.flags });
+  await fire("damaged", actor, dmg, { ...ctx, type, energia, before: had, raw: Math.round(amount) + (ctx.bonus ?? 0) });
 
   // What damage ends or sets off
   if (dmg > 0) {
@@ -676,7 +680,7 @@ export async function applyBarrier(actor, amount, ctx = {}) {
 /* -------------------------------------------- */
 
 /** Can this actor gain Mana now (Maldição and Desalmado forbid it)? */
-export const canGainMana = actor => !(actor.system.efeitos?.semMana);
+export const canGainMana = actor => !(actor.system.efeitos?.semMana) && !CONFIG.GM?.noManaGain?.(actor);
 
 /** One more point of Mana (up to the maximum), unless something forbids it. */
 export async function gainMana(actor, n = 1) {

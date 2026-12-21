@@ -46,15 +46,17 @@ export async function loadCatalog() {
 }
 
 /**
- * The Mana techniques (Mana Blade, Mana Crush…: techniques since 2026-12-15) in the spell lists of Arcana, Criação,
- * Cósmica and Proibida, once in each, in a color of that list.
+ * The Mana techniques (Mana Blade, Mana Crush…: techniques since 2026-12-15) in the spell list of the arcano each belongs
+ * to (user's rule, 2026-12-21: Lâmina Infernal is of Sol, Lâmina Lasciva and Pomo Corrupto of Ruína).
  */
-const MANA_LISTS = { energia: "ruina", criacao: "terra", cosmica: "estrela", proibida: "proibida" };
 function manaArts(maestrias) {
-  return maestrias.filter(d => (d.type === "tecnica") && d.getFlag(SYSTEM_ID, "magia")).flatMap(doc => Object.entries(MANA_LISTS).map(([disciplina, arcano]) => ({
-    doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina, ranque: doc.system.ranque, arcano, asTechnique: true,
-    tipo: `${game.i18n.localize("TYPES.Item.tecnica")} · ${ARCANOS[arcano]?.label ?? ""}`, custo: doc.system.custo, descricao: doc.system.descricao
-  })));
+  return maestrias.filter(d => (d.type === "tecnica") && d.getFlag(SYSTEM_ID, "magia")).map(doc => {
+    const arcano = doc.getFlag(SYSTEM_ID, "magia").arcano ?? "";
+    return {
+      doc, uuid: doc.uuid, name: doc.name, img: doc.img, disciplina: ARCANOS[arcano]?.disciplina ?? "", ranque: doc.system.ranque, arcano, asTechnique: true,
+      tipo: `${game.i18n.localize("TYPES.Item.tecnica")} · ${ARCANOS[arcano]?.label ?? ""}`, custo: doc.system.custo, descricao: doc.system.descricao
+    };
+  });
 }
 /** Is this item a spell picked for a rank, or a Mana technique picked like one? */
 export const isPickedSpell = item => ((item.type === "magia") || ((item.type === "tecnica") && !!item.getFlag(SYSTEM_ID, "magia")));

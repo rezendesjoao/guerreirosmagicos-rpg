@@ -3,6 +3,7 @@ import { effectStacks } from "./data.mjs";
 import { ATTACK_TARGET_MODS, CHAT_ACTIONS, REACH_MODS, TARGET_RULES, MANEUVER_RUN, SPELL_RUN, EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, beginAction, canGainMana, effectOf, filter, fire, gainMana, ownTurn, report, setStacks, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, squares, tokensOf } from "./grid.mjs";
 import { tidyFormula } from "./formula.mjs";
+import { easeExtra } from "./monstros-data.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -177,7 +178,7 @@ export const actorOfToken = token => {
  * Can this target be aimed at? Invisível (unless the attacker has Visão, or it is an area), Subterrâneo and
  * Submergido (unless the attacker is in the same state), Voador (only reaches longer than 1).
  */
-export function targetBlock(attacker, target, { reach = 1, area = false, weapon = false } = {}) {
+export function targetBlock(attacker, target, { reach = 1, area = false, weapon = false, flying = false } = {}) {
   const a = effectStacks(attacker);
   const t = effectStacks(target);
   const senses = attacker.getFlag?.(SYSTEM_ID, "sentidos") ?? [];
@@ -186,7 +187,7 @@ export function targetBlock(attacker, target, { reach = 1, area = false, weapon 
   if (t.subterraneo && !a.subterraneo) return "subterraneo";
   if (t.submergido && !a.submergido) return "submergido";
   // A Voador reaches another Voador (user's rule, 2026-12-14)
-  if (weapon && t.voador && (reach <= 1) && !a.voador) return "voador";
+  if (weapon && t.voador && (reach <= 1) && !a.voador && !flying) return "voador";
   for (const fn of TARGET_RULES.blocks) {
     try {
       const why = fn(attacker, target, { reach, area, weapon });
@@ -252,8 +253,9 @@ export function attackMods(attacker, target, aTok, tTok, item) {
     out.notes.push(`${ambush ? (t.desavisado ? EFFECTS.desavisado.name : EFFECTS.flanqueado.name) : EFFECTS.invisivel.name} +${bonus}`);
   }
   if (a.bencao && /morto/i.test(target.system.details?.tipo ?? "")) {
-    out.dmg += 3 * a.bencao;
-    out.notes.push(`${EFFECTS.bencao.name} +${3 * a.bencao}`);
+    const n = easeExtra(target, 0, 3 * a.bencao);
+    out.dmg += n;
+    out.notes.push(`${EFFECTS.bencao.name} +${n}`);
   }
   const under = a.subterraneo ? "subterraneo" : (a.submergido ? "submergido" : null);
   if (under && (reachOf(item) <= 2) && !t[under]) {
@@ -287,7 +289,7 @@ export async function rollAttack(item, opts = {}) {
   // Techniques that take one more target in (Perfurar, Flechas Gêmeas)
   const aimed = opts.targets ?? [...game.user.targets].map(t => t.document);
   const targets = actor ? await filter("attackTargets", [...aimed], actor, item, opts) : aimed;
-  const blankMods = { hit: opts.hitMod ?? 0, hitDice: 0, dmg: 0, dice: 0, pen: 0, notes: [...(opts.notes ?? [])], autoHit: !!opts.autoHit, forceCrit: false, maximize: false, half: !!opts.half };
+  const blankMods = { hit: opts.hitMod ?? 0, hitDice: 0, dmg: opts.dmgMod ?? 0, dice: 0, pen: 0, notes: [...(opts.notes ?? [])], autoHit: !!opts.autoHit, forceCrit: false, maximize: false, half: !!opts.half };
   const man = actor ? await filter("attackMods", blankMods, actor, item, opts) : blankMods;
   const acerto = ((actor?.system.acerto ?? 0) + man.hit) ? ` + ${(actor?.system.acerto ?? 0) + man.hit}` : "";
   const formula = resolveFormula(actor, moreDice(sys.acerto || `${testDice()}d6 + Precisão`, man.hitDice)) + acerto + manaTerm(actor);
@@ -300,13 +302,21 @@ export async function rollAttack(item, opts = {}) {
   }
   let crit = critOf(roll, sys.critico);
   if (man.forceCrit && !isCritHit(crit.crit)) crit = { ...crit, crit: "hit", face: crit.faces[0] };
+  // Concentrar, Surto Afiado: two more dice that only say whether it is a critical
+  if (man.critDice && !isCritHit(crit.crit)) {
+    const more = await new Roll(`${man.critDice}d6`).evaluate();
+    const faces = [...crit.faces, ...more.dice[0].results.map(r => r.result)];
+    const face = faces.find(f => faces.filter(x => x === f).length >= Math.max(2, sys.critico));
+    man.notes.push(`+${man.critDice}d (${L("GM.Weapon.critico")}): ${more.dice[0].results.map(r => r.result).join(", ")}`);
+    if (face) crit = { ...crit, crit: "hit", face };
+  }
   const aTok = tokenOfActor(actor);
   const sees = actor ? !!effectStacks(actor).visao : false;
   const results = [];
   for (const tTok of targets) {
     const t = actorOfToken(tTok);
     if (!t) continue;
-    let block = actor ? targetBlock(actor, t, { reach, weapon: true }) : null;
+    let block = actor ? targetBlock(actor, t, { reach, weapon: true, flying: !!opts.hitsFlying }) : null;
     const gap = aTok ? squares(aTok, tTok) : 0;
     const thrown = /arremess[aá]vel/i.test(sys.propriedades ?? "") && (gap <= Math.max(reach, 4));
     if (!block && aTok && (item.type === "arma") && sys.dano && (gap > 0) && !distances.has(gap) && !opts.anyReach && !opts.through?.includes(tTok.uuid) && !thrown) block = "alcance";
@@ -367,18 +377,18 @@ export async function rollAttack(item, opts = {}) {
   const targetLines = results.length ? `<ul class="gm-targets">${results.map(r => r.blocked
     ? `<li class="is-miss">${escape(r.name)}: <strong>${(r.blocked === "alcance") ? L("GM.Auto.outOfReach") : F("GM.Auto.untargetable", { effect: EFFECTS[r.blocked]?.name ?? r.blocked })}</strong></li>`
     : `<li class="${r.hit ? "is-hit" : "is-miss"}">${escape(r.name)} <small>(${L("GM.Derived.defesa")} ${r.defesa}${r.mods.hit ? ` · ${r.total}` : ""}${r.hp ? ` · PEV ${r.hp}` : ""})</small>: <strong>${L(r.hit ? "GM.Roll.hit" : "GM.Roll.miss")}</strong>${r.mods.notes.length ? ` <small class="gm-mods">${escape(r.mods.notes.join(", "))}</small>` : ""}</li>`).join("")}</ul>` : "";
-  const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg * (isCritHit(crit.crit) ? 2 : 1), dice: r.mods.dice * (isCritHit(crit.crit) ? 2 : 1), mult: r.mods.mult ?? 1 }]));
+  const perTarget = Object.fromEntries(hits.map(r => [flagKey(r.uuid), { bonus: r.mods.dmg * (isCritHit(crit.crit) ? 2 : 1), dice: r.mods.dice * (isCritHit(crit.crit) ? 2 : 1), typedDice: (r.mods.typedDice ?? 0) * (isCritHit(crit.crit) ? 2 : 1), mult: r.mods.mult ?? 1 }]));
   const showEffects = !results.length || hits.length;
   let buttons = (sys.dano ? `<button type="button" data-gm-action="damage"><i class="fa-solid fa-burst"></i> ${L(isCritHit(crit.crit) ? "GM.Roll.damageCrit" : "GM.Roll.damage")}</button>` : "")
     + ((!results.length && canGainMana(actor)) ? manaButton() : "")
     + (showEffects ? effectButtons(sys.efeitos) : "")
     + (actor ? await filter("rollButtons", "", actor, "attack", { hits: hits.length }) : "");
-  const reactions = actor ? await filter("attackReactions", "", actor, results, { crit: crit.crit, opportunity, item, opts, total: roll.total }) : "";
+  const reactions = actor ? await filter("attackReactions", "", actor, results, { crit: crit.crit, opportunity, item, opts, total: roll.total, man }) : "";
   if (reactions) buttons += reactions;
   if (man.notes.length) auto.unshift(...man.notes);
   const extra = `<p class="gm-facts">${facts}</p>${targetLines}${gained ? `<p class="gm-gain">${L("GM.Roll.manaAuto")}</p>` : ""}${auto.length ? `<ul class="gm-auto">${auto.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}`;
   const flags = { kind: "attack", actorUuid: actor?.uuid, itemId: item.id, crit: crit.crit, perTarget, opportunity, hitUuids: hits.map(r => r.uuid), manDmg: man.dmg, manDice: man.dice,
-    manPen: man.pen, maximize: man.maximize, half: man.half, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total, attackKind: opts.kind,
+    manPen: man.pen, maximize: man.maximize, half: man.half, ...(man.flags ?? {}), extraDano: opts.extraDano ?? null, scale: opts.scale ?? null, extra: !!opts.extra, technique: opts.technique ?? null, total: roll.total, attackKind: opts.kind,
     checks: results.filter(r => !r.blocked).map(r => ({ uuid: r.uuid, name: r.name, defesa: r.defesa, hitMod: r.mods.hit, dmg: r.mods.dmg, dice: r.mods.dice })) };
   // One blow of a series: what happened goes back to strikeSeries, which writes one card for all of them
   if (opts.collect) {
@@ -443,12 +453,16 @@ export async function rollDamage(item, crit, attack = {}) {
   let dano = wmods.dano;
   if (actor && effectStacks(actor).bencao) dano = blessed(dano);
   if (attack.manDice) dano = moreDice(dano, attack.manDice);
+  // The spell a Mana technique adds to the blow (Gume Espartano, Disparo Celeste…), already in numbers
+  if (attack.extraDano) dano = `${dano} + ${attack.extraDano}`;
   const base = resolveFormula(actor, dano) + (attack.manDmg ? ` + ${attack.manDmg}` : "");
   const doubled = isCritHit(crit);
   const faces = Number(String(dano).match(/d(\d+)/i)?.[1] ?? 6);
   let formula = doubled ? `(${base}) * 2` : base;
   // A broken weapon (forja.mjs) strikes for half
   if (attack.half || wmods.half) formula = `floor((${formula}) / 2)`;
+  // Ventos Gêmeos: each blow at a share of the damage
+  if (attack.scale) formula = `floor((${formula}) * ${attack.scale})`;
   const pen = (actor ? (effectStacks(actor).penetracao ?? 0) : 0) + (attack.manPen ?? 0) + (wmods.pen ?? 0);
   const tags = [...(wmods.tags ?? []), attack.maximize && L("GM.Mastery.maximized"), attack.half && L("GM.Ability.half"), attack.manPen && `${EFFECTS.penetracao.name} +${attack.manPen}`].filter(Boolean);
   return rollApplied(actor, formula, `${F(doubled ? "GM.Roll.damageOfCrit" : "GM.Roll.damageOf", { name: escape(item.name) })}${tags.length ? ` (${tags.join(", ")})` : ""}`, "damage", {
@@ -513,8 +527,7 @@ async function strikeSeries(item, opts = {}) {
         for (const r of targetsHit) {
           const extra = r ? (d.perTarget?.[flagKey(r.uuid)] ?? {}) : {};
           let amount = d.roll.total;
-          if (extra.dice > 0) amount += (await new Roll(`${extra.dice}d${d.ctx?.faces ?? 6}`).evaluate()).total;
-          if (extra.dice < 0) amount = Math.max(0, amount - (await new Roll(`${-extra.dice}d${d.ctx?.faces ?? 6}`).evaluate()).total);
+          amount = await withExtraDice(amount, extra, d.ctx?.faces);
           if (extra.mult && (extra.mult !== 1)) amount = Math.floor(amount * extra.mult);
           pending.push({ uuid: r?.uuid ?? null, name: r?.name ?? "", amount, bonus: extra.bonus ?? 0, ctx: d.ctx ?? {}, strike: i });
         }
@@ -809,6 +822,16 @@ export function receivers() {
   return tokens.filter(t => actorOfToken(t)?.type === "character");
 }
 
+/** The dice a target adds to a blow or takes from it; the ones there for its Type or Heritage count half with Instinto de Perigo. */
+async function withExtraDice(amount, extra, faces = 6) {
+  const sum = async n => (await new Roll(`${n}d${faces}`).evaluate()).total;
+  const n = extra.dice ?? 0;
+  if (n < 0) return Math.max(0, amount - await sum(-n));
+  const typed = Math.min(extra.typedDice ?? 0, n);
+  if (typed) amount += Math.floor((await sum(typed)) / 2);
+  return (n > typed) ? amount + await sum(n - typed) : amount;
+}
+
 /** Apply a damage / healing / barrier card to the receivers, with what each one adds or resists. */
 async function applyCard(message, action) {
   const data = message.flags[SYSTEM_ID];
@@ -845,8 +868,7 @@ async function applyCard(message, action) {
     if (action === "applyDamage") {
       const extra = extraOf ?? {};
       let amount = total;
-      if (extra.dice > 0) amount += (await new Roll(`${extra.dice}d${ctx.faces ?? 6}`).evaluate()).total;
-      if (extra.dice < 0) amount = Math.max(0, amount - (await new Roll(`${-extra.dice}d${ctx.faces ?? 6}`).evaluate()).total);
+      amount = await withExtraDice(amount, extra, ctx.faces);
       if (extra.mult && (extra.mult !== 1)) amount = Math.floor(amount * extra.mult);
       const r = await applyDamage(target, amount, { ...ctx, bonus: extra.bonus ?? 0, token });
       if (!r.relayed) ui.notifications.info(F("GM.Apply.damaged", { name: token.name, n: r.damage, b: r.fromBarrier }));

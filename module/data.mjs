@@ -1,6 +1,6 @@
 import { pointState } from "./criacao/rules.mjs";
 import { ARCANOS, ATTRIBUTES, DERIVED, DISCIPLINE_NAMES, FRUITS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, MOVEMENT, PHYSICAL, POOLS, SHEET_RANKS, SHEET_RANK_ORDER, SIZES, SYSTEM_ID, WEAPON_CATEGORIES, rankForPoints } from "./config.mjs";
-import { typeBonus } from "./monstros-data.mjs";
+import { CREATURE_TYPES, markedTypes, typeBonus } from "./monstros-data.mjs";
 
 const { fields } = foundry.data;
 const { NumberField, StringField, HTMLField, SchemaField, ArrayField, BooleanField } = fields;
@@ -38,7 +38,10 @@ export function effectMods(actor) {
   const mods = {};
   const add = (k, v) => { if (v) mods[k] = (mods[k] ?? 0) + v; };
   const table = CONFIG.GM?.EFFECTS ?? {};
+  // An Elite or Boss of the Bestiário has the bonuses in its own numbers already (superiores.mjs `prontos`)
+  const ready = new Set((actor?.effects ?? []).filter(e => !e.disabled && e.flags?.guerreirosmagicos?.prontos).flatMap(e => [...(e.statuses ?? [])]));
   for (const [id, n] of Object.entries(effectStacks(actor))) {
+    if (ready.has(id)) continue;
     const capped = Math.min(n, table[id]?.cap ?? 10);
     for (const [key, per] of Object.entries(table[id]?.mods ?? {})) {
       if (key.endsWith("Por2")) add(key.slice(0, -4), per * Math.floor(capped / 2));
@@ -48,6 +51,9 @@ export function effectMods(actor) {
   }
   // Postura Defensiva: +2 Defesa until the next action
   if (actor?.getFlag?.("guerreirosmagicos", "postura")) add("defesa", 2);
+  // Mana Blade: Bruma Escaldante: +2 Defesa until the end of the round
+  const mist = actor?.getFlag?.("guerreirosmagicos", "bruma");
+  if (mist && (mist === (game.combat?.started ? `${game.combat.id}.${game.combat.round}` : "free"))) add("defesa", 2);
   // Emanação Titânica: +10 Energia Vital while it lasts
   if (actor?.getFlag?.("guerreirosmagicos", "emanacao")) add("energia", 10);
   // The stone of Petrificação: no action and +20 Redução de Dano
@@ -114,6 +120,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         peso: text(),
         legado: text(),
         divindade: text(),
+        divindade2: text(),
         tamanho: new StringField({ required: true, blank: false, initial: "medio", choices: SIZES }),
         casa: text(),
         tipo: text()
@@ -173,6 +180,10 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
     for (const [k, n] of Object.entries(typeBonus(actor))) bonus[k] = (bonus[k] ?? 0) + n;
     const mods = effectMods(actor);
     this.efeitos = mods;
+    // The Tipo mirrors the Blood Heritage while the sheet has no other one written or marked (user's rule, 2026-12-21)
+    const marked = markedTypes(actor) ?? [];
+    this.tipoHeranca = marked.length ? marked.map(k => CREATURE_TYPES[k].name).join(" · ") : (actor?.items.find(i => i.type === "heranca")?.name ?? tipo?.system.heranca ?? "");
+    this.tipoAtual = this.details.tipo.trim() || this.tipoHeranca;
 
     // Attributes: what was distributed, plus the heritage and the effects
     this.atributos = {};
@@ -203,7 +214,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
 
     // Pools: Energia Vital, Mana (it may go negative after a magical accident), Barreira (at most half the Energia)
     this.energia.max = POOLS.energiaBase + (value("resiliencia") * POOLS.energiaPorResiliencia) + (bonus.energia ?? 0) + (mods.energia ?? 0) + this.energia.bonus + (byRank ? rankInfo.pev : 0);
-    this.mana.max = Math.max(0, value("sabedoria") * POOLS.manaPorSabedoria + (bonus.mana ?? 0) + this.mana.bonus);
+    // Elite +50%, Boss +100%
+    if (mods.energiaPct) this.energia.max = Math.floor(this.energia.max * (1 + (mods.energiaPct / 100)));
+    this.mana.max = Math.max(0, value("sabedoria") * POOLS.manaPorSabedoria + (bonus.mana ?? 0) + (mods.mana ?? 0) + this.mana.bonus);
     this.barreira.max = Math.floor(this.energia.max / 2);
     this.manaBonus = Math.max(0, Math.floor(this.mana.value / MANA_STEP));
     this.deslocamento.value = Math.max(0, (tipo?.system.deslocamento || this.deslocamento.base) + (mods.deslocamento ?? 0));

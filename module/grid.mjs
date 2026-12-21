@@ -88,7 +88,8 @@ export function difficultAt(point, scene = canvas?.scene) {
   const pc = Math.floor(point.x / gs);
   const pr = Math.floor(point.y / gs);
   for (const z of scene?.getFlag?.(SYSTEM_ID, "zones") ?? []) {
-    if (z.difficult && (pc >= z.rect.c0) && (pc < z.rect.c0 + z.rect.w) && (pr >= z.rect.r0) && (pr < z.rect.r0 + z.rect.h)) return "terra";
+    if (!z.difficult) continue;
+    if (z.cells ? z.cells.some(c => (c.c === pc) && (c.r === pr)) : ((pc >= z.rect.c0) && (pc < z.rect.c0 + z.rect.w) && (pr >= z.rect.r0) && (pr < z.rect.r0 + z.rect.h))) return "terra";
   }
   for (const region of scene?.regions ?? []) {
     const cost = region.behaviors?.find(b => (b.type === "modifyMovementCost") && !b.disabled);

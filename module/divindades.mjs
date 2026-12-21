@@ -90,8 +90,16 @@ export function deityKey(name) {
   if (!p) return null;
   if (/lehari[nm]/.test(p)) return "leharim";
   if (/belial/.test(p)) return "belialluin";
+  if (/okag[ei]/.test(p)) return "okagi";
   return Object.keys(DEITIES).find(k => p.includes(k) || p === plain(DEITIES[k].name)) ?? null;
 }
+
+/** The deities of a sheet, one or two (user's rule, 2026-12-21): the names as written, and their keys. */
+/** What was written in one field, split when it names more than one deity ("Gloandi e Okagi", "Benelavera / Mordecai"). */
+export const splitDeities = text => String(text ?? "").replace(/^\s*trindade\s*\((.*)\)\s*$/i, "$1").split(/\s*[/,;&+]\s*|\s+e\s+/i).map(s => s.trim()).filter(s => s && !/^(nenhum[ae]?|—|-)$/i.test(s));
+export const deityNames = actor => ["divindade", "divindade2"].flatMap(k => splitDeities(actor?.system?.details?.[k]))
+  .map(n => DEITIES[deityKey(n)]?.name ?? n).filter((n, i, all) => all.indexOf(n) === i);
+export const deityKeys = actor => deityNames(actor).map(deityKey).filter(Boolean);
 
 /* -------------------------------------------- */
 /*  The runes                                   */
@@ -169,19 +177,23 @@ export const refillSand = () => (game.user.isGM ? setPool({ value: sandPool().ma
 export async function spendSand(actor) {
   const pool = sandPool();
   if (pool.value <= 0) return ui.notifications.warn(L("GM.Areia.empty"));
-  const key = deityKey(actor?.system?.details?.divindade);
+  // With two deities, the sheet says whose miracle it is
+  const keys = deityKeys(actor);
+  const key = keys[0] ?? null;
+  const pick = (keys.length > 1) ? `<div class="form-group"><label>${L("GM.Details.divindade")}</label><select name="god">${keys.map(k => `<option value="${k}">${esc(DEITIES[k].name)}</option>`).join("")}</select></div>` : "";
   const content = `<div class="form-group"><label>${L("GM.Areia.howMany")}</label><input type="number" name="n" value="1" min="1" max="${pool.value}" autofocus></div>
+    ${pick}
     <div class="form-group"><label>${L("GM.Areia.why")}</label><input type="text" name="why" placeholder="${esc(L("GM.Areia.whyHint"))}"></div>
     <p class="hint">${F("GM.Areia.left", { n: pool.value, max: pool.max })}${key ? "" : ` ${L("GM.Areia.noDeity")}`}</p>`;
   const data = await foundry.applications.api.DialogV2.prompt({ classes: ["guerreirosmagicos", "gm-dialog"],
     window: { title: L("GM.Areia.spend"), icon: "fa-solid fa-hourglass-half" }, content,
-    ok: { label: L("GM.Areia.spend"), callback: (event, button) => ({ n: Number(button.form.elements.n.value) || 1, why: button.form.elements.why.value }) },
+    ok: { label: L("GM.Areia.spend"), callback: (event, button) => ({ n: Number(button.form.elements.n.value) || 1, why: button.form.elements.why.value, god: button.form.elements.god?.value ?? key }) },
     rejectClose: false
   }).catch(() => null);
   if (!data) return null;
   const n = Math.max(1, Math.min(pool.value, Math.floor(data.n)));
   const token = actor ? (canvas.tokens?.controlled.find(t => t.actor === actor) ?? actor.getActiveTokens()[0]) : null;
-  return gmOp("spendSand", { actorUuid: actor?.uuid ?? null, tokenUuid: token?.document?.uuid ?? null, n, why: String(data.why ?? "").slice(0, 200), key });
+  return gmOp("spendSand", { actorUuid: actor?.uuid ?? null, tokenUuid: token?.document?.uuid ?? null, n, why: String(data.why ?? "").slice(0, 200), key: data.god ?? null });
 }
 
 /** The GM's side: take it from the pool, tell the chat, show the miracle everywhere. */

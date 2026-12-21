@@ -12,7 +12,7 @@
 import { SYSTEM_ID } from "./config.mjs";
 import { effectStacks } from "./data.mjs";
 import { EFFECTS, applyDamage, applyEffect, applyHealing, gainMana, onTrigger, report, setStacks, write } from "./effects.mjs";
-import { squares } from "./grid.mjs";
+import { adjacent, allies, squares } from "./grid.mjs";
 import { actorOfToken, attributeValue, resolveFormula, rollTest, tokenOfActor } from "./rolls.mjs";
 import { spendTurnAction } from "./combat.mjs";
 import { logItem } from "./criacao/lock.mjs";
@@ -418,12 +418,45 @@ async function neutralize(actor) {
   return H.card(actor, "alquimia.neutralizacao", lines);
 }
 
+/** Suspensão Volátil on the allies: one coating of the inventory, spent, on a weapon of each ally beside the user. */
+async function coatAllies(actor, tok, stock) {
+  const key = "alquimia.suspensao-volatil";
+  const title = H.nameOf(actor, key);
+  const armed = sceneTokens().filter(t => allies(tok, t) && adjacent(tok, t)).map(t => {
+    const a = tokActor(t);
+    const arms = (a?.items ?? []).filter(i => (i.type === "arma") && i.system.dano && !i.getFlag(SYSTEM_ID, "quebrada") && !i.getFlag(SYSTEM_ID, "desarmado"));
+    const held = arms.filter(i => (a.getFlag(SYSTEM_ID, "emMaos") ?? []).includes(i.id));
+    return { t, a, arms: held.length ? held : arms };
+  }).filter(x => x.arms.length);
+  if (!armed.length) return ui.notifications.warn(T("alc.volatileNobody"));
+  const id = (stock.length === 1) ? stock[0].id : await pickFrom(title, T("alc.which"), stock.map(i => ({ value: i.id, label: `${i.name} ×${i.system.quantidade ?? 1}` })));
+  const item = actor.items.get(id);
+  const recipe = item?.getFlag(SYSTEM_ID, "alquimia")?.recipe;
+  if (!COATINGS[recipe] || !(await spendTurnAction(actor, "padrao", title)) || !(await H.pay(actor, key))) return null;
+  await spendProduct(item);
+  const lines = [];
+  for (const { t, a, arms } of armed) {
+    const pick = (arms.length === 1) ? arms[0].id : await pickFrom(`${title} — ${t.name}`, T("alc.whichWeapon"), arms.map(w => ({ value: w.id, label: w.name })));
+    const weapon = a.items.get(pick) ?? arms[0];
+    await write(weapon, { [`flags.${SYSTEM_ID}.revestimento`]: { recipe, left: COAT_HITS } });
+    lines.push(`${escape(t.name)}: ${T("alc.coatOn", { weapon: escape(weapon.name), name: escape(COATINGS[recipe].label), n: COAT_HITS })}`);
+  }
+  return H.card(actor, key, lines);
+}
+
 /** Suspensão Volátil: 1 PEV, a cloud 3×3 around the user with a coating's effect on the foes; the user gets 2 Véu. */
 async function volatile(actor) {
   const tok = myTok(actor);
   if (!tok) return ui.notifications.warn(T("noToken"));
+  // Or a coating of the inventory, spent, on the weapons of the allies beside the user (user's rule, 2026-12-21)
+  const stock = productsOf(actor, "revestimento");
+  if (stock.length) {
+    const how = await choose(H.nameOf(actor, "alquimia.suspensao-volatil"), [{ value: "nuvem", label: T("alc.volatileCloud") }, { value: "aliados", label: T("alc.volatileAllies") }]);
+    if (!how) return null;
+    if (how === "aliados") return coatAllies(actor, tok, stock);
+  }
   const k = await choose(H.nameOf(actor, "alquimia.suspensao-volatil"), Object.entries(COATINGS).map(([key, c]) => ({ value: key, label: c.label })));
-  if (!k || !(await H.pay(actor, "alquimia.suspensao-volatil"))) return null;
+  if (!k || !(await spendTurnAction(actor, "padrao", H.nameOf(actor, "alquimia.suspensao-volatil"))) || !(await H.pay(actor, "alquimia.suspensao-volatil"))) return null;
   const c = COATINGS[k];
   const lines = [];
   for (const t of sceneTokens().filter(x => covers(x, cellsOfRect(boxAround(tok, 3))) && hostile(tok, x))) {

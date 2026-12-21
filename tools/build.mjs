@@ -12,6 +12,7 @@ import crypto from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { CREATURE_TYPES } from "../module/monstros-data.mjs";
 import { tarotFaceHTML } from "../module/taros-arte.mjs";
+import { ABILITY_TEXTS, READY_ON_SHEET, abilityKey } from "../module/habilidades-data.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = path.join(ROOT, "src", "data");
@@ -242,7 +243,7 @@ const exists = p => !fs.existsSync(FOUNDRY_PUBLIC) || fs.existsSync(path.join(FO
 // Spells: a folder per Maestria discipline, a folder per Arcano inside it
 // In the order spells are always listed (user's request, 2026-12-10)
 const ARCANOS = {
-  ruina: ["Arcana", "Energia"], cura: ["Cura", "Energia"], protecao: ["Proteção", "Energia"], sol: ["Sol", "Cósmica"],
+  ruina: ["Ruína", "Energia"], cura: ["Cura", "Energia"], protecao: ["Proteção", "Energia"], sol: ["Sol", "Cósmica"],
   ceu: ["Céu", "Criação"], terra: ["Terra", "Criação"], agua: ["Água", "Criação"], lua: ["Lua", "Cósmica"],
   estrela: ["Estrela", "Cósmica"], proibida: ["Proibida", "Proibida"]
 };
@@ -516,9 +517,86 @@ const CREATURE_ICONS = {
   "Morto-Vivo": "icons/magic/death/skull-energy-light-purple.webp", "Goblinóides": "icons/creatures/mammals/rodent-rat-green.webp", "Daemon": "icons/magic/unholy/silhouette-light-fire-blue.webp"
 };
 const TECH_KIND_ICON = { passiva: "icons/magic/life/heart-cross-blue.webp", reacao: "icons/magic/defensive/shield-barrier-glowing-blue.webp" };
+// The abilities of the sheets (user's request, 2026-12-21): each one a technique with the key "criatura.<key>" that
+// module/habilidades.mjs makes work, on the sheet and in the compendium Maestrias (folder "Habilidades de Fichas"), to go
+// on any other sheet. A special attack named in the table of abilities is a technique that carries its weapon.
+const HAB_ICONS = { passiva: "icons/magic/life/heart-cross-blue.webp", reacao: "icons/magic/defensive/shield-barrier-glowing-blue.webp", ataque: "icons/skills/melee/strike-sword-steel-yellow.webp", tecnica: "icons/magic/light/explosion-star-glow-blue.webp" };
+const habText = html => plainText(html).replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+/** The rows of the tables "Habilidades" and "Passivas" of a sheet: [{ name, text, passive }]. */
+function abilityRows(html) {
+  const out = [];
+  for (const m of String(html ?? "").matchAll(/<h3>(Habilidades|Passivas)<\/h3>\s*<table>([\s\S]*?)<\/table>/g)) {
+    for (const r of m[2].matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+      const [name, text] = [...r[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(c => habText(c[1]));
+      if (name && text) out.push({ name, text, passive: m[1] === "Passivas" });
+    }
+  }
+  return out;
+}
+/** The items of a sheet with its abilities as they work: keys, texts, the numbers already in it, the special attacks. */
+function withAbilities(c) {
+  const items = c.items.map(i => {
+    if (i.ref || (i.type !== "tecnica") || (i.system.chave && !i.system.chave.startsWith("criatura.")) || i.system.disciplina) return i;
+    const key = abilityKey(i.name);
+    return { ...i, hab: { ...(READY_ON_SHEET.includes(key) ? { prontos: true } : {}) }, system: { ...i.system, chave: `criatura.${key}`, descricao: i.system.descricao || ABILITY_TEXTS[i.name] || "" } };
+  });
+  const has = name => items.some(i => (i.type === "tecnica") && (abilityKey(i.name) === abilityKey(name)));
+  for (const row of abilityRows(c.system.biografia?.historia)) {
+    const arma = items.find(i => (i.type === "arma") && (slug(i.name) === slug(row.name)));
+    if (!arma || has(row.name) || /b[aá]sico/i.test(row.name)) continue;
+    items.push({ type: "tecnica", name: arma.name, hab: row.passive ? {} : { ataque: { name: arma.name, system: arma.system } },
+      system: { disciplina: "", chave: `criatura.${abilityKey(arma.name)}`, ranque: "", tipo: row.passive ? "passiva" : "tecnica", custo: 0, recurso: "", notas: "", descricao: row.passive ? row.text : (arma.system.descricao || row.text) } });
+  }
+  return { ...c, items };
+}
+/** Two deities in one field go to the two of the sheet. */
+function twoDeities(system) {
+  const list = String(system.details?.divindade ?? "").split(/\s*\/\s*|\s+e\s+/).map(s => s.trim()).filter(s => s && !/^nenhum/i.test(s));
+  if ((list.length > 2) || /trindade/i.test(system.details?.divindade ?? "")) return system;
+  return { ...system, details: { ...system.details, divindade: list[0] ?? "", divindade2: list[1] ?? "" } };
+}
+{
+  const kinds = [["passiva", "Passivas"], ["tecnica", "Habilidades"], ["ataque", "Ataques Especiais"]];
+  const root = techFolder("d:habilidades", "Habilidades de Fichas", null, 99500);
+  const folderOf = Object.fromEntries(kinds.map(([k, label], i) => [k, techFolder(`hab:${k}`, label, root, (i + 1) * 100)]));
+  // One of each: the same name with another text keeps both (the fuller one when a text only repeats part of the other)
+  const all = new Map();
+  for (const c of [...read("bestiario.json").criaturas, ...read("fichas.json"), ...read("fichas-tf.json")].map(withAbilities)) {
+    for (const i of c.items) {
+      if (!i.hab || !i.system.descricao || /compêndio não tem o texto/.test(i.system.descricao)) continue;
+      const key = abilityKey(i.name);
+      const bare = slug(i.system.descricao.replace(/^Nota:\s*/, ""));
+      const list = all.get(key) ?? all.set(key, []).get(key);
+      const twin = list.find(x => x.bare.includes(bare) || bare.includes(x.bare));
+      if (!twin) list.push({ i, bare, who: c.name });
+      else if (bare.length > twin.bare.length) Object.assign(twin, { i, bare, who: c.name });
+    }
+  }
+  let sort = 0;
+  for (const [key, list] of [...all].sort((a, b) => a[0].localeCompare(b[0]))) {
+    for (const [n, { i, who }] of list.entries()) {
+      const kindOf = i.hab.ataque ? "ataque" : (i.system.tipo === "passiva" ? "passiva" : "tecnica");
+      const name = i.name.replace(/^\s*[Úú]nic[ao]\s*:?\s+/, "").replace(/\s+Esp$/, "");
+      const same = list.some((x, k) => (k !== n) && (slug(x.i.name) === slug(i.name)));
+      const tid = id(`tecnica:habilidade:${key}:${n}`);
+      maestriaDocs.push({
+        _id: tid, _key: `!items!${tid}`, name: same ? `${name} (${who})` : name, type: "tecnica", img: HAB_ICONS[kindOf], folder: folderOf[kindOf], sort: (sort += 10),
+        system: i.system, effects: [], flags: { guerreirosmagicos: { habilidade: name, ...(i.hab.ataque ? { ataque: i.hab.ataque } : {}) } }
+      });
+    }
+  }
+}
+/** The Elite or Boss effect of a creature of the Bestiário whose numbers have it already (module/superiores.mjs). */
+function superiorEffect(aid, c) {
+  const which = /boss/i.test(`${c.system.details.tipo} ${c.criatura.ranque}`) ? "boss" : (/elite/i.test(`${c.system.details.tipo} ${c.criatura.ranque}`) ? "elite" : null);
+  if (!which) return [];
+  const e = efeitos.efeitos.find(x => x.id === which);
+  const eid = id(`efeito:${aid}:${which}`);
+  return [{ _id: eid, _key: `!actors.effects!${aid}.${eid}`, name: e.name, img: e.icon, type: "base", statuses: [which], description: e.html, disabled: false, transfer: false, flags: { guerreirosmagicos: { stacks: 1, prontos: true } } }];
+}
 /** The items of a sheet read from Roll20: a { ref } becomes the compendium's own item, the rest goes in as read. */
 function actorItems(aid, c, key, weaponIcon) {
-  return c.items.map((i, k) => {
+  return withAbilities(c).items.map((i, k) => {
     const from = i.ref && compendium.get(`${i.ref.type}:${i.ref.name}`);
     if (i.ref && !from) { console.warn(`! ${c.name}: ${i.ref.name} não está no compêndio`); return null; }
     const iid = id(`${key}:${aid}:${i.ref?.name ?? i.name}:${k}`);
@@ -527,7 +605,7 @@ function actorItems(aid, c, key, weaponIcon) {
       name: i.name, system: i.system,
       img: i.img ? i.img : type === "objeto" ? "icons/containers/bags/pack-leather-white-tan.webp" : type === "arma" ? weaponIcon : (type === "magia" ? spellIcon(i.name, i.system) : (TECH_KIND_ICON[i.system.tipo] ?? "icons/magic/light/explosion-star-glow-blue.webp"))
     };
-    return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: {} };
+    return { _id: iid, _key: `!actors.items!${aid}.${iid}`, type, ...base, sort: k * 10, effects: [], folder: null, flags: (i.hab && Object.keys(i.hab).length) ? { guerreirosmagicos: i.hab } : {} };
   }).filter(Boolean);
 }
 const bestiario = read("bestiario.json");
@@ -554,7 +632,7 @@ for (const c of bestiario.criaturas) {
   const img = localImage(c.img) || ((core && exists(core)) ? core : "icons/svg/mystery-man.svg");
   const items = actorItems(aid, c, "criatura", "icons/creatures/claws/claw-curved-jagged-gray.webp");
   bestiarioDocs.push({
-    _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: [],
+    _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: folderId, sort: 0, system: c.system, items, effects: superiorEffect(aid, c),
     prototypeToken: { name: c.name, actorLink: false, disposition: -1, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: tokenImage(img), fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: { criatura: c.criatura } }
   });
@@ -576,7 +654,7 @@ for (const c of read("fichas.json")) {
   const img = localImage(PORTRAITS[c.name]) || "icons/svg/mystery-man.svg";
   personagemDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: id(`folder:personagens:${c.pasta[0]}`), sort: 0,
-    system: c.system, items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
+    system: twoDeities(c.system), items: actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
     prototypeToken: { name: c.name, actorLink: true, disposition: 0, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: tokenImage(img), fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: { npc: c.npc } }
   });
@@ -609,7 +687,7 @@ read("fichas-tf.json").forEach((c, n) => {
   const img = localImage(PORTRAITS[c.name]) || (c.inventario ? "icons/containers/chest/chest-reinforced-steel-brown.webp" : "icons/svg/mystery-man.svg");
   personagemDocs.push({
     _id: aid, _key: `!actors!${aid}`, name: c.name, type: "character", img, folder: tfFolder(c.pasta), sort: (n + 1) * 100,
-    system: c.system, items: c.jogador ? actorItems(aid, c, "personagem", NPC_WEAPON).map(chosenSpell) : actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
+    system: twoDeities(c.system), items: c.jogador ? actorItems(aid, c, "personagem", NPC_WEAPON).map(chosenSpell) : actorItems(aid, c, "personagem", NPC_WEAPON), effects: [],
     prototypeToken: { name: c.name, actorLink: true, disposition: c.jogador ? 1 : 0, displayName: 50, displayBars: 40, bar1: { attribute: "energia" }, bar2: { attribute: "mana" }, texture: { src: tokenImage(img), fit: "cover" }, ring: { enabled: true } },
     flags: { guerreirosmagicos: c.jogador
       ? { criacao: { versao: "roll20", quando: 0, quem: "Roll20 (Jogadores TF)" }, criacaoBase: { physical: 7, mental: 7, free: 7, max: 7 }, historico: [{ t: Date.UTC(2026, 11, 10), user: "Roll20", k: "criacao", text: "Ficha importada do Roll20 (Jogadores TF)" }] }
@@ -681,7 +759,7 @@ materiais.materiais.forEach((m, k) => {
 const GRIMOIRE_PRICE = { E: 200, D: 500, C: 1000, B: 2000, A: 4000, S: 8000 };
 const grimorioDocs = [];
 const grimFolders = new Map();
-for (const m of read("magias.json")) {
+for (const m of read("magias.json").filter(m => !m.tecnica)) {
   const [arc] = ARCANOS[m.arcano] ?? ["Sem Arcano"];
   if (!grimFolders.has(arc)) {
     const fid = id(`folder:grimorios:${arc}`);

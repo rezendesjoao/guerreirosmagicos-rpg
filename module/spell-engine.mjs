@@ -16,6 +16,7 @@ import { effectStacks } from "./data.mjs";
 import { EFFECTS, applyBarrier, applyDamage, applyEffect, applyHealing, gmOp, push, registerGMOp, report, setStacks, spendMana, write } from "./effects.mjs";
 import { actorOfToken, attributeValue, isCritHit, moreDice, reachOf, resolveFormula, targetBlock, tokenOfActor } from "./rolls.mjs";
 import { allies, cellsOf, foes, pushAway, squares, tokensOf } from "./grid.mjs";
+import { dangerSense, easeExtra } from "./monstros-data.mjs";
 
 export const L = key => game.i18n.localize(key);
 export const F = (key, data) => game.i18n.format(key, data);
@@ -58,8 +59,8 @@ export const kind = {
   flying: a => !!has(a, "voador") || /voador/.test(typeText(a)),
   fearless: a => /destemid|imune a medo|construto|sem medo/.test(typeText(a)),
   /** Elite, Boss or above. */
-  elite: a => /elite|boss|chefe|lendari/.test(typeText(a)),
-  boss: a => /boss|chefe|lendari/.test(typeText(a)),
+  elite: a => !!has(a, "elite") || !!has(a, "boss") || /elite|boss|chefe|lendari/.test(typeText(a)),
+  boss: a => !!has(a, "boss") || /boss|chefe|lendari/.test(typeText(a)),
   /** A summoned object (stalagmite, wall, pyramid, totem). */
   object: a => !!a?.getFlag?.(SYSTEM_ID, "summon")?.object || ["cimelio", "mimico"].includes(a?.getFlag?.(SYSTEM_ID, "unidade"))
 };
@@ -126,6 +127,51 @@ export function coneCells(from, dir, widths) {
     for (let k = -half; k <= half; k++) cells.push({ c: cx + (dir.dy ? k : 0), r: cy + (dir.dx ? k : 0) });
   });
   return cells;
+}
+/** A cone leaving the edge of a token (of any size) toward a cell. */
+export function coneFrom(tok, cell, widths) {
+  const A = cellsOf(tok);
+  const cx = Math.floor((A.c0 + A.c1) / 2), cy = Math.floor((A.r0 + A.r1) / 2);
+  const dir = dirTo({ c: cx, r: cy }, cell);
+  const from = { c: dir.dx > 0 ? A.c1 : (dir.dx < 0 ? A.c0 : cx), r: dir.dy > 0 ? A.r1 : (dir.dy < 0 ? A.r0 : cy) };
+  return coneCells(from, dir, widths);
+}
+/** A cross: the token standing on a cell (or the cell alone) and every square beside it (diagonals are not adjacent). */
+export function crossCells(cell) {
+  const tok = sceneTokens().find(t => !t.hidden && covers(t, [cell]));
+  const A = tok ? cellsOf(tok) : { c0: cell.c, c1: cell.c, r0: cell.r, r1: cell.r };
+  const out = [];
+  for (let c = A.c0 - 1; c <= A.c1 + 1; c++) for (let r = A.r0 - 1; r <= A.r1 + 1; r++) {
+    if (((c >= A.c0) && (c <= A.c1)) || ((r >= A.r0) && (r <= A.r1))) out.push({ c, r });
+  }
+  return out;
+}
+/** The rectangle around a list of cells. */
+export function boundsOf(cells) {
+  const cs = cells.map(x => x.c), rs = cells.map(x => x.r);
+  const c0 = Math.min(...cs), r0 = Math.min(...rs);
+  return { c0, r0, w: Math.max(...cs) - c0 + 1, h: Math.max(...rs) - r0 + 1 };
+}
+/** The outline of a list of joined cells (no holes): the corners in order, as [c, r] grid points. */
+export function outlineOf(cells) {
+  const inside = new Set(cells.map(x => `${x.c},${x.r}`));
+  const next = new Map();
+  for (const { c, r } of cells) {
+    if (!inside.has(`${c},${r - 1}`)) next.set(`${c},${r}`, [c + 1, r]);
+    if (!inside.has(`${c + 1},${r}`)) next.set(`${c + 1},${r}`, [c + 1, r + 1]);
+    if (!inside.has(`${c},${r + 1}`)) next.set(`${c + 1},${r + 1}`, [c, r + 1]);
+    if (!inside.has(`${c - 1},${r}`)) next.set(`${c},${r + 1}`, [c, r]);
+  }
+  const first = next.keys().next().value;
+  const out = [];
+  let at = first;
+  while (at && next.has(at)) {
+    out.push(at.split(",").map(Number));
+    const to = next.get(at).join(",");
+    next.delete(at);
+    at = to;
+  }
+  return out;
 }
 /** A straight line of cells from (not including) a cell. */
 export const lineCells = (from, dir, len) => Array.from({ length: len }, (_, i) => ({ c: from.c + (dir.dx * (i + 1)), r: from.r + (dir.dy * (i + 1)) }));
@@ -270,9 +316,10 @@ export function pickCell(hint) {
 /**
  * Place an area by hand (user's request, 2026-12-14): its shape follows the mouse over the grid, in the color of the
  * arcano (red past the reach); a left click sets it, a right click or Esc gives up. `rectOf(cell)` → { c0, r0, w, h }
- * around the cell under the mouse. Resolves { cell, rect } or null.
+ * around the cell under the mouse; `cellsOf(cell)` → [{ c, r }] for the areas that are not a rectangle (a cross, a cone).
+ * Whoever stands in it becomes targeted. Resolves { cell, rect, cells } or null.
  */
-export function pickArea({ rectOf = cell => ({ c0: cell.c, r0: cell.r, w: 1, h: 1 }), hint = "", color = "#7b5cff", from = null, range = null } = {}) {
+export function pickArea({ rectOf = cell => ({ c0: cell.c, r0: cell.r, w: 1, h: 1 }), cellsOf: shapeOf = null, hint = "", color = "#7b5cff", from = null, range = null } = {}) {
   if (!canvas?.ready) return Promise.resolve(null);
   if (hint) ui.notifications.info(hint);
   const s = size();
@@ -285,9 +332,14 @@ export function pickArea({ rectOf = cell => ({ c0: cell.c, r0: cell.r, w: 1, h: 
   const draw = () => {
     g.clear();
     if (!cell) return;
-    const r = rectOf(cell);
     const tint = tooFar(cell) ? 0xd02030 : base;
-    g.lineStyle(3, tint, 0.95).beginFill(tint, 0.28).drawRect(r.c0 * s, r.r0 * s, r.w * s, r.h * s).endFill();
+    g.lineStyle(3, tint, 0.95).beginFill(tint, 0.28);
+    if (shapeOf) g.drawPolygon(outlineOf(shapeOf(cell)).flatMap(([c, r]) => [c * s, r * s]));
+    else {
+      const r = rectOf(cell);
+      g.drawRect(r.c0 * s, r.r0 * s, r.w * s, r.h * s);
+    }
+    g.endFill();
     g.lineStyle(2, 0xffffff, 0.8).drawRect((cell.c * s) + (s * 0.35), (cell.r * s) + (s * 0.35), s * 0.3, s * 0.3);
   };
   return new Promise(resolve => {
@@ -307,7 +359,9 @@ export function pickArea({ rectOf = cell => ({ c0: cell.c, r0: cell.r, w: 1, h: 
       if (ev.button === 2) return done(null);
       move(ev);
       if (tooFar(cell)) return ui.notifications.warn(game.i18n.format("GM.Spell.cellTooFar", { n: range }));
-      done({ cell, rect: rectOf(cell) });
+      const cells = shapeOf ? shapeOf(cell) : rectCells(rectOf(cell));
+      if (shapeOf) canvas.tokens?.setTargets?.(tokensOn(cells, t => !t.hidden && (t !== from)).map(t => t.id));
+      done({ cell, cells, rect: shapeOf ? boundsOf(cells) : rectOf(cell) });
     };
     const key = ev => { if (ev.key === "Escape") done(null); };
     canvas.stage.on("pointermove", move);
@@ -517,6 +571,20 @@ export class Cast {
     return roll.total;
   }
 
+  /**
+   * The damage of a spell that hurts a Type or Heritage more: `strong` and `normal` are { formula, label }. Instinto de
+   * Perigo halves what comes on top of the normal roll. `cache` shares the rolls between the targets of an area.
+   */
+  async typed(tok, strong, normal, cache = {}) {
+    cache.strong ??= await this.roll(strong.formula, strong.label);
+    const target = actorOfToken(tok);
+    if (!dangerSense(target)) return cache.strong;
+    cache.normal ??= await this.roll(normal.formula, normal.label);
+    const n = easeExtra(target, cache.normal, cache.strong);
+    if (n < cache.strong) this.lines.push(F("GM.Mastery.dangerSense", { name: escape(tok.name), n: cache.strong - n }));
+    return n;
+  }
+
   /** A plain roll (not powered by the caster): a d4 of Kyrie, the chance of Runa Chave. */
   async dice(formula, label) {
     const roll = await new Roll(formula).evaluate({ maximize: this.gem });
@@ -649,14 +717,14 @@ export function createZone(cast, zone) {
     categoria: cast ? categoryOf(cast.item) : "", owner: cast?.caster.uuid ?? null, ownerToken: cast?.token?.uuid ?? null,
     disposition: cast?.token?.disposition ?? 0, created: round(), hits: 0, ...zone
   };
-  if (cast?.note) cast.note(F(full.until ? "GM.Spell.zoneUp" : "GM.Spell.zoneUpOpen", { zone: escape(full.label ?? full.spell), n: rectCells(full.rect).length, r: full.until ? full.until - round() : 0 }));
+  if (cast?.note) cast.note(F(full.until ? "GM.Spell.zoneUp" : "GM.Spell.zoneUpOpen", { zone: escape(full.label ?? full.spell), n: zoneCells(full).length, r: full.until ? full.until - round() : 0 }));
   return gmOp("zoneCreate", canvas.scene.uuid, full);
 }
 export const updateZone = (id, changes) => gmOp("zoneUpdate", canvas.scene.uuid, id, changes);
 export const deleteZone = id => gmOp("zoneDelete", canvas.scene.uuid, id);
 
 /** The cells of a zone. */
-export const zoneCells = zone => rectCells(zone.rect);
+export const zoneCells = zone => zone.cells ?? rectCells(zone.rect);
 
 /* -------------------------------------------- */
 /*  Summons                                     */
@@ -694,8 +762,12 @@ export function registerEngineOps() {
     // Each area in the color of its arcano (user's request, 2026-12-14); some have their own (mists, blood)
     const color = zone.color ?? ZONES[zone.kind]?.ownColor ?? ARCANO_COLORS[zone.arcano] ?? ZONES[zone.kind]?.color ?? "#7b5cff";
     const alpha = zone.alpha ?? ZONES[zone.kind]?.alpha ?? ZONE_STYLE.fillAlpha;
+    const shape = zone.cells ? { type: "p", width: zone.rect.w * s, height: zone.rect.h * s, points: outlineOf(zone.cells).flatMap(([c, r]) => [(c - zone.rect.c0) * s, (r - zone.rect.r0) * s]) }
+      : { type: "r", width: zone.rect.w * s, height: zone.rect.h * s };
+    // A polygon is closed by repeating its first point
+    if (shape.points) shape.points.push(shape.points[0], shape.points[1]);
     const [drawing] = await scene.createEmbeddedDocuments("Drawing", [{
-      ...ZONE_STYLE, fillAlpha: alpha, x: zone.rect.c0 * s, y: zone.rect.r0 * s, shape: { type: "r", width: zone.rect.w * s, height: zone.rect.h * s },
+      ...ZONE_STYLE, fillAlpha: alpha, x: zone.rect.c0 * s, y: zone.rect.r0 * s, shape,
       fillColor: color, strokeColor: color, text: zone.label ?? zone.spell, hidden: !!zone.hidden, locked: true,
       flags: { [SYSTEM_ID]: { zone: zone.id } }
     }]);

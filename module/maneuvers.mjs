@@ -11,7 +11,7 @@
  * The sheet shows them as a compact strip of chips on the Ficha tab (maneuversView).
  */
 import { SYSTEM_ID } from "./config.mjs";
-import { CHAT_ACTIONS, EFFECTS, MANEUVER_RUN, applyEffect, filter, onTrigger, spendMana, write } from "./effects.mjs";
+import { CHAT_ACTIONS, EFFECTS, MANEUVER_RUN, applyEffect, filter, fire, onTrigger, spendMana, write } from "./effects.mjs";
 import { adjacent, allies, squares } from "./grid.mjs";
 import { askOwner } from "./combat.mjs";
 import { actorOfToken, attributeValue, maneuverKey, reachOf, rollAttack, tokenOfActor, useManeuver } from "./rolls.mjs";
@@ -234,6 +234,7 @@ CHAT_ACTIONS.interpose = {
     if (!ok) return null;
     const key = button.dataset.key;
     await message.update({ [`flags.${SYSTEM_ID}.interpose.${key}`]: me.uuid });
+    if (other) await fire("interposed", me, other.actor ?? other);
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: me }),
       content: `<div class="gm-card gm-card--auto"><p>${F("GM.Maneuver.interposed", { name: escape(me.name), other: escape(button.dataset.name) })}</p></div>`
@@ -397,7 +398,8 @@ export function registerManeuvers() {
     for (const r of results) {
       if (r.blocked || !r.actor) continue;
       if (maneuverOf(r.actor, "contra") && (!info.opts?.kind || (info.opts.kind === "padrao"))) out += `<button type="button" data-gm-action="counter" data-actor="${r.actor.uuid}"><i class="fa-solid fa-reply"></i> ${F("GM.Maneuver.counterButton", { name: escape(r.name) })}</button>`;
-      if (!r.hit || crit) continue;
+      // Quebra Guarda: nobody interposes
+      if (!r.hit || crit || info.man?.flags?.noInterpose) continue;
       const tTok = tokenOfActor(r.actor);
       if (!tTok) continue;
       for (const t of canvas.scene?.tokens.contents ?? []) {

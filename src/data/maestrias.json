@@ -226,7 +226,7 @@
   "tipo": "passiva",
   "custo": 0,
   "recurso": "",
-  "descricao": "Passiva\nQuando atacar com uma arma de Hastes contra um alvo que tenha se deslocado pelo menos 2 espaços no turno, recebe ×1 Bravura.",
+  "descricao": "Passiva\nQuando atacar com uma arma de Hastes contra um alvo que tenha se deslocado pelo menos 2 espaços no turno, recebe ×3 Bravura.",
   "notas": "",
   "chave": "hastes.ponta-ameacadora"
  },
@@ -905,10 +905,10 @@
   "name": "Instinto de Perigo",
   "disciplina": "busca",
   "ranque": "E",
-  "tipo": "narrativa",
+  "tipo": "passiva",
   "custo": 0,
   "recurso": "",
-  "descricao": "Você recebe um aviso quando estiver prestes a interagir com algo que apresente um perigo imediato e oculto.\nNão revela automaticamente qual é o perigo.",
+  "descricao": "Você recebe um aviso quando estiver prestes a interagir com algo que apresente um perigo imediato e oculto.\nNão revela automaticamente qual é o perigo.\nSe um ataque for causar mais dano a você por causa do seu Tipo ou Herança Sanguínea, você recebe apenas metade desse efeito ou dano adicional.",
   "notas": "",
   "chave": "busca.instinto-de-perigo"
  },
@@ -1370,7 +1370,7 @@
   "tipo": "tecnica",
   "custo": 1,
   "recurso": "pev",
-  "descricao": "Técnica - Ação de Padrão - 1 PEV\nLibera uma nuvem química em uma área 3x3 ao seu redor, aplicando um efeito negativo como em Revestimento Alquímico.\nAo criar a nuvem química enquanto dentro dela, recebe ×2 Véu.",
+  "descricao": "Técnica - Ação de Padrão - 1 PEV\nLibera uma nuvem química em uma área 3x3 ao seu redor, aplicando um efeito negativo como em Revestimento Alquímico.\nAo criar a nuvem química enquanto dentro dela, recebe ×2 Véu.\nEm vez da nuvem, pode consumir um Revestimento Alquímico do seu inventário para aplicá-lo às armas dos aliados adjacentes a você.",
   "notas": "",
   "chave": "alquimia.suspensao-volatil"
  },
@@ -2052,7 +2052,7 @@
   "tipo": "acao",
   "custo": 0,
   "recurso": "",
-  "descricao": "Ação Padrão - Milagre - Sem Custo\nInvocando a benção de sua divindade patrona, recupera 10 PEVs de um alvo.\nPode ser usada um número de vezes igual ao seu Ranque de Fé+2 aumentando em +1 por nível começando em 1.\nF = 3 vez\nE = 4 vezes\nD = 5 vezes...\nVocê restaura todas as usagens deste milagre a cada término de aventura.",
+  "descricao": "Ação Padrão - Milagre - Sem Custo\n“Em nome de [sua Divindade]!”\nInvocando a benção de sua divindade patrona, recupera 10 PEVs de um alvo.\nPode ser usada um número de vezes igual ao seu Ranque de Fé+2 aumentando em +1 por nível começando em 1.\nF = 3 vez\nE = 4 vezes\nD = 5 vezes...\nVocê restaura todas as usagens deste milagre a cada término de aventura.",
   "notas": "",
   "chave": "fe.cura-clerical"
  },

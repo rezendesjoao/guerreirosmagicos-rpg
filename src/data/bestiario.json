@@ -8951,7 +8951,7 @@
     {
      "ref": {
       "type": "magia",
-      "name": "Bálsamo"
+      "name": "Petricor"
      }
     },
     {
@@ -9144,7 +9144,7 @@
     {
      "ref": {
       "type": "magia",
-      "name": "Bálsamo"
+      "name": "Petricor"
      }
     }
    ]
@@ -22938,7 +22938,7 @@
     {
      "ref": {
       "type": "magia",
-      "name": "Explosão de Fogo"
+      "name": "Big Bang"
      }
     }
    ]
@@ -29038,8 +29038,8 @@
     },
     {
      "ref": {
-      "type": "magia",
-      "name": "Flama Infernal"
+      "type": "tecnica",
+      "name": "Mana Blade: Flama do Pecado Infernal"
      }
     },
     {
@@ -33509,6 +33509,66 @@
       "elemento": "fisico",
       "efeitos": [],
       "descricao": "Atira uma bola de ferro de seu canhão acertando uma área de 3x3."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Javaporco",
+   "pasta": [
+    "Eranko"
+   ],
+   "img": "systems/guerreirosmagicos/assets/tokens/javali.svg",
+   "system": {
+    "details": {
+     "tipo": "Fera · Animal",
+     "tamanho": "medio",
+     "idade": "",
+     "divindade": ""
+    },
+    "fisicos": {
+     "forca": 3,
+     "agilidade": 2,
+     "precisao": 2,
+     "resiliencia": 3
+    },
+    "magicos": {
+     "percepcao": 1,
+     "sabedoria": 0,
+     "disciplina": 0,
+     "potencia": 0
+    },
+    "energia": {
+     "value": 34,
+     "bonus": 0
+    },
+    "mana": {
+     "value": 0,
+     "bonus": 0
+    },
+    "biografia": {
+     "historia": "<p>Um javali raivoso de presas curvas. É a forma em que o Feitiço de Circe prende o alvo até ele receber dano.</p>",
+     "anotacoes": ""
+    }
+   },
+   "criatura": {
+    "ranque": "E",
+    "sintonia": {},
+    "imunidades": [],
+    "semAtributos": false
+   },
+   "items": [
+    {
+     "type": "arma",
+     "name": "Ataque Básico Presas",
+     "system": {
+      "acerto": "3d6 + Precisão",
+      "dano": "1d8 + Força",
+      "alcance": "1",
+      "critico": 3,
+      "elemento": "fisico",
+      "efeitos": [],
+      "descricao": "Uma investida de presas."
      }
     }
    ]

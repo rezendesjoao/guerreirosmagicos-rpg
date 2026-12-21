@@ -28,6 +28,8 @@ import {
   payResources, pathCells, pickCell, pickFrom, askNumber, sceneTokens, squaresToCell, summon, summons, zoneCells, zones
 } from "./spell-engine.mjs";
 import { ALCHEMY_USES, registerAlchemy, taintedBlood } from "./alchemy.mjs";
+import { dangerSense, easeExtra } from "./monstros-data.mjs";
+import { deityNames } from "./divindades.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -525,7 +527,8 @@ def("autoridade.formacao-de-ataque");
 /** Can a click do something with this technique? */
 export const usable = item => {
   const m = MASTERY[keyOf(item)];
-  return !!(m && (m.use || m.test));
+  // The abilities of the sheets (habilidades.mjs)
+  return m ? !!(m.use || m.test) : !!CONFIG.GM?.habUsable?.(item);
 };
 
 /** A click on a technique: its own use, or the narrative card with its test, or just the card. */
@@ -533,6 +536,7 @@ export async function useTechnique(item) {
   const actor = item.actor;
   const key = keyOf(item);
   const m = MASTERY[key];
+  if (actor && !m && CONFIG.GM?.useHab) return CONFIG.GM.useHab(item);
   if (!actor || !m) return item.toChat();
   // The action its text names is spent (given back when the technique was called off)
   const acao = !key.startsWith("alquimia.") && textAction(item.system.descricao);
@@ -1272,7 +1276,7 @@ async function wildShape(actor) {
     await clearState(actor, `${key}.forma`);
     return card(actor, key, [T("shapeEnds", { name: who(actor) })]);
   }
-  const god = plain(actor.system.details?.divindade ?? "");
+  const god = plain(deityNames(actor).join(" "));
   const form = /okagi/.test(god) ? T("shape.okagi") : (/leharin|leharim/.test(god) ? T("shape.leharin") : (/gloandi/.test(god) ? T("shape.gloandi") : T("shape.any")));
   await setState(actor, `${key}.forma`, { armed: round() + 3 });
   return card(actor, key, [T("shapeOn", { name: who(actor), form, until: round() + 3 })]);
@@ -1302,8 +1306,9 @@ async function purge(actor, tok) {
   for (const e of gone) await setStacks(t, [...e.statuses][0], 0);
   const r = await resist(t, "mente", 10 + attributeValue(actor, "disciplina"), "expurgar", { source: actor });
   if (!r.passed) {
-    await applyEffect(t, "fragil", 5, { source: actor, token: tok, quiet: true });
-    await applyEffect(t, "covardia", 5, { source: actor, token: tok, quiet: true });
+    const n = easeExtra(t, 0, 5);
+    await applyEffect(t, "fragil", n, { source: actor, token: tok, quiet: true });
+    await applyEffect(t, "covardia", n, { source: actor, token: tok, quiet: true });
   }
   return card(actor, key, [T("purged", { name: who(t), n: gone.length }), !r.passed && T("purgedFx", { name: who(t) })]);
 }
@@ -1341,7 +1346,9 @@ async function clericalCure(actor) {
   const target = tok ? tokActor(tok) : actor;
   await setState(actor, key, { ...s, n: (s.n ?? 0) + 1 });
   const healed = await applyHealing(target, 10, { healer: actor, source: "ability" });
-  return card(actor, key, [T("cured", { name: who(target), n: healed ?? 10, left: max - (s.n ?? 0) - 1 })]);
+  // The words of the miracle name the deity (or deities) of the sheet (user's request, 2026-12-21)
+  const gods = deityNames(actor);
+  return card(actor, key, [`<em class="gm-frase">“${gods.length ? T("inTheName", { god: escape(gods.join(` ${T("and")} `)) }) : T("inTheNameNone")}”</em>`, T("cured", { name: who(target), n: healed ?? 10, left: max - (s.n ?? 0) - 1 })]);
 }
 
 /** Ataquem Juntos: 3 PEVs; up to 3 allies on the target: each hit gives the next ally +2 to hit and damage. */
@@ -1660,7 +1667,7 @@ OPS.divine = async (message, button, me) => {
   if (!n || !(await pay(me, "fe.paladino", 2 * n, "recurso"))) return false;
   const key = flagKey(tokActor(tok).uuid);
   const per = foundry.utils.deepClone(message.flags[SYSTEM_ID].perTarget ?? {});
-  per[key] = { ...(per[key] ?? {}), dice: (per[key]?.dice ?? 0) + (3 * n) };
+  per[key] = { ...(per[key] ?? {}), dice: (per[key]?.dice ?? 0) + (3 * n), ...(dangerSense(tokActor(tok)) ? { typedDice: (per[key]?.typedDice ?? 0) + (3 * n) } : {}) };
   await write(message, { [`flags.${SYSTEM_ID}.perTarget`]: per });
   return report([T("divine", { name: who(tokActor(tok)), n: 3 * n })], T("divineTitle"));
 };
@@ -2111,8 +2118,10 @@ export function registerMasteries() {
     // Caçador · Anti-Fera
     if ((cat === "hastes") && knows(attacker, "hastes.cacador") && (kind.beast(t) || kind.eranko(t) || /ta-ur/.test(plain(t.items.find(i => i.type === "heranca")?.name)) || /vathal|talvar/.test(plain(`${t.items.find(i => i.type === "heranca")?.name} ${t.system.details?.tipo}`)))) {
       out.dice += 1;
-      (out.onHit ??= []).push({ id: "lentidao", n: 2 });
-      out.notes.push(`${T("antiBeast")} +1d`);
+      // Instinto de Perigo: half of what comes because of the Type or Heritage
+      if (dangerSense(t)) out.typedDice = (out.typedDice ?? 0) + 1;
+      (out.onHit ??= []).push({ id: "lentidao", n: easeExtra(t, 0, 2) });
+      out.notes.push(`${T("antiBeast")} +1d${dangerSense(t) ? ` (${T("dangerHalf")})` : ""}`);
     }
     // Guarda de Hastes: +1 Defesa while it holds a Haste and did not attack this turn
     if (knows(t, "hastes.guarda-de-hastes") && weaponsOf(t, "hastes").length && (t.getFlag(SYSTEM_ID, "tecAttacked") !== turnKey())) {
@@ -2251,8 +2260,8 @@ export function registerMasteries() {
         }
       }
       if ((cat === "hastes") && knows(actor, "hastes.ponta-ameacadora") && (walkOf(rTok).n >= 2)) {
-        await applyEffect(actor, "bravura", 1, { source: actor, quiet: true });
-        line("hastes.ponta-ameacadora", `${EFFECTS.bravura.name} +1`);
+        await applyEffect(actor, "bravura", 3, { source: actor, quiet: true });
+        line("hastes.ponta-ameacadora", `${EFFECTS.bravura.name} +3`);
       }
       // Devastador · Bruto: Corpo or thrown 1d4 squares back
       if ((cat === "impacto") && knows(actor, "impacto.devastador") && rTok && tok) {
@@ -2823,7 +2832,7 @@ export function techniquesView(actor) {
       id: item.id, name: item.name, key, usable: usable(item), armed: !!armedNow, cost: item.system.custo || 0,
       costLabel: item.system.custo ? `${item.system.custo}${item.system.recurso === "recurso" ? "R" : ""}` : "",
       kind: item.system.tipo, kindLabel: TECHNIQUE_KINDS[item.system.tipo] ?? "", tip: item.system.descricao ?? "",
-      active: ["tecnica", "acao", "musical", "especializacao", "reacao"].includes(item.system.tipo) && usable(item)
+      active: ["tecnica", "acao", "musical", "especializacao", "reacao"].concat(key ? [] : ["passiva", ""]).includes(item.system.tipo) && usable(item)
     };
   });
 }

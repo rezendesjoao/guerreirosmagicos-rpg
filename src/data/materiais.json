@@ -68,7 +68,7 @@
    "img": "",
    "icon": "icons/commodities/gems/gem-faceted-round-white.webp",
    "valor": "500 Zodia",
-   "descricao": "Pedra que guarda a essência do arcano Arcana.\nConsumível: ao conjurar uma magia de Arcana com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
+   "descricao": "Pedra que guarda a essência do arcano Ruína.\nConsumível: ao conjurar uma magia de Arcana com esta pedra no inventário, a ficha pergunta se quer consumi-la. Consumida, a conjuração é um sucesso automático e o resultado é o máximo possível: dados de dano e de cura caem nas maiores faces, acúmulos tirados em dados são os maiores e os efeitos entram sem teste de resistência. Não gera acerto crítico além disso.\nValor: 500 Zodia."
   },
   {
    "name": "Jade Vital",

@@ -73,7 +73,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       pts: Object.fromEntries(Object.keys(ATTRIBUTES).map(k => [k, 0])), legado: null, descarte: null,
       maestria: {}, tecnicas: {}, magias: {}, linguas: [], armas: [], foco: "laminas", filtro: "",
       nome: /^(novo|new) /i.test(actor.name) ? "" : actor.name, img: actor.img,
-      ident: { alcunha: "", genero: "", idade: "", altura: "", peso: "", divindade: "" }, historia: ""
+      ident: { alcunha: "", genero: "", idade: "", altura: "", peso: "", divindade: "", divindade2: "" }, historia: ""
     };
   }
 
@@ -268,8 +268,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         };
       }
       case "nome": return { nome: d.nome, img: d.img, ident: d.ident, historia: d.historia, gods: GODS,
-        deuses: Object.keys(DEITIES).map(k => ({ k, name: DEITIES[k].name, color: DEITIES[k].color, domains: DEITIES[k].domains, rune: runeSVG(k, { size: 54 }), on: deityKey(d.ident.divindade) === k })),
-        deus: deityCard(deityKey(d.ident.divindade)), campos: ["alcunha", "genero", "idade", "altura", "peso"].map(k => ({ k, label: L(`GM.Details.${k}`), v: d.ident[k] })), resumo: this.#summary() };
+        deuses: Object.keys(DEITIES).map(k => ({ k, name: DEITIES[k].name, color: DEITIES[k].color, domains: DEITIES[k].domains, rune: runeSVG(k, { size: 54 }), on: [d.ident.divindade, d.ident.divindade2].some(n => deityKey(n) === k) })),
+        escolhidos: [d.ident.divindade, d.ident.divindade2].map(n => deityCard(deityKey(n))).filter(Boolean), campos: ["alcunha", "genero", "idade", "altura", "peso"].map(k => ({ k, label: L(`GM.Details.${k}`), v: d.ident[k] })), resumo: this.#summary() };
     }
     return {};
   }
@@ -575,10 +575,13 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     } else this.draft.magias[slot] = [...mine, uuid];
     return this.#refresh();
   }
-  /** The deity: a click on its rune picks it (again: none). */
+  /** The deities, two at most: a click on a rune picks it (again: leaves it). */
   static #onDeity(event, target) {
     const name = DEITIES[target.dataset.deus]?.name ?? "";
-    this.draft.ident.divindade = (this.draft.ident.divindade === name) ? "" : name;
+    const now = [this.draft.ident.divindade, this.draft.ident.divindade2].filter(Boolean);
+    const next = now.includes(name) ? now.filter(n => n !== name) : ((now.length < 2) ? [...now, name] : [now[1], name]);
+    this.draft.ident.divindade = next[0] ?? "";
+    this.draft.ident.divindade2 = next[1] ?? "";
     return this.#refresh();
   }
 

@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.9.0
+- **Magias por ranque**: todas as magias foram reorganizadas nos ranques E, D, C e B de cada arcano conforme a lista nova
+  (Cólera do Mar, Necromancia, Feitiçaria e Bruxaria foram para o A). Bálsamo agora é **Petricor**; Explosão de Fogo, **Big Bang**.
+- **Técnicas de Mana**: Gume Espartano, Arco Celeste de Atalanta, Flama Infernal e Toque Fantasmagórico viraram Mana Blade, Mana
+  Shot e Mana Crush. Entraram 17 técnicas novas (Cruz Redentora, Destreza, Rasga Lua, Aterrador, Bruma Escaldante, Ventos
+  Gêmeos, Lança Sagrada, Tempestade Furiosa, Arremesso Estelar, Espícula, Ira, Explosão de Poder, Predação do Rocca, Válvula de
+  Escape, Sepulcro Gelado, Cometa de Chumbo, Caçada Ardilosa). Todas pedem a arma da categoria em mãos (Blade = Lâmina,
+  Reach = Haste, Crush = Impacto, Shot = Vetorial) e custam durabilidade da arma, não Mana.
+- **Áreas novas** escolhidas com o mouse: linhas (Fogo Caçador, Farpas Mandrágora), cones 1-3-5-7 (Lamento de Asta, Pó de
+  Diamante, com mais dados nas fileiras próximas) e chão que fica marcado (Incêndio, Peste Ígnea, Gavinhas, Muralha de Gelo,
+  Névoa Fétida, Big Bang, Borrasca, Anel Devorador, Vapores Rejuvenescedores, Esfinge Vítrea).
+- **Mudanças de regra** em dezenas de magias (dano, alvo, área, efeito), como Fio Herege na arma, Brilho Focado carregado,
+  Energias Proliferantes, Feitiço de Circe (vira o **Javaporco** do Bestiário) e Feitiçaria (vira a Podorna) até levar dano.
+- A migração atualiza as fichas do mundo: renomeia, troca o ranque das magias escolhidas e converte as que viraram técnica.
+
+## 1.8.0
+- **Elite e Boss**: dois efeitos que só o mestre dá, em qualquer ficha, e que só saem pela ficha (botões no cabeçalho). Elite:
+  +50% de PEV, +5 de Mana, +1 em todos os atributos, 2 iniciativas (Principal e Movimento em cada turno). Boss: +100%, +10,
+  +2, 2 iniciativas (Principal, Movimento e Rápida), Ação Transcendental e Fases.
+- **Habilidades das fichas**: as habilidades e passivas do Bestiário e dos Personagens funcionam conforme o texto, aparecem
+  em Técnicas e estão no compêndio Maestrias, pasta **Habilidades de Fichas**, para arrastar a qualquer ficha.
+- **Ruína** é o novo nome do arcano Arcana. Lâmina Infernal é de Sol; Lâmina Lasciva e Pomo Corrupto, de Ruína: cada uma
+  aparece só na lista do seu arcano.
+- **Magias em área**: Peste Ígnea e Vazio Congelante em cruz, 1d8 + Pot×2 a todos na área, que testam Corpo contra uma
+  dificuldade só; Lamento de Asta em cone 1-3-5. A área se escolhe com o mouse e marca os alvos.
+- **Ranques**: Tocha Guia, Orbe Sinistro e Lâmpada Astuta são E; Véu Protetor é D.
+- **Maestrias**: Suspensão Volátil pode gastar um Revestimento nas armas dos aliados adjacentes; Ponta Ameaçadora dá 3
+  Bravura; Instinto de Perigo corta pela metade o extra por Tipo ou Herança; Cura Clerical fala em nome da Divindade.
+- **Ficha**: até duas divindades; Tipo em branco mostra a Herança; Treinamento do Animal só na aba Ficha de um Familiar.
+- **Pistola** é Média. **Grande Fera** tem tamanho Grande.
+
 ## 1.7.0
 
 - **Forja** (botão no Arsenal; só o mestre abre, e os jogadores usam enquanto ele deixar aberta, pagando em Zodia):

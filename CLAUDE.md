@@ -23,6 +23,39 @@ ortografia corrigida.
 - Conteúdo: `tools/bestiario.mjs` (+ `tools/roll20.mjs`), `tools/fichas.mjs`, `tools/mapas.py`, `tools/materiais.mjs`, `tools/maestrias.mjs` (agora lê `../Maestrias-atualizado.txt`);
   `legados.json` e `taros.json` vieram das respostas. Criaturas são `character` com `flags.criatura`.
 
+## Pedido de 2026-12-21, segunda parte (1.9.0): magias por ranque
+- `magias.json` reordenado pela lista do usuário (ranque/arcano/nível); as magias que ele não listou ficaram como estavam.
+  Migração `to190` (migracao.mjs): renomeia (`RENAMED_190`), copia do pack as magias mudadas, refaz `escolhida` e troca
+  as que viraram Técnica de Mana pela do pack maestrias.
+- Técnicas de Mana em spells.mjs: `ARTS` (golpe na hora: acerto, dano final, dano da magia somado em `extraDano`, efeito ao
+  acertar) + `manaStrike`; `artPayable`/`payArt` cobram `custo` em durabilidade (`wear`); castMods zera a Mana. `rollAttack`
+  ganhou `dmgMod`, `extraDano`, `scale`, `hitsFlying`, `manaArt`.
+- Zonas novas: incendio, peste, espinhos, gelochao, chamas, anel, vapores, esfinge (damageIn tira da durabilidade dela);
+  `difficultAt` lê `z.cells`. gmOps `beastForm`/`beastBack` (Circe → Javaporco, Feitiçaria → Podorna; ator novo na pasta
+  Invocações com os mesmos donos, volta no primeiro dano). Fio Herege na arma = marca `fioArma` (damageFormula/attackResolved).
+- ESCOLHAS MINHAS a confirmar: Lâmina Lasciva, Lâmina Infernal e Pomo Corrupto continuam com custo 0 (a lista não deu
+  número); as técnicas novas não têm teste de Disciplina; as convertidas continuam com o teste; a ficha do Javaporco
+  (Bestiário, ranque E) é minha; Leque de Adagas pergunta quantas adagas vão em cada inimigo; Fusão Gnômica: passa por
+  cima quem tem uma técnica com "Acrobacia" no nome; Miragem Estática = Eco Silencioso B.
+
+## Pedido de 2026-12-21 (1.8.0)
+- Elite/Boss: `module/superiores.mjs` (efeitos `elite`/`boss` em efeitos.json, mods `energiaPct` e `mana` lidos em data.mjs; hooks
+  de preCreate/preDelete deixam só o mestre dar e só `{ gmSuperior: true }` tirar; `setSuperior`, `phasesOf`, `transcendentalOf`;
+  combatente extra com flag `superior`). Flag `prontos` no efeito = números já na ficha (Bestiário): só muda turnos e ações.
+- Habilidades das fichas: `habilidades-data.mjs` (puro, usado no build: `abilityKey`, `readAbility`, textos que faltavam),
+  `habilidades-base.mjs` (quem tem o quê, ofertas, clique lido do texto), `habilidades-lista.mjs` (`ABILITY` por chave) e
+  `habilidades.mjs` (gatilhos). Item `tecnica` com `chave` "criatura.<chave>"; `flags.ataque` = ataque especial que leva a arma;
+  `flags.prontos` = número já somado na ficha. Estado em `flags.fichaHab` (some no fim do combate). Gatilhos novos:
+  `lastBreath` (applyDamage), `interposed`; `damaged` recebe `before`; attackMods aceita `critDice` e `flags`.
+- Áreas que não são retângulo: `pickArea({ cellsOf })`, `crossCells`, `coneFrom`, `outlineOf`; zona aceita `cells`.
+- `dangerSense`/`easeExtra` (monstros-data) = Instinto de Perigo; `Cast.typed` para magia que fere mais um Tipo.
+- Divindades: `details.divindade` e `divindade2`; leia sempre por `deityNames`/`deityKeys`. Tipo espelhado: `system.tipoAtual`.
+- Teste: num token não vinculado novo, o Foundry 14.371 perde a 1ª escrita de `delta.system` na operação seguinte (visto sem
+  nenhum hook do sistema); com `animate: true`, `doc.x` só muda ao fim da animação.
+- ESCOLHAS MINHAS a confirmar: Peste/Vazio = quem passa em Corpo não sofre nada; Transcendental volta a cada turno do Boss;
+  Elite não tem Rápida; Volumoso/Robusto = +10 PEV; "aliado no esquadrão" vale para qualquer aliado fora de esquadrão;
+  Aura de Pressão = 3 espaços; textos de `ABILITY_TEXTS`; Runa Chave ficou no ranque D.
+
 ## Pedido de 2026-12-15 (1.7.0)
 - Forja: `module/forja.mjs` (`ForgeBench`, `forgeService`, `durabilityOf`/`durabilityMax`/`wear`, `rollTrait`, `forgeChips`,
   `FORGE_MATERIALS`/`FORGE_TEXTS`, `reservoir`); configuração `forjaAberta` (jogador só com ela ligada; mestre de graça).
@@ -107,8 +140,8 @@ ortografia corrigida.
   troca de página sem render, `_bioCat`). Histórico: `module/historico.mjs` (`HistoryWindow`, `LOG_KINDS`, `logKind` lê
   linhas antigas pelo texto); `log(actor, text, changes, options, kind)` grava `k`; `logItem` (lock.mjs) para itens
   usados (`GuerreirosItem.use`), fabricados (`craftAtBench`) e trocados (`tradeGive`). Guarda 300 linhas.
-- Arcanos: `ARCANOS` em config.mjs na ordem pedida, `bySpellOrder`/`arcanoRank`; `ruina` aparece como "Arcana" (palavra
-  do usuário). Compêndios magias/grimórios com pasta por arcano no topo (`arcSort` no build) e modo manual de ordenação
+- Arcanos: `ARCANOS` em config.mjs na ordem pedida, `bySpellOrder`/`arcanoRank`; `ruina` aparece como "Ruína" (desde a 1.8.0; antes
+  "Arcana"). Compêndios magias/grimórios com pasta por arcano no topo (`arcSort` no build) e modo manual de ordenação
   posto em `core.collectionSortingModes` (migracao.mjs).
 - Migrações: `module/migracao.mjs` (configuração `migracao`, passos por versão) — Erudito→Pesquisador (legado),
   texto do Aparar, Selvageria Lupina sem a restrição (também tirada do `canCast`), nomes de perfumes/bombas

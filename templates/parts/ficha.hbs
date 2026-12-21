@@ -59,12 +59,15 @@
     {{/each}}
   </div>
 
+  {{!-- The training of the animal: only on the sheet of a Familiar (user's request, 2026-12-21) --}}
+  {{#if familiar}}<div class="gm-trainings gm-trainings--ficha"><span class="gm-cap">{{localize "GM.Training.label"}}</span>{{#each trainings as |t|}}<a class="gm-training {{#if t.on}}is-on{{/if}}" {{#if @root.canTrain}}data-action="training"{{/if}} data-training="{{t.key}}" data-tooltip="{{t.tip}}">{{t.name}}</a>{{/each}}</div>{{/if}}
+
   <div class="gm-effects">
     <span class="gm-cap" data-tooltip="{{localize 'GM.Effect.tip'}}">{{localize "GM.Effect.label"}}</span>
     {{#each effects as |e|}}
     <span class="gm-effect gm-effect--{{e.kind}}" data-effect="{{e.id}}" data-tooltip="{{e.tip}}">
       <img src="{{e.img}}" alt=""><span>{{e.name}}</span>{{#unless (eq e.kind "state")}}<b>{{e.n}}</b>{{/unless}}
-      {{#if @root.editable}}<a data-action="effectStep" data-step="-1"><i class="fa-solid fa-minus"></i></a><a data-action="effectStep" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+      {{#if (and @root.editable e.steps)}}<a data-action="effectStep" data-step="-1"><i class="fa-solid fa-minus"></i></a><a data-action="effectStep" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
     </span>
     {{else}}
     <span class="gm-effects__none">{{localize "GM.Effect.none"}}</span>

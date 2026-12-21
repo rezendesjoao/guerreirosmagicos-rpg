@@ -794,13 +794,13 @@
     "name": "Cultura Geral",
     "system": {
      "disciplina": "conhecimento",
-     "chave": "",
+     "chave": "conhecimento.cultura-geral",
      "ranque": "D",
-     "tipo": "tecnica",
+     "tipo": "narrativa",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Conhecimento sobre costumes, civilizações, instituições, acontecimentos e particularidades do mundo.\nO personagem possui familiaridade com informações gerais sobre as sociedades e regiões que estudou.\nEfeito: permite reconhecer símbolos, bandeiras, brasões, títulos nobiliárquicos, costumes, tradições e instituições conhecidas. Também permite recordar informações gerais sobre reinos, organizações e figuras históricas importantes.\nAo encontrar uma cultura desconhecida, pode realizar um teste de Sabedoria para identificar semelhanças com conhecimentos que já possui.\nAplicação: reconhecer o brasão de uma família Grão-D'oro, identificar a procedência de um uniforme militar ou compreender o significado de um costume de Wulan.\nLimitação: não permite conhecer segredos políticos, informações confidenciais ou acontecimentos que não tenham sido documentados ou estudados."
     }
    },
    {
@@ -808,13 +808,13 @@
     "name": "Decifrar",
     "system": {
      "disciplina": "conhecimento",
-     "chave": "",
+     "chave": "conhecimento.decifrar",
      "ranque": "D",
-     "tipo": "tecnica",
+     "tipo": "narrativa",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Você pode interpretar códigos, mapas, símbolos, inscrições, documentos ou sistemas que possua conhecimento suficiente para compreender."
     }
    },
    {
@@ -1151,13 +1151,13 @@
     "name": "Passo Silencioso",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.passo-silencioso",
      "ranque": "C",
-     "tipo": "tecnica",
+     "tipo": "passiva",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Passiva\nAo se mover com cuidado, você pode atravessar uma área sem produzir ruídos significativos. Se não houver cobertura ou distração, ainda precisa realizar o teste normalmente.\nA cada 5 pontos em seu teste de Percepção você recebe ×1 Invisível"
     }
    },
    {
@@ -1165,13 +1165,13 @@
     "name": "Desaparecer na Multidão",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.desaparecer-na-multidao",
      "ranque": "C",
-     "tipo": "tecnica",
+     "tipo": "acao",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Ação Padrão\nSe houver pessoas, objetos ou elementos suficientes para quebrar sua silhueta, você pode tentar se esconder mesmo depois de ter sido visto, desde que consiga alcançar uma posição adequada.\nEm batalha, não pode ser alvejado por efeitos de alvo único caso tenha >3 outros alvos na área imediata de 2 ao seu redor."
     }
    },
    {
@@ -1179,13 +1179,13 @@
     "name": "das Sombras",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.das-sombras",
      "ranque": "C",
-     "tipo": "tecnica",
-     "custo": 0,
-     "recurso": "",
+     "tipo": "reacao",
+     "custo": 3,
+     "recurso": "pev",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Reação - 3 PEVs\nQuando atacar uma criatura com um golpe corpo-a-corpo que não sabe da sua presença, você pode transformar sua vantagem em um golpe decisivo.\nGolpe Decisivo: Se acertar, causa +2d dano e pode se mover 1 espaço imediatamente após o ataque sem provocar Ataques de Oportunidade."
     }
    },
    {
@@ -1199,13 +1199,13 @@
     "name": "Passo Evasivo",
     "system": {
      "disciplina": "movimentacao",
-     "chave": "",
+     "chave": "movimentacao.passo-evasivo",
      "ranque": "D",
-     "tipo": "tecnica",
-     "custo": 0,
-     "recurso": "",
+     "tipo": "reacao",
+     "custo": 1,
+     "recurso": "pev",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Reação • 1 PEV\nQuando um ataque errar você, mova-se 1 espaço imediatamente sem provocar Ataques de Oportunidade"
     }
    },
    {
@@ -1409,13 +1409,13 @@
     "name": "Passo Silencioso",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.passo-silencioso",
      "ranque": "C",
-     "tipo": "tecnica",
+     "tipo": "passiva",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Passiva\nAo se mover com cuidado, você pode atravessar uma área sem produzir ruídos significativos. Se não houver cobertura ou distração, ainda precisa realizar o teste normalmente.\nA cada 5 pontos em seu teste de Percepção você recebe ×1 Invisível"
     }
    },
    {
@@ -1423,13 +1423,13 @@
     "name": "Desaparecer na Multidão",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.desaparecer-na-multidao",
      "ranque": "C",
-     "tipo": "tecnica",
+     "tipo": "acao",
      "custo": 0,
      "recurso": "",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Ação Padrão\nSe houver pessoas, objetos ou elementos suficientes para quebrar sua silhueta, você pode tentar se esconder mesmo depois de ter sido visto, desde que consiga alcançar uma posição adequada.\nEm batalha, não pode ser alvejado por efeitos de alvo único caso tenha >3 outros alvos na área imediata de 2 ao seu redor."
     }
    },
    {
@@ -1437,13 +1437,13 @@
     "name": "das Sombras",
     "system": {
      "disciplina": "subterfugio",
-     "chave": "",
+     "chave": "subterfugio.das-sombras",
      "ranque": "C",
-     "tipo": "tecnica",
-     "custo": 0,
-     "recurso": "",
+     "tipo": "reacao",
+     "custo": 3,
+     "recurso": "pev",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Reação - 3 PEVs\nQuando atacar uma criatura com um golpe corpo-a-corpo que não sabe da sua presença, você pode transformar sua vantagem em um golpe decisivo.\nGolpe Decisivo: Se acertar, causa +2d dano e pode se mover 1 espaço imediatamente após o ataque sem provocar Ataques de Oportunidade."
     }
    },
    {
@@ -1457,13 +1457,13 @@
     "name": "Passo Evasivo",
     "system": {
      "disciplina": "movimentacao",
-     "chave": "",
+     "chave": "movimentacao.passo-evasivo",
      "ranque": "D",
-     "tipo": "tecnica",
-     "custo": 0,
-     "recurso": "",
+     "tipo": "reacao",
+     "custo": 1,
+     "recurso": "pev",
      "notas": "",
-     "descricao": "Técnica do boletim do Roll20 (o compêndio não tem o texto dela)."
+     "descricao": "Reação • 1 PEV\nQuando um ataque errar você, mova-se 1 espaço imediatamente sem provocar Ataques de Oportunidade"
     }
    },
    {

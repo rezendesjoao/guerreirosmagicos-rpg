@@ -1451,7 +1451,7 @@
    "critico": 3,
    "criticoTexto": "3d Iguais",
    "alcance": "2-3-4",
-   "categoria": "pesada",
+   "categoria": "media",
    "ranque": "E",
    "propriedades": "Munição Mágica e Recarregável",
    "evolucao": "Rifle ou Besta",
@@ -3077,7 +3077,7 @@
   {
    "name": "Ecoante",
    "texto": [
-    "Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores. Fogo = Próximo golpe aplica 2xQueimadura Luz= Próximo golpe aplica 2xOfuscado Vento= Próximo golpe aplica 2xDesorientar Eletricidade= Próximo golpe aplica 2xChoque Frio= Aplica 2xGeladura Água= Aplica 3xMolhado Plantas= 2xEnraizado Flores= 2xEspirro Terra e Pedra= 2xQuebra Arcana= 2xAnti-Cura Mental= 2xSono Magia Lunar= 2xAzarado Proibida= 2xMaldição",
+    "Magias com um elemento definido encantam a arma com seu elemento por 3 rodadas. Efeitos novos sobrescrevem os anteriores. Fogo = Próximo golpe aplica 2xQueimadura Luz= Próximo golpe aplica 2xOfuscado Vento= Próximo golpe aplica 2xDesorientar Eletricidade= Próximo golpe aplica 2xChoque Frio= Aplica 2xGeladura Água= Aplica 3xMolhado Plantas= 2xEnraizado Flores= 2xEspirro Terra e Pedra= 2xQuebra Ruína= 2xAnti-Cura Mental= 2xSono Magia Lunar= 2xAzarado Proibida= 2xMaldição",
     "Armas forjadas com Manazú"
    ],
    "notas": []

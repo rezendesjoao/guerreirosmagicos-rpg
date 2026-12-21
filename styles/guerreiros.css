@@ -1298,3 +1298,25 @@
 /* No column runs into the next one: headers and plain cells end in an ellipsis (the whole text is on hover) */
 .gm-character .gm-table__head > span, .gm-character .gm-table__row > .gm-level, .gm-character .gm-table__row > .gm-cast { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gm-forge .gm-bench__recipe .gm-bench__fx { padding-right: 96px; }
+
+/* Elite and Boss, the second deity and the mirrored Tipo (2026-12-21) */
+.gm-character .gm-superior__opt { padding: 1px 9px 1px 4px; opacity: .55; }
+.gm-character a.gm-superior__opt { cursor: pointer; }
+.gm-character a.gm-superior__opt:hover { opacity: .9; }
+.gm-character .gm-superior__opt.is-on { opacity: 1; font-weight: 700; }
+.gm-character .gm-superior__opt--elite.is-on { background: #7a4fd0; border-color: #cbb4ff; }
+.gm-character .gm-superior__opt--boss.is-on { background: #a3122a; border-color: #ffb3bf; }
+.gm-character .gm-superior__opt img { filter: none; background: transparent; }
+.gm-character .gm-superior__fases { display: inline-flex; align-items: baseline; gap: 4px; color: #fff; font-size: 12.5px; }
+.guerreirosmagicos.gm-character .gm-superior__fases input { width: 30px; color: #fff; text-align: center; }
+.gm-character .gm-act--trans { background: #a3122a; color: #fff; }
+.gm-character .gm-act--trans.is-armed { box-shadow: 0 0 0 2px var(--gm-gold); }
+.guerreirosmagicos.gm-character .gm-fact input.gm-grow { width: auto; min-width: 46px; max-width: 230px; field-sizing: content; }
+.gm-character .gm-fact__and { color: #ffffff80; }
+.guerreirosmagicos.gm-character .gm-fact input.gm-mirror::placeholder { color: #fff; opacity: .92; }
+.gm-character .gm-trainings--ficha { align-items: center; gap: 5px; margin: 0 0 10px; }
+.gm-character .gm-trainings--ficha .gm-training { font-size: 13px; padding: 1px 9px; }
+/* Boss: every attribute carries a bonus, and the two groups still share the width */
+.gm-character .gm-attrs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.gm-character .gm-attrs__row > .gm-attr { min-width: 0; flex: 1 1 0; padding-inline: 2px; }
+.gm-character .gm-attr__step { gap: 4px; }

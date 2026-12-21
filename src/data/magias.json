@@ -51,7 +51,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "O conjurador junta suas mãos próximo ao corpo e começa a carregar um orbe de pura energia e dispara para frente atingindo o primeiro alvo no caminho.\n- Se ele utilizar uma ação de movimento ou rápida para carregar ainda mais, a magia viaja 4 espaços a mais para frente e aplica Ofuscado caso o alvo falhe em um teste de Mente.\n\n- Dano da orbe ignora barreiras",
+  "descricao": "O conjurador junta suas mãos próximo ao corpo e começa a carregar um orbe de pura energia e dispara para frente atingindo o primeiro alvo no caminho.\n- Se ele utilizar uma ação de movimento ou rápida para carregar ainda mais, a magia viaja 4 espaços a mais para frente e aplica Ofuscado caso o alvo falhe em um teste de Mente.\n\n- Dano da orbe ignora barreiras\n- Ao concentrar por uma rodada (carregar), o orbe de luz bate no primeiro alvo no caminho e explode, causando dano também a todos os alvos adjacentes a ele cujas Defesas supere.",
   "efeito": "1d6+Pot",
   "ranque": "E",
   "arcano": "sol",
@@ -323,7 +323,7 @@
    }
   ],
   "reacao": false,
-  "descricao": "O mago conjura da ponta de seus dedos uma lâmina de fogo negro que corta ao toque. Com um gesto como o cortar de uma espada com a ponta de seu dedo, causa dano e aplica Queimadura caso o alvo falhe em um teste de Corpo.\nEste feitiço causa mais dano a criaturas sagradas e herdeiros Deva dobrando também os acúmulos de Queimadura.",
+  "descricao": "O mago conjura da ponta de seus dedos uma lâmina de fogo negro que corta ao toque. Com um gesto como o cortar de uma espada com a ponta de seu dedo, causa dano e aplica Queimadura caso o alvo falhe em um teste de Corpo.\nEste feitiço causa mais dano a criaturas sagradas e herdeiros Deva dobrando também os acúmulos de Queimadura.\n- Pode, em vez de golpear, encantar a arma em mãos com a lâmina de fogo negro: o próximo golpe com a arma aplica o dano da magia somado ao dano da arma (e a Queimadura, se o alvo falhar no teste de Corpo).",
   "efeito": "1d4+Pot*2",
   "ranque": "E",
   "arcano": "proibida",
@@ -449,9 +449,9 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 13,
-  "nivel": "Aprendiz",
+  "nivel": "Novato",
   "ranque": "E",
-  "arcano": "estrela",
+  "arcano": "protecao",
   "elemento": "magico",
   "efeito": "Revela magias a 10 (1 de Mana por rodada)",
   "rolagens": [],
@@ -466,8 +466,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 12,
-  "nivel": "Aprendiz",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "sol",
   "elemento": "magico",
   "efeito": "2d6+For ao redor; Explosão Rápida 1d6+For",
@@ -490,7 +490,7 @@
   "name": "Fogo Caçador",
   "frase": "",
   "custo": 3,
-  "alcance": "3",
+  "alcance": "Linha 1-2-3-4",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -498,7 +498,7 @@
   "ranque": "D",
   "arcano": "sol",
   "elemento": "calor",
-  "efeito": "2d8+Pot a todos até 3 espaços; 3d8+Pot×2 e 5 Queimadura em peludos",
+  "efeito": "Linha de 4: 2d8+Pot em todos no caminho; 3d8+Pot×2 e 5 Queimadura em peludos",
   "rolagens": [
    {
     "rotulo": "Dano",
@@ -520,7 +520,7 @@
     "self": false
    }
   ],
-  "descricao": "O conjurador libera uma fera de chamas alaranjadas, encantada com Mana e criada para aderir rapidamente a fibras naturais. A fera ronda o conjurador e salta sobre todos os alvos a até 3 espaços dele, causando 2d8 + Potência de dano. Alimentadas pela Mana, as labaredas consomem pelos, lã e plumagens com muito mais intensidade do que carne ou couro, tornando-se a arma favorita de caçadores de grandes feras.\n- Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (3d8 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes."
+  "descricao": "O conjurador libera uma fera de chamas alaranjadas, encantada com Mana e criada para aderir rapidamente a fibras naturais. A fera dispara em linha reta (1-2-3-4) a partir do conjurador e salta sobre todos os alvos no caminho, causando 2d8 + Potência de dano. Alimentadas pela Mana, as labaredas consomem pelos, lã e plumagens com muito mais intensidade do que carne ou couro, tornando-se a arma favorita de caçadores de grandes feras.\n- Se o alvo possuir Pelagem, Lã ou Plumagem (Heranças com pelo, Erankos, Talvar e Ta-Urs), o ataque causa dano maior (3d8 + Potência × 2) e aplica 5xQueimadura sem necessidade de testes."
  },
  {
   "name": "Animus Clemente",
@@ -559,7 +559,7 @@
   "ranque": "D",
   "arcano": "sol",
   "elemento": "magico",
-  "efeito": "3 Esmero",
+  "efeito": "3 Esmero no alvo e nos aliados 2x2 ao redor dele",
   "rolagens": [],
   "efeitos": [
    {
@@ -570,7 +570,7 @@
     "self": false
    }
   ],
-  "descricao": "Um feixe de luz dos primeiros raios de sol incide sobre o personagem, potencializando as curas recebidas e ministradas enquanto estiver iluminado, ou seja, recebe 3xEsmero."
+  "descricao": "Um feixe de luz dos primeiros raios de sol incide sobre o personagem, potencializando as curas recebidas e ministradas enquanto estiver iluminado, ou seja, recebe 3xEsmero.\n- Afeta também os aliados em uma área 2x2 ao redor do alvo principal."
  },
  {
   "name": "Gume de Borus",
@@ -580,8 +580,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "ceu",
   "elemento": "magico",
   "efeito": "1d6+Pot ×2 (×4 em Voadores); 3 Desorientar",
@@ -643,11 +643,11 @@
   "ranque": "D",
   "arcano": "ceu",
   "elemento": "frio",
-  "efeito": "Cone 1-3: 2d6+Res; 1 Geladura (+2 se já tiver)",
+  "efeito": "Cone 1-3: 2d6+Res×2; 1 Geladura (+2 se já tiver)",
   "rolagens": [
    {
     "rotulo": "Dano do Sopro",
-    "formula": "2d6+Res",
+    "formula": "2d6+Res*2",
     "unidade": ""
    }
   ],
@@ -660,7 +660,7 @@
     "self": false
    }
   ],
-  "descricao": "Exala um sopro de gelo primordial que congela a umidade do ar em um instante, transformando-a em uma neblina gélida ou em cristais cortantes, em uma área 1-3 vinda de sua boca.\n- Aplica 1xGeladura caso o alvo falhe em um teste de Mente.\n- Caso o alvo já esteja com acúmulos de Geladura, adiciona +2 a estes."
+  "descricao": "Exala um sopro de gelo primordial que congela a umidade do ar em um instante, transformando-a em uma neblina gélida ou em cristais cortantes, em uma área 1-3 vinda de sua boca.\n- Aplica 1xGeladura caso o alvo falhe em um teste de Mente.\n- Caso o alvo já esteja com acúmulos de Geladura, adiciona +2 a estes.\n- O dano passa a ser 2d6 + Resiliência × 2."
  },
  {
   "name": "Pequeno Mensageiro",
@@ -671,7 +671,7 @@
   "reacao": false,
   "dificuldade": 10,
   "nivel": "Novato",
-  "ranque": "D",
+  "ranque": "E",
   "arcano": "ceu",
   "elemento": "magico",
   "efeito": "Mensagem de até 30 palavras",
@@ -687,8 +687,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
-  "nivel": "Aprendiz",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "terra",
   "elemento": "magico",
   "efeito": "2d6+Pot/2 ×2; empurra 1, Derrubado; Estalagmite",
@@ -713,7 +713,7 @@
     "self": false
    }
   ],
-  "descricao": "Magia favorita de Hyu Ying. Efeito de Terreno.\nInvocando os espíritos da terra de duas direções diferentes, cria uma profusão rochosa que se une, salta do chão e acerta um alvo, causando dano duas vezes, empurrando o alvo 1 espaço aleatoriamente e o afligindo com Derrubado caso falhe em um teste de Corpo. Após brotar do chão a estaca de pedra permanece ali, impedindo que aquele espaço seja atravessado ou ocupado.\n- Durabilidade da Estalagmite formada = 10 + (Sabedoria × 2)."
+  "descricao": "Magia favorita de Hyu Ying. Efeito de Terreno.\nInvocando os espíritos da terra de duas direções diferentes, cria uma profusão rochosa que se une, salta do chão e acerta um alvo, causando dano duas vezes, empurrando o alvo 1 espaço aleatoriamente e o afligindo com Derrubado caso falhe em um teste de Corpo. Após brotar do chão a estaca de pedra permanece ali, impedindo que aquele espaço seja atravessado ou ocupado.\n- Durabilidade da Estalagmite formada = 10 + (Sabedoria × 2).\n- A estalagmite impede a passagem, a menos que quem passa tenha Acrobacia (Maestria de Movimentação)."
  },
  {
   "name": "Harmonia com a Natureza",
@@ -741,7 +741,7 @@
   "reacao": false,
   "dificuldade": 9,
   "nivel": "Novato",
-  "ranque": "D",
+  "ranque": "E",
   "arcano": "terra",
   "elemento": "magico",
   "efeito": "Conversar com plantas",
@@ -780,8 +780,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 12,
-  "nivel": "Aprendiz",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "agua",
   "elemento": "magico",
   "efeito": "2d6+Pot×2 (3d6 na chuva); Molhado",
@@ -817,7 +817,7 @@
   "reacao": false,
   "dificuldade": 9,
   "nivel": "Novato",
-  "ranque": "D",
+  "ranque": "E",
   "arcano": "agua",
   "elemento": "magico",
   "efeito": "Remove Queimadura, Geladura, Sonolento e Fedorento",
@@ -921,7 +921,7 @@
   "ranque": "D",
   "arcano": "lua",
   "elemento": "magico",
-  "efeito": "3 Selo",
+  "efeito": "3 Selo no alvo e nos inimigos adjacentes (Mente)",
   "rolagens": [],
   "efeitos": [
    {
@@ -932,7 +932,7 @@
     "self": false
    }
   ],
-  "descricao": "Traça um selo espiritual sobre o alvo; correntes espirituais surgem e prendem o espírito, embaralhando o fluxo de sua Mana e desarmonizando seu yin e yang. Enquanto o selo persistir, sua energia mágica torna-se incapaz de responder à sua vontade. Aplica 3xSelo se o alvo falhar no teste de Mente."
+  "descricao": "Traça um selo espiritual sobre o alvo; correntes espirituais surgem e prendem o espírito, embaralhando o fluxo de sua Mana e desarmonizando seu yin e yang. Enquanto o selo persistir, sua energia mágica torna-se incapaz de responder à sua vontade. Aplica 3xSelo se o alvo falhar no teste de Mente.\n- Afeta também os inimigos adjacentes ao alvo principal."
  },
  {
   "name": "Exorcismo Tao",
@@ -969,7 +969,7 @@
   "ranque": "D",
   "arcano": "lua",
   "elemento": "magico",
-  "efeito": "3 Genialidade; +1 Mana abaixo de 50%",
+  "efeito": "3 Genialidade no alvo e nos aliados 2x2 ao redor",
   "rolagens": [],
   "efeitos": [
    {
@@ -980,7 +980,7 @@
     "self": false
    }
   ],
-  "descricao": "Estimula a mente de um alvo, elevando seu coeficiente intelectual exponencialmente. Confere o efeito de 3xGenialidade ao alvo.\n- Caso o alvo esteja com menos de 50% da Energia Vital, recebe 1 de Mana."
+  "descricao": "Estimula a mente de um alvo, elevando seu coeficiente intelectual exponencialmente. Confere o efeito de 3xGenialidade ao alvo.\n- Caso o alvo esteja com menos de 50% da Energia Vital, recebe 1 de Mana.\n- Afeta também os aliados em uma área 2x2 ao redor do alvo principal."
  },
  {
   "name": "Estrelas Cadentes",
@@ -1017,7 +1017,7 @@
   "ranque": "D",
   "arcano": "estrela",
   "elemento": "magico",
-  "efeito": "3 Acurácia",
+  "efeito": "3 Acurácia no alvo e nos aliados 2x2 ao redor",
   "rolagens": [],
   "efeitos": [
    {
@@ -1028,7 +1028,7 @@
     "self": false
    }
   ],
-  "descricao": "O conjurador encanta sua arma ou a de um aliado com um brilho escarlate estelar, concedendo 3xAcurácia."
+  "descricao": "O conjurador encanta sua arma ou a de um aliado com um brilho escarlate estelar, concedendo 3xAcurácia.\n- Afeta também os aliados em uma área 2x2 ao redor do alvo principal."
  },
  {
   "name": "Petardo de Fada",
@@ -1107,7 +1107,7 @@
   "name": "Lamento de Asta",
   "frase": "Das profundezas onde nem a luz ousa existir, destilo o fel da criação esquecida.",
   "custo": 5,
-  "alcance": "5",
+  "alcance": "Cone 1-3-5-7",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
@@ -1115,7 +1115,7 @@
   "ranque": "D",
   "arcano": "proibida",
   "elemento": "magico",
-  "efeito": "Área 2x2: 2d8+Pot×2, 2 Quebrado; poça de ácido",
+  "efeito": "Cone 1-3-5-7: 2d8+Pot×2, 2 Quebrado; poça de ácido",
   "rolagens": [
    {
     "rotulo": "Dano do Ácido",
@@ -1142,7 +1142,7 @@
     "self": false
    }
   ],
-  "descricao": "Uma gota de ácido proibido é condensada a partir da Mana corrompida do conjurador. Ao atingir o alvo, ela explode em uma chuva viscosa de líquido negro-esverdeado em uma área 2x2, criando uma poça de ácido que continua consumindo tudo o que toca, recusando-se a desaparecer, causando dano e 2xQuebrado caso o alvo falhe em um teste de Mente.\n- Morlenianos sofrem 3d8+Pot×2."
+  "descricao": "Uma gota de ácido proibido é condensada a partir da Mana corrompida do conjurador. Lançada à frente, ela explode em uma chuva viscosa de líquido negro-esverdeado em uma área de cone 1-3-5-7 a partir do conjurador (o jogador escolhe a direção a partir do seu token), criando uma poça de ácido que continua consumindo tudo o que toca, recusando-se a desaparecer, causando dano e 2xQuebrado aos alvos que falhem em um teste de Mente.\n- Morlenianos sofrem 3d8+Pot×2."
  },
  {
   "name": "Beijo Ardente do Mal",
@@ -1156,7 +1156,7 @@
   "ranque": "D",
   "arcano": "proibida",
   "elemento": "calor",
-  "efeito": "1d6+Pot e 3 Maldição; em aliado, 3 Ardor",
+  "efeito": "Inimigo: 1d6+Pot e 3 Maldição (Mente). Aliado: 3 Ardor na arma, sem dano",
   "rolagens": [
    {
     "rotulo": "Dano do Beijo",
@@ -1173,7 +1173,7 @@
     "self": false
    }
   ],
-  "descricao": "O conjurador infunde uma parte de seu corpo (geralmente uma mão ou os lábios) com uma energia sombria e flamejante. Ao tocar o alvo, essa energia é transferida, queimando sua vitalidade e, em casos mais graves, seu próprio espírito, deixando uma marca visível e dolorosa de escuridão e chamas, aplicando dano e 3xMaldição caso o alvo falhe em um teste de Mente.\n- Se usada sobre um aliado, aplica 3xArdor sobre a arma dele (um fogo azul impuro e profano envolve a arma, tornando-a maior e mais eficaz)."
+  "descricao": "O conjurador infunde uma parte de seu corpo (geralmente uma mão ou os lábios) com uma energia sombria e flamejante. Ao tocar o alvo, essa energia é transferida.\n- Usada sobre um inimigo: causa 1d6 + Potência de dano e aplica 3xMaldição caso o alvo falhe em um teste de Mente, deixando uma marca visível e dolorosa de escuridão e chamas.\n- Usada sobre um aliado: aplica 3xArdor sobre a arma dele (um fogo azul impuro e profano a envolve, tornando-a maior e mais eficaz) e não causa dano."
  },
  {
   "name": "Sarar Feridas",
@@ -1281,8 +1281,8 @@
   "conjuracao": "Rápida",
   "reacao": true,
   "dificuldade": 14,
-  "nivel": "Aprendiz",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "B",
   "arcano": "protecao",
   "elemento": "magico",
   "efeito": "Barreira 3d4+Sab×2",
@@ -1372,15 +1372,15 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 15,
-  "nivel": "Aprendiz",
-  "ranque": "D",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "3d4+Pot (+1 por efeito); 2 Anti-Cura",
+  "efeito": "5d4+Pot no primeiro alvo no caminho; 2 Anti-Cura",
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "3d4+Pot",
+    "formula": "5d4+Pot",
     "unidade": ""
    }
   ],
@@ -1393,7 +1393,7 @@
     "self": false
    }
   ],
-  "descricao": "Dispara uma lança de energia arcana capaz de perseguir um único alvo, causando 3d4 + Potência de dano e aplicando 2xAnti-Cura caso o alvo falhe em um teste de Corpo.\n- Afeta apenas um alvo.\n- Essa lança regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento."
+  "descricao": "Dispara uma lança de energia arcana capaz de perseguir um único alvo, causando 5d4 + Potência de dano ao primeiro alvo no caminho e aplicando 2xAnti-Cura caso o alvo falhe em um teste de Corpo.\n- Afeta apenas um alvo: o primeiro no caminho.\n- Essa lança regenera PEVs de inimigos do tipo Morto-Vivo.\n- Causa +1 de dano extra por efeito diferente que o alvo possua no momento."
  },
  {
   "name": "Fogo Fantasma",
@@ -1470,7 +1470,7 @@
   "name": "Incêndio",
   "frase": "Sofra, rodeado de fagulhas vorazes que tudo consomem...",
   "custo": 3,
-  "alcance": "4",
+  "alcance": "6",
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 10,
@@ -1478,18 +1478,18 @@
   "ranque": "C",
   "arcano": "sol",
   "elemento": "calor",
-  "efeito": "Parede de fogo de 3: 3 Queimadura",
+  "efeito": "Área 3x3 de terreno difícil: 5 Queimadura (Corpo) na manutenção",
   "rolagens": [],
   "efeitos": [
    {
     "id": "queimadura",
-    "n": 3,
+    "n": 5,
     "resist": "corpo",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Magia favorita de Pepper Paprika Peppermint.\nAteia uma parede de chamas a alvos no alcance 4, atingindo os alvos à direita e à esquerda do principal e criando uma cerca viva de fogo que ateia em chamas aqueles que passarem por ela. Aplica 3xQueimadura nos alvos caso falhem em um teste de Corpo contra o seu teste de Disciplina da magia."
+  "descricao": "Magia favorita de Pepper Paprika Peppermint.\nAteia fogo a uma área 3x3 a até 6 espaços, que se torna terreno difícil. Durante a manutenção, quem estiver pisando nela recebe 5xQueimadura caso falhe em um teste de Corpo contra o teste de Disciplina da magia."
  },
  {
   "name": "Bendição",
@@ -1525,7 +1525,7 @@
   "reacao": false,
   "dificuldade": 9,
   "nivel": "Novato",
-  "ranque": "C",
+  "ranque": "E",
   "arcano": "sol",
   "elemento": "magico",
   "efeito": "Luz de 3 espaços (+3 por Mana)",
@@ -1631,8 +1631,8 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "ceu",
   "elemento": "magico",
   "efeito": "3 Lentidão",
@@ -1684,8 +1684,8 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "terra",
   "elemento": "magico",
   "efeito": "Enraizado; fogo queima as gavinhas (2d6)",
@@ -1715,13 +1715,13 @@
     "self": false
    }
   ],
-  "descricao": "Efeito de Terreno. Invoca uma planta cujas trepadeiras surgem para laçar o alvo, mirando em suas pernas e o enraizando caso falhe em um teste de Corpo, tornando-se Enraizado. Estas gavinhas podem ser usadas da mesma maneira que uma corda de cânhamo.\n- Caso o alvo sob o efeito desta magia seja acertado por alguma magia que lide com fogo, ou pelo efeito Queimadura, chamas são ateadas às trepadeiras, ferindo as gavinhas e o alvo em 2d6."
+  "descricao": "Efeito de Terreno. Invoca uma planta cujas trepadeiras surgem para laçar o alvo, mirando em suas pernas e o enraizando caso falhe em um teste de Corpo, tornando-se Enraizado. Estas gavinhas podem ser usadas da mesma maneira que uma corda de cânhamo.\n- Caso o alvo sob o efeito desta magia seja acertado por alguma magia que lide com fogo, ou pelo efeito Queimadura, chamas são ateadas às trepadeiras, ferindo as gavinhas e o alvo em 2d6.\n- Alternativamente, pode criar uma área de espinhos 2x2 que torna o terreno difícil."
  },
  {
   "name": "Proteção da Sorte Travessa",
   "frase": "Que a sorte me ache, que a falha se vá, a pele de bode ninguém irá furar!",
   "custo": 5,
-  "alcance": "0",
+  "alcance": "4",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
@@ -1729,7 +1729,7 @@
   "ranque": "C",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "2 Trevo",
+  "efeito": "2 Trevo no alvo e nos aliados adjacentes",
   "rolagens": [],
   "efeitos": [
    {
@@ -1740,7 +1740,7 @@
     "self": true
    }
   ],
-  "descricao": "Invoca uma aura de proteção inconstante, abençoada pela sorte e pela tenacidade caprina. Uma breve e quase imperceptível aura esverdeada, como a folha de um trevo, irradia do alvo, enquanto sua pele parece momentaneamente mais rígida. Concede 2xTrevo."
+  "descricao": "Invoca uma aura de proteção inconstante, abençoada pela sorte e pela tenacidade caprina. Uma breve e quase imperceptível aura esverdeada, como a folha de um trevo, irradia do alvo, enquanto sua pele parece momentaneamente mais rígida. Concede 2xTrevo.\n- Afeta também todos os aliados adjacentes ao alvo principal."
  },
  {
   "name": "Coração de Grifo",
@@ -1767,22 +1767,22 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "3 Covardia",
+  "efeito": "3 Covardia nos inimigos a até 2 do alvo (Mente)",
   "rolagens": [],
   "efeitos": [
    {
     "id": "covardia",
     "n": 3,
-    "resist": "",
+    "resist": "mente",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Uma poderosa luz nefasta e abafadora causa incertezas e hesitação no coração do alvo. Aplica 3 acúmulos de Covardia."
+  "descricao": "Uma poderosa luz nefasta e abafadora causa incertezas e hesitação no coração do alvo. Aplica 3 acúmulos de Covardia.\n- Afeta todos os inimigos numa área de 2 ao redor do alvo principal que falharem em um teste de Mente."
  },
  {
   "name": "Garoa Quente",
@@ -1813,18 +1813,24 @@
   "ranque": "C",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "2 Geladura",
-  "rolagens": [],
+  "efeito": "2d4+Pot e 2 Geladura nos inimigos a até 2 do alvo (Mente)",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "2d4+Pot",
+    "unidade": ""
+   }
+  ],
   "efeitos": [
    {
     "id": "geladura",
     "n": 2,
-    "resist": "corpo",
+    "resist": "mente",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Congela o sangue de um alvo criando uma ulceração gelada, resfriando músculos e tecidos. Inflige 2 acúmulos de Geladura caso o alvo falhe em um teste de Corpo."
+  "descricao": "Congela o sangue de um alvo criando uma ulceração gelada, resfriando músculos e tecidos. Inflige 2 acúmulos de Geladura caso o alvo falhe em um teste de Corpo.\n- Afeta todos os inimigos numa área de 2 ao redor do alvo que falharem em um teste de Mente, causando 2d4 + Potência de dano."
  },
  {
   "name": "Bolha Mágica",
@@ -1849,7 +1855,7 @@
     "self": false
    }
   ],
-  "descricao": "Envolve o alvo em uma bolha mágica. Magias de dano, cura ou barreira conjuradas sobre o afetado têm seus efeitos reduzidos em 2 por acúmulo.\n- O handout só traz a linha do efeito: custo, alcance, conjuração e dificuldade são provisórios (ajuste na ficha do item)."
+  "descricao": "Envolve o alvo em uma bolha mágica. Magias de dano, cura ou barreira conjuradas sobre o afetado têm seus efeitos reduzidos em 2 por acúmulo.\n- O handout só traz a linha do efeito: custo, alcance, conjuração e dificuldade são provisórios (ajuste na ficha do item).\n- Enquanto estiver sob o efeito, o alvo recupera 1 de Mana durante as manutenções ímpares."
  },
  {
   "name": "Canção da Maré",
@@ -1863,7 +1869,7 @@
   "ranque": "C",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "3 Fortificar",
+  "efeito": "3 Fortificar no alvo e nos aliados adjacentes",
   "rolagens": [],
   "efeitos": [
    {
@@ -1874,7 +1880,7 @@
     "self": false
    }
   ],
-  "descricao": "Uma melodia suave como a maré subindo em praias esquecidas, harmonizando o fluxo vital do alvo com o ritmo do oceano. A energia se estabiliza e se expande, fortalecendo corpo e estrutura como se fossem sustentados por águas profundas e serenas. Concede 3 acúmulos de Fortificar."
+  "descricao": "Uma melodia suave como a maré subindo em praias esquecidas, harmonizando o fluxo vital do alvo com o ritmo do oceano. A energia se estabiliza e se expande, fortalecendo corpo e estrutura como se fossem sustentados por águas profundas e serenas. Concede 3 acúmulos de Fortificar.\n- Afeta também todos os aliados adjacentes ao alvo principal."
  },
  {
   "name": "Canção do Abismo",
@@ -1884,11 +1890,11 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "3 Frágil",
+  "efeito": "3 Frágil no alvo e nos inimigos adjacentes (Mente)",
   "rolagens": [],
   "efeitos": [
    {
@@ -1899,7 +1905,7 @@
     "self": false
    }
   ],
-  "descricao": "Uma melodia distorcida que não é ouvida com os ouvidos, mas sentida nas estruturas internas do corpo e da mente. A pressão abissal ecoa em cada fibra do alvo, desfazendo sua estabilidade como correntezas que puxam tudo para o fundo sem retorno. Aplica 3 acúmulos de Frágil caso o alvo falhe em um teste de Mente."
+  "descricao": "Uma melodia distorcida que não é ouvida com os ouvidos, mas sentida nas estruturas internas do corpo e da mente. A pressão abissal ecoa em cada fibra do alvo, desfazendo sua estabilidade como correntezas que puxam tudo para o fundo sem retorno. Aplica 3 acúmulos de Frágil caso o alvo falhe em um teste de Mente.\n- Afeta também todos os inimigos adjacentes ao alvo principal que falharem em um teste de Mente."
  },
  {
   "name": "Eclipse de Moroi",
@@ -1922,7 +1928,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Um glifo mágico é desenhado no chão formando uma lua cheia; poucos segundos depois o glifo explode, aplicando dano ao alvo durante a manutenção. Caso o alvo conjure uma magia, a explosão acontece prematuramente.\n- Quando usada sobre uma Besta de Ranque abaixo de Elite, a coloca sob o efeito de Fúria."
+  "descricao": "Um glifo mágico é desenhado no chão formando uma lua cheia; poucos segundos depois o glifo explode, aplicando dano ao alvo durante a manutenção. Caso o alvo conjure uma magia, a explosão acontece prematuramente.\n- Quando usada sobre uma Besta de Ranque abaixo de Elite, a coloca sob o efeito de Fúria.\n- Quando o glifo explode, afeta também os inimigos adjacentes ao alvo."
  },
  {
   "name": "Eco Silencioso",
@@ -1978,7 +1984,7 @@
   "ranque": "C",
   "arcano": "lua",
   "elemento": "magico",
-  "efeito": "3 Fúria (5 e sem teste à noite)",
+  "efeito": "3 Fúria em todos a até 2 do alvo (Mente; 5 sem teste à noite)",
   "rolagens": [],
   "efeitos": [
    {
@@ -1989,7 +1995,7 @@
     "self": false
    }
   ],
-  "descricao": "A força da lua desperta a besta interior e, caso o alvo falhe em um teste de Mente, ele será afetado por 3xFúria.\n- Caso conjurada durante a noite, não pode ser resistida e aplica dois acúmulos extras."
+  "descricao": "A força da lua desperta a besta interior e, caso o alvo falhe em um teste de Mente, ele será afetado por 3xFúria.\n- Caso conjurada durante a noite, não pode ser resistida e aplica dois acúmulos extras.\n- Afeta todos os alvos numa área de 2 ao redor do alvo principal."
  },
  {
   "name": "Orbe Sinistro",
@@ -2000,7 +2006,7 @@
   "reacao": false,
   "dificuldade": 9,
   "nivel": "Novato",
-  "ranque": "C",
+  "ranque": "E",
   "arcano": "lua",
   "elemento": "magico",
   "efeito": "Luz de 3 que arroxeia perto de inimigos fortes",
@@ -2041,7 +2047,7 @@
   "name": "Roda Gravitacional",
   "frase": "Sofra dentro dessa força opressiva.",
   "custo": 3,
-  "alcance": "4",
+  "alcance": "5",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 12,
@@ -2049,7 +2055,7 @@
   "ranque": "C",
   "arcano": "estrela",
   "elemento": "magico",
-  "efeito": "Área 2x2: Derrubado",
+  "efeito": "Área 3x3: Derrubado (Corpo)",
   "rolagens": [],
   "efeitos": [
    {
@@ -2060,7 +2066,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjura uma poderosa força gravitacional sobre uma área 2x2; alvos dentro do local determinado devem fazer um teste de Corpo ou serão Derrubados."
+  "descricao": "Conjura uma poderosa força gravitacional sobre uma área 3x3 a até 5 espaços; alvos dentro do local determinado devem fazer um teste de Corpo ou serão Derrubados."
  },
  {
   "name": "Barganha Efêmera",
@@ -2077,7 +2083,7 @@
   "efeito": "Troca a iniciativa de dois alvos",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Troca a iniciativa de dois alvos dentro do alcance no campo de batalha.\n- Esse efeito pode não funcionar em alvos do tipo Boss ou superior.\n- Este efeito não pode ser usado para dar a outro token uma ação completa."
+  "descricao": "Troca a iniciativa de dois alvos dentro do alcance no campo de batalha.\n- Esse efeito pode não funcionar em alvos do tipo Boss ou superior.\n- Este efeito não pode ser usado para dar a outro token uma ação completa.\n- Alternativamente, pode trocar todos os efeitos de ambos os alvos: cada um fica com os efeitos (e acúmulos) do outro."
  },
  {
   "name": "Pó de Oricalco",
@@ -2111,7 +2117,7 @@
   "reacao": false,
   "dificuldade": 9,
   "nivel": "Novato",
-  "ranque": "C",
+  "ranque": "E",
   "arcano": "estrela",
   "elemento": "magico",
   "efeito": "Luz de 3; brilha perto de tesouros",
@@ -2140,9 +2146,14 @@
   "efeito": "Agarra na cruz por 2 rodadas",
   "rolagens": [
    {
+    "rotulo": "Dano dos Tentáculos",
+    "formula": "2d10+Pot",
+    "unidade": ""
+   },
+   {
     "rotulo": "Força dos Tentáculos",
     "formula": "Pot*10",
-    "unidade": "quilos"
+    "unidade": ""
    }
   ],
   "efeitos": [
@@ -2154,13 +2165,13 @@
     "self": false
    }
   ],
-  "descricao": "Conjura braços negros de pura energia negativa que agarram e seguram os inimigos na cruz de um alvo principal, impossibilitando que se movam por 2 rodadas. Inimigos abatidos enquanto agarrados se tornam esferas de sangue, como na magia Força Umbra.\n- Alvos agarrados não podem evadir.\n- Estes braços possuem mãos que podem agarrar e segurar objetos. Caso segurem algum alvo que tente se soltar, os tentáculos possuem Força igual a Pot × 2 do conjurador e erguem Pot × 10 quilos."
+  "descricao": "Conjura braços negros de pura energia negativa que agarram e seguram os inimigos na cruz de um alvo principal, impossibilitando que se movam por 2 rodadas. Inimigos abatidos enquanto agarrados se tornam esferas de sangue, como na magia Força Umbra.\n- Alvos agarrados não podem evadir.\n- Estes braços possuem mãos que podem agarrar e segurar objetos. Caso segurem algum alvo que tente se soltar, os tentáculos possuem Força igual a Pot × 2 do conjurador e erguem Pot × 10 quilos.\n- Os tentáculos causam 2d10 + Potência de dano a cada alvo agarrado."
  },
  {
   "name": "Peste Ígnea",
   "frase": "Em brasa e praga, o corpo devora, que a Fúria Selvagem consuma!!",
   "custo": 6,
-  "alcance": "Queimados a 4",
+  "alcance": "4",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -2168,10 +2179,16 @@
   "ranque": "C",
   "arcano": "proibida",
   "elemento": "calor",
-  "efeito": "Dobra a Queimadura e vira Fogo Selvagem",
-  "rolagens": [],
+  "efeito": "Cruz: 1d8+Pot×2; dobra a Queimadura e vira Fogo Selvagem",
+  "rolagens": [
+   {
+    "rotulo": "Dano",
+    "formula": "1d8+Pot*2",
+    "unidade": ""
+   }
+  ],
   "efeitos": [],
-  "descricao": "Chamas doentias e pegajosas explodem a partir de pequenas centelhas, espalhando-se e queimando tudo à sua volta. Alcance: todos os alvos com Queimadura a até 4 espaços. Um alvo sob o efeito de Queimadura tem os acúmulos dobrados e então transformados em Fogo Selvagem (3 de dano por acúmulo na manutenção). Essa magia ativa os efeitos de Queimadura nos alvos afetados e depois ativa o Fogo Selvagem ao final da conjuração."
+  "descricao": "Chamas doentias e pegajosas explodem a partir de pequenas centelhas, espalhando-se e queimando tudo à sua volta. Área: em cruz, o alvo principal (a até 4 espaços) e todos os adjacentes a ele.\nTodos na área fazem um teste de Corpo contra a mesma dificuldade, o total da conjuração. Quem falhar sofre 1d8+Pot×2 de dano de Calor; se estiver com Queimadura, os acúmulos são dobrados e então transformados em Fogo Selvagem (3 de dano por acúmulo na manutenção). Essa magia ativa os efeitos de Queimadura nos alvos afetados e depois ativa o Fogo Selvagem ao final da conjuração.\n- A cruz vira terreno difícil de chamas ardentes por 3 rodadas: quem estiver pisando nela durante a manutenção recebe 5xQueimadura."
  },
  {
   "name": "Vazio Congelante",
@@ -2185,11 +2202,11 @@
   "ranque": "C",
   "arcano": "proibida",
   "elemento": "frio",
-  "efeito": "2d6+Pot e Gelo Negro",
+  "efeito": "Cruz: 1d8+Pot×2 e Gelo Negro",
   "rolagens": [
    {
     "rotulo": "Dano",
-    "formula": "2d6+Pot",
+    "formula": "1d8+Pot*2",
     "unidade": ""
    }
   ],
@@ -2202,7 +2219,7 @@
     "self": false
    }
   ],
-  "descricao": "Um gelo sepulcral começa a se formar a partir de pequenos fractais frígidos, congelando até mesmo o imaterial. Aplica no alvo 1 acúmulo de Gelo Negro; enquanto durar, o Gelo Negro impede que Geladura e Congelado sejam removidos."
+  "descricao": "Um gelo sepulcral começa a se formar a partir de pequenos fractais frígidos, congelando até mesmo o imaterial. Área: em cruz, o alvo principal (a até 4 espaços) e todos os adjacentes a ele.\nTodos na área fazem um teste de Corpo contra a mesma dificuldade, o total da conjuração. Quem falhar sofre 1d8+Pot×2 de dano de Frio e recebe 1 acúmulo de Gelo Negro; enquanto durar, o Gelo Negro impede que Geladura e Congelado sejam removidos."
  },
  {
   "name": "Sacrifício",
@@ -2219,7 +2236,7 @@
   "efeito": "Paga 50% da Energia: dano real do dobro",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Custo: 50% da sua Energia Vital máxima. O conjurador sacrifica 50% de sua Energia Vital máxima; durante 2 rodadas esse percentual não pode ser recuperado de nenhuma forma. O alvo recebe o dobro do total sacrificado como dano real.\n- Caso um aliado esteja disposto a sacrificar voluntariamente sua Energia Vital, o conjurador pode usar este recurso para conjurar a magia.\n- Este efeito não pode ser resistido.\n- Este efeito pode trazer de volta alvos caídos e/ou inconscientes com 50% dos PEVs usados."
+  "descricao": "Custo: 50% da sua Energia Vital máxima. O conjurador sacrifica 50% de sua Energia Vital máxima; durante 2 rodadas esse percentual não pode ser recuperado de nenhuma forma. O alvo recebe o dobro do total sacrificado como dano real.\n- Caso um aliado esteja disposto a sacrificar voluntariamente sua Energia Vital, o conjurador pode usar este recurso para conjurar a magia.\n- Este efeito não pode ser resistido.\n- Este efeito pode trazer de volta alvos caídos e/ou inconscientes com 50% dos PEVs usados.\n- O alvo que recebe o efeito também tem todos os seus efeitos negativos retirados."
  },
  {
   "name": "Contrato da Agonia",
@@ -2261,7 +2278,7 @@
     "self": false
    }
   ],
-  "descricao": "Uma poderosa chama cauterizante aplica cura imediata e reativa as capacidades regenerativas do alvo, que recebe 3xRegeneração, recuperando sua Energia Vital a cada manutenção.\n- Se o alvo estiver com acúmulos de Queimadura, estes são convertidos em acúmulos de Regeneração."
+  "descricao": "Uma poderosa chama cauterizante aplica cura imediata e reativa as capacidades regenerativas do alvo, que recebe 3xRegeneração, recuperando sua Energia Vital a cada manutenção.\n- Se o alvo estiver com acúmulos de Queimadura, estes são convertidos em acúmulos de Regeneração.\n- Se o alvo estiver com Queimadura ou Regeneração, recupera também 2 PEVs por acúmulo deles."
  },
  {
   "name": "Brisa Fresca",
@@ -2275,27 +2292,27 @@
   "ranque": "C",
   "arcano": "cura",
   "elemento": "magico",
-  "efeito": "Cura 1d4+Sab e 3 Álgido (não em si)",
+  "efeito": "Cura 2d4+Sab e 5 Álgido (não em si)",
   "rolagens": [
    {
     "rotulo": "Cura Imediata",
-    "formula": "1d4+Sab",
+    "formula": "2d4+Sab",
     "unidade": ""
    }
   ],
   "efeitos": [
    {
     "id": "algido",
-    "n": 3,
+    "n": 5,
     "resist": "",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Uma gentil brisa geladinha e transparente circunda o alvo, curando-o levemente e aplicando 3xÁlgido.\n- Não pode ser usada sobre si mesmo."
+  "descricao": "Uma gentil brisa geladinha e transparente circunda o alvo, curando-o em 2d4 + Sabedoria e aplicando 5xÁlgido.\n- Não pode ser usada sobre si mesmo."
  },
  {
-  "name": "Bálsamo",
+  "name": "Petricor",
   "frase": "Remova a decomposição alocada",
   "custo": 2,
   "alcance": "4",
@@ -2306,16 +2323,16 @@
   "ranque": "C",
   "arcano": "cura",
   "elemento": "magico",
-  "efeito": "Remove Veneno, Sangramento, Choque; cura 1d4+Pot",
+  "efeito": "Remove Veneno, Sangramento, Choque; cura 3d4+Sab",
   "rolagens": [
    {
     "rotulo": "Cura Administrada",
-    "formula": "1d4+Pot",
+    "formula": "3d4+Sab",
     "unidade": ""
    }
   ],
   "efeitos": [],
-  "descricao": "Partículas mágicas, como gotas de seiva vital da própria terra, são administradas ao corpo do alvo. Essas partículas têm efeitos semelhantes a um soro curativo, removendo Veneno, Sangramento, Choque e Espirro. Além de purificar, a seiva restaura um pouco da Energia Vital do alvo.\n- Esta magia remove efeitos negativos de si mesmo, porém não aplica o valor de cura em seus PEVs."
+  "descricao": "Partículas mágicas, como gotas de seiva vital da própria terra, são administradas ao corpo do alvo. Essas partículas têm efeitos semelhantes a um soro curativo, removendo Veneno, Sangramento, Choque e Espirro. Além de purificar, a seiva restaura um pouco da Energia Vital do alvo.\n- Esta magia remove efeitos negativos de si mesmo, porém não aplica o valor de cura em seus PEVs.\n- A cura passa a ser 3d4 + Sabedoria."
  },
  {
   "name": "Remanso",
@@ -2329,16 +2346,21 @@
   "ranque": "C",
   "arcano": "cura",
   "elemento": "magico",
-  "efeito": "Remove Sangramento, Desorientar, Enraizado, Ofuscado; cura 1d4+Pot",
+  "efeito": "Remove Sangramento, Desorientar, Enraizado, Ofuscado; cura 1d4+Pot e 1d2+1 de Mana",
   "rolagens": [
    {
     "rotulo": "Cura Administrada",
     "formula": "1d4+Pot",
     "unidade": ""
+   },
+   {
+    "rotulo": "Mana Restaurada",
+    "formula": "1d2+1",
+    "unidade": ""
    }
   ],
   "efeitos": [],
-  "descricao": "Esta magia invoca o poder suave e restaurador da Lua para acalmar a mente, reparar danos espirituais e promover uma cura que transcende o físico, atuando nas camadas mais profundas do ser. Ela se manifesta como uma ilusão de conforto que se torna realidade para o corpo e a alma, curando os estados de Sangramento, Desorientar, Enraizado e Ofuscado.\n- Esta magia remove efeitos negativos de si mesmo, porém não aplica o valor de cura em seus PEVs."
+  "descricao": "Esta magia invoca o poder suave e restaurador da Lua para acalmar a mente, reparar danos espirituais e promover uma cura que transcende o físico, atuando nas camadas mais profundas do ser. Ela se manifesta como uma ilusão de conforto que se torna realidade para o corpo e a alma, curando os estados de Sangramento, Desorientar, Enraizado e Ofuscado.\n- Esta magia remove efeitos negativos de si mesmo, porém não aplica o valor de cura em seus PEVs.\n- Além da cura de PEVs, restaura 1d2+1 de Mana do alvo."
  },
  {
   "name": "Véu Protetor",
@@ -2348,7 +2370,7 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 12,
-  "nivel": "Aprendiz",
+  "nivel": "Experiente",
   "ranque": "C",
   "arcano": "protecao",
   "elemento": "magico",
@@ -2373,8 +2395,8 @@
   "conjuracao": "Rápida",
   "reacao": true,
   "dificuldade": 16,
-  "nivel": "Experiente",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "protecao",
   "elemento": "frio",
   "efeito": "Barreira 2d4+Sab; armas Vetoriais −1d",
@@ -2488,8 +2510,14 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "3 Veneno no alvo e nos adjacentes a ele",
-  "rolagens": [],
+  "efeito": "3 Veneno (Corpo) no alvo; 3d4+Pot e 3 Veneno (Corpo) nos adjacentes",
+  "rolagens": [
+   {
+    "rotulo": "Dano nos adjacentes",
+    "formula": "3d4+Pot",
+    "unidade": ""
+   }
+  ],
   "efeitos": [
    {
     "id": "veneno",
@@ -2499,7 +2527,7 @@
     "self": false
    }
   ],
-  "descricao": "Conjura energia nociva que se materializa na forma de uma serpente que sibila antes de avançar sobre o alvo e alojar um efeito corrosivo dentro de seu corpo, que faz com que ele se sinta enfraquecido. A serpente afeta o alvo e os alvos adjacentes a ele, infligindo 3xVeneno em cada um que falhar em um teste de Corpo."
+  "descricao": "Conjura energia nociva que se materializa na forma de uma serpente que sibila antes de avançar sobre o alvo e alojar um efeito corrosivo dentro de seu corpo, que faz com que ele se sinta enfraquecido. A serpente afeta o alvo e os alvos adjacentes a ele, infligindo 3xVeneno em cada um que falhar em um teste de Corpo.\n- Agora causa 3d4 + Potência aos alvos adjacentes, além de 3xVeneno caso falhem em um teste de Corpo."
  },
  {
   "name": "Anátema",
@@ -2513,7 +2541,7 @@
   "ranque": "C",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "3 Maldição no alvo e nos adjacentes a ele",
+  "efeito": "3 Maldição (Mente) em todos a até 3 do alvo",
   "rolagens": [],
   "efeitos": [
    {
@@ -2524,7 +2552,7 @@
     "self": false
    }
   ],
-  "descricao": "Roga uma maldição que se aloja na arma do alvo e se espalha para quem está ao lado dele. Induz 3xMaldição no alvo e nos alvos adjacentes a ele que falharem em um teste de Mente.\n- A Benção remove este efeito."
+  "descricao": "Roga uma maldição que se aloja na arma do alvo e se espalha para quem está ao lado dele. Induz 3xMaldição no alvo e nos alvos adjacentes a ele que falharem em um teste de Mente.\n- A Benção remove este efeito.\n- Afeta todos os alvos numa área de 3 ao redor do alvo principal que falharem em um teste de Mente."
  },
  {
   "name": "Névoa Fétida",
@@ -2549,7 +2577,7 @@
     "self": false
    }
   ],
-  "descricao": "Criada por Guirbo, o mago kobold. Uma névoa espessa, de um verde doentio quase marrom, eleva-se de uma área 3x3 que você posiciona a até 4 espaços; a nuvem é fedorenta, e alvos dentro dela são afetados por 3xFedorento. A névoa permanece na área, tornando o terreno difícil, até ser dispersada.\n- A névoa pode ser dispersada por ventos fortes ou mágicos."
+  "descricao": "Criada por Guirbo, o mago kobold. Uma névoa espessa, de um verde doentio quase marrom, eleva-se de uma área 3x3 que você posiciona a até 4 espaços; a nuvem é fedorenta, e alvos dentro dela são afetados por 3xFedorento. A névoa permanece na área, tornando o terreno difícil, até ser dispersada.\n- A névoa pode ser dispersada por ventos fortes ou mágicos.\n- A Lufada de Ar pode mover a névoa."
  },
  {
   "name": "Glifo da Paralisia",
@@ -2559,8 +2587,8 @@
   "conjuracao": "Rápida",
   "reacao": false,
   "dificuldade": 11,
-  "nivel": "Novato",
-  "ranque": "C",
+  "nivel": "Aprendiz",
+  "ranque": "D",
   "arcano": "ruina",
   "elemento": "magico",
   "efeito": "Glifo oculto 2x2: ao toque, 2 Enraizado em todos na área",
@@ -2600,10 +2628,10 @@
   "descricao": "Custo: 3 + 1 por espada criada. Dificuldade: 13 + 1 por espada. O conjurador cria até 7 imagens de luz em formato de lâminas que pairam pelo céu. Cada espada é única e contém variações de cores derivadas do prisma (vermelho, laranja, amarelo, verde, anil, azul e roxo). No momento da conjuração o conjurador declara quantas espadas criará, paga o custo escalonado e faz o teste apropriado.\n- O dano das lâminas não pode ser reduzido com barreiras.\n- Alvos atingidos por 3 lâminas recebem 3xOfuscado, a menos que passem em um teste de Mente (a dificuldade aumenta em +1 por lâmina lançada).\n- Alvos atingidos por 5 lâminas recebem também 3xFrágil, a menos que passem em um teste de Corpo.\n- Alvos atingidos por 7 lâminas recebem também 3xSilêncio. Este efeito não pode ser resistido."
  },
  {
-  "name": "Explosão de Fogo",
+  "name": "Big Bang",
   "frase": "Oh incandescente pilar de chamas, aniquile a escória perante mim.",
   "custo": 4,
-  "alcance": "4",
+  "alcance": "6",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
@@ -2611,16 +2639,16 @@
   "ranque": "B",
   "arcano": "sol",
   "elemento": "calor",
-  "efeito": "2d8+Pot×2; 1d8+Pot×2 em 3x3; 3 Queimadura",
+  "efeito": "Área 3x3: 2d8+Pot×2 e 3 Queimadura; a área arde 1 rodada (4d6 na manutenção)",
   "rolagens": [
    {
-    "rotulo": "Dano ao alvo principal",
+    "rotulo": "Dano da Explosão",
     "formula": "2d8+Pot*2",
     "unidade": ""
    },
    {
-    "rotulo": "Dano aos alvos secundários",
-    "formula": "1d8+Pot*2",
+    "rotulo": "Dano das Chamas",
+    "formula": "4d6",
     "unidade": ""
    }
   ],
@@ -2633,7 +2661,7 @@
     "self": false
    }
   ],
-  "descricao": "Com um estalar de dedos uma fagulha cresce até uma pequena esfera flamejante do tamanho de uma bola de tênis na palma de sua mão; sutilmente a esfera flutua até o alvo e, ao colidir, explode em um pilar de chamas em uma área de 3x3 ao redor do alvo primário, aplicando 3xQueimadura caso falhem em um teste de Corpo."
+  "descricao": "Com um estalar de dedos uma fagulha cresce até uma pequena esfera flamejante do tamanho de uma bola de tênis na palma de sua mão; sutilmente a esfera flutua até um ponto a até 6 espaços e, ao colidir, explode em um pilar de chamas numa área 3x3, causando dano a todos nela e aplicando 3xQueimadura a quem falhar em um teste de Corpo.\n- A área pega fogo por 1 rodada: quem estiver nela durante a manutenção sofre 4d6 de dano."
  },
  {
   "name": "Muro de Fogo",
@@ -2643,9 +2671,9 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
-  "nivel": "Aprendiz",
+  "nivel": "Experiente",
   "ranque": "B",
-  "arcano": "sol",
+  "arcano": "protecao",
   "elemento": "calor",
   "efeito": "Linha 5x1 de fogo: 2d8+Pot×2 e empurra",
   "rolagens": [
@@ -2656,7 +2684,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. Cria uma barreira de fogo em uma linha 5x1; aqueles que tocarem na barreira passando por ela recebem dano e são empurrados para trás caso falhem em um teste de Corpo. Pode empurrar 1 espaço adicional por ponto de Mana gasto.\n- Projéteis que passam pela muralha aplicam 2xQueimadura.\n- Não pode ser conjurada sobre um alvo, apenas em espaços não ocupados."
+  "descricao": "Efeito de Terreno. Cria uma barreira de fogo em uma linha 5x1; aqueles que tocarem na barreira passando por ela recebem dano e são empurrados para trás caso falhem em um teste de Corpo. Pode empurrar 1 espaço adicional por ponto de Mana gasto.\n- Projéteis que passam pela muralha aplicam 2xQueimadura.\n- Não pode ser conjurada sobre um alvo, apenas em espaços não ocupados.\n- Os alvos que tocam na barreira recebem também 3xQueimadura."
  },
  {
   "name": "Lauda Odara",
@@ -2711,7 +2739,7 @@
   "name": "Lança Silenciosa de Zéfiro",
   "frase": "Manifeste-se em sua serenidade a haste que perfura o céu.",
   "custo": 5,
-  "alcance": "4",
+  "alcance": "5",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 15,
@@ -2719,11 +2747,11 @@
   "ranque": "B",
   "arcano": "ceu",
   "elemento": "magico",
-  "efeito": "2d6+Pot×2 e Silêncio",
+  "efeito": "2d6+Pot×3 e Silêncio",
   "rolagens": [
    {
     "rotulo": "Dano da Lança",
-    "formula": "2d6+Pot*2",
+    "formula": "2d6+Pot*3",
     "unidade": ""
    }
   ],
@@ -2736,7 +2764,7 @@
     "self": false
    }
   ],
-  "descricao": "Molda em suas mãos uma lança feita com fios de vento e ar tremulante para lançar sobre um inimigo. Caso o inimigo falhe em um teste de Corpo, será afligido por Silêncio."
+  "descricao": "Molda em suas mãos uma lança feita com fios de vento e ar tremulante para lançar sobre um inimigo. Caso o inimigo falhe em um teste de Corpo, será afligido por Silêncio.\n- Alcance 5 e dano 2d6 + Potência × 3."
  },
  {
   "name": "Descarga Elétrica",
@@ -2750,7 +2778,7 @@
   "ranque": "B",
   "arcano": "ceu",
   "elemento": "eletrico",
-  "efeito": "1d6+For×2 ao redor; espalha o seu Choque",
+  "efeito": "1d6+For×2 em todos a até 2 de você; espalha o seu Choque",
   "rolagens": [
    {
     "rotulo": "Dano do Raio",
@@ -2759,7 +2787,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Propaga uma descarga elétrica em uma área ao seu redor que causa dano a alvos no alcance e a alvos adjacentes aos mesmos.\n- Caso o conjurador esteja sob efeito de Choque, propaga o efeito aos alvos que falharem em um teste de Mente e remove o efeito de si."
+  "descricao": "Propaga uma descarga elétrica em uma área ao seu redor que causa dano a alvos no alcance e a alvos adjacentes aos mesmos.\n- Caso o conjurador esteja sob efeito de Choque, propaga o efeito aos alvos que falharem em um teste de Mente e remove o efeito de si.\n- A área ao redor do conjurador passa a ser de 2."
  },
  {
   "name": "Leque de Adagas",
@@ -2773,16 +2801,16 @@
   "ranque": "B",
   "arcano": "ceu",
   "elemento": "frio",
-  "efeito": "Adagas de prontidão: 3 × 1d4+Pot/3",
+  "efeito": "Adagas de prontidão: 3 × 1d4+Pot, em alvos diferentes",
   "rolagens": [
    {
     "rotulo": "Dano por Adaga",
-    "formula": "1d4+Pot/3",
+    "formula": "1d4+Pot",
     "unidade": ""
    }
   ],
   "efeitos": [],
-  "descricao": "Cria uma sequência de adagas de ar frio condensado que flutuam perto de você, de prontidão. Quando um inimigo aparece no alcance 4, as adagas ativam e avançam ao mesmo tempo contra esse inimigo, perfurando-o e causando dano 3 vezes.\n- Somente um grupo de Leque de Adagas pode estar ativo por vez."
+  "descricao": "Cria uma sequência de adagas de ar frio condensado que flutuam perto de você, de prontidão. Quando um inimigo aparece no alcance 4, as adagas ativam e avançam ao mesmo tempo contra esse inimigo, perfurando-o e causando dano 3 vezes.\n- Somente um grupo de Leque de Adagas pode estar ativo por vez.\n- Causa dano 3 vezes, 1d4 + Potência cada, e as adagas podem atingir alvos diferentes (que entrem no alcance 4)."
  },
  {
   "name": "Desejo de Urano",
@@ -2813,18 +2841,18 @@
   "ranque": "B",
   "arcano": "ceu",
   "elemento": "magico",
-  "efeito": "3 Furor em área 3; desfaz gases",
+  "efeito": "5 Furor nos aliados a até 3; desfaz névoas, nuvens, gases, cheiros e clima",
   "rolagens": [],
   "efeitos": [
    {
     "id": "furor",
-    "n": 3,
+    "n": 5,
     "resist": "",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Ao agitar suas mãos e corpo, o conjurador comanda os ventos, que espiralam ao redor levantando folhas verdes e secas para acelerar aqueles ao seu redor em uma área de 3, concedendo 3xFuror a todos na área.\n- Gases e cheiros são desfeitos sem resistência."
+  "descricao": "Ao agitar suas mãos e corpo, o conjurador comanda os ventos, que espiralam ao redor levantando folhas verdes e secas para acelerar aqueles ao seu redor em uma área de 3, concedendo 3xFuror a todos na área.\n- Gases e cheiros são desfeitos sem resistência.\n- Cancela névoas, nuvens, gases, cheiros e efeitos de clima, sem resistência. Afeta só os aliados na área ao redor do conjurador, concedendo 5xFuror."
  },
  {
   "name": "Armadura Elétrica",
@@ -2836,10 +2864,15 @@
   "dificuldade": 15,
   "nivel": "Experiente",
   "ranque": "B",
-  "arcano": "ceu",
+  "arcano": "protecao",
   "elemento": "eletrico",
-  "efeito": "3 rodadas: descarga em quem o golpeia; relâmpago",
+  "efeito": "2d8+Sab×2 de Barreira; 3 rodadas: descarga em quem o golpeia",
   "rolagens": [
+   {
+    "rotulo": "Barreira",
+    "formula": "2d8+Sab*2",
+    "unidade": ""
+   },
    {
     "rotulo": "Dano do Raio Emitido",
     "formula": "2d8+Pot*2",
@@ -2847,13 +2880,13 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Aperfeiçoada por Violeta, o relâmpago alvo-carmesim. Cria ao redor de si mesmo uma poderosa armadura galvânica que emite raios constantes por 3 rodadas. Ao ser atingido por qualquer ataque ou magia corpo a corpo, a armadura libera uma descarga elétrica a todos os alvos a 1 espaço de você; funciona como a magia Raio da Fenda, causando dano e aplicando Choque.\n- Enquanto revestido, o conjurador é considerado sob efeito de Choque, porém não é afetado por danos extras advindos deste efeito.\n- Quando uma ação hostil for declarada, mas antes que se rolem os dados, o usuário pode pagar 10 de recursos para se transformar temporariamente em um relâmpago e se transportar um número de espaços igual à sua Potência na direção que quiser."
+  "descricao": "Aperfeiçoada por Violeta, o relâmpago alvo-carmesim. Cria ao redor de si mesmo uma poderosa armadura galvânica que emite raios constantes por 3 rodadas. Ao ser atingido por qualquer ataque ou magia corpo a corpo, a armadura libera uma descarga elétrica a todos os alvos a 1 espaço de você; funciona como a magia Raio da Fenda, causando dano e aplicando Choque.\n- Enquanto revestido, o conjurador é considerado sob efeito de Choque, porém não é afetado por danos extras advindos deste efeito.\n- Quando uma ação hostil for declarada, mas antes que se rolem os dados, o usuário pode pagar 10 de recursos para se transformar temporariamente em um relâmpago e se transportar um número de espaços igual à sua Potência na direção que quiser.\n- Concede 2d8 + Sabedoria × 2 de Barreira ao usuário."
  },
  {
   "name": "Lágrimas de Pedra",
   "frase": "Sublime a dor petrificada, que o solo verta teu pranto!",
   "custo": 10,
-  "alcance": "4",
+  "alcance": "6",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 15,
@@ -2861,22 +2894,22 @@
   "ranque": "B",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "Área 5×5 posicionável; 3 rochas de 2d6+Pot×0,5 em alvos aleatórios nela",
+  "efeito": "Área 3x3: 3 rochas de 2d6+Pot em alvos diferentes",
   "rolagens": [
    {
     "rotulo": "Dano por Rocha",
-    "formula": "2d6+Pot/2",
+    "formula": "2d6+Pot",
     "unidade": ""
    }
   ],
   "efeitos": [],
-  "descricao": "Magia criada por Apologia, da Ordem da Mortalha. Aglomera sedimentos rochosos espalhados pelo campo de batalha até o tamanho de pedregulhos pontudos, que despencam sobre alvos dispersos. Cada uma das três pedras cai sobre um alvo aleatório; se houver apenas um alvo, todas as rochas despencam sobre ele.\n- Antes de conjurar, o mago posiciona uma área 5×5 a até 4 espaços (ela segue o mouse); as rochas caem só sobre quem estiver nela."
+  "descricao": "Magia criada por Apologia, da Ordem da Mortalha. Aglomera sedimentos rochosos espalhados pelo campo de batalha até o tamanho de pedregulhos pontudos, que despencam sobre alvos dispersos. Cada uma das três pedras cai sobre um alvo aleatório; se houver apenas um alvo, todas as rochas despencam sobre ele.\n- Antes de conjurar, o mago posiciona uma área 5×5 a até 4 espaços (ela segue o mouse); as rochas caem só sobre quem estiver nela.\n- A área passa a ser 3x3, a até 6 espaços; cada rocha causa 2d6 + Potência a um alvo diferente. Se houver apenas um alvo na área, as três caem sobre ele."
  },
  {
   "name": "Farpas Mandrágora",
   "frase": "Veias escuras da natureza, dilacerem meu inimigo...",
   "custo": 4,
-  "alcance": "0",
+  "alcance": "Linha 1-7",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 12,
@@ -2884,7 +2917,7 @@
   "ranque": "B",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "Linha 5: 3 folhas de 1d4+Pot×0,5 e Sangramento",
+  "efeito": "Linha de 7: 3 folhas de 1d4+Pot/2 em cada alvo; 1 Sangramento por folha",
   "rolagens": [
    {
     "rotulo": "Dano por Folha",
@@ -2901,7 +2934,7 @@
     "self": false
    }
   ],
-  "descricao": "Cria três folhas verdes laminadas com fios que cortam como navalhas; elas voam até os inimigos em uma linha de 5, retalhando-os 3 vezes e aplicando 1xSangramento por folha acertada caso o alvo falhe em um teste de Corpo.\n- Alvos afligidos por Enraizado não podem se defender nem do dano nem do efeito."
+  "descricao": "Cria três folhas verdes laminadas com fios que cortam como navalhas; elas voam até os inimigos em uma linha de 5, retalhando-os 3 vezes e aplicando 1xSangramento por folha acertada caso o alvo falhe em um teste de Corpo.\n- Alvos afligidos por Enraizado não podem se defender nem do dano nem do efeito.\n- As folhas cortam todos os alvos numa linha de 7; cada folha é rolada à parte e aplica 1xSangramento por folha que acerta."
  },
  {
   "name": "Super Derretimento",
@@ -2924,7 +2957,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Magia aperfeiçoada por Ptá, o Herdeiro do Grito. Efeito de Terreno. Causa a uma área de 3x3, criada a até 4 espaços do conjurador (que também se queima se estiver nela), um poderoso e intenso calor, capaz de derreter objetos e tudo que esteja nessa área, transformando-a em um poço de líquido derretido escaldante.\n- Objetos que possuam durabilidade sofrem o triplo do dano.\n- A poça seca em 3 rodadas, transformando-se em terreno sólido e atravessável."
+  "descricao": "Magia aperfeiçoada por Ptá, o Herdeiro do Grito. Efeito de Terreno. Causa a uma área de 3x3, criada a até 4 espaços do conjurador (que também se queima se estiver nela), um poderoso e intenso calor, capaz de derreter objetos e tudo que esteja nessa área, transformando-a em um poço de líquido derretido escaldante.\n- Objetos que possuam durabilidade sofrem o triplo do dano.\n- A poça seca em 3 rodadas, transformando-se em terreno sólido e atravessável.\n- A área criada se torna terreno difícil."
  },
  {
   "name": "Borrasca de Areia",
@@ -2938,8 +2971,14 @@
   "ranque": "B",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "Tempestade 5x5: Ofuscado e Pot penetrante",
-  "rolagens": [],
+  "efeito": "Tempestade 5x5 por 3 rodadas: Ofuscado e 2d4+Pot na manutenção; terreno difícil",
+  "rolagens": [
+   {
+    "rotulo": "Dano da Borrasca",
+    "formula": "2d4+Pot",
+    "unidade": ""
+   }
+  ],
   "efeitos": [
    {
     "id": "ofuscado",
@@ -2949,7 +2988,7 @@
     "self": false
    }
   ],
-  "descricao": "Efeito de Clima. Cria uma tempestade de areia que toma conta de uma área 5x5. Alvos dentro da área têm sua visibilidade reduzida, sendo afligidos por Ofuscado, e recebem dano penetrante igual à Potência do conjurador a cada rodada que permanecerem na área."
+  "descricao": "Efeito de Clima. Cria uma tempestade de areia que toma conta de uma área 5x5. Alvos dentro da área têm sua visibilidade reduzida, sendo afligidos por Ofuscado, e recebem dano penetrante igual à Potência do conjurador a cada rodada que permanecerem na área.\n- A borrasca persiste por 3 rodadas ou até ser cancelada, causa 2d4 + Potência de dano a quem estiver dentro dela na manutenção e torna a área terreno difícil."
  },
  {
   "name": "Totem do Dao",
@@ -2963,16 +3002,21 @@
   "ranque": "B",
   "arcano": "terra",
   "elemento": "magico",
-  "efeito": "Pilar que dá Gaia aos adjacentes",
+  "efeito": "Pilar que cura 2d8+Sab os aliados a até 3 na manutenção",
   "rolagens": [
    {
     "rotulo": "Durabilidade do Totem",
     "formula": "10+Sab*2",
     "unidade": ""
+   },
+   {
+    "rotulo": "Cura do Totem",
+    "formula": "2d8+Sab",
+    "unidade": ""
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. Cria um pilar de rocha ancestral com runas esverdeadas entalhadas. Alvos adjacentes ao rochedo são encorajados a resistir a um efeito mortal, recebendo o efeito Gaia."
+  "descricao": "Efeito de Terreno. Cria um pilar de rocha ancestral com runas esverdeadas entalhadas. Alvos adjacentes ao rochedo são encorajados a resistir a um efeito mortal, recebendo o efeito Gaia.\n- O rochedo cura em 2d8 + Sabedoria os aliados a até 3 espaços dele a cada manutenção."
  },
  {
   "name": "Esfinge Vítrea",
@@ -2984,9 +3028,9 @@
   "dificuldade": 15,
   "nivel": "Experiente",
   "ranque": "B",
-  "arcano": "terra",
+  "arcano": "protecao",
   "elemento": "magico",
-  "efeito": "Pirâmide prende o alvo por 3 rodadas",
+  "efeito": "Área 3x3: o dano em quem está nela sai antes da Esfinge (10+Sab×5)",
   "rolagens": [
    {
     "rotulo": "Durabilidade da Pirâmide",
@@ -2995,7 +3039,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. Cria uma pirâmide de vidro e ouro, completamente transparente e cristalina, constantemente circundada por uma espiral de areia ao redor do alvo, impossibilitando que ele fuja ou se mova dali por 3 rodadas. Todas as magias conjuradas sobre a pirâmide têm seu efeito reduzido pela metade."
+  "descricao": "Efeito de Terreno. Cria uma pirâmide de vidro e ouro, transparente e cristalina, cercada por uma espiral de areia sobre uma área 3x3. Quando os alvos dentro dela recebem dano, esse dano sai primeiro da durabilidade da Esfinge Vítrea (10 + Sabedoria × 5) e só o que sobrar os atinge. Dura 3 rodadas ou até a durabilidade acabar."
  },
  {
   "name": "Névoa Misteriosa",
@@ -3018,7 +3062,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. Condensa umidade em uma área 2x2 numa neblina que avança 2 espaços por rodada para a frente do conjurador por 3 rodadas. Aliados e o conjurador permanecem Ocultos enquanto dentro da névoa e não realizarem nenhuma ação (salvo movimentação). Inimigos dentro da névoa recebem dano a cada manutenção.\n- O mago posiciona a névoa (2×2, a até 3 espaços) antes de conjurar; ela avança para longe dele. A Lufada de Ar pode empurrá-la."
+  "descricao": "Efeito de Terreno. Condensa umidade em uma área 2x2 numa neblina que avança 2 espaços por rodada para a frente do conjurador por 3 rodadas. Aliados e o conjurador permanecem Ocultos enquanto dentro da névoa e não realizarem nenhuma ação (salvo movimentação). Inimigos dentro da névoa recebem dano a cada manutenção.\n- O mago posiciona a névoa (2×2, a até 3 espaços) antes de conjurar; ela avança para longe dele. A Lufada de Ar pode empurrá-la.\n- A névoa passa a ocupar uma área 3x3."
  },
  {
   "name": "Cólera do Mar",
@@ -3028,15 +3072,15 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 15,
-  "nivel": "Experiente",
-  "ranque": "B",
+  "nivel": "Mestre",
+  "ranque": "A",
   "arcano": "agua",
   "elemento": "magico",
-  "efeito": "Vórtice 2x2: 2d8+Pot×2 (+1d abaixo de 50%); Molhado",
+  "efeito": "Vórtice 2x2: 2d8+For×2 (+1d abaixo de 50%); Molhado",
   "rolagens": [
    {
     "rotulo": "Dano do Pilar",
-    "formula": "2d8+Pot*2",
+    "formula": "2d8+For*2",
     "unidade": ""
    }
   ],
@@ -3049,13 +3093,13 @@
     "self": false
    }
   ],
-  "descricao": "Tocando o chão com suas mãos, o conjurador afoga inimigos em meio a um vórtice de água salgada comprimida em uma área 2x2 ao seu redor. Se o alvo estiver com menos da metade de seus PEVs máximos, recebe +1d de dano. Alvos atingidos se tornam Molhados."
+  "descricao": "Tocando o chão com suas mãos, o conjurador afoga inimigos em meio a um vórtice de água salgada comprimida em uma área 2x2 ao seu redor. Se o alvo estiver com menos da metade de seus PEVs máximos, recebe +1d de dano. Alvos atingidos se tornam Molhados.\n- O dano passa a ser 2d8 + Força × 2."
  },
  {
   "name": "Pó de Diamante",
   "frase": "Joias de cristal de gelo, transformem-se em adagas de pura convicção...",
   "custo": 4,
-  "alcance": "1",
+  "alcance": "Cone 1-3-5-7",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -3063,7 +3107,7 @@
   "ranque": "B",
   "arcano": "agua",
   "elemento": "frio",
-  "efeito": "Cone 1-3-5: 2d8+Pot×2; Congela com 3 Geladura",
+  "efeito": "Cone 1-3-5-7: 2d8+Pot×2 (+3d8 / +2d8 / +1d8 nas fileiras 1 / 3 / 5); Congela com 3 Geladura",
   "rolagens": [
    {
     "rotulo": "Dano dos Cristais",
@@ -3080,7 +3124,7 @@
     "self": false
    }
   ],
-  "descricao": "Um portal gelado se abre acima dos alvos e cria diversas lanças de gelo que voam causando dano a um alvo no alcance e se partindo em uma área de cone 1-3-5 à frente do conjurador.\n- Caso o alvo possua 3 acúmulos de Geladura ou mais, o efeito é promovido para Congelado caso falhe em um teste de Corpo."
+  "descricao": "Um portal gelado se abre acima dos alvos e cria diversas lanças de gelo que voam causando dano a um alvo no alcance e se partindo em uma área de cone 1-3-5 à frente do conjurador.\n- Caso o alvo possua 3 acúmulos de Geladura ou mais, o efeito é promovido para Congelado caso falhe em um teste de Corpo.\n- O cone passa a ser 1-3-5-7. Quanto mais perto do conjurador, mais dano: na fileira 1 o alvo sofre +3d8; na de 3, +2d8; na de 5, +1d8; na de 7, o dano normal."
  },
  {
   "name": "Aço Hecatonquíro",
@@ -3092,7 +3136,7 @@
   "dificuldade": 15,
   "nivel": "Experiente",
   "ranque": "B",
-  "arcano": "agua",
+  "arcano": "protecao",
   "elemento": "magico",
   "efeito": "Barreira 10+Sab×3; −3 Defesa; imune a crítico",
   "rolagens": [
@@ -3115,7 +3159,7 @@
   "dificuldade": 18,
   "nivel": "Experiente",
   "ranque": "B",
-  "arcano": "agua",
+  "arcano": "cura",
   "elemento": "magico",
   "efeito": "Chuva que cura todos os aliados por 3 rodadas",
   "rolagens": [
@@ -3126,7 +3170,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Efeito de Clima. Você estende um dos braços para cima enquanto gotículas de água se agregam do ar, tornando-se uma forma serpentina que espirala ao seu redor ascendendo aos céus; após um rugido ela atinge o ápice e se transforma em uma chuva revigorante que restaura todos os aliados no campo de batalha durante 3 rodadas.\n- O conjurador recupera apenas metade do valor."
+  "descricao": "Efeito de Clima. Você estende um dos braços para cima enquanto gotículas de água se agregam do ar, tornando-se uma forma serpentina que espirala ao seu redor ascendendo aos céus; após um rugido ela atinge o ápice e se transforma em uma chuva revigorante que restaura todos os aliados no campo de batalha durante 3 rodadas.\n- O conjurador recupera apenas metade do valor.\n- A chuva aplica Molhado a todos os alvos."
  },
  {
   "name": "Transfusão Sanguínea",
@@ -3157,7 +3201,7 @@
   "ranque": "B",
   "arcano": "lua",
   "elemento": "magico",
-  "efeito": "Karma: julga as ações na manutenção",
+  "efeito": "Karma em todos numa área 3x3",
   "rolagens": [],
   "efeitos": [
    {
@@ -3168,7 +3212,7 @@
     "self": false
    }
   ],
-  "descricao": "Confere uma chama espiritual a um alvo que não seja o conjurador, concedendo-lhe 3xKarma. Esta chama permanece adormecida até o final da rodada e somente durante a manutenção se reacende e envolve o alvo, aplicando um efeito dependendo de suas ações.\n- Caso o alvo não tome nenhuma ação, os recursos são devolvidos ao conjurador."
+  "descricao": "Confere uma chama espiritual a um alvo que não seja o conjurador, concedendo-lhe 3xKarma. Esta chama permanece adormecida até o final da rodada e somente durante a manutenção se reacende e envolve o alvo, aplicando um efeito dependendo de suas ações.\n- Caso o alvo não tome nenhuma ação, os recursos são devolvidos ao conjurador.\n- Afeta todos os alvos numa área 3x3."
  },
  {
   "name": "Vivência Histórica",
@@ -3202,7 +3246,7 @@
   "efeito": "Réplicas imóveis de si ou de um objeto",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Versão de Ranque B do Eco Silencioso. O conjurador replica a sua forma ou a de um objeto um certo número de vezes (até a sua Potência). As imagens são imóveis (mas podem adotar diferentes poses), possuem as mesmas características físicas do alvo replicado, porém não herdam os efeitos mágicos de seus equipamentos nem as habilidades e magias conjuradas sobre o conjurador; o conjurador, porém, pode conjurar suas magias a partir delas."
+  "descricao": "Versão de Ranque B do Eco Silencioso. O conjurador replica a sua forma ou a de um objeto um certo número de vezes (até a sua Potência). As imagens são imóveis (mas podem adotar diferentes poses), possuem as mesmas características físicas do alvo replicado, porém não herdam os efeitos mágicos de seus equipamentos nem as habilidades e magias conjuradas sobre o conjurador; o conjurador, porém, pode conjurar suas magias a partir delas.\n- As cópias do alvo escolhido têm os mesmos atributos dele, mas apenas 1 PEV."
  },
  {
   "name": "Explosão Mental",
@@ -3216,7 +3260,7 @@
   "ranque": "B",
   "arcano": "lua",
   "elemento": "magico",
-  "efeito": "1d10+Pot×2 a 2 de você; 2 Desorientar; Pesadelo em quem dorme",
+  "efeito": "1d10+Pot×2 a 3 de você; 3 Desorientar; Pesadelo em quem dorme",
   "rolagens": [
    {
     "rotulo": "Potência da Explosão",
@@ -3227,13 +3271,13 @@
   "efeitos": [
    {
     "id": "desorientar",
-    "n": 2,
+    "n": 3,
     "resist": "mente",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente."
+  "descricao": "Esta magia não possui encantamento, apenas um brado quando é disparada. Dispara uma onda de energia mental concentrada que causa dano a alvos a até dois espaços de você. Alvos acertados ficam com 2xDesorientar, tendo sua mente quebrada e suas ideias desarranjadas, caso falhem em um teste de Mente.\n- Afeta uma área de 3 ao seu redor e aplica 3xDesorientar."
  },
  {
   "name": "Fragmentação da Alma-Eco",
@@ -3267,10 +3311,10 @@
   "descricao": "O conjurador atinge a essência espiritual de um alvo, não seu corpo físico diretamente. A magia provoca uma sensação aterrorizante de que sua alma está se fragmentando ou se desprendendo do corpo, causando dano psíquico massivo, pois a própria noção de existência do alvo é atacada, e o deixa Desalmado. O alvo pode não sentir dor física, mas uma angústia existencial profunda e paralisante.\n- Se o alvo for um espírito ou criatura etérea, o dano é dobrado."
  },
  {
-  "name": "Gume Espartano",
+  "name": "Mana Blade: Gume Espartano",
   "frase": "Sangue e aço, a fúria avança!",
   "custo": 4,
-  "alcance": "1",
+  "alcance": "Arma",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -3287,13 +3331,14 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Você conjura um gládio de bronze escuro emanando uma aura de fúria vermelha e incandescente. Ao ser empunhada, a lâmina pulsa com sede de sangue, estendendo seu alcance em um cone de pura selvageria. Alvos varridos por este efeito são despedaçados, seus corpos explodindo em uma chuva de sangue incandescente e brasas fumegantes. A cada abate você é banhado pela glória da batalha, aplicando sobre si 3xFúria.\n- Caso opte, pode também usar uma ação rápida e pagar o custo novamente para receber 5xBravura, ampliando ainda mais seu poder destrutivo."
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\nVocê conjura um gládio de bronze escuro emanando uma aura de fúria vermelha e incandescente. Ao ser empunhada, a lâmina pulsa com sede de sangue, estendendo seu alcance em um cone de pura selvageria. Alvos varridos por este efeito são despedaçados, seus corpos explodindo em uma chuva de sangue incandescente e brasas fumegantes. A cada abate você é banhado pela glória da batalha, aplicando sobre si 3xFúria.\n- Caso opte, pode também usar uma ação rápida e pagar o custo novamente para receber 5xBravura, ampliando ainda mais seu poder destrutivo.\n- Agora é um golpe com a arma: adiciona o dano da magia ao da arma, e o alvo sofre os dois danos juntos.",
+  "tecnica": true
  },
  {
-  "name": "Arco Celeste de Atalanta",
+  "name": "Mana Shot: Disparo Celeste de Atalanta",
   "frase": "Luz do além, guia minha flecha!",
   "custo": 4,
-  "alcance": "4/6",
+  "alcance": "Arma",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -3310,7 +3355,8 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Conjuração Normal (ou Total, carregada). Você cria um arco de luz azulada que se projeta à sua frente; ao puxar a corda, uma flecha de puro poder astral começa a se formar para ser disparada em linha, acertando o primeiro alvo no caminho.\n- Esta magia pode ser carregada usando sua ação rápida para produzir uma flecha ainda mais poderosa, capaz de aplicar Derrubado caso o alvo falhe em um teste de Corpo, e com alcance 6."
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Vetorial. Custa durabilidade da arma, não Mana.\nConjuração Normal (ou Total, carregada). Você cria um arco de luz azulada que se projeta à sua frente; ao puxar a corda, uma flecha de puro poder astral começa a se formar para ser disparada em linha, acertando o primeiro alvo no caminho.\n- Esta magia pode ser carregada usando sua ação rápida para produzir uma flecha ainda mais poderosa, capaz de aplicar Derrubado caso o alvo falhe em um teste de Corpo, e com alcance 6.\n- Agora é um golpe com a arma: adiciona o dano da magia ao da arma, e o alvo sofre os dois danos juntos.",
+  "tecnica": true
  },
  {
   "name": "Colisão Planetária",
@@ -3324,7 +3370,7 @@
   "ranque": "B",
   "arcano": "estrela",
   "elemento": "magico",
-  "efeito": "2d12+Pot×2 a 2 de você; +1d por uso no combate",
+  "efeito": "2d12+Pot×2 a 2 de você; cada uso no combate dispara mais um planeta (−1d)",
   "rolagens": [
    {
     "rotulo": "Dano do Planetoide",
@@ -3333,7 +3379,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "Cria uma distorção do fluxo espacial sobre si mesmo, por onde pequenos planetoides despencam, causando dano aos alvos a até 2 espaços. Para cada uso subsequente, até um máximo de +3d, esta magia arremessa mais planetoides, ganhando +1d em seu dano.\n- O efeito é reiniciado quando o combate se encerra ou um novo combate se inicia."
+  "descricao": "Cria uma distorção do fluxo espacial sobre si mesmo, por onde pequenos planetoides despencam, causando dano aos alvos a até 2 espaços. Para cada uso subsequente, até um máximo de +3d, esta magia arremessa mais planetoides, ganhando +1d em seu dano.\n- O efeito é reiniciado quando o combate se encerra ou um novo combate se inicia.\n- A cada vez que é usada na mesma batalha, dispara outro planeta, com dano reduzido em 1d (o 2º planeta 1d12, os seguintes também 1d12)."
  },
  {
   "name": "Diadema Áurico",
@@ -3350,7 +3396,7 @@
   "efeito": "+10 de Disciplina na próxima magia",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Conjura sobre o alvo uma tiara de pequenas estrelas que sobrevoam sua cabeça, aumentando a Disciplina em 10 para a próxima magia a ser conjurada.\n- Enquanto sob efeito do Diadema, o alvo pode prever a sua sorte ou a de outros através das estrelas de um céu noturno. Nem sempre a revelação é clara, mas sempre será verdadeira. Após o uso o diadema desaparece."
+  "descricao": "Conjura sobre o alvo uma tiara de pequenas estrelas que sobrevoam sua cabeça, aumentando a Disciplina em 10 para a próxima magia a ser conjurada.\n- Enquanto sob efeito do Diadema, o alvo pode prever a sua sorte ou a de outros através das estrelas de um céu noturno. Nem sempre a revelação é clara, mas sempre será verdadeira. Após o uso o diadema desaparece.\n- Enquanto afetado, o alvo recupera 1 de Mana toda manutenção."
  },
  {
   "name": "Portal",
@@ -3422,13 +3468,13 @@
     "self": false
    }
   ],
-  "descricao": "Libera dois feixes de chamas espectrais que destroem, queimam e até mesmo congelam tudo que tocam; essas chamas são criadas através de uma magia opressiva e estranhamente melancólica. As chamas causam 2 acúmulos de Queimadura e 1 de Geladura ao atingir um alvo que falhe em um teste de Mente; os feixes podem alvejar alvos diferentes ou o mesmo alvo.\n- O dano dessa magia ignora resistência aos arcanos de Sol e Céu."
+  "descricao": "Libera dois feixes de chamas espectrais que destroem, queimam e até mesmo congelam tudo que tocam; essas chamas são criadas através de uma magia opressiva e estranhamente melancólica. As chamas causam 2 acúmulos de Queimadura e 1 de Geladura ao atingir um alvo que falhe em um teste de Mente; os feixes podem alvejar alvos diferentes ou o mesmo alvo.\n- O dano dessa magia ignora resistência aos arcanos de Sol e Céu.\n- Causa dano 2 vezes por conjuração: cada feixe é rolado à parte."
  },
  {
-  "name": "Flama Infernal",
+  "name": "Mana Blade: Flama do Pecado Infernal",
   "frase": "Julgai-os, oh grande devorador, para que sofram em sua deliberação nefasta!",
   "custo": 4,
-  "alcance": "4",
+  "alcance": "Arma",
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
@@ -3453,7 +3499,8 @@
     "self": false
    }
   ],
-  "descricao": "Causa dano através da deturpação do fogo infernal, a até 3 espaços para cada lado em linha, no eixo X ou Y do alvo principal.\n- Alvos do tipo sagrado ou das heranças Folkas e Deva devem fazer um teste de Corpo ou recebem 6 acúmulos de Queimadura."
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\nCausa dano através da deturpação do fogo infernal, a até 3 espaços para cada lado em linha, no eixo X ou Y do alvo principal.\n- Alvos do tipo sagrado ou das heranças Folkas e Deva devem fazer um teste de Corpo ou recebem 6 acúmulos de Queimadura.\n- Agora é um golpe com a arma: adiciona o dano da magia ao da arma, e o alvo sofre os dois danos juntos.",
+  "tecnica": true
  },
  {
   "name": "Rebobinar",
@@ -3473,29 +3520,30 @@
   "descricao": "Custo: 3 + 2 por rodada de combate já passada. Retorna a Energia Vital do alvo ao montante que tinha no começo do combate, reiniciando os efeitos que estavam aplicados naquele momento. Pode retroceder objetos no tempo, restaurando sua durabilidade ou estado.\n- Pode ser usado em si mesmo, com 50% de chance.\n- Se usado sobre um alvo à beira da morte, o contador de morte é reiniciado."
  },
  {
-  "name": "Toque Fantasmagórico",
+  "name": "Mana Crush: Toque Fantasmagórico",
   "frase": "Espíritos da água profunda, desapeguem-se de todo calor.",
   "custo": 3,
-  "alcance": "1",
-  "conjuracao": "Rápida",
+  "alcance": "Arma",
+  "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 13,
   "nivel": "Experiente",
   "ranque": "B",
   "arcano": "proibida",
   "elemento": "frio",
-  "efeito": "Geladura a cada ação mantida; 5 = Congelado",
+  "efeito": "Dano da arma; 2 Congelado (Corpo)",
   "rolagens": [],
   "efeitos": [
    {
-    "id": "geladura",
-    "n": 1,
-    "resist": "mente",
+    "id": "congelado",
+    "n": 2,
+    "resist": "corpo",
     "dc": "",
     "self": false
    }
   ],
-  "descricao": "Conjuração Rápida e depois Contínua. Convence os espíritos da água em um riacho, rio ou lago a expulsar todo o fogo de sua presença, fazendo com que a água congele instantaneamente. A área é congelada aos poucos, como se sofresse Geladura a cada ação em que o conjurador permanece em contato com a superfície; o custo deve ser pago novamente a cada ação, resultando em mais acúmulos, e o alvo recebe Congelado quando os acúmulos chegam a 5.\n- Caso o conjurador faça isso a um ser vivo, este tem direito a um teste de Mente a cada rodada em que estiver exposto ao feitiço.\n- Caso o alvo esteja dormindo ou Sonolento, receberá Pesadelo."
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\nUm golpe que convence os espíritos da água a expulsar todo o calor do alvo: causa o dano normal da arma e, ao acertar, aplica 2xCongelado se o alvo falhar em um teste de Corpo.",
+  "tecnica": true
  },
  {
   "name": "Buraco Negro",
@@ -3529,7 +3577,7 @@
   "reacao": false,
   "dificuldade": 17,
   "nivel": "Mestre",
-  "ranque": "B",
+  "ranque": "A",
   "arcano": "proibida",
   "elemento": "magico",
   "efeito": "Reergue um caído como Morto-Vivo",
@@ -3546,13 +3594,13 @@
   "reacao": false,
   "dificuldade": 20,
   "nivel": "Mestre",
-  "ranque": "B",
+  "ranque": "A",
   "arcano": "proibida",
   "elemento": "magico",
   "efeito": "Transforma em Podorna por 3 rodadas",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Conjuração Completa. Tenta reescrever a essência de uma criatura, reduzindo-a à forma de uma Podorna. O alvo realiza um teste de Mente contra o teste do conjurador.\n- Falha: o alvo é transformado em uma Podorna por 3 rodadas.\n- Falha Crítica: a transformação torna-se permanente até ser desfeita por uma magia de mesmo nível ou superior.\n- Sucesso: o alvo resiste, mas fica Desorientado até o final do próximo turno.\nEnquanto transformado, o alvo utiliza os atributos de uma Podorna; não pode utilizar magias, técnicas, armas ou habilidades raciais; conserva apenas fragmentos de sua consciência, sendo incapaz de falar ou realizar ações complexas."
+  "descricao": "Conjuração Completa. Tenta reescrever a essência de uma criatura, reduzindo-a à forma de uma Podorna. O alvo realiza um teste de Mente contra o teste do conjurador.\n- Falha: o alvo é transformado em uma Podorna por 3 rodadas.\n- Falha Crítica: a transformação torna-se permanente até ser desfeita por uma magia de mesmo nível ou superior.\n- Sucesso: o alvo resiste, mas fica Desorientado até o final do próximo turno.\nEnquanto transformado, o alvo utiliza os atributos de uma Podorna; não pode utilizar magias, técnicas, armas ou habilidades raciais; conserva apenas fragmentos de sua consciência, sendo incapaz de falar ou realizar ações complexas.\n- O alvo transformado vira momentaneamente uma Podorna (a ficha do Bestiário): o token vira o da Podorna e o alvo a controla até receber dano, quando volta à sua forma e à sua ficha."
  },
  {
   "name": "Bruxaria",
@@ -3562,8 +3610,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 15,
-  "nivel": "Experiente",
-  "ranque": "B",
+  "nivel": "Mestre",
+  "ranque": "A",
   "arcano": "proibida",
   "elemento": "magico",
   "efeito": "Fogo de Bruxa por 3 rodadas",
@@ -3582,7 +3630,7 @@
  {
   "name": "Energias Proliferantes",
   "frase": "Eu abro mão dos poderes a mim concedidos.",
-  "custo": 1,
+  "custo": 4,
   "alcance": "4",
   "conjuracao": "Rápida",
   "reacao": false,
@@ -3591,10 +3639,10 @@
   "ranque": "B",
   "arcano": "cura",
   "elemento": "magico",
-  "efeito": "Transfere acúmulos benéficos a um aliado",
+  "efeito": "Copia seus efeitos positivos em até 3 aliados a até 4",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Usando energia latente dos benefícios recebidos, transfere acúmulos de efeitos positivos a um aliado. O número de acúmulos e quais efeitos ficam à escolha do contribuinte; é claro que você só pode dar aquilo que possui."
+  "descricao": "Usando energia latente dos benefícios recebidos, o conjurador escolhe até 3 aliados numa área de 4 e replica neles todos os efeitos positivos que estiverem em si, com os mesmos acúmulos (os seus continuam)."
  },
  {
   "name": "Vapores Rejuvenescedores",
@@ -3608,10 +3656,16 @@
   "ranque": "B",
   "arcano": "cura",
   "elemento": "magico",
-  "efeito": "Remove até 3 efeitos negativos do alvo e adjacentes",
-  "rolagens": [],
+  "efeito": "Área 2x2 de vapores: remove até 3 negativos de quem pisa e cura 1d8+Sab por efeito",
+  "rolagens": [
+   {
+    "rotulo": "Cura por Efeito",
+    "formula": "1d8+Sab",
+    "unidade": ""
+   }
+  ],
   "efeitos": [],
-  "descricao": "Efeito de Terreno. A água lava tudo o que é impuro, refrescando e revigorando tudo o que toca em uma linha de 3. Os alvos deste feitiço são instantaneamente revigorados como se tivessem acabado de acordar de uma noite inteira de sono, removendo até 3 efeitos negativos de um alvo e de todos os alvos adjacentes a ele."
+  "descricao": "Efeito de Terreno. Cria uma área 2x2 de vapores que fluem da terra. Quem pisa nela é instantaneamente revigorado: remove até 3 efeitos negativos e cura 1d8 + Sabedoria de PEVs por efeito removido."
  },
  {
   "name": "Operação Água-Viva",
@@ -3644,8 +3698,8 @@
   "conjuracao": "Normal",
   "reacao": false,
   "dificuldade": 14,
-  "nivel": "Aprendiz",
-  "ranque": "B",
+  "nivel": "Experiente",
+  "ranque": "C",
   "arcano": "protecao",
   "elemento": "frio",
   "efeito": "Muralha de 5 espaços (10+Sab cada)",
@@ -3657,7 +3711,7 @@
    }
   ],
   "efeitos": [],
-  "descricao": "O conjurador materializa uma espessa barreira de gelo cristalino que emerge rapidamente do solo ou de uma superfície próxima. A muralha pode ter diferentes formas: desde uma linha reta de 2 espaços para a direita e para a esquerda, para bloquear um avanço, até uma estrutura curvada para cercar inimigos ou proteger aliados. O gelo é magicamente reforçado, tornando-o surpreendentemente resistente a ataques físicos e mágicos por um curto período (3 rodadas)."
+  "descricao": "O conjurador materializa uma espessa barreira de gelo cristalino que emerge rapidamente do solo ou de uma superfície próxima. A muralha pode ter diferentes formas: desde uma linha reta de 2 espaços para a direita e para a esquerda, para bloquear um avanço, até uma estrutura curvada para cercar inimigos ou proteger aliados. O gelo é magicamente reforçado, tornando-o surpreendentemente resistente a ataques físicos e mágicos por um curto período (3 rodadas).\n- A muralha aparece no chão como uma área de gelo sobre os espaços que ocupa, enquanto durar."
  },
  {
   "name": "Xale Sedoso de Éos",
@@ -3728,10 +3782,10 @@
   "ranque": "B",
   "arcano": "ruina",
   "elemento": "calor",
-  "efeito": "Roda de chamas de 3: Inferno no chão",
+  "efeito": "Área 4x4 de terreno difícil: 10 de dano na manutenção",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Magia favorita de Pepper Paprika Peppermint. Efeito de Terreno. Cria uma roda de chamas num espaço que você posiciona a até 4 espaços; o fogo se espalha atingindo o espaço à direita e à esquerda do espaço alvejado, aplicando Inferno ao chão (quem estiver ou entrar ali recebe 2xQueimadura)."
+  "descricao": "Magia favorita de Pepper Paprika Peppermint. Efeito de Terreno. Cria um anel de chamas numa área 4x4 a até 4 espaços, que se torna terreno difícil; quem estiver nela durante a manutenção sofre 10 de dano."
  },
  {
   "name": "Feitiço de Circe",
@@ -3745,10 +3799,10 @@
   "ranque": "B",
   "arcano": "ruina",
   "elemento": "magico",
-  "efeito": "Vira o alvo em javali: ele atropela e empurra os próprios aliados",
+  "efeito": "Transforma o alvo em Javaporco até receber dano",
   "rolagens": [],
   "efeitos": [],
-  "descricao": "Uma aura circula o alvo e, caso ele falhe em um teste de Corpo, o transforma num javali raivoso até a próxima rodada. Grunhindo como um porco, o javali dispara imediatamente na direção dos próprios aliados (até 6 espaços) e os atropela, empurrando 1 espaço para longe cada aliado adjacente que falhar em um teste de Corpo.\n- Enquanto transformado, o alvo não pode usar magias, técnicas, armas nem habilidades."
+  "descricao": "Uma aura circula o alvo e, caso ele falhe em um teste de Corpo, o transforma momentaneamente num Javaporco (a ficha do Bestiário): o token do alvo vira o do Javaporco e ele o controla, com os números do Javaporco, até receber dano; então volta à sua forma e à sua ficha."
  },
  {
   "frase": "Poder lascivo, habite esta arma",
@@ -3795,7 +3849,7 @@
   "name": "Mana Crush: Pomo Corrupto",
   "arcano": "ruina",
   "efeito": "Impacto: +1d6 e −1d6 de Mana do alvo; 3 rodadas",
-  "descricao": "Apenas enquanto portar uma arma do tipo Impacto.\nEncanta sua arma de impacto para causar 1d6 a mais nos ataques feitos com essa arma e reduzir 1d6 de Mana do alvo. Dura 3 rodadas.",
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\nEncanta sua arma de impacto para causar 1d6 a mais nos ataques feitos com essa arma e reduzir 1d6 de Mana do alvo. Dura 3 rodadas.",
   "tecnica": true
  },
  {
@@ -3828,6 +3882,312 @@
   "arcano": "sol",
   "efeito": "Lâmina: +1d6 e 2 Queimadura; 3 rodadas",
   "descricao": "Apenas enquanto portar uma arma do tipo Lâmina.\nEncanta sua lâmina para causar 1d6 a mais e aplicar 2xQueimadura nos ataques feitos com essa arma. Dura 3 rodadas.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Cruz Redentora",
+  "frase": "",
+  "custo": 4,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "sol",
+  "elemento": "fisico",
+  "efeito": "+5 de dano final; ao acertar, 3 Acurácia",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\n+5 de dano final neste golpe. Ao acertar um alvo, concede 3xAcurácia.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Destreza",
+  "frase": "",
+  "custo": 3,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "estrela",
+  "elemento": "fisico",
+  "efeito": "+3 de dano final; +5 e +2 de acerto se o alvo estiver abaixo de 50%",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\n+3 de dano final neste golpe. Se os PEVs do alvo estiverem abaixo de 50%, concede +5 de dano final e +2 de acerto.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Rasga Lua",
+  "frase": "",
+  "custo": 8,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "C",
+  "arcano": "lua",
+  "elemento": "fisico",
+  "efeito": "+10 de dano final e +5 de acerto",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\n+10 de dano final e +5 de acerto neste golpe.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Aterrador",
+  "frase": "",
+  "custo": 3,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "terra",
+  "elemento": "fisico",
+  "efeito": "Alcança Voadores: +5/+5 e tira o Voador",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\nPode alvejar alvos Voadores. Se o alvo for Voador, +5 de dano final e +5 de acerto neste golpe, e o efeito Voador é removido dele.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Bruma Escaldante",
+  "frase": "",
+  "custo": 3,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "agua",
+  "elemento": "fisico",
+  "efeito": "Alcança Voadores; +3 de dano final; +2 Defesa até o fim da rodada",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\nPode alvejar alvos Voadores. +3 de dano final neste golpe e +2 de Defesa até o final da rodada.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Blade: Ventos Gêmeos",
+  "frase": "",
+  "custo": 10,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "ceu",
+  "elemento": "fisico",
+  "efeito": "Dois golpes de 80% do dano",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Lâmina. Custa durabilidade da arma, não Mana.\nAcerta 2 vezes, com acerto e dano rolados separadamente; cada golpe causa 80% do dano, arredondado para baixo.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Reach: Lança Sagrada",
+  "frase": "",
+  "custo": 6,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "sol",
+  "elemento": "fisico",
+  "efeito": "+4 de dano final; cura 10% dos PEVs ao causar dano",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Haste. Custa durabilidade da arma, não Mana.\n+4 de dano final neste golpe. Restaura 10% dos PEVs máximos do usuário quando causa dano ao alvo.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Reach: Tempestade Furiosa",
+  "frase": "",
+  "custo": 8,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "B",
+  "arcano": "ceu",
+  "elemento": "fisico",
+  "efeito": "+6 de dano final; cura 10% dos PEVs ao causar dano",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Haste. Custa durabilidade da arma, não Mana.\n+6 de dano final neste golpe. Restaura 10% dos PEVs máximos do usuário quando causa dano ao alvo.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Reach: Arremesso Estelar",
+  "frase": "",
+  "custo": 7,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "estrela",
+  "elemento": "fisico",
+  "efeito": "+3 de dano final e +5 de acerto",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Haste. Custa durabilidade da arma, não Mana.\n+3 de dano final e +5 de acerto neste golpe.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Crush: Espícula",
+  "frase": "",
+  "custo": 2,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "terra",
+  "elemento": "fisico",
+  "efeito": "+2 de dano final e +5 de acerto",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\n+2 de dano final e +5 de acerto neste golpe.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Crush: Ira",
+  "frase": "",
+  "custo": 2,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "lua",
+  "elemento": "fisico",
+  "efeito": "Ao acertar, 2 Bravura",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\n+0 de dano final neste golpe. Ao acertar, concede 2xBravura.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Crush: Explosão de Poder",
+  "frase": "",
+  "custo": 8,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "C",
+  "arcano": "sol",
+  "elemento": "fisico",
+  "efeito": "+6 de dano final e +5 de acerto",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\n+6 de dano final e +5 de acerto neste golpe.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Crush: Predação do Rocca",
+  "frase": "",
+  "custo": 3,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "C",
+  "arcano": "ceu",
+  "elemento": "fisico",
+  "efeito": "+2 de dano final e +7 de acerto; arremessa até 3",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Impacto. Custa durabilidade da arma, não Mana.\n+2 de dano final e +7 de acerto neste golpe. Permite arremessar a arma a até 3 espaços.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Shot: Válvula de Escape",
+  "frase": "",
+  "custo": 10,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "ceu",
+  "elemento": "fisico",
+  "efeito": "−5 de dano final; depois move 1 sem oportunidade",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Vetorial. Custa durabilidade da arma, não Mana.\nReduz 5 do dano final deste golpe. Depois do ataque, o usuário pode mover 1 espaço sem provocar ataque de oportunidade.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Shot: Sepulcro Gelado",
+  "frase": "",
+  "custo": 3,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Aprendiz",
+  "ranque": "D",
+  "arcano": "agua",
+  "elemento": "fisico",
+  "efeito": "Ao acertar, 2 Geladura",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Vetorial. Custa durabilidade da arma, não Mana.\n+0 de dano final neste golpe. Aplica 2xGeladura ao alvo.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Shot: Cometa de Chumbo",
+  "frase": "",
+  "custo": 8,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "C",
+  "arcano": "estrela",
+  "elemento": "fisico",
+  "efeito": "+6 de dano final e +5 de acerto",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Vetorial. Custa durabilidade da arma, não Mana.\n+6 de dano final e +5 de acerto neste golpe.",
+  "tecnica": true
+ },
+ {
+  "name": "Mana Shot: Caçada Ardilosa",
+  "frase": "",
+  "custo": 4,
+  "alcance": "Arma",
+  "conjuracao": "Normal",
+  "reacao": false,
+  "dificuldade": 0,
+  "nivel": "Experiente",
+  "ranque": "C",
+  "arcano": "terra",
+  "elemento": "fisico",
+  "efeito": "+2 de dano final; +5/+5 em terreno difícil",
+  "rolagens": [],
+  "efeitos": [],
+  "descricao": "Só pode ser usada enquanto empunha uma arma do tipo Vetorial. Custa durabilidade da arma, não Mana.\n+2 de dano final neste golpe. Se o usuário está num terreno que concede algum bônus ou em terreno difícil, o dano final aumenta em +5 e o acerto em +5.",
   "tecnica": true
  }
 ]

@@ -14,6 +14,7 @@ import { effectStacks } from "./data.mjs";
 import { CHAT_ACTIONS, EFFECTS, applyDamage, applyEffect, effectOf, filter, fire, onTrigger, ownTurn, registerGMOp, gmOp, report, resist, setStacks, write } from "./effects.mjs";
 import { foes, squares, tokensOf } from "./grid.mjs";
 import { refillSand } from "./divindades.mjs";
+import { spendTranscendental, superiorOf, transcendentalOf } from "./superiores.mjs";
 
 const L = key => game.i18n.localize(key);
 const F = (key, data) => game.i18n.format(key, data);
@@ -125,7 +126,9 @@ const turnKey = actor => {
 const usedOf = actor => {
   const f = actor?.getFlag(SYSTEM_ID, "acoes");
   const key = turnKey(actor);
-  return (f && key && (f.key === key)) ? f : { key, padrao: 0, rapida: 0, movimento: 0 };
+  if (f && key && (f.key === key)) return f;
+  // An Elite has a Principal and a Movimento in each of its two turns, no Rápida
+  return { key, padrao: 0, rapida: (key && (superiorOf(actor) === "elite")) ? 1 : 0, movimento: 0 };
 };
 const setUsed = (actor, changes) => {
   const f = { ...usedOf(actor), ...changes };
@@ -150,9 +153,11 @@ export const toggleAction = (actor, key) => (counting(actor) ? setUsed(actor, { 
 
 /** Spend an action of the turn; a Padrão may pay for a Rápida or a Movimento. Returns false when it was given up. */
 export async function spendTurnAction(actor, kind, label = "") {
+  // The Ação Transcendental of a Boss, announced on the sheet: one Ação Principal, in anyone's turn
+  if ((kind === "padrao") && (transcendentalOf(actor) === "armada")) return spendTranscendental(actor);
   if (!counting(actor) || !kind) return true;
   const used = usedOf(actor);
-  const total = used.padrao + used.rapida + used.movimento;
+  const total = used.padrao + used.movimento + ((superiorOf(actor) === "elite") ? 0 : used.rapida);
   const dazed = !!effectStacks(actor).atordoado;
   const need = (kind === "total") ? ["padrao", "rapida", "movimento"] : ((kind === "conjunta") ? ["padrao", "rapida"] : [kind]);
   let pay = need;
@@ -168,6 +173,10 @@ export async function spendTurnAction(actor, kind, label = "") {
   if (dazed && (need.length > 1)) {
     ui.notifications.warn(F("GM.Action.dazed", { name: actor.name }));
     return false;
+  }
+  if (short && (kind === "padrao") && (transcendentalOf(actor) === "pronta")) {
+    const yes = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"], window: { title: L("GM.Superior.transcendental") }, content: `<p>${F("GM.Superior.ask", { name: escape(actor.name), what: escape(label) })}</p>`, rejectClose: false });
+    if (yes) return spendTranscendental(actor);
   }
   if (short) {
     const go = await DialogV2.confirm({ classes: ["guerreirosmagicos", "gm-dialog"],
@@ -210,6 +219,10 @@ export function textAction(text) {
 
 /** In one's turn, is this attack Rápido or Padrão? */
 async function attackKind(kind, actor, item, opts) {
+  if (!opts.opportunity && (transcendentalOf(actor) === "armada")) {
+    opts.opportunity = false;
+    return "padrao";
+  }
   if (opts.opportunity || !counting(actor)) return (opts.opportunity || turnKey(actor)) ? "oportunidade" : "padrao";
   const used = usedOf(actor);
   const kindOf = await DialogV2.wait({
@@ -597,7 +610,7 @@ export function registerCombat() {
     if ((user?.isSelf ?? (user === game.user.id)) && counting(actor) && !operation?.gmFree) {
       const used = usedOf(actor);
       const walked = CONFIG.GM?.walked?.(doc) ?? 0;
-      const pace = actor.system.deslocamento?.value ?? 4;
+      const pace = CONFIG.GM?.paceOf?.(doc, actor.system.deslocamento?.value ?? 4, used) ?? (actor.system.deslocamento?.value ?? 4);
       if (!used.movimento) {
         await setUsed(actor, { movimento: 1 });
         await fire("moveAction", actor);

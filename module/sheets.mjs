@@ -1,8 +1,10 @@
 import { ARCANOS, ATTRIBUTES, bySpellOrder, CREATION, DERIVED, DISCIPLINES, DISCIPLINE_NAMES, FRUITS, GODS, GRADES, MAGICAL, MANA_STEP, MANEUVER_GROUPS, MATERIALS, PHYSICAL, POOLS, SIZES, SYSTEM_ID, WEAPON_CATEGORIES } from "./config.mjs";
-import { deityKey, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
+import { deityKeys, deityTip, runeSVG, sandPool, setSandPool, spendSand } from "./divindades.mjs";
 import { AlchemyBench } from "./alquimia-bancada.mjs";
 import { ForgeBench, durabilityOf, forgeChips, forgeOpen, reservoir, wears } from "./forja.mjs";
 import { SHEET_RANK_ORDER, UNIT_KINDS } from "./config.mjs";
+import { armTranscendental, setPhases, setSuperior, superiorView } from "./superiores.mjs";
+import { isFamiliar } from "./monstros-data.mjs";
 import { hasProp } from "./weapons.mjs";
 import { ingredientColor, isConsumable, productInfo } from "./alchemy.mjs";
 import { openTrade } from "./troca.mjs";
@@ -96,6 +98,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       forge: CharacterSheet.#onForge,
       reservoir: CharacterSheet.#onReservoir,
       creatureTypes: CharacterSheet.#onCreatureTypes,
+      superior: CharacterSheet.#onSuperior,
+      transcendental: CharacterSheet.#onTranscendental,
       training: CharacterSheet.#onTraining,
       itemEdit: CharacterSheet.#onItemEdit,
       itemDelete: CharacterSheet.#onItemDelete,
@@ -207,7 +211,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       editable: this.isEditable,
       sizes: SIZES,
       gods: GODS,
-      deity: (k => k && { key: k, rune: runeSVG(k, { size: 22, frame: false }), tip: deityTip(k) })(deityKey(sys.details.divindade)),
+      // Up to two deities, each with its rune (user's rule, 2026-12-21)
+      deities: deityKeys(actor).map(k => ({ key: k, rune: runeSVG(k, { size: 22, frame: false }), tip: deityTip(k) })),
+      superior: superiorView(actor),
+      familiar: isFamiliar(actor),
+      tipoHeranca: sys.tipoHeranca, tipoAtual: sys.tipoAtual,
       sand: sandPool(),
       ctypes: creatureTypesView(actor),
       trainings: trainingsView(actor),
@@ -276,14 +284,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           tip: view.get(m.id)?.tip ?? "", armed: view.get(m.id)?.armed ?? 0, poor: !!view.get(m.id)?.poor, reaction: !!view.get(m.id)?.reaction, short: view.get(m.id)?.short ?? "" }));
       })(),
       effects: Object.entries(effectStacks(actor)).filter(([id]) => EFFECTS[id]).map(([id, n]) => ({
-        id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+        id, n, name: EFFECTS[id].name, img: EFFECTS[id].icon, kind: EFFECTS[id].kind, steps: !["elite", "boss"].includes(id), tip: EFFECTS[id].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       })).sort((x, y) => x.name.localeCompare(y.name)),
       abilities: abilitiesView(actor),
       maneuverStrip: await maneuversView(actor),
       techStrip: Object.values(techView).filter(t => t.active),
       manaNow: sys.mana.value,
       isGM: game.user.isGM,
-      effectChoices: Object.fromEntries(Object.values(EFFECTS).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
+      effectChoices: Object.fromEntries(Object.values(EFFECTS).filter(e => game.user.isGM || !["elite", "boss"].includes(e.id)).map(e => [e.id, e.name]).sort((x, y) => x[1].localeCompare(y[1]))),
       arcanos: Object.fromEntries(Object.entries(ARCANOS).map(([k, v]) => [k, v.label])),
       // By arcano, in the table's order, each arcano under its own heading (user's request, 2026-12-10)
       magics: itemsOf("magia").sort(bySpellOrder).map((m, i, all) => ({
@@ -357,6 +365,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       if (sand) {
         ev.stopPropagation();
         return setSandPool({ [sand.dataset.sand]: Math.max(0, Number.parseInt(sand.value, 10) || 0) });
+      }
+      const phases = ev.target.closest("[data-phases]");
+      if (phases) {
+        ev.stopPropagation();
+        return setPhases(this.actor, Number.parseInt(phases.value, 10) || 1);
       }
       const input = ev.target.closest("[data-item-field]");
       if (!input) return;
@@ -553,6 +566,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const item = this.actor.items.get(target.closest("[data-item-id]")?.dataset.itemId);
     return item && reservoir(this.actor, item);
   }
+
+  /** The GM's switches Elite and Boss (the only place they come off). */
+  static #onSuperior(event, target) { return setSuperior(this.actor, target.dataset.id); }
+  /** The Ação Transcendental of a Boss: the next Ação Principal is it. */
+  static #onTranscendental() { return armTranscendental(this.actor); }
 
   /** The GM marks the creature types (Morto-Vivo, Entomoflora…). */
   static #onCreatureTypes() { return editCreatureTypes(this.actor); }

@@ -13,7 +13,7 @@
  * chips with their text on hover in the discipline Animais.
  */
 import { SHEET_RANKS, SHEET_RANK_ORDER, SYSTEM_ID, SIZES, UNIT_KINDS } from "./config.mjs";
-import { CREATURE_TYPES, TRAININGS, creatureTypes, hasType, isBeast, markedTypes } from "./monstros-data.mjs";
+import { CREATURE_TYPES, TRAININGS, creatureTypes, easeExtra, hasType, isBeast, markedTypes } from "./monstros-data.mjs";
 import { undoLast, undoLabel } from "./desfazer.mjs";
 import { applyDamage, onTrigger, report } from "./effects.mjs";
 
@@ -166,7 +166,7 @@ export function registerMonsters() {
       await report([F("GM.Creature.immune", { name: who(target), effect: CONFIG.GM.EFFECTS[id]?.name ?? id })]);
       return 0;
     }
-    if (["queimadura", "geladura"].includes(id) && hasType(target, "entomoflora")) return n * 2;
+    if (["queimadura", "geladura"].includes(id) && hasType(target, "entomoflora")) return easeExtra(target, n, n * 2);
     return n;
   });
 
@@ -177,7 +177,7 @@ export function registerMonsters() {
       await report([F("GM.Creature.immuneDamage", { name: who(actor) })]);
       return 0;
     }
-    if (ctx.type === "calor") return dmg * 2;
+    if (ctx.type === "calor") return easeExtra(actor, dmg, dmg * 2);
     return dmg;
   });
 
