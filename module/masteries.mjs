@@ -526,6 +526,8 @@ def("autoridade.formacao-de-ataque");
 
 /** Can a click do something with this technique? */
 export const usable = item => {
+  // The Mana techniques (Mana Blade, Reach, Crush, Shot) are cast like a spell
+  if (item?.getFlag?.(SYSTEM_ID, "magia")) return true;
   const m = MASTERY[keyOf(item)];
   // The abilities of the sheets (habilidades.mjs)
   return m ? !!(m.use || m.test) : !!CONFIG.GM?.habUsable?.(item);
@@ -2828,9 +2830,12 @@ export function techniquesView(actor) {
     const key = keyOf(item);
     const s = key ? (actor.getFlag(SYSTEM_ID, "tec") ?? {}) : {};
     const armedNow = key && Object.entries(s).some(([k, v]) => k.startsWith(fk(key)) && v?.armed);
+    // A Mana technique shows always, but greyed out without the weapon of its kind in hand (or its durability)
+    const art = item.getFlag(SYSTEM_ID, "magia") ? (CONFIG.GM?.artReady?.(actor, item) ?? { ok: true }) : null;
     return {
+      art: !!art, ready: art ? art.ok : true, why: art?.why ?? "",
       id: item.id, name: item.name, key, usable: usable(item), armed: !!armedNow, cost: item.system.custo || 0,
-      costLabel: item.system.custo ? `${item.system.custo}${item.system.recurso === "recurso" ? "R" : ""}` : "",
+      costLabel: art ? (item.system.custo ? `${item.system.custo} Dur` : "") : item.system.custo ? `${item.system.custo}${item.system.recurso === "recurso" ? "R" : ""}` : "",
       kind: item.system.tipo, kindLabel: TECHNIQUE_KINDS[item.system.tipo] ?? "", tip: item.system.descricao ?? "",
       active: ["tecnica", "acao", "musical", "especializacao", "reacao"].concat(key ? [] : ["passiva", ""]).includes(item.system.tipo) && usable(item)
     };

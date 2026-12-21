@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.1
+- **Técnicas de Mana na barra e em Técnicas**: Mana Blade, Mana Reach, Mana Crush e Mana Shot aparecem sempre na barra de atalho e
+  na faixa de técnicas da ficha, com o custo em durabilidade. Ficam apagadas (e não podem ser usadas) sem uma arma da categoria
+  em mãos, com a arma quebrada ou descarregada ou sem durabilidade para o custo; a dica diz o que falta.
+- **Magias na aba Maestria**: as magias aprendidas e as técnicas de Mana aparecem dentro da disciplina do seu arcano (Energia,
+  Criação, Cósmica, Proibida), separadas por arcano e em ordem de ranque, com o botão de conjurar.
+
 ## 1.9.0
 - **Magias por ranque**: todas as magias foram reorganizadas nos ranques E, D, C e B de cada arcano conforme a lista nova
   (Cólera do Mar, Necromancia, Feitiçaria e Bruxaria foram para o A). Bálsamo agora é **Petricor**; Explosão de Fogo, **Big Bang**.

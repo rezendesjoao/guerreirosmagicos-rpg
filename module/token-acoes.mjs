@@ -57,8 +57,8 @@ async function groupsOf(actor) {
     tip: `${spellTip(m)}<hr><small>${L("GM.TokenActions.rightChat")}</small>`
   }));
   const techniques = techniquesView(actor).filter(t => t.active).map(t => ({
-    action: "item", id: t.id, name: t.name, img: actor.items.get(t.id)?.img, cls: t.armed ? "is-armed" : "",
-    tip: [t.kindLabel, t.costLabel, plain(t.tip)].filter(Boolean).join(" · ")
+    action: "item", id: t.id, name: t.name, img: actor.items.get(t.id)?.img, cls: [t.armed && "is-armed", !t.ready && "is-poor"].filter(Boolean).join(" "),
+    tip: t.art ? [t.why, plain(t.tip)].filter(Boolean).join(" · ") : [t.kindLabel, t.costLabel, plain(t.tip)].filter(Boolean).join(" · ")
   }));
   // The abilities of the heritage that are used by a click (user's request, 2026-12-08: the players did not see them)
   const abilities = abilitiesView(actor).filter(a => a.usable).map(a => ({

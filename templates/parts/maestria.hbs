@@ -33,6 +33,18 @@
           </li>
           {{/each}}
         </ul>
+        {{#each d.spells as |g|}}
+        <div class="gm-disc__arc gm-arc gm-arc--{{g.arcano}}"><span>{{g.label}}</span></div>
+        <ul class="gm-disc__list gm-disc__list--spells">
+          {{#each g.list as |m|}}
+          <li class="gm-tech gm-tech--spell gm-item {{#if m.art}}is-art{{/if}} {{#unless m.ready}}is-poor{{/unless}}" data-item-id="{{m.id}}">
+            {{#if m.rank}}<b class="gm-tech__rank gm-grade--{{m.rank}}">{{m.rank}}</b>{{/if}}
+            <a class="gm-tech__name" data-action="itemEdit" data-tooltip="{{m.tip}}" {{#unless m.art}}data-tooltip-class="gm-spell-tip"{{/unless}}>{{m.name}}</a>
+            {{#if @root.editable}}<a class="gm-tech__use" data-action="itemUse" data-tooltip="{{#if m.art}}{{localize 'GM.Technique.use'}}{{else}}{{localize 'GM.Magic.cast'}}{{/if}}"><i class="fa-solid {{#if m.art}}fa-bolt{{else}}fa-wand-sparkles{{/if}}"></i></a>{{/if}}
+          </li>
+          {{/each}}
+        </ul>
+        {{/each}}
         {{#if (and @root.editable (not @root.locked))}}<a class="gm-disc__add" data-action="itemCreate" data-type="tecnica" data-disciplina="{{d.key}}"><i class="fa-solid fa-plus"></i> {{localize "GM.Technique.add"}}</a>{{/if}}
       </div>
       {{/each}}

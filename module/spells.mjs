@@ -2291,9 +2291,21 @@ def("Feitiço de Circe", {
 const ART_CAT = { blade: "laminas", reach: "hastes", crush: "impacto", shot: "vetorial" };
 const artCat = name => ART_CAT[String(name).match(/^Mana (Blade|Reach|Crush|Shot)/i)?.[1]?.toLowerCase()] ?? null;
 const BLADES = { lasciva: "laminas", infernal: "laminas", pomo: "impacto" };
-/** The weapon of the right kind: the one in hand, else (nothing in hand) any of that kind. */
-const artWeapon = (actor, cat) => handsOf(actor).map(id => actor.items.get(id)).find(w => (w?.type === "arma") && (catOf(w) === cat))
-  ?? actor.items.find(w => (w.type === "arma") && (catOf(w) === cat) && !handsOf(actor).length);
+/** The weapon of the right kind in hand (user's rule, 2026-12-21: only with the weapon equipped). Creatures with natural
+ * weapons (no hands to fill) use theirs. */
+const artWeapon = (actor, cat) => handsOf(actor).map(id => actor.items.get(id)).find(w => (w?.type === "arma") && (catOf(w) === cat) && !w.getFlag(SYSTEM_ID, "quebrada"))
+  ?? actor.items.find(w => (w.type === "arma") && (catOf(w) === cat) && w.getFlag(SYSTEM_ID, "natural"));
+/** Can it be used now? { ok, why } — for the sheet and the bar, with no warning. */
+function artReady(actor, item) {
+  const cat = artCat(item.name);
+  if (!cat) return { ok: true };
+  const w = artWeapon(actor, cat);
+  if (!w) return { ok: false, why: L(needKey(cat)) };
+  const cost = item.system.custo ?? 0;
+  if (cost && wears(w) && (durabilityOf(w).value < cost)) return { ok: false, why: F("GM.Spell.artWorn", { weapon: w.name, n: cost, d: durabilityOf(w).value }) };
+  if (w.getFlag(SYSTEM_ID, "descarregada")) return { ok: false, why: F("GM.Spell.artUnloaded", { weapon: w.name }) };
+  return { ok: true, why: F("GM.Spell.artCost", { n: cost }) };
+}
 const bladeWeapon = (actor, key) => artWeapon(actor, BLADES[key]);
 const needKey = cat => `GM.Spell.need.${cat}`;
 /** Can the weapon pay the durability? (Natural weapons and summons do not wear.) */
@@ -2802,6 +2814,7 @@ async function tokenMoved(doc, from, to) {
 }
 
 export function registerSpells() {
+  CONFIG.GM.artReady = artReady;
   registerEngineOps();
 
   // Feitiçaria / Feitiço de Circe (user's rule, 2026-12-21): the target becomes a creature of the Bestiário — its token

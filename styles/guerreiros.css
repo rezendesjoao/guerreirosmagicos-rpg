@@ -1320,3 +1320,9 @@
 .gm-character .gm-attrs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .gm-character .gm-attrs__row > .gm-attr { min-width: 0; flex: 1 1 0; padding-inline: 2px; }
 .gm-character .gm-attr__step { gap: 4px; }
+
+/* The spells learned, by arcano, in the Maestria boxes (2026-12-21) */
+.gm-character .gm-disc__arc { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--arc, var(--gm-sky-deep)); border-bottom: 1px solid color-mix(in srgb, var(--arc, var(--gm-sky)) 35%, transparent); }
+.gm-character .gm-tech--spell::before { content: "✧"; color: var(--arc, var(--gm-sky)); }
+.gm-character .gm-tech--spell .gm-tech__name { flex: 1; min-width: 0; font-size: 12px; color: var(--gm-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-character .gm-tech--spell.is-poor .gm-tech__name { opacity: .5; }

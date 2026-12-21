@@ -184,7 +184,8 @@
       "recursos": "recursos",
       "chave": "Chave da automação",
       "chaveTip": "A chave que o sistema usa para automatizar a técnica (laminas.corte-duplo). Vazia, ele procura pelo nome.",
-      "notas": "Notas do mestre:"
+      "notas": "Notas do mestre:",
+      "use": "Usar a técnica"
     },
     "Weapon": {
       "plural": "Armas",

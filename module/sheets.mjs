@@ -180,6 +180,21 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const pct = p => (p.max > 0 ? Math.clamp(Math.round((p.value / p.max) * 100), 0, 100) : 0);
     const techniques = itemsOf("tecnica");
     const techView = Object.fromEntries(techniquesView(actor).map(t => [t.id, t]));
+    const learned = actor.items.filter(i => (i.type === "magia") || ((i.type === "tecnica") && i.getFlag(SYSTEM_ID, "magia")))
+      .map(i => ({ item: i, sys: (i.type === "magia") ? i.system : { ...i.getFlag(SYSTEM_ID, "magia"), ranque: i.system.ranque || i.getFlag(SYSTEM_ID, "magia").ranque } }));
+    const spellGroups = key => {
+      const mine = learned.filter(x => ARCANOS[x.sys.arcano]?.disciplina === key)
+        .sort((a, b) => bySpellOrder({ name: a.item.name, system: a.sys }, { name: b.item.name, system: b.sys }));
+      const groups = [];
+      for (const x of mine) {
+        let g = groups.at(-1);
+        if (g?.arcano !== x.sys.arcano) groups.push(g = { arcano: x.sys.arcano, label: ARCANOS[x.sys.arcano].label, list: [] });
+        const v = techView[x.item.id];
+        g.list.push({ id: x.item.id, name: x.item.name, rank: x.sys.ranque || "", art: x.item.type === "tecnica", ready: v ? v.ready : true,
+          tip: (x.item.type === "magia") ? spellTip(x.item) : [v?.why, String(x.item.system.descricao ?? "").replace(/<[^>]+>/g, " ")].filter(Boolean).join(" — ") });
+      }
+      return groups;
+    };
     const enrich = html => TextEditor.implementation.enrichHTML(html ?? "", { secrets: actor.isOwner, relativeTo: actor });
     const ruled = isRuled(actor);
     const blank = isBlank(actor);
@@ -269,9 +284,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const grade = sys.maestria[key];
         const nr = nextRank(grade, sys.exp[key]);
         const open = pend.tecnicas.filter(s => s.disciplina === key);
-        return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => t.system.disciplina === key).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })) };
+        return { key, name, grade, next: nr && { ...nr, can: !blank && (sys.exp.livre >= nr.missing) }, pend: open.map(s => ({ ranque: s.ranque, n: s.abertas })), pendMagias: pend.magias.filter(s => s.disciplina === key).map(s => ({ ranque: s.ranque, n: s.abertas })), exp: sys.exp[key], level: GRADES.indexOf(grade), techniques: techniques.filter(t => (t.system.disciplina === key) && !t.getFlag(SYSTEM_ID, "magia")).map(t => ({ id: t.id, name: t.name, system: t.system, view: techView[t.id] })),
+          // The spells learned (and the Mana techniques), under the discipline of their arcano, one heading per arcano
+          // (user's request, 2026-12-21)
+          spells: spellGroups(key) };
       })),
-      looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina]),
+      looseTechniques: techniques.filter(t => !DISCIPLINE_NAMES[t.system.disciplina] && !t.getFlag(SYSTEM_ID, "magia")),
       // The rank in a column of its own, the durability and the forge's tags (user's request, 2026-12-15)
       weapons: itemsOf("arma").map(w => ({ id: w.id, name: w.name, img: w.img, system: w.system, props: [...propertyChips(w), ...forgeChips(w).map(c => ({ ...c, forge: true }))], inHand: handsOf(this.actor).includes(w.id), holdable: !w.getFlag(SYSTEM_ID, "desarmado") && !w.getFlag(SYSTEM_ID, "natural"), tip: String(w.system.descricao ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
         rank: w.system.ranque || "—", dur: wears(w) ? durabilityOf(w) : null, reservoir: hasProp(w, "reservatorio") ? (w.getFlag(SYSTEM_ID, "reserva") ?? 0) : null })),
